@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/CharacterData.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/characters/portraits/evan.png" id="2_portrait"]
+
+[resource]
+script = ExtResource("1_data")
+id = "evan"
+display_name = "Evan"
+role = "Protagonista"
+category = 0
+portrait = ExtResource("2_portrait")
+description = "Experto mundial en dejarlo todo para «luego». Le gustan los videojuegos, los cómics y el fútbol, aunque hace mucho que no baja al parque. El viernes tiene examen de mates y el trabajo final sigue en blanco."
+known_by_default = true
+order = 0

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/CharacterData.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/characters/portraits/michi.png" id="2_portrait"]
+
+[resource]
+script = ExtResource("1_data")
+id = "michi"
+display_name = "Michi"
+role = "Mascota"
+category = 1
+portrait = ExtResource("2_portrait")
+description = "Sale en todos los dibujos que Evan hacía de pequeño, siempre al lado de la familia."
+known_by_default = false
+order = 1

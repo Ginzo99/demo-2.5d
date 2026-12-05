@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ceppxc0l37p8b"]
+
+[ext_resource type="Texture2D" uid="uid://baucu6iq16pec" path="res://assets/textures/environment/rug_woven.png" id="1_albedo"]
+
+[resource]
+resource_name = "rug"
+albedo_texture = ExtResource("1_albedo")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

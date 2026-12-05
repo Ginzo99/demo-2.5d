@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/CharacterData.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/characters/portraits/daniel.png" id="2_portrait"]
+
+[resource]
+script = ExtResource("1_data")
+id = "daniel"
+display_name = "Daniel"
+role = "Mejor amigo"
+category = 0
+portrait = ExtResource("2_portrait")
+description = "Su mejor amigo desde siempre. Rubio, ruidoso y con una sonrisa que no se le quita ni en los exámenes. Le guarda sitio al fondo de clase y todavía le debe la revancha al tres en raya."
+known_by_default = false
+order = 1

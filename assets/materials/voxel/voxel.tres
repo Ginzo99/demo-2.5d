@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Material" path="res://assets/materials/outline.tres" id="1_outline"]
+
+[resource]
+resource_name = "voxel"
+next_pass = ExtResource("1_outline")
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+roughness = 0.95
+metallic_specular = 0.25

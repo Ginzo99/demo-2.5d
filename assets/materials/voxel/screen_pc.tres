@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/voxel_screen.gdshader" id="1_sh"]
+
+[resource]
+resource_name = "voxel_screen_pc"
+shader = ExtResource("1_sh")
+shader_parameter/tint = Color(0.97, 0.98, 1, 1)
+shader_parameter/emission_energy = 2.4
+shader_parameter/flicker_amount = 0.03
+shader_parameter/flicker_speed = 9.0

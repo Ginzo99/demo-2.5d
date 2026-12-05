@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bdqnuho58diev"]
+
+[ext_resource type="Texture2D" uid="uid://buo41udn818t8" path="res://assets/textures/props/wood_dark.png" id="1_albedo"]
+[ext_resource type="Material" uid="uid://dlrr7w4rbqosc" path="res://assets/materials/outline.tres" id="1_outline"]
+
+[resource]
+resource_name = "wood_dark"
+next_pass = ExtResource("1_outline")
+albedo_texture = ExtResource("1_albedo")
+roughness = 0.85
+uv1_triplanar = true
+texture_filter = 2

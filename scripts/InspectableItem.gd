@@ -1,0 +1,69 @@
+class_name InspectableItem
+extends Interactable
+## Objeto examinable: muestra textos de inspección en el DialogueBox.
+## Líneas: "Texto" (sin hablante = narración) o "Hablante::Texto".
+
+signal inspected(item_id: String)
+
+@export_group("Inspección")
+@export var item_id: String = "item_01"
+## Vacío = narración sin nombre.
+@export var speaker_name: String = ""
+@export var lines: PackedStringArray = PackedStringArray()
+## Se usan tras la primera inspección (si no está vacío).
+@export var repeat_lines: PackedStringArray = PackedStringArray()
+## Primer plano pixel art que se muestra mientras dura el texto (opcional).
+@export var inspect_image: Texture2D
+## Si se deja vacío se busca el DialogueBox de la escena (grupo "dialogue_box").
+@export var dialogue_box: DialogueBox
+
+@export_group("Historia")
+## Si esta flag es true se usan flag_lines (tienen prioridad sobre lines/repeat_lines).
+@export var flag_condition: String = ""
+@export var flag_lines: PackedStringArray = PackedStringArray()
+## Flag que se pone a true al terminar de examinar (vacío = ninguna).
+@export var set_flag_on_finish: String = ""
+
+
+func _init() -> void:
+	prompt_text = "Examinar"
+
+
+func _ready() -> void:
+	super._ready()
+	if lines.is_empty():
+		lines = PackedStringArray(["No ves nada fuera de lo normal."])
+	interacted.connect(_on_interacted)
+
+
+func _on_interacted(_player: PlayerController) -> void:
+	if dialogue_box == null or not is_instance_valid(dialogue_box):
+		dialogue_box = get_tree().get_first_node_in_group(DialogueBox.GROUP) as DialogueBox
+	if dialogue_box == null:
+		push_error("InspectableItem '%s': no se encontró ningún DialogueBox en la escena." % item_id)
+		return
+	if dialogue_box.start_dialogue(DialogueBox.build_lines(get_current_lines(), speaker_name), _get_focus_node()):
+		dialogue_box.dialogue_finished.connect(_on_dialogue_finished, CONNECT_ONE_SHOT)
+		if inspect_image != null:
+			dialogue_box.show_image(inspect_image)
+
+
+## Líneas que se mostrarían ahora según el estado de la historia.
+func get_current_lines() -> PackedStringArray:
+	var flag_active: bool = not flag_condition.is_empty() and SaveManager.get_flag(flag_condition, false) == true
+	if flag_active and not flag_lines.is_empty():
+		return flag_lines
+	var seen: bool = SaveManager.get_dialogue_state(item_id).get("seen", false) == true
+	return repeat_lines if seen and not repeat_lines.is_empty() else lines
+
+
+func _get_focus_node() -> Node3D:
+	var parent_3d: Node3D = get_parent() as Node3D
+	return parent_3d if parent_3d != null else self
+
+
+func _on_dialogue_finished() -> void:
+	SaveManager.set_dialogue_state(item_id, {"seen": true})
+	if not set_flag_on_finish.is_empty():
+		SaveManager.set_flag(set_flag_on_finish, true)
+	inspected.emit(item_id)

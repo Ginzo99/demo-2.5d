@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" uid="uid://cm0p1gbf31hvk" path="res://assets/textures/props/wood_light.png" id="1_albedo"]
+[ext_resource type="Material" uid="uid://dlrr7w4rbqosc" path="res://assets/materials/outline.tres" id="1_outline"]
+
+[resource]
+resource_name = "door_yellow"
+next_pass = ExtResource("1_outline")
+albedo_color = Color(1, 0.78, 0.22, 1)
+albedo_texture = ExtResource("1_albedo")
+roughness = 0.7
+uv1_triplanar = true
+texture_filter = 2

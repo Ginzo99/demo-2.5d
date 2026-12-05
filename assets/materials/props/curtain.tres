@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://byingp5kqqcv7"]
+
+[ext_resource type="Texture2D" uid="uid://bgfhgp5m5ewva" path="res://assets/textures/props/curtain_folds.png" id="1_albedo"]
+[ext_resource type="Material" path="res://assets/materials/outline.tres" id="1_outline"]
+
+[resource]
+resource_name = "curtain"
+next_pass = ExtResource("1_outline")
+albedo_texture = ExtResource("1_albedo")
+uv1_triplanar = true
+texture_filter = 2

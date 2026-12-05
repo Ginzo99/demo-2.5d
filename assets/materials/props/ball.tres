@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://pm2seg88g8hc"]
+
+[ext_resource type="Material" path="res://assets/materials/outline.tres" id="1_outline"]
+
+[resource]
+resource_name = "ball"
+next_pass = ExtResource("1_outline")
+albedo_color = Color(0.96, 0.96, 0.96, 1)
+roughness = 0.6
+uv1_triplanar = true
+texture_filter = 2

@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/voxel_screen.gdshader" id="1_sh"]
+[ext_resource type="Material" path="res://assets/materials/outline.tres" id="2_outline"]
+
+[resource]
+resource_name = "voxel_lamp_shade_outlined"
+next_pass = ExtResource("2_outline")
+shader = ExtResource("1_sh")
+shader_parameter/tint = Color(1, 0.86, 0.62, 1)
+shader_parameter/emission_energy = 1.6
+shader_parameter/flicker_amount = 0.0
+shader_parameter/flicker_speed = 7.0

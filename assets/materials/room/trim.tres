@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://2c057emthrk2"]
+
+[ext_resource type="Texture2D" uid="uid://dbp21mmtqi6ha" path="res://assets/textures/environment/trim_wood.png" id="1_albedo"]
+
+[resource]
+resource_name = "trim"
+albedo_texture = ExtResource("1_albedo")
+roughness = 0.85
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

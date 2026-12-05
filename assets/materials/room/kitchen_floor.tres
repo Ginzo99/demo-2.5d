@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/livingroom/kitchen_tiles.png" id="1_albedo"]
+
+[resource]
+resource_name = "kitchen_floor"
+albedo_texture = ExtResource("1_albedo")
+roughness = 0.6
+uv1_scale = Vector3(1.4, 1.4, 1.4)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

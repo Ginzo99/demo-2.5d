@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d2goegxo5rydr"]
+
+[ext_resource type="Texture2D" uid="uid://djp1kod537voq" path="res://assets/textures/props/book_spines.png" id="1_albedo"]
+[ext_resource type="Material" uid="uid://dlrr7w4rbqosc" path="res://assets/materials/outline.tres" id="1_outline"]
+
+[resource]
+resource_name = "book_red"
+next_pass = ExtResource("1_outline")
+albedo_color = Color(0.7, 0.2, 0.18, 1)
+albedo_texture = ExtResource("1_albedo")
+roughness = 0.85
+uv1_triplanar = true
+texture_filter = 2

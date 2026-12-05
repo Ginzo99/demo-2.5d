@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bwqsy8t4i5k86"]
+
+[ext_resource type="Texture2D" uid="uid://1lrl28iqtf6f" path="res://assets/textures/props/blanket_knit.png" id="1_albedo"]
+[ext_resource type="Material" uid="uid://dlrr7w4rbqosc" path="res://assets/materials/outline.tres" id="1_outline"]
+
+[resource]
+resource_name = "blanket"
+next_pass = ExtResource("1_outline")
+albedo_texture = ExtResource("1_albedo")
+uv1_triplanar = true
+texture_filter = 2

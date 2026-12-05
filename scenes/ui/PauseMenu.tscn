@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="1_pause"]
+[ext_resource type="Theme" path="res://assets/ui/main_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SettingsMenu.tscn" id="3_settings"]
+[ext_resource type="Script" path="res://scripts/ui/SaveSlotsMenu.gd" id="4_slots"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 110
+script = ExtResource("1_pause")
+
+[node name="Root" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Root/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Pausa"
+horizontal_alignment = 1
+
+[node name="MainButtons" type="VBoxContainer" parent="Root/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ResumeButton" type="Button" parent="Root/Center/Panel/VBox/MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continuar"
+
+[node name="SaveButton" type="Button" parent="Root/Center/Panel/VBox/MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Guardar partida"
+
+[node name="LoadButton" type="Button" parent="Root/Center/Panel/VBox/MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cargar partida"
+
+[node name="SettingsButton" type="Button" parent="Root/Center/Panel/VBox/MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ajustes"
+
+[node name="MainMenuButton" type="Button" parent="Root/Center/Panel/VBox/MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Volver al menú principal"
+
+[node name="Feedback" type="Label" parent="Root/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+horizontal_alignment = 1
+
+[node name="SettingsMenu" parent="." instance=ExtResource("3_settings")]
+unique_name_in_owner = true
+visible = false
+
+[node name="SlotsMenu" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_slots")

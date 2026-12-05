@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dnux0bdqoh2q1"]
+
+[ext_resource type="Material" uid="uid://dlrr7w4rbqosc" path="res://assets/materials/outline.tres" id="1_outline"]
+
+[resource]
+resource_name = "grey"
+next_pass = ExtResource("1_outline")
+albedo_color = Color(0.28, 0.28, 0.3, 1)
+roughness = 0.85
+uv1_triplanar = true
+texture_filter = 2

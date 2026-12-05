@@ -1,0 +1,619 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/PickupItem.gd" id="pk_s"]
+[ext_resource type="Resource" path="res://assets/items/holo_card.tres" id="pk_r"]
+[ext_resource type="Script" path="res://scripts/LevelRoot.gd" id="s_level"]
+[ext_resource type="Script" path="res://scripts/HallwayBuilder.gd" id="s_room"]
+[ext_resource type="Script" path="res://scripts/SceneDoor.gd" id="s_scene_door"]
+[ext_resource type="Script" path="res://scripts/WallPicture.gd" id="s_picture"]
+[ext_resource type="Script" path="res://scripts/DynamicLight.gd" id="s_dynlight"]
+[ext_resource type="Script" path="res://scripts/Camera25D.gd" id="s_cam"]
+[ext_resource type="Script" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="p_player"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Mama.tscn" id="p_mama"]
+[ext_resource type="Script" path="res://scripts/Interactable.gd" id="s_interact"]
+[ext_resource type="Script" path="res://scripts/GuideArrow.gd" id="s_arrow"]
+[ext_resource type="Script" path="res://scripts/PizzaSequence.gd" id="s_pizza"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/livingroom/microwave.res" id="m_microwave"]
+[ext_resource type="Texture2D" path="res://assets/ui/pizza/eat_0.png" id="tex_eat_0"]
+[ext_resource type="Texture2D" path="res://assets/ui/pizza/eat_1.png" id="tex_eat_1"]
+[ext_resource type="Texture2D" path="res://assets/ui/pizza/eat_2.png" id="tex_eat_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/pizza/eat_3.png" id="tex_eat_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/pizza/eat_4.png" id="tex_eat_4"]
+[ext_resource type="Texture2D" path="res://assets/ui/pizza/eat_5.png" id="tex_eat_5"]
+[ext_resource type="Texture2D" path="res://assets/ui/pizza/eat_6.png" id="tex_eat_6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="p_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="p_pause"]
+[ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="p_insp"]
+[ext_resource type="Material" path="res://assets/materials/room/floor.tres" id="mat_floor"]
+[ext_resource type="Material" path="res://assets/materials/room/wall.tres" id="mat_wall"]
+[ext_resource type="Material" path="res://assets/materials/room/trim.tres" id="mat_trim"]
+[ext_resource type="Material" path="res://assets/materials/room/rug.tres" id="mat_rug"]
+[ext_resource type="Material" path="res://assets/materials/room/kitchen_floor.tres" id="mat_kitchen_floor"]
+[ext_resource type="Material" path="res://assets/materials/room/bath_wall.tres" id="mat_backsplash"]
+[ext_resource type="Material" path="res://assets/materials/props/wood_dark.tres" id="mat_wood_dark"]
+[ext_resource type="Material" path="res://assets/materials/props/wood.tres" id="mat_wood"]
+[ext_resource type="Material" path="res://assets/materials/props/brass.tres" id="mat_brass"]
+[ext_resource type="Material" path="res://assets/materials/props/door_yellow.tres" id="mat_door_yellow"]
+[ext_resource type="Material" path="res://assets/materials/props/white.tres" id="mat_white"]
+[ext_resource type="ShaderMaterial" path="res://assets/materials/voxel/screen_tv.tres" id="mat_screen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/livingroom/sofa.res" id="m_sofa"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/livingroom/coffee_table.res" id="m_coffee"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/livingroom/tv_unit.res" id="m_tv"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/livingroom/armchair.res" id="m_armchair"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/livingroom/kitchen_counter.res" id="m_counter"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/livingroom/kitchen_upper.res" id="m_upper"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/livingroom/fridge.res" id="m_fridge"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/livingroom/dining_table.res" id="m_table"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/livingroom/pendant_lamp.res" id="m_pendant"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/bookshelf.res" id="m_bookshelf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/floorlamp.res" id="m_floorlamp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/hallway/plant.res" id="m_plant"]
+[ext_resource type="Texture2D" path="res://assets/textures/livingroom/night_window.png" id="tex_window"]
+[ext_resource type="Texture2D" path="res://assets/textures/livingroom/family_photo.png" id="tex_photo"]
+[ext_resource type="Texture2D" path="res://assets/textures/livingroom/calendar.png" id="tex_calendar"]
+
+[sub_resource type="Environment" id="Environment_living"]
+background_mode = 1
+background_color = Color(0.015, 0.018, 0.035, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.38, 0.43, 0.7, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 3
+tonemap_white = 5.0
+glow_enabled = true
+glow_intensity = 0.55
+glow_strength = 0.9
+glow_bloom = 0.04
+glow_hdr_threshold = 0.85
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.1
+
+[sub_resource type="BoxShape3D" id="Shape_door"]
+size = Vector3(1.2, 2, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_action"]
+size = Vector3(1.4, 1.8, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_microwave_glow"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.78, 0.38, 0.85)
+
+[sub_resource type="QuadMesh" id="Mesh_microwave_glow"]
+material = SubResource("Mat_microwave_glow")
+size = Vector2(0.3, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_passage"]
+size = Vector3(0.5, 2, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_counter"]
+size = Vector3(3.2, 0.95, 0.62)
+
+[sub_resource type="BoxShape3D" id="Shape_fridge"]
+size = Vector3(0.7, 1.9, 0.66)
+
+[sub_resource type="BoxShape3D" id="Shape_tv"]
+size = Vector3(1.65, 0.55, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_bookshelf"]
+size = Vector3(1.3, 1.9, 0.36)
+
+[sub_resource type="BoxShape3D" id="Shape_plant"]
+size = Vector3(0.5, 1.1, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_sofa"]
+size = Vector3(2.0, 0.85, 0.86)
+
+[sub_resource type="BoxShape3D" id="Shape_coffee"]
+size = Vector3(1.0, 0.45, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_armchair"]
+size = Vector3(0.88, 1.1, 0.8)
+
+[sub_resource type="BoxShape3D" id="Shape_lamp"]
+size = Vector3(0.35, 1.62, 0.35)
+
+[sub_resource type="BoxShape3D" id="Shape_table"]
+size = Vector3(1.2, 0.75, 0.82)
+
+[sub_resource type="BoxShape3D" id="Shape_chairs_back"]
+size = Vector3(1.0, 0.95, 0.4)
+
+[sub_resource type="BoxShape3D" id="Shape_chair_left"]
+size = Vector3(0.4, 0.95, 0.4)
+
+[sub_resource type="BoxMesh" id="Mesh_kitchen_floor"]
+size = Vector3(4.6, 0.01, 5.5)
+
+[sub_resource type="BoxMesh" id="Mesh_rug"]
+size = Vector3(3.8, 0.01, 2.8)
+
+[sub_resource type="BoxMesh" id="Mesh_backsplash"]
+size = Vector3(3.2, 0.62, 0.01)
+
+[node name="LivingRoom" type="Node3D"]
+script = ExtResource("s_level")
+level_id = "livingroom"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_living")
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="TVLight" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.1, -2.1)
+light_color = Color(0.5, 0.75, 1, 1)
+light_energy = 1.5
+shadow_enabled = true
+omni_range = 5.0
+omni_attenuation = 1.3
+
+[node name="DynamicLight" type="Node" parent="Lights/TVLight"]
+script = ExtResource("s_dynlight")
+mode = 3
+amount = 0.25
+screen_material = ExtResource("mat_screen")
+
+[node name="PendantLight" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.78, 0.4)
+light_color = Color(1, 0.8, 0.55, 1)
+light_energy = 1.0
+shadow_enabled = true
+omni_range = 3.6
+omni_attenuation = 1.2
+
+[node name="DynamicLight" type="Node" parent="Lights/PendantLight"]
+script = ExtResource("s_dynlight")
+amount = 0.05
+speed = 0.5
+
+[node name="UnderCabinetLight" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.4, -2.3)
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 0.6
+omni_range = 2.6
+omni_attenuation = 1.4
+
+[node name="HallSpill" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9, 1.2, 0.6)
+light_color = Color(1, 0.72, 0.48, 1)
+light_energy = 0.4
+omni_range = 2.2
+omni_attenuation = 1.4
+
+[node name="MoonRight" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.9, -0.6)
+light_color = Color(0.45, 0.58, 1, 1)
+light_energy = 0.55
+omni_range = 2.8
+omni_attenuation = 1.3
+
+[node name="FillLight" type="DirectionalLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 5, 6)
+light_color = Color(0.5, 0.58, 0.9, 1)
+light_energy = 0.14
+light_specular = 0.0
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("s_room")
+length = 14.0
+depth = 5.5
+wall_height = 3.2
+door_slots = PackedFloat32Array(-1.6)
+door_material_overrides = Array[Material]([ExtResource("mat_door_yellow")])
+left_opening = Vector2(0.6, 1.2)
+rug_enabled = false
+floor_material = ExtResource("mat_floor")
+wall_material = ExtResource("mat_wall")
+trim_material = ExtResource("mat_trim")
+door_material = ExtResource("mat_wood_dark")
+frame_material = ExtResource("mat_wood")
+knob_material = ExtResource("mat_brass")
+
+[node name="KitchenFloor" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0.004, 0)
+mesh = SubResource("Mesh_kitchen_floor")
+surface_material_override/0 = ExtResource("mat_kitchen_floor")
+
+[node name="Backsplash" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.22, -2.744)
+mesh = SubResource("Mesh_backsplash")
+surface_material_override/0 = ExtResource("mat_backsplash")
+
+[node name="Rug" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.006, -0.2)
+mesh = SubResource("Mesh_rug")
+surface_material_override/0 = ExtResource("mat_rug")
+
+[node name="Kitchen" type="Node3D" parent="."]
+
+[node name="Fridge" type="StaticBody3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.55, 0, -2.75)
+
+[node name="Model" type="MeshInstance3D" parent="Kitchen/Fridge"]
+mesh = ExtResource("m_fridge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Kitchen/Fridge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.33)
+shape = SubResource("Shape_fridge")
+
+[node name="Counter" type="StaticBody3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -2.75)
+
+[node name="Model" type="MeshInstance3D" parent="Kitchen/Counter"]
+mesh = ExtResource("m_counter")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Kitchen/Counter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0.31)
+shape = SubResource("Shape_counter")
+
+[node name="UpperCabinets" type="MeshInstance3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.55, -2.75)
+cast_shadow = 0
+mesh = ExtResource("m_upper")
+
+[node name="DiningTable" type="StaticBody3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 0.4)
+
+[node name="Model" type="MeshInstance3D" parent="Kitchen/DiningTable"]
+mesh = ExtResource("m_table")
+
+[node name="Table" type="CollisionShape3D" parent="Kitchen/DiningTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
+shape = SubResource("Shape_table")
+
+[node name="ChairsBack" type="CollisionShape3D" parent="Kitchen/DiningTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, -0.69)
+shape = SubResource("Shape_chairs_back")
+
+[node name="ChairLeft" type="CollisionShape3D" parent="Kitchen/DiningTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.875, 0.47, 0)
+shape = SubResource("Shape_chair_left")
+
+[node name="PendantLamp" type="MeshInstance3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.0, 0.4)
+cast_shadow = 0
+mesh = ExtResource("m_pendant")
+
+[node name="Calendar" type="Node3D" parent="Kitchen"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.997, 1.55, -1.5)
+script = ExtResource("s_picture")
+texture = ExtResource("tex_calendar")
+texel_size = 0.03
+frame_width = 0.0
+
+[node name="Microwave" type="MeshInstance3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.84, 0.906, -2.69)
+mesh = ExtResource("m_microwave")
+
+[node name="Glow" type="MeshInstance3D" parent="Kitchen/Microwave"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0625, 0.2, 0.44)
+visible = false
+cast_shadow = 0
+mesh = SubResource("Mesh_microwave_glow")
+
+[node name="Light" type="OmniLight3D" parent="Kitchen/Microwave"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.55)
+visible = false
+light_color = Color(1, 0.75, 0.4, 1)
+light_energy = 1.4
+omni_range = 1.6
+omni_attenuation = 1.4
+
+[node name="Living" type="Node3D" parent="."]
+
+[node name="TVUnit" type="StaticBody3D" parent="Living"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -2.75)
+
+[node name="Model" type="MeshInstance3D" parent="Living/TVUnit"]
+mesh = ExtResource("m_tv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Living/TVUnit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0.25)
+shape = SubResource("Shape_tv")
+
+[node name="Bookshelf" type="StaticBody3D" parent="Living"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, -2.55)
+
+[node name="Model" type="MeshInstance3D" parent="Living/Bookshelf"]
+mesh = ExtResource("m_bookshelf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Living/Bookshelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("Shape_bookshelf")
+
+[node name="Plant" type="StaticBody3D" parent="Living"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0, -2.42)
+
+[node name="Model" type="MeshInstance3D" parent="Living/Plant"]
+mesh = ExtResource("m_plant")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Living/Plant"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("Shape_plant")
+
+[node name="Sofa" type="StaticBody3D" parent="Living"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.8, 0, 0.95)
+
+[node name="Model" type="MeshInstance3D" parent="Living/Sofa"]
+mesh = ExtResource("m_sofa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Living/Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, -0.03)
+shape = SubResource("Shape_sofa")
+
+[node name="CoffeeTable" type="StaticBody3D" parent="Living"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -0.45)
+
+[node name="Model" type="MeshInstance3D" parent="Living/CoffeeTable"]
+mesh = ExtResource("m_coffee")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Living/CoffeeTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+shape = SubResource("Shape_coffee")
+
+[node name="Armchair" type="StaticBody3D" parent="Living"]
+transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, 4.45, 0, -0.35)
+
+[node name="Model" type="MeshInstance3D" parent="Living/Armchair"]
+mesh = ExtResource("m_armchair")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Living/Armchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("Shape_armchair")
+
+[node name="FloorLamp" type="StaticBody3D" parent="Living"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0, -1.05)
+
+[node name="Model" type="MeshInstance3D" parent="Living/FloorLamp"]
+cast_shadow = 0
+mesh = ExtResource("m_floorlamp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Living/FloorLamp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81, 0)
+shape = SubResource("Shape_lamp")
+
+[node name="LampLight" type="OmniLight3D" parent="Living/FloorLamp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.05)
+light_color = Color(1, 0.7, 0.42, 1)
+light_energy = 1.1
+shadow_enabled = true
+omni_range = 3.2
+omni_attenuation = 1.3
+
+[node name="FamilyPhoto" type="Node3D" parent="Living"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.55, -2.75)
+script = ExtResource("s_picture")
+texture = ExtResource("tex_photo")
+texel_size = 0.025
+frame_material = ExtResource("mat_wood_dark")
+
+[node name="WindowRight" type="Node3D" parent="Living"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.997, 1.75, -0.6)
+script = ExtResource("s_picture")
+texture = ExtResource("tex_window")
+texel_size = 0.04
+shaded = false
+frame_width = 0.05
+frame_material = ExtResource("mat_white")
+
+[node name="Inspectables" type="Node3D" parent="."]
+
+[node name="Fridge" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -1.75)
+item_id = "living_fridge"
+speaker_name = "Evan"
+lines = PackedStringArray("(Mi dibujo de cuando tenía seis años. Una casa, un sol y un señor que podría ser papá... o un árbol.)", "(Papá dice que es su obra favorita. No lo ha quitado nunca.)")
+repeat_lines = PackedStringArray("(La lista de la compra pone «leche», «pan» y «¿?». Me da miedo preguntar.)")
+
+[node name="Sink" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -1.8)
+item_id = "living_sink"
+speaker_name = "Evan"
+lines = PackedStringArray("(Platos de la cena. Hoy me toca fregar a mí.)", "(...Mañana. Hoy me toca mañana.)")
+
+[node name="Stove" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0, -1.8)
+item_id = "living_stove"
+speaker_name = "Evan"
+lines = PackedStringArray("(Lentejas de ayer. Y de anteayer.)", "(Papá cocina como si viniera un regimiento a cenar.)")
+
+[node name="DiningTable" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 1.15)
+item_id = "living_table"
+speaker_name = "Evan"
+lines = PackedStringArray("(Tres sillas. La de la cabecera es la de mamá.)", "(Siempre está impecable... como si nadie se sentara nunca en ella.)")
+
+[node name="Calendar" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.55, 0, -0.85)
+item_id = "living_calendar"
+speaker_name = "Evan"
+lines = PackedStringArray("(Hay un día marcado en rojo. No pone nada, solo el círculo.)")
+
+[node name="FamilyPhoto" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, -2.2)
+item_id = "living_photo"
+speaker_name = "Evan"
+lines = PackedStringArray("(Papá y yo en la playa. Yo llevaba ese bañador ridículo.)", "(La hizo mamá, supongo. Ella no sale en ninguna foto de la casa.)")
+
+[node name="TV" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -1.75)
+item_id = "living_tv"
+speaker_name = "Evan"
+lines = PackedStringArray("(La tele sigue encendida y no hay nadie. Papá se ha ido a dormir y se la ha dejado puesta... otra vez.)", "(Las noticias de madrugada. Un señor muy serio habla de la lluvia de mañana.)")
+repeat_lines = PackedStringArray("(Ahora hablan de un perro que sabe contar. Esto ya es otro nivel.)")
+
+[node name="CoffeeTable" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, -0.45)
+item_id = "living_coffee_table"
+speaker_name = "Evan"
+lines = PackedStringArray("(Palomitas a medio comer y una taza de café frío.)", "(El mando está aquí. Podría apagar la tele... pero entonces la casa se queda muy callada.)")
+
+[node name="Sofa" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, 1.75)
+item_id = "living_sofa"
+speaker_name = "Evan"
+lines = PackedStringArray("(El sofá todavía está calentito. La manta, hecha un nudo, como siempre.)", "(Aquí es donde papá «solo descansa los ojos un momento».)")
+
+[node name="Armchair" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0, 0.55)
+item_id = "living_armchair"
+speaker_name = "Evan"
+lines = PackedStringArray("(La butaca del abuelo. Desde que no está, nadie se sienta en ella.)", "(El tapete lo hizo la abuela. Pica muchísimo.)")
+
+[node name="Bookshelf" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0, -1.95)
+item_id = "living_bookshelf"
+speaker_name = "Evan"
+lines = PackedStringArray("(Libros de cocina, guías de viajes que nunca hicimos...)", "(...y un álbum de fotos cerrado con celo. Siempre ha estado así.)")
+
+[node name="Window" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.45, 0, -0.3)
+item_id = "living_window"
+speaker_name = "Evan"
+lines = PackedStringArray("(Luna llena. Los vecinos de enfrente también tienen la luz encendida.)", "(Me pregunto si alguien me estará mirando a mí ahora mismo.)")
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="StreetDoor" type="Area3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -2.15)
+script = ExtResource("s_scene_door")
+prompt_text = "Salir a la calle"
+door_id = "living_street"
+required_flag = "can_go_outside"
+locked_lines = PackedStringArray("(La puerta de la calle.)", "(Ahora mismo no me apetece salir.)")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/StreetDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Shape_door")
+
+[node name="HallPassage" type="Area3D" parent="Doors" node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 0, 0.6)
+script = ExtResource("s_scene_door")
+prompt_text = "Salir al pasillo"
+door_id = "living_hall"
+target_scene = "res://scenes/levels/hallway.tscn"
+target_door_id = "hallway_living"
+walk_through = true
+spawn_point = NodePath("SpawnPoint")
+arrive_facing = &"side"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/HallPassage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Shape_passage")
+
+[node name="SpawnPoint" type="Marker3D" parent="Doors/HallPassage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 0)
+
+[node name="CardCollectible" type="Area3D" parent="."]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 2.1, 0.45, -0.4)
+script = ExtResource("pk_s")
+item = ExtResource("pk_r")
+
+[node name="PizzaStory" type="Node" parent="." node_paths=PackedStringArray("player", "camera", "fridge_action", "microwave_action", "fridge_blocked", "microwave_blocked", "microwave_focus", "microwave_light", "microwave_glow", "mom")]
+script = ExtResource("s_pizza")
+player = NodePath("../Player")
+camera = NodePath("../Camera3D")
+fridge_action = NodePath("FridgeAction")
+microwave_action = NodePath("MicrowaveAction")
+fridge_blocked = [NodePath("../Inspectables/Fridge")]
+microwave_blocked = [NodePath("../Inspectables/Sink"), NodePath("../Inspectables/Stove")]
+microwave_focus = NodePath("../Kitchen/Microwave")
+microwave_light = NodePath("../Kitchen/Microwave/Light")
+microwave_glow = NodePath("../Kitchen/Microwave/Glow")
+mom = NodePath("../Mama")
+eat_frames = Array[Texture2D]([ExtResource("tex_eat_0"), ExtResource("tex_eat_1"), ExtResource("tex_eat_2"), ExtResource("tex_eat_3"), ExtResource("tex_eat_4"), ExtResource("tex_eat_5"), ExtResource("tex_eat_6")])
+
+[node name="FridgeAction" type="Area3D" parent="PizzaStory"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -1.75)
+script = ExtResource("s_interact")
+prompt_text = "Coger pizza"
+enabled = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PizzaStory/FridgeAction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_action")
+
+[node name="MicrowaveAction" type="Area3D" parent="PizzaStory"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.84, 0, -1.8)
+script = ExtResource("s_interact")
+prompt_text = "Calentar pizza"
+enabled = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PizzaStory/MicrowaveAction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_action")
+
+[node name="FridgeArrow" type="Node3D" parent="PizzaStory"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.55, 2.1, -2.3)
+script = ExtResource("s_arrow")
+show_when_flag = "pizza_task"
+hide_when_flag = "pizza_taken"
+
+[node name="MicrowaveArrow" type="Node3D" parent="PizzaStory"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.84, 1.3, -2.2)
+script = ExtResource("s_arrow")
+show_when_flag = "pizza_taken"
+hide_when_flag = "pizza_in_microwave"
+
+[node name="MamaRoute" type="Node3D" parent="."]
+
+[node name="Kitchen" type="Marker3D" parent="MamaRoute"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -1.6)
+
+[node name="KitchenSide" type="Marker3D" parent="MamaRoute"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -0.9)
+
+[node name="Dining" type="Marker3D" parent="MamaRoute"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 0, 1.6)
+
+[node name="Sofa" type="Marker3D" parent="MamaRoute"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 0, 2.2)
+
+[node name="Window" type="Marker3D" parent="MamaRoute"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0, 0.9)
+
+[node name="Mama" parent="." node_paths=PackedStringArray("waypoints") instance=ExtResource("p_mama")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -1.6)
+waypoints = [NodePath("../MamaRoute/Kitchen"), NodePath("../MamaRoute/KitchenSide"), NodePath("../MamaRoute/Dining"), NodePath("../MamaRoute/Sofa"), NodePath("../MamaRoute/Window")]
+
+[node name="Player" parent="." instance=ExtResource("p_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 0.6)
+
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target", "dialogue_box")]
+transform = Transform3D(1, 0, 0, 0, 0.932427, 0.361359, 0, -0.361359, 0.932427, -3.6, 2.9, 5.5)
+current = true
+fov = 42.0
+script = ExtResource("s_cam")
+target = NodePath("../Player")
+offset = Vector3(0, 2.9, 4.9)
+look_at_on_ready = false
+align_to_offset_on_ready = true
+follow_speed = 3.5
+look_ahead = 0.25
+look_ahead_speed = 2.0
+dialogue_box = NodePath("../DialogueBox")
+dialogue_zoom = 0.78
+dialogue_focus_blend = 0.4
+dialogue_transition_speed = 2.5
+limit_x = Vector2(-3.6, 3.6)
+limit_z = Vector2(-1.8, 0.7)
+
+[node name="DialogueBox" parent="." instance=ExtResource("p_dlg")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("p_pause")]
+
+[node name="PixelArtRenderer" type="CanvasLayer" parent="."]
+layer = -1
+script = ExtResource("s_pixel")
+target_lines = 240
+color_levels = 18
+dither_strength = 0.5
+
+[node name="HallArrow" type="Node3D" parent="PizzaStory"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.95, 1.9, 0.6)
+script = ExtResource("s_arrow")
+show_when_flag = "teeth_task"
+hide_when_flag = "teeth_brushed"

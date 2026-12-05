@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/CharacterData.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/characters/portraits/profe.png" id="2_portrait"]
+
+[resource]
+script = ExtResource("1_data")
+id = "profe"
+display_name = "Carmen Martínez"
+role = "Profesora de Matemáticas"
+category = 1
+portrait = ExtResource("2_portrait")
+description = "Exigente, pero justa. Lo ha repetido mil veces: el examen del Tema 5 es este viernes a segunda hora. Calculadora y boli azul o negro. Nada de móviles."
+known_by_default = false
+order = 0

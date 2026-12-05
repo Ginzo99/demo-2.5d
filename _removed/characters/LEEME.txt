@@ -1,0 +1,1 @@
+Sistema de «Personajes» (pestaña del inventario + descubrir personajes), quitado el 2026-12-05. Para recuperarlo: devolver cada carpeta a su ruta (autoload/, scripts/characters/, assets/characters/) y registrar CharacterBook en project.godot.

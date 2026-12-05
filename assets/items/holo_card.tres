@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/ItemData.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/ui/collectibles/icon_card.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/collectibles/pov_card.png" id="3_pov"]
+
+[resource]
+script = ExtResource("1_data")
+id = "holo_card"
+display_name = "Carta de Churrosaur"
+description = "Churrosaur, 50 PS, tipo planta. Es del juego de cartas más famoso del mundo. Dicen que dentro de unos años podría valer un dineral."
+category = 1
+number = 2
+icon = ExtResource("2_icon")
+pov_image = ExtResource("3_pov")
+speaker = "Evan"
+pickup_lines = PackedStringArray("(¡Mi carta de Churrosaur! ¿Qué hacía aquí, en la mesita, debajo del mando?)", "(Es del juego de cartas más famoso del mundo. Media clase mataría por tenerla.)", "(Dicen que estas cartas valen una fortuna con los años. A lo mejor algún día me paga la universidad.)", "(Mejor la guardo bien. Sin doblar las esquinas.)")
+view_lines = PackedStringArray("(Churrosaur. Mira qué cara de no haber hecho nada en su vida...)", "(Dentro de unos años, esto vale una fortuna. Seguro. Casi seguro.)")

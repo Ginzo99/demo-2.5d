@@ -1,0 +1,1306 @@
+[gd_scene format=3 uid="uid://b230g5facoeq2"]
+
+[ext_resource type="Material" uid="uid://cehjbj1o1wlq1" path="res://assets/materials/props/backpack.tres" id="mat_backpack"]
+[ext_resource type="Material" uid="uid://7680gg1do84e" path="res://assets/materials/props/black.tres" id="mat_black"]
+[ext_resource type="Material" uid="uid://bwqsy8t4i5k86" path="res://assets/materials/props/blanket.tres" id="mat_blanket"]
+[ext_resource type="Material" uid="uid://bd8h53uuqh3uc" path="res://assets/materials/props/book_blue.tres" id="mat_book_blue"]
+[ext_resource type="Material" uid="uid://dxxs8ticdlwax" path="res://assets/materials/props/book_green.tres" id="mat_book_green"]
+[ext_resource type="Material" uid="uid://d2goegxo5rydr" path="res://assets/materials/props/book_red.tres" id="mat_book_red"]
+[ext_resource type="Material" uid="uid://wvx2hj1a7lra" path="res://assets/materials/props/book_yellow.tres" id="mat_book_yellow"]
+[ext_resource type="Material" uid="uid://bsjq7m2fuc4sg" path="res://assets/materials/props/brass.tres" id="mat_brass"]
+[ext_resource type="Material" uid="uid://cpn51tx0cbko3" path="res://assets/materials/props/chair.tres" id="mat_chair"]
+[ext_resource type="Material" uid="uid://c7gksyqlnjfa8" path="res://assets/materials/props/clothes.tres" id="mat_clothes"]
+[ext_resource type="Material" uid="uid://d1o3miq831qdc" path="res://assets/materials/props/clothes2.tres" id="mat_clothes2"]
+[ext_resource type="Material" uid="uid://bgn38squ8ii3e" path="res://assets/materials/props/console.tres" id="mat_console"]
+[ext_resource type="Material" uid="uid://byingp5kqqcv7" path="res://assets/materials/props/curtain.tres" id="mat_curtain"]
+[ext_resource type="Material" uid="uid://c8nawbprkqbm7" path="res://assets/materials/room/floor.tres" id="mat_floor"]
+[ext_resource type="Material" uid="uid://coge2bma5lkr8" path="res://assets/materials/props/glass.tres" id="mat_glass"]
+[ext_resource type="Material" uid="uid://dnux0bdqoh2q1" path="res://assets/materials/props/grey.tres" id="mat_grey"]
+[ext_resource type="Material" uid="uid://u4ermwmjx7hs" path="res://assets/materials/props/lamp.tres" id="mat_lamp"]
+[ext_resource type="Material" uid="uid://dlbcclvphvqak" path="res://assets/materials/props/led.tres" id="mat_led"]
+[ext_resource type="Material" path="res://assets/materials/props/paper_exam.tres" id="mat_paper_exam"]
+[ext_resource type="Material" path="res://assets/materials/props/paper_math.tres" id="mat_paper_math"]
+[ext_resource type="Material" path="res://assets/materials/props/paper_notes.tres" id="mat_paper_notes"]
+[ext_resource type="Material" uid="uid://esc7jflo1xtp" path="res://assets/materials/props/pillow.tres" id="mat_pillow"]
+[ext_resource type="Material" uid="uid://ceppxc0l37p8b" path="res://assets/materials/room/rug.tres" id="mat_rug"]
+[ext_resource type="Material" uid="uid://0ha4bu7p56jd" path="res://assets/materials/props/screen_pc.tres" id="mat_screen_pc"]
+[ext_resource type="Material" uid="uid://dvpmytau064qu" path="res://assets/materials/props/screen_tv.tres" id="mat_screen_tv"]
+[ext_resource type="Material" uid="uid://dapwysj7rsvtc" path="res://assets/materials/props/sheet.tres" id="mat_sheet"]
+[ext_resource type="Material" uid="uid://2c057emthrk2" path="res://assets/materials/room/trim.tres" id="mat_trim"]
+[ext_resource type="Material" uid="uid://jtbi1vx7dxst" path="res://assets/materials/room/wall.tres" id="mat_wall"]
+[ext_resource type="Material" uid="uid://b4t4bu8vfbdk6" path="res://assets/materials/props/white.tres" id="mat_white"]
+[ext_resource type="Material" uid="uid://bep3e5m2n5g6h" path="res://assets/materials/props/wood.tres" id="mat_wood"]
+[ext_resource type="Material" uid="uid://bdqnuho58diev" path="res://assets/materials/props/wood_dark.tres" id="mat_wood_dark"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/ball.res" id="m_ball"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/bed.res" id="m_bed"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/bed_blanket.res" id="m_blanket"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/chair.res" id="m_chair"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/desk.res" id="m_desk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/floorlamp.res" id="m_lamp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/bookshelf.res" id="m_shelf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/tvstand.res" id="m_tv"]
+[ext_resource type="Resource" path="res://assets/items/broken_phone.tres" id="pk_r"]
+[ext_resource type="Script" uid="uid://ckkvs40rxg675" path="res://scripts/PickupItem.gd" id="pk_s"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="p_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="p_insp"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="p_pause"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="p_player"]
+[ext_resource type="Script" uid="uid://vcyr6jq2s17o" path="res://scripts/GuideArrow.gd" id="s_arrow"]
+[ext_resource type="Script" uid="uid://beijkerhgo8fx" path="res://scripts/SoccerBall.gd" id="s_ball"]
+[ext_resource type="Script" uid="uid://b8ftdyencewr1" path="res://scripts/Camera25D.gd" id="s_cam"]
+[ext_resource type="Script" uid="uid://dfgfe6gpqauwx" path="res://scripts/Curtains.gd" id="s_curtains"]
+[ext_resource type="Script" uid="uid://cr6tsgh13bwmb" path="res://scripts/DynamicLight.gd" id="s_dynlight"]
+[ext_resource type="Script" uid="uid://da5mndnu2ebct" path="res://scripts/FlagLighting.gd" id="s_flaglight"]
+[ext_resource type="Script" uid="uid://bbmgotvuasuhm" path="res://scripts/Interactable.gd" id="s_interact"]
+[ext_resource type="Script" uid="uid://4qloqcildrtl" path="res://scripts/LevelRoot.gd" id="s_level"]
+[ext_resource type="Script" uid="uid://c2ucknu58gq26" path="res://scripts/computer/ComputerOS.gd" id="s_pc_os"]
+[ext_resource type="Script" uid="uid://da2lmpmdre0f6" path="res://scripts/computer/ComputerTerminal.gd" id="s_pc_term"]
+[ext_resource type="Script" uid="uid://cvdei4jgv0b1f" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
+[ext_resource type="Script" uid="uid://dyvq6hdb5tqfw" path="res://scripts/PropArt.gd" id="s_prop"]
+[ext_resource type="Script" uid="uid://byrfjlmyh8adl" path="res://scripts/SceneDoor.gd" id="s_scene_door"]
+[ext_resource type="Script" uid="uid://dtt6t6jsvf5x4" path="res://scripts/ui/BlackScreenThoughts.gd" id="s_thoughts"]
+[ext_resource type="Script" uid="uid://b4yoirlxyrgnl" path="res://scripts/ui/MovementTutorial.gd" id="s_tutorial"]
+[ext_resource type="Script" uid="uid://drw7mfh87ko30" path="res://scripts/WakeUpSequence.gd" id="s_wake"]
+[ext_resource type="Texture2D" uid="uid://ddeoii62vc32t" path="res://assets/ui/dialogue/dialog_frame.png" id="tex_frame"]
+[ext_resource type="Texture2D" uid="uid://cs3cwr5iqr2v3" path="res://assets/ui/inspect/homework_closeup.png" id="tex_homework"]
+[ext_resource type="Texture2D" uid="uid://kbgp2w7187rx" path="res://assets/ui/computer/icon_doc.png" id="tex_pc_doc"]
+[ext_resource type="Texture2D" uid="uid://dfcmj8d76ukpf" path="res://assets/ui/computer/icon_mail.png" id="tex_pc_mail"]
+[ext_resource type="Texture2D" uid="uid://d2ui0n3rrhtm" path="res://assets/ui/computer/icon_ventanales.png" id="tex_pc_os"]
+[ext_resource type="Texture2D" uid="uid://be2gc2kcep7te" path="res://assets/ui/computer/icon_trash.png" id="tex_pc_trash"]
+[ext_resource type="Texture2D" uid="uid://yunrfk0pa3sk" path="res://assets/ui/computer/icon_ttt.png" id="tex_pc_ttt"]
+[ext_resource type="Texture2D" uid="uid://d04k0dg715lbi" path="res://assets/ui/computer/wallpaper_selfie.png" id="tex_pc_wall"]
+[ext_resource type="Texture2D" uid="uid://tlcuu1nvpk5v" path="res://assets/textures/environment/poster_planet.png" id="tex_poster1"]
+[ext_resource type="Texture2D" uid="uid://c763kehco1ay5" path="res://assets/textures/environment/poster_sunset.png" id="tex_poster2"]
+
+[sub_resource type="Environment" id="Environment_room"]
+background_mode = 1
+background_color = Color(0.015, 0.018, 0.035, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.36, 0.4, 0.68, 1)
+ambient_light_energy = 0.38
+tonemap_mode = 3
+tonemap_white = 5.0
+glow_enabled = true
+glow_intensity = 0.55
+glow_strength = 0.9
+glow_bloom = 0.04
+glow_hdr_threshold = 0.85
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("mat_floor")
+size = Vector3(7.6, 0.5, 6.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("mat_wall")
+size = Vector3(7.6, 3.6, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("mat_wall")
+size = Vector3(0.3, 3.6, 6.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("mat_wall")
+size = Vector3(0.3, 3.6, 6.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = ExtResource("mat_trim")
+size = Vector3(7, 0.12, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("mat_trim")
+size = Vector3(0.03, 0.12, 6.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("mat_trim")
+size = Vector3(0.03, 0.12, 6.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = ExtResource("mat_rug")
+size = Vector3(2.6, 0.02, 1.6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_poster1"]
+albedo_texture = ExtResource("tex_poster1")
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="BoxMesh_9"]
+material = SubResource("Mat_poster1")
+size = Vector2(0.7, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_poster2"]
+albedo_texture = ExtResource("tex_poster2")
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="BoxMesh_10"]
+material = SubResource("Mat_poster2")
+size = Vector2(0.55, 0.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(7.6, 0.5, 4.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+size = Vector3(7.6, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
+size = Vector3(0.3, 3, 4.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
+size = Vector3(0.3, 3, 4.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_15"]
+size = Vector3(7.6, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16"]
+size = Vector3(2.06, 0.72, 1.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+material = ExtResource("mat_wood_dark")
+size = Vector3(2.1, 0.35, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+material = ExtResource("mat_sheet")
+size = Vector3(2, 0.2, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+material = ExtResource("mat_blanket")
+size = Vector3(1.25, 0.4, 1.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+material = ExtResource("mat_pillow")
+size = Vector3(0.45, 0.14, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+material = ExtResource("mat_wood_dark")
+size = Vector3(0.1, 1, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame_h"]
+material = ExtResource("mat_white")
+size = Vector3(1.7, 0.1, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame_v"]
+material = ExtResource("mat_white")
+size = Vector3(0.1, 1.3, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+material = ExtResource("mat_glass")
+size = Vector3(1.5, 1.1, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_24"]
+material = ExtResource("mat_white")
+size = Vector3(0.06, 1.1, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25"]
+material = ExtResource("mat_white")
+size = Vector3(1.5, 0.06, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_26"]
+material = ExtResource("mat_white")
+size = Vector3(1.625293, 0.06, 0.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_small_area"]
+size = Vector3(1.3, 1.8, 1.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_30"]
+material = ExtResource("mat_wood")
+size = Vector3(0.04, 1.9, 0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_31"]
+material = ExtResource("mat_wood")
+size = Vector3(0.04, 1.9, 0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_32"]
+material = ExtResource("mat_wood")
+size = Vector3(1.3, 0.04, 0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_33"]
+material = ExtResource("mat_wood")
+size = Vector3(1.3, 0.06, 0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_34"]
+material = ExtResource("mat_wood_dark")
+size = Vector3(1.3, 1.9, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_35"]
+material = ExtResource("mat_wood")
+size = Vector3(1.22, 0.03, 0.33)
+
+[sub_resource type="BoxMesh" id="BoxMesh_36"]
+material = ExtResource("mat_wood")
+size = Vector3(1.22, 0.03, 0.33)
+
+[sub_resource type="BoxMesh" id="BoxMesh_37"]
+material = ExtResource("mat_wood")
+size = Vector3(1.22, 0.03, 0.33)
+
+[sub_resource type="BoxMesh" id="BoxMesh_38"]
+material = ExtResource("mat_book_red")
+size = Vector3(0.5, 0.32, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_39"]
+material = ExtResource("mat_book_blue")
+size = Vector3(0.35, 0.28, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_40"]
+material = ExtResource("mat_book_yellow")
+size = Vector3(0.4, 0.3, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_41"]
+material = ExtResource("mat_book_green")
+size = Vector3(0.45, 0.32, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_42"]
+material = ExtResource("mat_book_blue")
+size = Vector3(0.55, 0.12, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_43"]
+material = ExtResource("mat_book_red")
+size = Vector3(0.4, 0.08, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_44"]
+material = ExtResource("mat_book_green")
+size = Vector3(0.6, 0.3, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_29"]
+size = Vector3(1, 1.9, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_46"]
+material = ExtResource("mat_wood")
+size = Vector3(1.6, 0.06, 0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_47"]
+material = ExtResource("mat_wood")
+size = Vector3(0.06, 0.72, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_48"]
+material = ExtResource("mat_wood")
+size = Vector3(0.06, 0.72, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_49"]
+material = ExtResource("mat_black")
+size = Vector3(0.22, 0.48, 0.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_50"]
+material = ExtResource("mat_black")
+size = Vector3(0.08, 0.25, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_51"]
+material = ExtResource("mat_black")
+size = Vector3(0.75, 0.45, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_52"]
+material = ExtResource("mat_screen_pc")
+size = Vector3(0.68, 0.38, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_53"]
+material = ExtResource("mat_black")
+size = Vector3(0.5, 0.03, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_54"]
+material = ExtResource("mat_grey")
+size = Vector3(0.03, 0.35, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_55"]
+material = ExtResource("mat_lamp")
+size = Vector3(0.18, 0.12, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_45"]
+size = Vector3(1.125, 0.86, 0.62)
+
+[sub_resource type="BoxMesh" id="BoxMesh_57"]
+material = ExtResource("mat_wood")
+size = Vector3(1, 2.1, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_58"]
+material = ExtResource("mat_white")
+size = Vector3(0.08, 2.2, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_59"]
+material = ExtResource("mat_white")
+size = Vector3(0.08, 2.2, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_60"]
+material = ExtResource("mat_white")
+size = Vector3(1.16, 0.08, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_61"]
+material = ExtResource("mat_brass")
+size = Vector3(0.07, 0.07, 0.07)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_56"]
+size = Vector3(1, 2.1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door_exit"]
+size = Vector3(1.2, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_63"]
+material = ExtResource("mat_grey")
+size = Vector3(1.3, 0.5, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_64"]
+material = ExtResource("mat_black")
+size = Vector3(1.1, 0.65, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_65"]
+material = ExtResource("mat_screen_tv")
+size = Vector3(1, 0.56, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_66"]
+material = ExtResource("mat_black")
+size = Vector3(0.3, 0.04, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_67"]
+material = ExtResource("mat_console")
+size = Vector3(0.35, 0.08, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_68"]
+material = ExtResource("mat_led")
+size = Vector3(0.03, 0.02, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_69"]
+material = ExtResource("mat_black")
+size = Vector3(0.16, 0.04, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_62"]
+size = Vector3(0.94, 1.09, 0.5)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ball"]
+friction = 0.55
+bounce = 0.62
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ball"]
+radius = 0.152
+
+[sub_resource type="BoxMesh" id="BoxMesh_73"]
+material = ExtResource("mat_chair")
+size = Vector3(0.46, 0.42, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_74"]
+material = ExtResource("mat_chair")
+size = Vector3(0.5, 0.06, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_75"]
+material = ExtResource("mat_chair")
+size = Vector3(0.5, 0.55, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_76"]
+material = ExtResource("mat_clothes")
+size = Vector3(0.54, 0.08, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_77"]
+material = ExtResource("mat_clothes2")
+size = Vector3(0.56, 0.32, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_78"]
+material = ExtResource("mat_backpack")
+size = Vector3(0.36, 0.45, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_79"]
+material = ExtResource("mat_backpack")
+size = Vector3(0.26, 0.2, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_71"]
+size = Vector3(0.6, 0.95, 0.58)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lamp"]
+size = Vector3(0.34, 1.62, 0.34)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_paper"]
+size = Vector2(0.21, 0.297)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_prompt"]
+content_margin_left = 33.0
+content_margin_top = 18.0
+content_margin_right = 33.0
+content_margin_bottom = 15.0
+texture = ExtResource("tex_frame")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="BoxShape3D" id="Shape_sleep"]
+size = Vector3(1.6, 1.8, 1.2)
+
+[node name="Bedroom" type="Node3D" unique_id=444483527]
+script = ExtResource("s_level")
+level_id = "bedroom"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=625069312]
+environment = SubResource("Environment_room")
+
+[node name="Lights" type="Node3D" parent="." unique_id=2014842340]
+
+[node name="CeilingLight" type="OmniLight3D" parent="Lights" unique_id=1640853964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -0.5)
+light_color = Color(1, 0.72, 0.5, 1)
+light_energy = 0.16
+omni_range = 6.0
+omni_attenuation = 0.6
+
+[node name="WindowLight" type="SpotLight3D" parent="Lights" unique_id=1546675270]
+transform = Transform3D(-1, 0, 0, 0, 0.809, 0.588, 0, 0.588, -0.809, -0.65, 2.3, -3.35)
+light_color = Color(0.42, 0.58, 1, 1)
+light_energy = 7.0
+shadow_enabled = true
+shadow_blur = 1.5
+spot_range = 8.0
+spot_attenuation = 0.8
+spot_angle = 36.0
+spot_angle_attenuation = 0.6
+
+[node name="DynamicLight" type="Node" parent="Lights/WindowLight" unique_id=1627963875]
+script = ExtResource("s_dynlight")
+mode = 1
+amount = 0.04
+speed = 0.4
+
+[node name="SkyGlow" type="OmniLight3D" parent="Lights" unique_id=1318644637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 1.8, -2.05)
+light_color = Color(0.35, 0.5, 1, 1)
+light_energy = 0.7
+light_specular = 0.2
+omni_range = 3.6
+omni_attenuation = 1.3
+
+[node name="FillLight" type="DirectionalLight3D" parent="Lights" unique_id=583885467]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 5, 6)
+light_color = Color(0.5, 0.58, 0.9, 1)
+light_energy = 0.14
+light_specular = 0.0
+
+[node name="Room" type="Node3D" parent="." unique_id=593345367]
+
+[node name="Floor" type="MeshInstance3D" parent="Room" unique_id=118510267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.6)
+mesh = SubResource("BoxMesh_1")
+
+[node name="WallBack" type="MeshInstance3D" parent="Room" unique_id=1206312101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -2.65)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_2")
+
+[node name="WallLeft" type="MeshInstance3D" parent="Room" unique_id=2081750338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.65, 1.8, 0.6)
+mesh = SubResource("BoxMesh_3")
+
+[node name="WallRight" type="MeshInstance3D" parent="Room" unique_id=729034335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 1.8, 0.6)
+mesh = SubResource("BoxMesh_4")
+
+[node name="BaseboardBack" type="MeshInstance3D" parent="Room" unique_id=974415907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -2.485)
+mesh = SubResource("BoxMesh_5")
+
+[node name="BaseboardLeft" type="MeshInstance3D" parent="Room" unique_id=537907698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.485, 0.06, 0.75)
+mesh = SubResource("BoxMesh_6")
+
+[node name="BaseboardRight" type="MeshInstance3D" parent="Room" unique_id=1265396413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.485, 0.06, 0.75)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Rug" type="MeshInstance3D" parent="Room" unique_id=1961385293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.01, 0.25)
+mesh = SubResource("BoxMesh_8")
+
+[node name="PosterBed" type="MeshInstance3D" parent="Room" unique_id=720607645]
+transform = Transform3D(0.998, -0.06, 0, 0.06, 0.998, 0, 0, 0, 1, -2.4, 1.95, -2.494)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_9")
+
+[node name="PosterDesk" type="MeshInstance3D" parent="Room" unique_id=1326249157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 2.05, -2.494)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_10")
+
+[node name="Bounds" type="StaticBody3D" parent="Room" unique_id=1591182700]
+
+[node name="Floor" type="CollisionShape3D" parent="Room/Bounds" unique_id=1420062196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -0.5)
+shape = SubResource("BoxShape3D_11")
+
+[node name="WallBack" type="CollisionShape3D" parent="Room/Bounds" unique_id=1564504026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2.65)
+shape = SubResource("BoxShape3D_12")
+
+[node name="WallLeft" type="CollisionShape3D" parent="Room/Bounds" unique_id=1588796897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.65, 1.5, -0.5)
+shape = SubResource("BoxShape3D_13")
+
+[node name="WallRight" type="CollisionShape3D" parent="Room/Bounds" unique_id=489252011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 1.5, -0.5)
+shape = SubResource("BoxShape3D_14")
+
+[node name="WallFront" type="CollisionShape3D" parent="Room/Bounds" unique_id=1248052937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 1.65)
+shape = SubResource("BoxShape3D_15")
+
+[node name="Markers" type="Node3D" parent="." unique_id=1627985697]
+
+[node name="SleepPoint" type="Marker3D" parent="Markers" unique_id=337106944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 0.76, -1.78)
+
+[node name="SitPoint" type="Marker3D" parent="Markers" unique_id=460564286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.84, -0.1, -1.25)
+
+[node name="WakePoint" type="Marker3D" parent="Markers" unique_id=1606739145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, -0.7)
+
+[node name="Props" type="Node3D" parent="." unique_id=1963066143]
+
+[node name="Bed" type="StaticBody3D" parent="Props" unique_id=377382124 node_paths=PackedStringArray("art_sprite", "art_model", "placeholder")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.44, 0, -1.81)
+script = ExtResource("s_prop")
+art_sprite = NodePath("ArtSprite")
+art_model = NodePath("Model")
+placeholder = NodePath("Placeholder")
+
+[node name="Model" type="MeshInstance3D" parent="Props/Bed" unique_id=824263256]
+mesh = ExtResource("m_bed")
+
+[node name="Blanket" type="MeshInstance3D" parent="Props/Bed" unique_id=180203251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.90625, 0, 0)
+mesh = ExtResource("m_blanket")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Bed" unique_id=1069965928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+shape = SubResource("BoxShape3D_16")
+
+[node name="Placeholder" type="Node3D" parent="Props/Bed" unique_id=853344645]
+visible = false
+
+[node name="Frame" type="MeshInstance3D" parent="Props/Bed/Placeholder" unique_id=513888928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+mesh = SubResource("BoxMesh_17")
+
+[node name="Mattress" type="MeshInstance3D" parent="Props/Bed/Placeholder" unique_id=1995856456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("BoxMesh_18")
+
+[node name="Blanket" type="MeshInstance3D" parent="Props/Bed/Placeholder" unique_id=1826217559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.72, 0)
+mesh = SubResource("BoxMesh_19")
+
+[node name="Pillow" type="MeshInstance3D" parent="Props/Bed/Placeholder" unique_id=1988164206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.62, 0)
+mesh = SubResource("BoxMesh_20")
+
+[node name="Headboard" type="MeshInstance3D" parent="Props/Bed/Placeholder" unique_id=1102178463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, 0)
+mesh = SubResource("BoxMesh_21")
+
+[node name="ArtSprite" type="Sprite3D" parent="Props/Bed" unique_id=1457051950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.62)
+visible = false
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+
+[node name="InspectableItem" parent="Props/Bed" unique_id=452872099 instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 1.2)
+item_id = "bed"
+speaker_name = "Evan"
+lines = PackedStringArray("(Ni hablar. Si me tumbo otra vez, no me levanto hasta mañana.)", "(Además, ya no tengo nada de sueño.)")
+repeat_lines = PackedStringArray("(No. Nada de volver a la cama.)")
+
+[node name="Window" type="Node3D" parent="Props" unique_id=2054345168 node_paths=PackedStringArray("art_sprite", "placeholder")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0, -2.5)
+script = ExtResource("s_prop")
+anchor = 1
+art_sprite = NodePath("ArtSprite")
+placeholder = NodePath("Placeholder")
+
+[node name="Placeholder" type="Node3D" parent="Props/Window" unique_id=972887643]
+
+[node name="FrameTop" type="MeshInstance3D" parent="Props/Window/Placeholder" unique_id=1581638415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0.05)
+mesh = SubResource("BoxMesh_frame_h")
+
+[node name="FrameBottom" type="MeshInstance3D" parent="Props/Window/Placeholder" unique_id=431592067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.05)
+mesh = SubResource("BoxMesh_frame_h")
+
+[node name="FrameLeft" type="MeshInstance3D" parent="Props/Window/Placeholder" unique_id=579832233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.75, 0.05)
+mesh = SubResource("BoxMesh_frame_v")
+
+[node name="FrameRight" type="MeshInstance3D" parent="Props/Window/Placeholder" unique_id=1119720442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.75, 0.05)
+mesh = SubResource("BoxMesh_frame_v")
+
+[node name="Glass" type="MeshInstance3D" parent="Props/Window/Placeholder" unique_id=1900222843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.03)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_23")
+
+[node name="MullionV" type="MeshInstance3D" parent="Props/Window/Placeholder" unique_id=936959948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.095)
+mesh = SubResource("BoxMesh_24")
+
+[node name="MullionH" type="MeshInstance3D" parent="Props/Window/Placeholder" unique_id=846817507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.095)
+mesh = SubResource("BoxMesh_25")
+
+[node name="Sill" type="MeshInstance3D" parent="Props/Window/Placeholder" unique_id=352881587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008997977, 1.726463, 0.015877724)
+mesh = SubResource("BoxMesh_26")
+
+[node name="Curtains" type="Node3D" parent="Props/Window" unique_id=1461903980 node_paths=PackedStringArray("switch", "window_lights")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.18)
+script = ExtResource("s_curtains")
+closed = true
+switch = NodePath("../CurtainSwitch")
+material = ExtResource("mat_curtain")
+gathered_width = 0.28
+outer_edge = 1.12
+height = 1.7
+top_y = 0.9
+rod_material = ExtResource("mat_wood_dark")
+window_lights = [NodePath("../../../Lights/WindowLight"), NodePath("../../../Lights/SkyGlow")]
+
+[node name="CurtainSwitch" type="Area3D" parent="Props/Window" unique_id=1105820566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0.95)
+script = ExtResource("s_interact")
+prompt_text = "Abrir cortinas"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Window/CurtainSwitch" unique_id=976909065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_small_area")
+
+[node name="ArtSprite" type="Sprite3D" parent="Props/Window" unique_id=1102921111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.1400001)
+visible = false
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+
+[node name="InspectableItem" parent="Props/Window" unique_id=419706284 instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 0.9)
+item_id = "window"
+speaker_name = "Evan"
+lines = PackedStringArray("(El cielo es de un azul oscurísimo, casi brillante. Ni una nube.)", "(Me acosté cuando todavía era de día... ¿Cuántas horas han pasado?)", "(Mañana a esta hora ya habré vuelto de clase. Qué pereza.)")
+repeat_lines = PackedStringArray("(La calle está en silencio. Todo el mundo duerme... menos yo.)")
+
+[node name="Bookshelf" type="StaticBody3D" parent="Props" unique_id=203176669 node_paths=PackedStringArray("art_sprite", "art_model", "placeholder")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.88, 0, -2.25)
+script = ExtResource("s_prop")
+art_sprite = NodePath("ArtSprite")
+art_model = NodePath("Model")
+placeholder = NodePath("Placeholder")
+
+[node name="Model" type="MeshInstance3D" parent="Props/Bookshelf" unique_id=1815015205]
+mesh = ExtResource("m_shelf")
+
+[node name="Placeholder" type="Node3D" parent="Props/Bookshelf" unique_id=255872245]
+visible = false
+
+[node name="SideLeft" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=2042728540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, 0.95, 0)
+mesh = SubResource("BoxMesh_30")
+
+[node name="SideRight" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=524572731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, 0.95, 0)
+mesh = SubResource("BoxMesh_31")
+
+[node name="Top" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=1081801189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.88, 0)
+mesh = SubResource("BoxMesh_32")
+
+[node name="Bottom" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=1707292445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("BoxMesh_33")
+
+[node name="Back" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=1001171453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.165)
+mesh = SubResource("BoxMesh_34")
+
+[node name="Shelf1" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=485199546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_35")
+
+[node name="Shelf2" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=1512040440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("BoxMesh_36")
+
+[node name="Shelf3" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=1456967443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("BoxMesh_37")
+
+[node name="Books1" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=602133268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.22, 0.02)
+mesh = SubResource("BoxMesh_38")
+
+[node name="Books2" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=1654226604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.2, 0.02)
+mesh = SubResource("BoxMesh_39")
+
+[node name="Books3" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=1373559512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.665, 0.02)
+mesh = SubResource("BoxMesh_40")
+
+[node name="Books4" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=628474172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.675, 0.02)
+mesh = SubResource("BoxMesh_41")
+
+[node name="Comics1" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=280622442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.025, 0.02)
+mesh = SubResource("BoxMesh_42")
+
+[node name="Comics2" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=325767380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.005, 0.02)
+mesh = SubResource("BoxMesh_43")
+
+[node name="Books5" type="MeshInstance3D" parent="Props/Bookshelf/Placeholder" unique_id=1898414937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.565, 0.02)
+mesh = SubResource("BoxMesh_44")
+
+[node name="ArtSprite" type="Sprite3D" parent="Props/Bookshelf" unique_id=1283017835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19000006)
+visible = false
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Bookshelf" unique_id=346039318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("BoxShape3D_29")
+
+[node name="InspectableItem" parent="Props/Bookshelf" unique_id=1000319301 instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.95)
+item_id = "bookshelf"
+speaker_name = "Evan"
+lines = PackedStringArray("(Cómics, libros de clase y un par de novelas que juré que leería.)", "(Este tomo no es mío... Debería devolverlo algún día.)")
+repeat_lines = PackedStringArray("(Todo tiene polvo. Menos los cómics.)")
+
+[node name="DeskPC" type="StaticBody3D" parent="Props" unique_id=1777049025 node_paths=PackedStringArray("art_sprite", "art_model", "placeholder")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, -2.16)
+script = ExtResource("s_prop")
+art_sprite = NodePath("ArtSprite")
+art_model = NodePath("Model")
+placeholder = NodePath("Placeholder")
+
+[node name="Model" type="MeshInstance3D" parent="Props/DeskPC" unique_id=668168816]
+mesh = ExtResource("m_desk")
+
+[node name="MonitorLight" type="SpotLight3D" parent="Props/DeskPC" unique_id=1392301456]
+transform = Transform3D(-1, 0, 0, 0, 0.882948, 0.469472, 0, 0.469472, -0.882948, -0.03, 1.16, 0.02)
+light_color = Color(0.86, 0.92, 1, 1)
+light_energy = 2.6
+shadow_enabled = true
+spot_range = 4.5
+spot_angle = 62.0
+spot_angle_attenuation = 0.8
+
+[node name="DynamicLight" type="Node" parent="Props/DeskPC/MonitorLight" unique_id=18752174]
+script = ExtResource("s_dynlight")
+amount = 0.04
+
+[node name="MonitorGlow" type="OmniLight3D" parent="Props/DeskPC" unique_id=2055979878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 1.16, 0.12)
+light_color = Color(0.82, 0.9, 1, 1)
+light_energy = 0.7
+omni_range = 1.4
+
+[node name="Placeholder" type="Node3D" parent="Props/DeskPC" unique_id=851685815]
+visible = false
+
+[node name="Top" type="MeshInstance3D" parent="Props/DeskPC/Placeholder" unique_id=1977831785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("BoxMesh_46")
+
+[node name="LegLeft" type="MeshInstance3D" parent="Props/DeskPC/Placeholder" unique_id=1813027261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.36, 0)
+mesh = SubResource("BoxMesh_47")
+
+[node name="LegRight" type="MeshInstance3D" parent="Props/DeskPC/Placeholder" unique_id=1875529317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.36, 0)
+mesh = SubResource("BoxMesh_48")
+
+[node name="Tower" type="MeshInstance3D" parent="Props/DeskPC/Placeholder" unique_id=1278951047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.24, -0.05)
+mesh = SubResource("BoxMesh_49")
+
+[node name="MonitorStand" type="MeshInstance3D" parent="Props/DeskPC/Placeholder" unique_id=1095397622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.9, -0.22)
+mesh = SubResource("BoxMesh_50")
+
+[node name="Monitor" type="MeshInstance3D" parent="Props/DeskPC/Placeholder" unique_id=73989476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 1.12, -0.18)
+mesh = SubResource("BoxMesh_51")
+
+[node name="Screen" type="MeshInstance3D" parent="Props/DeskPC/Placeholder" unique_id=1979350217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 1.12, -0.152)
+mesh = SubResource("BoxMesh_52")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Props/DeskPC/Placeholder" unique_id=1956341827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.795, 0.1)
+mesh = SubResource("BoxMesh_53")
+
+[node name="LampStem" type="MeshInstance3D" parent="Props/DeskPC/Placeholder" unique_id=1146200040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.955, -0.2)
+mesh = SubResource("BoxMesh_54")
+
+[node name="LampShade" type="MeshInstance3D" parent="Props/DeskPC/Placeholder" unique_id=1953909455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.15, -0.15)
+mesh = SubResource("BoxMesh_55")
+
+[node name="ArtSprite" type="Sprite3D" parent="Props/DeskPC" unique_id=706336457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.39)
+visible = false
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/DeskPC" unique_id=1313508047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+shape = SubResource("BoxShape3D_45")
+
+[node name="ComputerTerminal" type="Area3D" parent="Props/DeskPC" unique_id=812374105 node_paths=PackedStringArray("computer")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.75)
+script = ExtResource("s_pc_term")
+computer = NodePath("../../../ComputerOS")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/DeskPC/ComputerTerminal" unique_id=365180795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_small_area")
+
+[node name="Door" type="StaticBody3D" parent="Props" unique_id=1048041844 node_paths=PackedStringArray("art_sprite", "placeholder")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.5, 0, -0.9)
+script = ExtResource("s_prop")
+face_camera = false
+art_sprite = NodePath("ArtSprite")
+placeholder = NodePath("Placeholder")
+
+[node name="Placeholder" type="Node3D" parent="Props/Door" unique_id=580460509]
+
+[node name="Panel" type="MeshInstance3D" parent="Props/Door/Placeholder" unique_id=1994418550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.04)
+mesh = SubResource("BoxMesh_57")
+
+[node name="FrameLeft" type="MeshInstance3D" parent="Props/Door/Placeholder" unique_id=1411570260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 1.1, 0.03)
+mesh = SubResource("BoxMesh_58")
+
+[node name="FrameRight" type="MeshInstance3D" parent="Props/Door/Placeholder" unique_id=448368148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 1.1, 0.03)
+mesh = SubResource("BoxMesh_59")
+
+[node name="FrameTop" type="MeshInstance3D" parent="Props/Door/Placeholder" unique_id=645134795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.16, 0.03)
+mesh = SubResource("BoxMesh_60")
+
+[node name="Knob" type="MeshInstance3D" parent="Props/Door/Placeholder" unique_id=342265361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 1, 0.1)
+mesh = SubResource("BoxMesh_61")
+
+[node name="ArtSprite" type="Sprite3D" parent="Props/Door" unique_id=1513945943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08)
+visible = false
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Door" unique_id=1323696608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.05)
+shape = SubResource("BoxShape3D_56")
+
+[node name="InteractAnchor" type="Marker3D" parent="Props/Door" unique_id=634490957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+
+[node name="BedroomExit" type="Area3D" parent="Props/Door" unique_id=1210849410 node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
+script = ExtResource("s_scene_door")
+door_id = "bedroom_hall"
+target_scene = "res://scenes/levels/hallway.tscn"
+target_door_id = "hallway_bedroom"
+spawn_point = NodePath("../InteractAnchor")
+arrive_facing = &"side"
+arrive_flip_left = true
+prompt_text = "Salir al pasillo"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Door/BedroomExit" unique_id=1395311336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_door_exit")
+
+[node name="Console" type="StaticBody3D" parent="Props" unique_id=575559387 node_paths=PackedStringArray("art_sprite", "art_model", "placeholder")]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, 2.5, 0, 0.8)
+script = ExtResource("s_prop")
+art_sprite = NodePath("ArtSprite")
+art_model = NodePath("Model")
+placeholder = NodePath("Placeholder")
+
+[node name="Model" type="MeshInstance3D" parent="Props/Console" unique_id=132069990]
+mesh = ExtResource("m_tv")
+
+[node name="TVLight" type="OmniLight3D" parent="Props/Console" unique_id=1224294292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.86, 0.42)
+light_color = Color(0.5, 0.75, 1, 1)
+light_energy = 1.2
+omni_range = 3.4
+omni_attenuation = 1.4
+
+[node name="DynamicLight" type="Node" parent="Props/Console/TVLight" unique_id=1006912224]
+script = ExtResource("s_dynlight")
+mode = 3
+amount = 0.25
+
+[node name="Placeholder" type="Node3D" parent="Props/Console" unique_id=821581532]
+visible = false
+
+[node name="Stand" type="MeshInstance3D" parent="Props/Console/Placeholder" unique_id=673861302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("BoxMesh_63")
+
+[node name="TV" type="MeshInstance3D" parent="Props/Console/Placeholder" unique_id=2115973339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, -0.1)
+mesh = SubResource("BoxMesh_64")
+
+[node name="TVScreen" type="MeshInstance3D" parent="Props/Console/Placeholder" unique_id=935580235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, -0.066)
+mesh = SubResource("BoxMesh_65")
+
+[node name="TVFoot" type="MeshInstance3D" parent="Props/Console/Placeholder" unique_id=809253490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, -0.1)
+mesh = SubResource("BoxMesh_66")
+
+[node name="ConsoleBox" type="MeshInstance3D" parent="Props/Console/Placeholder" unique_id=1503125439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.54, 0.06)
+mesh = SubResource("BoxMesh_67")
+
+[node name="Led" type="MeshInstance3D" parent="Props/Console/Placeholder" unique_id=730337732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.54, 0.205)
+mesh = SubResource("BoxMesh_68")
+
+[node name="Gamepad" type="MeshInstance3D" parent="Props/Console/Placeholder" unique_id=2004461238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.52, 0.12)
+mesh = SubResource("BoxMesh_69")
+
+[node name="ArtSprite" type="Sprite3D" parent="Props/Console" unique_id=1559364421]
+transform = Transform3D(0.5000004, 0, 0.8660257, 0, 1, 0, -0.8660257, 0, 0.5000004, -1.1920929e-07, 0, 0.24000025)
+visible = false
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Console" unique_id=1865847671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.545, 0)
+shape = SubResource("BoxShape3D_62")
+
+[node name="InspectableItem" parent="Props/Console" unique_id=1733135420 instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+item_id = "console"
+speaker_name = "Evan"
+lines = PackedStringArray("(La tele sigue encendida con el menú del juego en bucle.)", "(Tengo tres partidas a medias... y una que ni siquiera he empezado.)")
+repeat_lines = PackedStringArray("(Luego. Seguro que luego.)")
+
+[node name="SoccerBall" type="RigidBody3D" parent="Props" unique_id=2079892625 node_paths=PackedStringArray("inspectable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.18, 0.45)
+mass = 0.43
+physics_material_override = SubResource("PhysicsMaterial_ball")
+continuous_cd = true
+linear_damp = 0.45
+angular_damp = 0.8
+script = ExtResource("s_ball")
+inspectable = NodePath("InspectableItem")
+
+[node name="Model" type="MeshInstance3D" parent="Props/SoccerBall" unique_id=1093784459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.156, 0)
+mesh = ExtResource("m_ball")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/SoccerBall" unique_id=1539451800]
+shape = SubResource("SphereShape3D_ball")
+
+[node name="InspectableItem" parent="Props/SoccerBall" unique_id=897511425 instance=ExtResource("p_insp")]
+item_id = "soccer_ball"
+speaker_name = "Evan"
+lines = PackedStringArray("(Mi balón. Está un poco desinflado.)", "(¿Cuándo fue la última vez que bajé a jugar al parque?)")
+repeat_lines = PackedStringArray("(Puedo darle unos toques si camino hacia él... sin romper nada, a ser posible.)")
+
+[node name="Backpack" type="StaticBody3D" parent="Props" unique_id=1332810172 node_paths=PackedStringArray("art_sprite", "art_model", "placeholder")]
+transform = Transform3D(0.978148, 0, 0.207912, 0, 1, 0, -0.207912, 0, 0.978148, 0.98, 0, -1.55)
+script = ExtResource("s_prop")
+art_sprite = NodePath("ArtSprite")
+art_model = NodePath("Model")
+placeholder = NodePath("Placeholder")
+
+[node name="Model" type="MeshInstance3D" parent="Props/Backpack" unique_id=2079125038]
+mesh = ExtResource("m_chair")
+
+[node name="Placeholder" type="Node3D" parent="Props/Backpack" unique_id=682392667]
+visible = false
+
+[node name="ChairBase" type="MeshInstance3D" parent="Props/Backpack/Placeholder" unique_id=1534485585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+mesh = SubResource("BoxMesh_73")
+
+[node name="ChairSeat" type="MeshInstance3D" parent="Props/Backpack/Placeholder" unique_id=1188994483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("BoxMesh_74")
+
+[node name="ChairBack" type="MeshInstance3D" parent="Props/Backpack/Placeholder" unique_id=614243837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.755, -0.22)
+mesh = SubResource("BoxMesh_75")
+
+[node name="ClothesSeat" type="MeshInstance3D" parent="Props/Backpack/Placeholder" unique_id=720059337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0.02)
+mesh = SubResource("BoxMesh_76")
+
+[node name="ClothesBack" type="MeshInstance3D" parent="Props/Backpack/Placeholder" unique_id=1426349456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.2)
+mesh = SubResource("BoxMesh_77")
+
+[node name="Bag" type="MeshInstance3D" parent="Props/Backpack/Placeholder" unique_id=1639595939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.225, 0.1)
+mesh = SubResource("BoxMesh_78")
+
+[node name="BagPocket" type="MeshInstance3D" parent="Props/Backpack/Placeholder" unique_id=1944903737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.16, 0.24)
+mesh = SubResource("BoxMesh_79")
+
+[node name="ArtSprite" type="Sprite3D" parent="Props/Backpack" unique_id=1468075852]
+transform = Transform3D(0.9781475, 0, -0.2079119, 0, 1, 0, 0.2079119, 0, 0.9781475, 0.19999957, 0, 0.30000007)
+visible = false
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+
+[node name="ChairShape" type="CollisionShape3D" parent="Props/Backpack" unique_id=988130502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0.06)
+shape = SubResource("BoxShape3D_71")
+
+[node name="InspectableItem" parent="Props/Backpack" unique_id=1820666411 instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.65)
+item_id = "backpack"
+speaker_name = "Evan"
+lines = PackedStringArray("(La mochila sigue colgada de la silla, como la dejé al llegar.)", "(Dentro están los apuntes para el examen... Mejor no abrirla todavía.)")
+repeat_lines = PackedStringArray("(Luego la ordeno. Seguro que luego.)")
+
+[node name="FloorLamp" type="StaticBody3D" parent="Props" unique_id=2068249062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -2.02)
+
+[node name="Model" type="MeshInstance3D" parent="Props/FloorLamp" unique_id=2132873511]
+cast_shadow = 0
+mesh = ExtResource("m_lamp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/FloorLamp" unique_id=1546303234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81, 0)
+shape = SubResource("BoxShape3D_lamp")
+
+[node name="LampLight" type="OmniLight3D" parent="Props/FloorLamp" unique_id=1610790296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.05)
+light_color = Color(1, 0.7, 0.42, 1)
+light_energy = 1.35
+shadow_enabled = true
+omni_range = 4.2
+omni_attenuation = 1.2
+
+[node name="DynamicLight" type="Node" parent="Props/FloorLamp/LampLight" unique_id=1287653750]
+script = ExtResource("s_dynlight")
+amount = 0.035
+speed = 0.6
+
+[node name="Papers" type="Node3D" parent="." unique_id=393128485]
+
+[node name="SheetA" type="MeshInstance3D" parent="Papers" unique_id=1819147430]
+transform = Transform3D(0.920505, 0, 0.390731, 0, 1, 0, -0.390731, 0, 0.920505, -0.22, 0.022, 0.78)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_paper")
+surface_material_override/0 = ExtResource("mat_paper_math")
+
+[node name="SheetB" type="MeshInstance3D" parent="Papers" unique_id=2114935180]
+transform = Transform3D(0.857167, 0, -0.515038, 0, 1, 0, 0.515038, 0, 0.857167, -0.78, 0.0225, 0.3)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_paper")
+surface_material_override/0 = ExtResource("mat_paper_notes")
+
+[node name="SheetC" type="MeshInstance3D" parent="Papers" unique_id=1749525360]
+transform = Transform3D(0.681998, 0, 0.731354, 0, 1, 0, -0.731354, 0, 0.681998, 0.62, 0.003, -1.02)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_paper")
+surface_material_override/0 = ExtResource("mat_paper_notes")
+
+[node name="SheetD" type="MeshInstance3D" parent="Papers" unique_id=1063880370]
+transform = Transform3D(0.529919, 0, -0.848048, 0, 1, 0, 0.848048, 0, 0.529919, 1.62, 0.003, -1.12)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_paper")
+surface_material_override/0 = ExtResource("mat_paper_math")
+
+[node name="SheetE" type="MeshInstance3D" parent="Papers" unique_id=64539131]
+transform = Transform3D(0.309017, 0, 0.951057, 0, 1, 0, -0.951057, 0, 0.309017, -1.05, 0.004, -0.15)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_paper")
+surface_material_override/0 = ExtResource("mat_paper_exam")
+
+[node name="SheetF" type="MeshInstance3D" parent="Papers" unique_id=562777216]
+transform = Transform3D(0.987688, 0, 0.156434, 0, 1, 0, -0.156434, 0, 0.987688, 2.05, 0.003, -0.55)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_paper")
+surface_material_override/0 = ExtResource("mat_paper_notes")
+
+[node name="Homework" type="Node3D" parent="Papers" unique_id=1029176363]
+transform = Transform3D(0.970296, 0, -0.241922, 0, 1, 0, 0.241922, 0, 0.970296, -0.48, 0.0235, 0.62)
+
+[node name="Sheet" type="MeshInstance3D" parent="Papers/Homework" unique_id=1660230497]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_paper")
+surface_material_override/0 = ExtResource("mat_paper_exam")
+
+[node name="Sheet2" type="MeshInstance3D" parent="Papers/Homework" unique_id=1815942084]
+transform = Transform3D(0.951057, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.951057, 0.07, 0.001, -0.05)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_paper")
+surface_material_override/0 = ExtResource("mat_paper_math")
+
+[node name="InspectableItem" parent="Papers/Homework" unique_id=900965071 instance=ExtResource("p_insp")]
+item_id = "homework"
+speaker_name = "Evan"
+lines = PackedStringArray("(Hojas por el suelo... Son mis deberes de mates.)", "(«Tema 5: ecuaciones». Y abajo, en rojo: EXAMEN EL VIERNES, subrayado tres veces.)", "(El viernes... Eso es dentro de nada.)", "(Y no he hecho ni la mitad de los ejercicios. Genial.)")
+repeat_lines = PackedStringArray("(Ya lo sé. El examen. No hace falta que me lo recordéis.)")
+inspect_image = ExtResource("tex_homework")
+set_flag_on_finish = "saw_homework"
+prompt_text = "Leer"
+
+[node name="PhoneCollectible" type="Area3D" parent="." unique_id=1184867985]
+transform = Transform3D(0.92388, 0, 0.382683, 0, 1, 0, -0.382683, 0, 0.92388, -1.3, 0.01, 0.6)
+script = ExtResource("pk_s")
+item = ExtResource("pk_r")
+
+[node name="Player" parent="." unique_id=813333093 instance=ExtResource("p_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, -0.7)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1149389803 node_paths=PackedStringArray("target", "dialogue_box")]
+transform = Transform3D(1, 0, 0, 0, 0.932427, 0.361359, 0, -0.361359, 0.932427, 0, 2.9, 4.9)
+current = true
+fov = 42.0
+script = ExtResource("s_cam")
+target = NodePath("../Player")
+offset = Vector3(0, 2.9, 4.9)
+look_at_on_ready = false
+align_to_offset_on_ready = true
+follow_speed = 3.5
+look_ahead = 0.25
+look_ahead_speed = 2.0
+dialogue_box = NodePath("../DialogueBox")
+dialogue_zoom = 0.82
+dialogue_focus_blend = 0.4
+dialogue_transition_speed = 2.5
+limit_x = Vector2(-0.8, 0.8)
+limit_z = Vector2(-1.2, 0.6)
+
+[node name="DialogueBox" parent="." unique_id=1189431067 instance=ExtResource("p_dlg")]
+
+[node name="PauseMenu" parent="." unique_id=1914510953 instance=ExtResource("p_pause")]
+
+[node name="WakePrompt" type="CanvasLayer" parent="." unique_id=728040948]
+layer = 90
+
+[node name="Root" type="Control" parent="WakePrompt" unique_id=1150149400]
+visible = false
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="WakePrompt/Root" unique_id=520534941]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -160.0
+offset_right = 190.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
+
+[node name="Label" type="Label" parent="WakePrompt/Root/Panel" unique_id=933939673]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+theme_override_font_sizes/font_size = 32
+text = "[E]   Levantarse"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PixelArtRenderer" type="CanvasLayer" parent="." unique_id=549507697]
+layer = -1
+script = ExtResource("s_pixel")
+target_lines = 240
+color_levels = 18
+dither_strength = 0.5
+
+[node name="ComputerOS" type="CanvasLayer" parent="." unique_id=1097780058]
+script = ExtResource("s_pc_os")
+wallpaper = ExtResource("tex_pc_wall")
+icon_mail = ExtResource("tex_pc_mail")
+icon_tictactoe = ExtResource("tex_pc_ttt")
+icon_document = ExtResource("tex_pc_doc")
+icon_trash = ExtResource("tex_pc_trash")
+icon_os = ExtResource("tex_pc_os")
+
+[node name="BlackScreenThoughts" type="CanvasLayer" parent="." unique_id=1594912764]
+script = ExtResource("s_thoughts")
+frame_texture = ExtResource("tex_frame")
+
+[node name="MovementTutorial" type="CanvasLayer" parent="." unique_id=1515647977 node_paths=PackedStringArray("player")]
+script = ExtResource("s_tutorial")
+player = NodePath("../Player")
+
+[node name="WakeUpSequence" type="Node" parent="." unique_id=316200837 node_paths=PackedStringArray("player", "camera", "dialogue_box", "sleep_point", "sit_point", "wake_point", "prompt", "thoughts", "blanket", "look_target", "tutorial", "sleep_action", "sleep_blocked", "sleep_arrow")]
+script = ExtResource("s_wake")
+player = NodePath("../Player")
+camera = NodePath("../Camera3D")
+dialogue_box = NodePath("../DialogueBox")
+sleep_point = NodePath("../Markers/SleepPoint")
+sit_point = NodePath("../Markers/SitPoint")
+wake_point = NodePath("../Markers/WakePoint")
+prompt = NodePath("../WakePrompt/Root")
+thoughts = NodePath("../BlackScreenThoughts")
+blanket = NodePath("../Props/Bed/Blanket")
+look_target = NodePath("../Props/Window")
+tutorial = NodePath("../MovementTutorial")
+sleep_action = NodePath("../BedtimeStory/SleepAction")
+sleep_blocked = [NodePath("../Props/Bed/InspectableItem")]
+sleep_arrow = NodePath("../BedtimeStory/BedArrow")
+
+[node name="BedtimeStory" type="Node3D" parent="." unique_id=1717693688]
+
+[node name="SleepAction" type="Area3D" parent="BedtimeStory" unique_id=194637250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -0.65)
+script = ExtResource("s_interact")
+prompt_text = "Dormir"
+enabled = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BedtimeStory/SleepAction" unique_id=1987462397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_sleep")
+
+[node name="BedArrow" type="Node3D" parent="BedtimeStory" unique_id=700000626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1.15, -1.6)
+script = ExtResource("s_arrow")
+show_when_flag = "teeth_brushed"
+hide_when_flag = "chapter1_started"
+
+[node name="MorningLight" type="Node" parent="BedtimeStory" unique_id=127646807 node_paths=PackedStringArray("lights")]
+script = ExtResource("s_flaglight")
+lights = [NodePath("../../Lights/WindowLight"), NodePath("../../Lights/SkyGlow"), NodePath("../../Lights/FillLight")]
+colors = Array[Color]([Color(1, 0.86, 0.62, 1), Color(1, 0.84, 0.66, 1), Color(1, 0.93, 0.82, 1)])
+energy_scales = PackedFloat32Array(1, 1.4, 2.5)
