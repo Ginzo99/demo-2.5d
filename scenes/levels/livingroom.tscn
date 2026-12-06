@@ -52,6 +52,8 @@
 [ext_resource type="Texture2D" path="res://assets/textures/livingroom/night_window.png" id="tex_window"]
 [ext_resource type="Texture2D" path="res://assets/textures/livingroom/family_photo.png" id="tex_photo"]
 [ext_resource type="Texture2D" path="res://assets/textures/livingroom/calendar.png" id="tex_calendar"]
+[ext_resource type="Script" path="res://scripts/StoryTask.gd" id="s_task"]
+[ext_resource type="Script" path="res://scripts/TimedShout.gd" id="s_shout"]
 
 [sub_resource type="Environment" id="Environment_living"]
 background_mode = 1
@@ -72,6 +74,9 @@ adjustment_saturation = 1.1
 
 [sub_resource type="BoxShape3D" id="Shape_door"]
 size = Vector3(1.2, 2, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_task"]
+size = Vector3(1.0, 1.8, 1.0)
 
 [sub_resource type="BoxShape3D" id="Shape_action"]
 size = Vector3(1.4, 1.8, 1.4)
@@ -477,17 +482,26 @@ lines = PackedStringArray("(Luna llena. Los vecinos de enfrente también tienen 
 
 [node name="Doors" type="Node3D" parent="."]
 
-[node name="StreetDoor" type="Area3D" parent="Doors"]
+[node name="StreetDoor" type="Area3D" parent="Doors" node_paths=PackedStringArray("spawn_point")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -2.15)
 script = ExtResource("s_scene_door")
 prompt_text = "Salir a la calle"
 door_id = "living_street"
 required_flag = "can_go_outside"
 locked_lines = PackedStringArray("(La puerta de la calle.)", "(Ahora mismo no me apetece salir.)")
+locked_flag_condition = "chapter1_woke_up"
+locked_flag_lines = PackedStringArray("(Todavía no puedo irme.)", "(Antes tengo que prepararme para clase: la mochila y desayunar algo.)")
+target_scene = "res://scenes/levels/street.tscn"
+target_door_id = "street_home"
+spawn_point = NodePath("SpawnPoint")
+enter_lines = PackedStringArray("(Bueno... allá vamos.)")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/StreetDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("Shape_door")
+
+[node name="SpawnPoint" type="Marker3D" parent="Doors/StreetDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.35)
 
 [node name="HallPassage" type="Area3D" parent="Doors" node_paths=PackedStringArray("spawn_point")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 0, 0.6)
@@ -617,3 +631,42 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.95, 1.9, 0.6)
 script = ExtResource("s_arrow")
 show_when_flag = "teeth_task"
 hide_when_flag = "teeth_brushed"
+
+[node name="MorningStory" type="Node3D" parent="."]
+
+[node name="BreakfastTask" type="Area3D" parent="MorningStory" node_paths=PackedStringArray("focus_target", "blocked")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 1.15)
+script = ExtResource("s_task")
+prompt_text = "Desayunar"
+required_flag = "backpack_ready"
+done_flag = "breakfast_done"
+extra_flags = PackedStringArray("can_go_outside")
+focus_target = NodePath("../../Kitchen/DiningTable")
+blocked = [NodePath("../../Inspectables/DiningTable")]
+lines = PackedStringArray("Mamá::¡Buenos días, dormilón! Te he dejado el desayuno en la mesa.", "(Tostadas con tomate y un colacao. Lo mejor del día, sin duda.)", "Mamá::Come rápido, que como pierdas el autobús no te llevo, ¿eh?", "Que sí, que sí...", "(...)", "(Listo. Mochila a la espalda y a la calle.)")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MorningStory/BreakfastTask"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_task")
+
+[node name="BreakfastArrow" type="Node3D" parent="MorningStory"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.25, 0.4)
+script = ExtResource("s_arrow")
+show_when_flag = "backpack_ready"
+hide_when_flag = "breakfast_done"
+
+[node name="StreetArrow" type="Node3D" parent="MorningStory"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 2.45, -2.45)
+script = ExtResource("s_arrow")
+show_when_flag = "can_go_outside"
+hide_when_flag = "went_outside"
+
+[node name="ShoutLeave" type="Node" parent="MorningStory"]
+script = ExtResource("s_shout")
+shout_id = "mom_leave"
+required_flag = "can_go_outside"
+blocked_by_flag = "went_outside"
+delay = 10.0
+lines = PackedStringArray("Mamá::¡Evan! ¿Qué haces todavía aquí? ¡El autobús no espera!")
+repeat_interval = 20.0
+repeat_lines = PackedStringArray("Mamá::¿¡Sigues ahí!? ¡A la calle!", "Mamá::¡Que me voy a enfadar, Evan! ¡Fuera!")

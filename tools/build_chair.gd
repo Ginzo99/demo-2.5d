@@ -23,9 +23,14 @@ func _initialize() -> void:
 	b.seed_value = 13
 	_chair(b)
 	_sweater(b)
-	_backpack(b)
 	var err: Error = ResourceSaver.save(b.build(load(VOXEL_MAT)), "res://assets/models/props/chair.res")
 	print("chair.res -> ", error_string(err))
+	# La mochila es un modelo aparte para poder cogerla (desaparece de la silla).
+	var bag: VoxelBuilder = VoxelBuilder.new()
+	bag.seed_value = 13
+	_backpack(bag)
+	err = ResourceSaver.save(bag.build(load(VOXEL_MAT)), "res://assets/models/props/chair_backpack.res")
+	print("chair_backpack.res -> ", error_string(err))
 	quit()
 
 

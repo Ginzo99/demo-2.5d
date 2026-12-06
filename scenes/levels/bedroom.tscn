@@ -35,11 +35,13 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/props/bed.res" id="m_bed"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/bed_blanket.res" id="m_blanket"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/chair.res" id="m_chair"]
+[ext_resource type="ArrayMesh" path="res://assets/models/props/chair_backpack.res" id="m_chair_bag"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/desk.res" id="m_desk"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/floorlamp.res" id="m_lamp"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/bookshelf.res" id="m_shelf"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/tvstand.res" id="m_tv"]
 [ext_resource type="Resource" path="res://assets/items/broken_phone.tres" id="pk_r"]
+[ext_resource type="Resource" path="res://assets/items/stiff_sock.tres" id="pk_sock"]
 [ext_resource type="Script" uid="uid://ckkvs40rxg675" path="res://scripts/PickupItem.gd" id="pk_s"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="p_dlg"]
 [ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="p_insp"]
@@ -71,6 +73,8 @@
 [ext_resource type="Texture2D" uid="uid://d04k0dg715lbi" path="res://assets/ui/computer/wallpaper_selfie.png" id="tex_pc_wall"]
 [ext_resource type="Texture2D" uid="uid://tlcuu1nvpk5v" path="res://assets/textures/environment/poster_planet.png" id="tex_poster1"]
 [ext_resource type="Texture2D" uid="uid://c763kehco1ay5" path="res://assets/textures/environment/poster_sunset.png" id="tex_poster2"]
+[ext_resource type="Script" path="res://scripts/StoryTask.gd" id="s_task"]
+[ext_resource type="Script" path="res://scripts/TimedShout.gd" id="s_shout"]
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
@@ -422,8 +426,12 @@ texture_margin_top = 12.0
 texture_margin_right = 12.0
 texture_margin_bottom = 12.0
 
+
 [sub_resource type="BoxShape3D" id="Shape_sleep"]
 size = Vector3(1.6, 1.8, 1.2)
+
+[sub_resource type="BoxShape3D" id="Shape_task"]
+size = Vector3(1.0, 1.8, 1.0)
 
 [node name="Bedroom" type="Node3D" unique_id=444483527]
 script = ExtResource("s_level")
@@ -1036,6 +1044,9 @@ placeholder = NodePath("Placeholder")
 [node name="Model" type="MeshInstance3D" parent="Props/Backpack" unique_id=2079125038]
 mesh = ExtResource("m_chair")
 
+[node name="BackpackModel" type="MeshInstance3D" parent="Props/Backpack"]
+mesh = ExtResource("m_chair_bag")
+
 [node name="Placeholder" type="Node3D" parent="Props/Backpack" unique_id=682392667]
 visible = false
 
@@ -1304,3 +1315,90 @@ script = ExtResource("s_flaglight")
 lights = [NodePath("../../Lights/WindowLight"), NodePath("../../Lights/SkyGlow"), NodePath("../../Lights/FillLight")]
 colors = Array[Color]([Color(1, 0.86, 0.62, 1), Color(1, 0.84, 0.66, 1), Color(1, 0.93, 0.82, 1)])
 energy_scales = PackedFloat32Array(1, 1.4, 2.5)
+
+[node name="MorningStory" type="Node3D" parent="."]
+
+[node name="HomeworkTask" type="Area3D" parent="MorningStory" node_paths=PackedStringArray("focus_target", "blocked", "hide_on_done")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0, 0.62)
+script = ExtResource("s_task")
+prompt_text = "Recoger deberes"
+required_flag = "chapter1_woke_up"
+done_flag = "homework_packed"
+focus_target = NodePath("../../Papers/Homework")
+blocked = [NodePath("../../Papers/Homework/InspectableItem")]
+hide_on_done = [NodePath("../../Papers/Homework")]
+lines = PackedStringArray("(Los deberes de mates siguen tirados por el suelo...)", "(Los recojo y los meto en la carpeta. Están a medias, pero algo es algo.)")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MorningStory/HomeworkTask"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_task")
+
+[node name="HomeworkArrow" type="Node3D" parent="MorningStory"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.75, 0.62)
+script = ExtResource("s_arrow")
+show_when_flag = "chapter1_woke_up"
+hide_when_flag = "homework_packed"
+
+[node name="BackpackTask" type="Area3D" parent="MorningStory" node_paths=PackedStringArray("focus_target", "blocked", "hide_on_done", "disable_on_done")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -0.9)
+script = ExtResource("s_task")
+prompt_text = "Preparar mochila"
+required_flag = "homework_packed"
+done_flag = "backpack_ready"
+focus_target = NodePath("../../Props/Backpack")
+blocked = [NodePath("../../Props/Backpack/InspectableItem")]
+hide_on_done = [NodePath("../../Props/Backpack/BackpackModel")]
+disable_on_done = [NodePath("../../Props/Backpack/InspectableItem")]
+give_items = PackedStringArray("school_backpack", "math_homework")
+lines = PackedStringArray("(La mochila. Meto la carpeta con los deberes, el estuche y el libro de mates...)", "(Me la cuelgo al hombro. Ahora, a desayunar algo antes de irme.)")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MorningStory/BackpackTask"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_task")
+
+[node name="BackpackArrow" type="Node3D" parent="MorningStory"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98, 1.35, -1.55)
+script = ExtResource("s_arrow")
+show_when_flag = "homework_packed"
+hide_when_flag = "backpack_ready"
+
+[node name="DoorArrow" type="Node3D" parent="MorningStory"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 2.3, -0.9)
+script = ExtResource("s_arrow")
+show_when_flag = "backpack_ready"
+hide_when_flag = "breakfast_done"
+
+[node name="ShoutWake" type="Node" parent="MorningStory"]
+script = ExtResource("s_shout")
+shout_id = "mom_wake"
+required_flag = "chapter1_woke_up"
+blocked_by_flag = "homework_packed"
+delay = 2.5
+lines = PackedStringArray("Mamá::¡EVAN! ¡Que son las ocho menos cuarto!", "Mamá::¡Como pierdas el autobús te vas andando, eh!", "Evan::¡Ya voy, ya voy...!")
+repeat_interval = 35.0
+repeat_lines = PackedStringArray("Mamá::¡Evan! ¿¡No te habrás vuelto a dormir!?", "Mamá::¡Los deberes y la mochila, que no llegas!")
+
+[node name="ShoutBackpack" type="Node" parent="MorningStory"]
+script = ExtResource("s_shout")
+shout_id = "mom_backpack"
+required_flag = "homework_packed"
+blocked_by_flag = "backpack_ready"
+delay = 15.0
+lines = PackedStringArray("Mamá::¡Y no te dejes la mochila, que te conozco!")
+
+[node name="ShoutComeDown" type="Node" parent="MorningStory"]
+script = ExtResource("s_shout")
+shout_id = "mom_come_down"
+required_flag = "backpack_ready"
+blocked_by_flag = "breakfast_done"
+delay = 6.0
+lines = PackedStringArray("Mamá::¡Evan! ¡Baja ya, que se te enfría el desayuno!")
+repeat_interval = 30.0
+repeat_lines = PackedStringArray("Mamá::¡EVAN! ¿¡Bajas o qué!?", "Mamá::¡Que subo yo, eh! ¡Y no te va a gustar!")
+
+[node name="SockCollectible" type="Area3D" parent="."]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -0.3, 0.01, -1.8)
+script = ExtResource("pk_s")
+item = ExtResource("pk_sock")
+world_width = 0.36
+lying_flat = false

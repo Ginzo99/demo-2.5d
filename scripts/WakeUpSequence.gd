@@ -20,6 +20,8 @@ enum Mode { NIGHT, MORNING }
 ## Tumbado: torso con la cabeza hacia -X (algo levantada por la almohada), piernas hacia +X.
 const LYING_TORSO: float = PI * 0.5 - 0.07
 const LYING_LEGS: float = PI * 0.5
+## Piernas algo encogidas (escorzo) al tumbarse: así los pies no sobresalen por los pies de la cama.
+const LYING_LEGS_LENGTH: float = 0.76
 ## Piernas a medio bajar (mientras se arrastra hasta el borde).
 const LEGS_HALF: float = 0.55
 ## Sentado: un pelín inclinado hacia delante.
@@ -68,7 +70,7 @@ const CINEMATIC_FACING: StringName = &"down"
 @export_group("Postura")
 ## Tumbado (de perfil, boca arriba): altura de la cadera sobre sleep_point, para que la espalda
 ## quede apoyada en el colchón y solo asomen cabeza y pecho sobre la manta.
-@export var lie_lift: float = 0.03
+@export var lie_lift: float = -0.03
 ## Desplaza el cuerpo tumbado hacia la almohada (-X) para que los pies no atraviesen el piecero.
 @export var lie_shift: float = 0.05
 ## Adelanta el cuerpo tumbado hacia la cámara (+Z), al centro de la almohada.
@@ -270,7 +272,7 @@ func _pose(torso: float, legs: float, legs_len: float) -> void:
 func _put_to_sleep() -> void:
 	_lock_player()
 	_show_puppet(true)
-	_pose(LYING_TORSO, LYING_LEGS, 1.0)
+	_pose(LYING_TORSO, LYING_LEGS, LYING_LEGS_LENGTH)
 	_puppet.side_view = true
 	_puppet.turn_scale = 1.0
 	_puppet.eyes_closed = true
@@ -557,7 +559,7 @@ func _on_sleep_action(_p: PlayerController) -> void:
 	_tween.tween_method(_turn.bind(true), 0.0, 1.0, turn_duration)
 	_tween.tween_method(_scoot.bind(_edge_up_hip(), _bed_sit_hip()), 0.0, 1.0, scoot_duration)
 	_tween.parallel().tween_property(p, "legs_angle", LYING_LEGS, scoot_duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_tween.parallel().tween_property(p, "legs_length", 1.0, scoot_duration).set_trans(Tween.TRANS_SINE)
+	_tween.parallel().tween_property(p, "legs_length", LYING_LEGS_LENGTH, scoot_duration).set_trans(Tween.TRANS_SINE)
 	# 4. Se tumba despacio.
 	_tween.tween_property(p, "torso_angle", LYING_TORSO, lie_down_duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_tween.parallel().tween_method(_set_hip, _bed_sit_hip(), _lie_hip(), lie_down_duration).set_trans(Tween.TRANS_SINE)

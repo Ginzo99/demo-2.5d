@@ -18,19 +18,19 @@
 [ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="p_insp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="p_pause"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="p_player"]
+[ext_resource type="Script" uid="uid://vcyr6jq2s17o" path="res://scripts/GuideArrow.gd" id="s_arrow"]
 [ext_resource type="Script" uid="uid://b8ftdyencewr1" path="res://scripts/Camera25D.gd" id="s_cam"]
 [ext_resource type="Script" uid="uid://cr6tsgh13bwmb" path="res://scripts/DynamicLight.gd" id="s_dynlight"]
+[ext_resource type="Script" uid="uid://bbmgotvuasuhm" path="res://scripts/Interactable.gd" id="s_interact"]
 [ext_resource type="Script" uid="uid://4qloqcildrtl" path="res://scripts/LevelRoot.gd" id="s_level"]
 [ext_resource type="Script" uid="uid://bhepxspjjf0lp" path="res://scripts/ui/PushBarMinigame.gd" id="s_minigame"]
 [ext_resource type="Script" uid="uid://cyccsauy5xwwa" path="res://scripts/WallPicture.gd" id="s_picture"]
 [ext_resource type="Script" uid="uid://cvdei4jgv0b1f" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
 [ext_resource type="Script" uid="uid://cfmnctww62qsc" path="res://scripts/HallwayBuilder.gd" id="s_room"]
 [ext_resource type="Script" uid="uid://byrfjlmyh8adl" path="res://scripts/SceneDoor.gd" id="s_scene_door"]
+[ext_resource type="Script" uid="uid://cfc8utyxnw6h5" path="res://scripts/BrushTeethSequence.gd" id="s_teeth"]
 [ext_resource type="Script" uid="uid://cq82wjbbaxbrf" path="res://scripts/ToiletSeat.gd" id="s_toilet"]
 [ext_resource type="Texture2D" uid="uid://cmb8ppqhtqnrq" path="res://assets/textures/bathroom/frosted_window.png" id="tex_window"]
-[ext_resource type="Script" path="res://scripts/Interactable.gd" id="s_interact"]
-[ext_resource type="Script" path="res://scripts/GuideArrow.gd" id="s_arrow"]
-[ext_resource type="Script" path="res://scripts/BrushTeethSequence.gd" id="s_teeth"]
 
 [sub_resource type="Environment" id="Environment_bath"]
 background_mode = 1
@@ -303,7 +303,7 @@ target_lines = 240
 color_levels = 18
 dither_strength = 0.5
 
-[node name="TeethStory" type="Node" parent="." node_paths=PackedStringArray("player", "camera", "action", "blocked", "focus")]
+[node name="TeethStory" type="Node" parent="." unique_id=662035419 node_paths=PackedStringArray("player", "camera", "action", "blocked", "focus")]
 script = ExtResource("s_teeth")
 player = NodePath("../Player")
 camera = NodePath("../Camera3D")
@@ -311,17 +311,17 @@ action = NodePath("BrushAction")
 blocked = [NodePath("../Inspectables/Sink")]
 focus = NodePath("../Wall/Mirror")
 
-[node name="BrushAction" type="Area3D" parent="TeethStory"]
+[node name="BrushAction" type="Area3D" parent="TeethStory" unique_id=668924139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.6)
 script = ExtResource("s_interact")
 prompt_text = "Lavarse los dientes"
 enabled = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TeethStory/BrushAction"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeethStory/BrushAction" unique_id=613966600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("Shape_teeth")
 
-[node name="SinkArrow" type="Node3D" parent="TeethStory"]
+[node name="SinkArrow" type="Node3D" parent="TeethStory" unique_id=112309531]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.2, -1.2)
 script = ExtResource("s_arrow")
 show_when_flag = "teeth_task"

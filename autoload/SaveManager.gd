@@ -20,6 +20,9 @@ const SCENE_NAMES: Dictionary = {
 	"bathroom": "Baño",
 	"hallway": "Pasillo",
 	"livingroom": "Salón",
+	"street": "Calle",
+	"bus": "Autobús",
+	"school_street": "Calle del instituto",
 }
 const PLAYER_GROUP: StringName = &"player"
 

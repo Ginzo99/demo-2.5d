@@ -1,0 +1,245 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/LevelRoot.gd" id="s_level"]
+[ext_resource type="Script" path="res://scripts/Camera25D.gd" id="s_cam"]
+[ext_resource type="Script" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
+[ext_resource type="Script" path="res://scripts/GuideArrow.gd" id="s_arrow"]
+[ext_resource type="Script" path="res://scripts/BusRide.gd" id="s_ride"]
+[ext_resource type="Script" path="res://scripts/BusSeat.gd" id="s_seat"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="p_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="p_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="p_pause"]
+[ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="p_insp"]
+[ext_resource type="PackedScene" path="res://scenes/props/BusModel.tscn" id="p_bus"]
+[ext_resource type="Shader" path="res://assets/materials/bus/window_scroll.gdshader" id="sh_window"]
+[ext_resource type="Texture2D" path="res://assets/textures/bus/outside_strip.png" id="tex_strip"]
+[ext_resource type="Texture2D" path="res://assets/textures/bus/outside_strip_lit.png" id="tex_strip_lit"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/asphalt.png" id="tex_asphalt"]
+
+[sub_resource type="Environment" id="Environment_bus"]
+background_mode = 1
+background_color = Color(0.1, 0.11, 0.2, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.46, 0.5, 0.74, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 3
+tonemap_white = 4.0
+glow_enabled = true
+glow_intensity = 0.65
+glow_strength = 1.0
+glow_bloom = 0.05
+glow_hdr_threshold = 0.9
+adjustment_enabled = true
+adjustment_brightness = 0.78
+adjustment_contrast = 1.1
+adjustment_saturation = 1.05
+
+[sub_resource type="ShaderMaterial" id="Mat_window"]
+render_priority = 0
+shader = ExtResource("sh_window")
+shader_parameter/strip = ExtResource("tex_strip")
+shader_parameter/lit = ExtResource("tex_strip_lit")
+shader_parameter/offset = 0.0
+shader_parameter/tiling = Vector2(1.41, 1)
+shader_parameter/tint = Color(0.55, 0.55, 0.76, 1)
+shader_parameter/lit_energy = 1.6
+shader_parameter/sky_top = Color(0.14, 0.16, 0.34, 1)
+shader_parameter/sky_low = Color(0.96, 0.56, 0.42, 1)
+shader_parameter/sky_mix = 1.0
+shader_parameter/zoom = 2.1
+
+[sub_resource type="QuadMesh" id="Mesh_outside"]
+size = Vector2(16, 2.6)
+
+[sub_resource type="ShaderMaterial" id="Mat_road"]
+render_priority = 0
+shader = ExtResource("sh_window")
+shader_parameter/strip = ExtResource("tex_asphalt")
+shader_parameter/offset = 0.0
+shader_parameter/tiling = Vector2(14, 5)
+shader_parameter/tint = Color(0.3, 0.3, 0.42, 1)
+shader_parameter/lit_energy = 0.0
+shader_parameter/sky_mix = 0.0
+
+[sub_resource type="QuadMesh" id="Mesh_road"]
+size = Vector2(28, 10)
+orientation = 1
+
+[sub_resource type="BoxShape3D" id="Shape_kid"]
+size = Vector3(0.6, 1.8, 0.8)
+
+[sub_resource type="BoxShape3D" id="Shape_seat"]
+size = Vector3(0.6, 1.8, 0.9)
+
+[node name="Bus" type="Node3D"]
+script = ExtResource("s_level")
+level_id = "bus"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_bus")
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="Lights"]
+transform = Transform3D(0.53, -0.295, 0.795, 0, 0.937, 0.348, -0.848, -0.184, 0.497, 0, 8, 0)
+light_color = Color(1, 0.6, 0.4, 1)
+light_energy = 0.35
+shadow_enabled = true
+
+[node name="StreetLampA" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.4, -2.3)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 4.5
+
+[node name="StreetLampB" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.4, -2.3)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 4.5
+
+[node name="BusModel" parent="." instance=ExtResource("p_bus")]
+start_cutaway = true
+start_doors_open = true
+start_wheels_hidden = true
+idle_shake = 0.006
+
+[node name="Outside" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -1.6)
+cast_shadow = 0
+mesh = SubResource("Mesh_outside")
+surface_material_override/0 = SubResource("Mat_window")
+
+[node name="Road" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, 3)
+cast_shadow = 0
+mesh = SubResource("Mesh_road")
+surface_material_override/0 = SubResource("Mat_road")
+
+[node name="Talk" type="Node3D" parent="."]
+
+[node name="Leo" parent="Talk" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, -0.3)
+item_id = "bus_leo"
+speaker_name = "Evan"
+lines = PackedStringArray("Jade::Zzz...", "(Jade duerme con la boca abierta y la cabeza contra el cristal.)", "(Cada mañana igual. Respeto.)")
+repeat_lines = PackedStringArray("Jade::Zzz... cinco minutitos más, mamá...")
+
+[node name="CollisionShape3D" parent="Talk/Leo" index="0"]
+shape = SubResource("Shape_kid")
+
+[node name="Marcos" parent="Talk" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0, -0.3)
+prompt_text = "Hablar"
+item_id = "bus_marcos"
+lines = PackedStringArray("Mike::Tío, ¿has visto el vídeo que subí ayer? ¡Ya tiene doce visitas!", "Evan::Doce... Enhorabuena.", "Mike::Seis son mías, pero cuentan igual.")
+repeat_lines = PackedStringArray("Mike::Dale like, ¿eh? Que te veo.")
+
+[node name="CollisionShape3D" parent="Talk/Marcos" index="0"]
+shape = SubResource("Shape_kid")
+
+[node name="Hugo" parent="Talk" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.27, 0, -0.3)
+prompt_text = "Hablar"
+item_id = "bus_hugo"
+lines = PackedStringArray("Riley::Oye, Evan... ¿no te parece que en este autobús nos parecemos todos un montón?", "Evan::...", "Evan::(Mejor no pensarlo mucho.)")
+repeat_lines = PackedStringArray("Riley::Es que es muy raro, tío.")
+
+[node name="CollisionShape3D" parent="Talk/Hugo" index="0"]
+shape = SubResource("Shape_kid")
+
+[node name="Ivan" parent="Talk" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.67, 0, -0.3)
+prompt_text = "Hablar"
+item_id = "bus_ivan"
+lines = PackedStringArray("Emma::Shhh. Tengo los cascos puestos.", "Evan::Pero si no te he dicho nada.", "Emma::Shhh.")
+
+[node name="CollisionShape3D" parent="Talk/Ivan" index="0"]
+shape = SubResource("Shape_kid")
+
+[node name="Ruben" parent="Talk" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05, 0, 0.5)
+prompt_text = "Hablar"
+item_id = "bus_ruben"
+lines = PackedStringArray("Brandon::Hoy toca educación física. Llevo el chándal debajo, por si acaso.", "Evan::¿Por si acaso qué?", "Brandon::Por si acaso, Evan. Por si acaso.")
+
+[node name="CollisionShape3D" parent="Talk/Ruben" index="0"]
+shape = SubResource("Shape_kid")
+
+[node name="Driver" parent="Talk" instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0, 0.0)
+prompt_text = "Hablar"
+item_id = "bus_driver"
+lines = PackedStringArray("Conductor::Siéntate, chaval, que como frene te comes la barra.", "Evan::Vale, vale...")
+repeat_lines = PackedStringArray("Conductor::Que te sientes, hombre.")
+
+[node name="CollisionShape3D" parent="Talk/Driver" index="0"]
+shape = SubResource("Shape_kid")
+
+[node name="Seat" type="Area3D" parent="." node_paths=PackedStringArray("seat_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0, -0.3)
+script = ExtResource("s_seat")
+seat_point = NodePath("SeatPoint")
+sit_lines = PackedStringArray("(Un sitio libre. Milagro.)", "(Las farolas siguen encendidas. Qué sueño, por favor...)", "(Ya queda poco para llegar.)")
+set_flag_on_sit = "bus_seated"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Seat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_seat")
+
+[node name="SeatPoint" type="Marker3D" parent="Seat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.36)
+
+[node name="SeatArrow" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.55, -0.8)
+script = ExtResource("s_arrow")
+show_when_flag = "on_bus"
+hide_when_flag = "bus_seated"
+
+[node name="Player" parent="." instance=ExtResource("p_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0, -0.6)
+
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target", "dialogue_box")]
+transform = Transform3D(1, 0, 0, 0, 0.932427, 0.361359, 0, -0.361359, 0.932427, 0, 3.3, 5.4)
+current = true
+fov = 42.0
+script = ExtResource("s_cam")
+target = NodePath("../Player")
+offset = Vector3(0, 3.3, 5.6)
+look_at_on_ready = false
+align_to_offset_on_ready = true
+follow_speed = 3.5
+look_ahead = 0.25
+look_ahead_speed = 2.0
+dialogue_box = NodePath("../DialogueBox")
+dialogue_zoom = 0.8
+dialogue_focus_blend = 0.4
+dialogue_transition_speed = 2.5
+limit_x = Vector2(-3.0, 3.2)
+limit_z = Vector2(-0.4, 0.0)
+
+[node name="DialogueBox" parent="." instance=ExtResource("p_dlg")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("p_pause")]
+
+[node name="PixelArtRenderer" type="CanvasLayer" parent="."]
+layer = -1
+script = ExtResource("s_pixel")
+target_lines = 240
+color_levels = 18
+dither_strength = 0.5
+
+[node name="BusRide" type="Node" parent="." node_paths=PackedStringArray("camera", "seat", "bus", "passing_lights")]
+script = ExtResource("s_ride")
+window_material = SubResource("Mat_window")
+camera = NodePath("../Camera3D")
+seat = NodePath("../Seat")
+bus = NodePath("../BusModel")
+parallax_materials = [SubResource("Mat_road")]
+parallax_factors = PackedFloat32Array(16.0)
+passing_lights = [NodePath("../Lights/StreetLampA"), NodePath("../Lights/StreetLampB")]
+intro_lines = PackedStringArray("(Uf, lleno hasta arriba, como siempre.)", "(Hay un sitio libre por el medio. O puedo darme una vuelta y saludar.)")
+arrive_lines = PackedStringArray("Conductor::¡Instituto Los Álamos! ¡Venga, chavales, abajo!", "(Mi parada. Allá vamos.)")
+target_scene = "res://scenes/levels/school_street.tscn"

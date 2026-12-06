@@ -42,6 +42,8 @@ repeat_lines = PackedStringArray("Mamá::La pizza está en la nevera, Evan. No t
 set_flag_on_finish = "pizza_task"
 flag_condition = "pizza_eaten"
 flag_lines = PackedStringArray("Mamá::¿Qué haces aún por aquí? Dientes y a la cama, que mañana hay clase.", "Mamá::Y nada de quedarte con la consola, ¿eh? Que te conozco.")
+stage_flags = PackedStringArray("chapter1_woke_up", "backpack_ready", "breakfast_done", "went_outside")
+stage_lines = Array[PackedStringArray]([PackedStringArray("Mamá::¡¿Todavía estás así?! ¡Evan, que son las ocho menos cuarto!", "Mamá::Ve a por los deberes y la mochila, ¡corre!", "Evan::Que síii..."), PackedStringArray("Mamá::El desayuno está en la mesa. ¡Siéntate y come, que se te enfría!"), PackedStringArray("Mamá::¿Qué haces aquí plantado? ¡El autobús, Evan! ¡Fuera, fuera!"), PackedStringArray("Mamá::¿Otra vez aquí? ¡Que llegas tarde! ¡Vamos!")])
 
 [node name="CollisionShape3D" parent="Talk" index="0"]
 shape = SubResource("BoxShape3D_talk")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://wnmr6cn1fg1j"]
+
+[ext_resource type="Script" uid="uid://dp56g8e62hhj5" path="res://scripts/items/ItemData.gd" id="1_data"]
+[ext_resource type="Texture2D" uid="uid://rr3c3io2hvq3" path="res://assets/ui/collectibles/icon_sock.png" id="2_icon"]
+[ext_resource type="Texture2D" uid="uid://bjxom731kpa60" path="res://assets/ui/collectibles/pov_sock.png" id="3_pov"]
+
+[resource]
+script = ExtResource("1_data")
+id = "stiff_sock"
+display_name = "Calcetín tieso"
+description = "Un calcetín que lleva toda la vida ahí , siempre lo uso para limpiarme y no me acuerdo de lavarlo."
+category = 1
+number = 3
+icon = ExtResource("2_icon")
+pov_image = ExtResource("3_pov")
+pickup_lines = PackedStringArray("(Ostias, mi calcetin.)", "(Siempre lo uso para limpiarme)", "(Debería meterlo en la lavadora de una vez... antes de que lo vea mi madre.)")
+view_lines = PackedStringArray("(El calcetín tieso. Cruje si lo doblas.)", "(Si mamá lo ve, me mata.)")

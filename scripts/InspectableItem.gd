@@ -21,6 +21,10 @@ signal inspected(item_id: String)
 ## Si esta flag es true se usan flag_lines (tienen prioridad sobre lines/repeat_lines).
 @export var flag_condition: String = ""
 @export var flag_lines: PackedStringArray = PackedStringArray()
+## Etapas extra (prioridad sobre flag_condition): se usa la ÚLTIMA cuya flag sea true.
+## stage_lines[i] va con stage_flags[i].
+@export var stage_flags: PackedStringArray = PackedStringArray()
+@export var stage_lines: Array[PackedStringArray] = []
 ## Flag que se pone a true al terminar de examinar (vacío = ninguna).
 @export var set_flag_on_finish: String = ""
 
@@ -50,6 +54,9 @@ func _on_interacted(_player: PlayerController) -> void:
 
 ## Líneas que se mostrarían ahora según el estado de la historia.
 func get_current_lines() -> PackedStringArray:
+	for i: int in range(mini(stage_flags.size(), stage_lines.size()) - 1, -1, -1):
+		if SaveManager.get_flag(stage_flags[i], false) == true and not stage_lines[i].is_empty():
+			return stage_lines[i]
 	var flag_active: bool = not flag_condition.is_empty() and SaveManager.get_flag(flag_condition, false) == true
 	if flag_active and not flag_lines.is_empty():
 		return flag_lines

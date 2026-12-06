@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/ItemData.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/ui/collectibles/icon_backpack.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/collectibles/pov_backpack.png" id="3_pov"]
+
+[resource]
+script = ExtResource("1_data")
+id = "school_backpack"
+display_name = "Mochila"
+description = "Mi mochila azul de siempre. Lleva el estuche, el libro de mates y un llavero que ya no se ve de lo gastado."
+category = 0
+icon = ExtResource("2_icon")
+pov_image = ExtResource("3_pov")
+can_drop = false
+pickup_lines = PackedStringArray("(Mi mochila. Pesa más de lo que debería.)")
+view_lines = PackedStringArray("(La mochila azul. Con el estuche, el libro de mates y poco más.)", "(Y un bocadillo aplastado. Seguro.)")

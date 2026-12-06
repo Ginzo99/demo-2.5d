@@ -40,6 +40,13 @@ const FACING_SIDE: StringName = &"side"
 ## La animación de caminar se ralentiza con la velocidad real hasta este mínimo.
 @export_range(0.1, 1.0) var min_walk_anim_scale: float = 0.6
 
+@export_group("Reposo")
+## Respiración y balanceo suaves cuando está quieto (como los PNJ). 0 = desactivado.
+@export var idle_breath: float = 0.012
+@export var idle_breath_speed: float = 1.7
+@export var idle_sway_degrees: float = 0.9
+@export var idle_sway_speed: float = 0.7
+
 @export_group("Física")
 ## Empuja RigidBody3D al chocar (p. ej. el balón). Los SoccerBall usan su propio push().
 @export var push_rigid_bodies: bool = true
@@ -57,12 +64,17 @@ var facing_right: bool = true
 var facing: StringName = FACING_DOWN
 
 var _last_safe_position: Vector3
+var _idle_weight: float = 0.0
+var _idle_clock: float = 0.0
+var _sprite_base_y: float = 0.0
 
 
 func _ready() -> void:
 	add_to_group(PLAYER_GROUP)
 	_ensure_input_actions()
 	_last_safe_position = global_position
+	if sprite != null:
+		_sprite_base_y = sprite.position.y
 	_play_animation(false)
 
 
@@ -93,6 +105,18 @@ func _physics_process(delta: float) -> void:
 		_last_safe_position = global_position
 	_update_animation(Vector3(velocity.x, 0.0, velocity.z))
 	_update_state(direction)
+
+
+func _process(delta: float) -> void:
+	if sprite == null or idle_breath <= 0.0:
+		return
+	var at_rest: bool = Vector2(velocity.x, velocity.z).length() < 0.05 and sprite.visible
+	_idle_weight = move_toward(_idle_weight, 1.0 if at_rest else 0.0, delta * 4.0)
+	_idle_clock += delta
+	var breath: float = sin(_idle_clock * idle_breath_speed) * idle_breath * _idle_weight
+	sprite.scale = Vector3(1.0 - breath * 0.35, 1.0 + breath, 1.0)
+	sprite.position.y = _sprite_base_y * (1.0 + breath)
+	sprite.rotation.z = deg_to_rad(sin(_idle_clock * idle_sway_speed) * idle_sway_degrees * _idle_weight)
 
 
 func set_can_move(value: bool) -> void:

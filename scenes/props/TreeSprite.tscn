@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/tree_sway.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/tree.png" id="2_tex"]
+
+[sub_resource type="ShaderMaterial" id="Mat_tree"]
+shader = ExtResource("1_shader")
+shader_parameter/albedo_tex = ExtResource("2_tex")
+shader_parameter/sway_amount = 0.07
+shader_parameter/sway_speed = 1.1
+shader_parameter/canopy_start = 0.36
+shader_parameter/flutter = 0.0035
+
+[sub_resource type="PlaneMesh" id="Mesh_tree"]
+material = SubResource("Mat_tree")
+size = Vector2(2.07, 3.3)
+subdivide_width = 6
+subdivide_depth = 14
+orientation = 2
+center_offset = Vector3(0, 1.65, 0)
+
+[sub_resource type="BoxShape3D" id="Shape_trunk"]
+size = Vector3(0.35, 2, 0.35)
+
+[node name="TreeSprite" type="StaticBody3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Shape_trunk")

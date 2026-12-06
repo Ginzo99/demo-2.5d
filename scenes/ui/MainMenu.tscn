@@ -1,22 +1,22 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bv1gnsncihm20"]
 
-[ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1_menu"]
-[ext_resource type="Theme" path="res://assets/ui/main_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://dc0tbudujqv2h" path="res://scripts/ui/MainMenu.gd" id="1_menu"]
+[ext_resource type="Theme" uid="uid://cw573a0p16uk4" path="res://assets/ui/main_theme.tres" id="2_theme"]
 [ext_resource type="PackedScene" path="res://scenes/ui/SettingsMenu.tscn" id="3_settings"]
 [ext_resource type="PackedScene" path="res://scenes/ui/CreditsScreen.tscn" id="4_credits"]
-[ext_resource type="Script" path="res://scripts/ui/PaperButton.gd" id="s_paper"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/paper_1.png" id="tex_paper_1"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/paper_2.png" id="tex_paper_2"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/paper_3.png" id="tex_paper_3"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/paper_4.png" id="tex_paper_4"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/paper_5.png" id="tex_paper_5"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/crumpled_1.png" id="tex_crumpled_1"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/crumpled_2.png" id="tex_crumpled_2"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/background.png" id="tex_bg"]
-[ext_resource type="Script" path="res://scripts/ui/MenuBackground.gd" id="s_bg"]
-[ext_resource type="Script" path="res://scripts/ui/SaveSlotsMenu.gd" id="s_slots"]
+[ext_resource type="Script" uid="uid://csggxecdwgoq8" path="res://scripts/ui/MenuBackground.gd" id="s_bg"]
+[ext_resource type="Script" uid="uid://8p6aosnmuhi" path="res://scripts/ui/PaperButton.gd" id="s_paper"]
+[ext_resource type="Script" uid="uid://gl6dbn0ye7ei" path="res://scripts/ui/SaveSlotsMenu.gd" id="s_slots"]
+[ext_resource type="Texture2D" uid="uid://bh4e1hguu50xs" path="res://assets/ui/menu/background.png" id="tex_bg"]
+[ext_resource type="Texture2D" uid="uid://dky1lsy84pw62" path="res://assets/ui/menu/crumpled_1.png" id="tex_crumpled_1"]
+[ext_resource type="Texture2D" uid="uid://j12araio1ejx" path="res://assets/ui/menu/crumpled_2.png" id="tex_crumpled_2"]
+[ext_resource type="Texture2D" uid="uid://eo8nrympyuyj" path="res://assets/ui/menu/paper_1.png" id="tex_paper_1"]
+[ext_resource type="Texture2D" uid="uid://bkpm2lhmkh6v1" path="res://assets/ui/menu/paper_2.png" id="tex_paper_2"]
+[ext_resource type="Texture2D" uid="uid://cbjimwj7hnsa" path="res://assets/ui/menu/paper_3.png" id="tex_paper_3"]
+[ext_resource type="Texture2D" uid="uid://cw1mts3icjd2p" path="res://assets/ui/menu/paper_4.png" id="tex_paper_4"]
+[ext_resource type="Texture2D" uid="uid://craqdv01ddeqd" path="res://assets/ui/menu/paper_5.png" id="tex_paper_5"]
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=1946372104]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,7 +26,7 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_menu")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=1974209134]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -39,7 +39,7 @@ expand_mode = 1
 stretch_mode = 6
 script = ExtResource("s_bg")
 
-[node name="Menu" type="MarginContainer" parent="."]
+[node name="Menu" type="MarginContainer" parent="." unique_id=1138321954]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -52,48 +52,48 @@ theme_override_constants/margin_top = 64
 theme_override_constants/margin_right = 120
 theme_override_constants/margin_bottom = 30
 
-[node name="HBox" type="HBoxContainer" parent="Menu"]
+[node name="HBox" type="HBoxContainer" parent="Menu" unique_id=1741198416]
 layout_mode = 2
 
-[node name="TitleBox" type="VBoxContainer" parent="Menu/HBox"]
+[node name="TitleBox" type="VBoxContainer" parent="Menu/HBox" unique_id=2021748439]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_override_constants/separation = 2
 
-[node name="Title" type="Label" parent="Menu/HBox/TitleBox"]
+[node name="Title" type="Label" parent="Menu/HBox/TitleBox" unique_id=1437817486]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
 theme_override_colors/font_color = Color(1, 0.945, 0.84, 1)
-theme_override_colors/font_outline_color = Color(0.165, 0.094, 0.063, 1)
 theme_override_colors/font_shadow_color = Color(0.05, 0.02, 0, 0.55)
-theme_override_constants/outline_size = 16
+theme_override_colors/font_outline_color = Color(0.165, 0.094, 0.063, 1)
 theme_override_constants/shadow_offset_x = 6
 theme_override_constants/shadow_offset_y = 8
+theme_override_constants/outline_size = 16
 theme_override_constants/shadow_outline_size = 16
 theme_override_font_sizes/font_size = 104
 text = "Demo Narrativa"
 
-[node name="Subtitle" type="Label" parent="Menu/HBox/TitleBox"]
+[node name="Subtitle" type="Label" parent="Menu/HBox/TitleBox" unique_id=564141030]
 layout_mode = 2
 theme_type_variation = &"SubtitleLabel"
 theme_override_colors/font_color = Color(1, 0.86, 0.6, 1)
-theme_override_colors/font_outline_color = Color(0.165, 0.094, 0.063, 1)
 theme_override_colors/font_shadow_color = Color(0.05, 0.02, 0, 0.5)
-theme_override_constants/outline_size = 10
+theme_override_colors/font_outline_color = Color(0.165, 0.094, 0.063, 1)
 theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 36
 text = "Una pequeña historia en 2.5D"
 
-[node name="VBox" type="VBoxContainer" parent="Menu/HBox"]
+[node name="VBox" type="VBoxContainer" parent="Menu/HBox" unique_id=1641108020]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 0
 
-[node name="ContinueButton" type="Button" parent="Menu/HBox/VBox"]
+[node name="ContinueButton" type="Button" parent="Menu/HBox/VBox" unique_id=77417614]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 128)
 layout_mode = 2
@@ -102,9 +102,8 @@ script = ExtResource("s_paper")
 paper_texture = ExtResource("tex_paper_1")
 crumpled_texture = ExtResource("tex_crumpled_1")
 tilt_degrees = -3.0
-paper_offset = Vector2(0, 0)
 
-[node name="NewGameButton" type="Button" parent="Menu/HBox/VBox"]
+[node name="NewGameButton" type="Button" parent="Menu/HBox/VBox" unique_id=1420080938]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 128)
 layout_mode = 2
@@ -115,7 +114,7 @@ crumpled_texture = ExtResource("tex_crumpled_2")
 tilt_degrees = 2.5
 paper_offset = Vector2(26, 0)
 
-[node name="SettingsButton" type="Button" parent="Menu/HBox/VBox"]
+[node name="SettingsButton" type="Button" parent="Menu/HBox/VBox" unique_id=1860384164]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 128)
 layout_mode = 2
@@ -126,7 +125,7 @@ crumpled_texture = ExtResource("tex_crumpled_1")
 tilt_degrees = -1.5
 paper_offset = Vector2(-8, 0)
 
-[node name="CreditsButton" type="Button" parent="Menu/HBox/VBox"]
+[node name="CreditsButton" type="Button" parent="Menu/HBox/VBox" unique_id=580488412]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 128)
 layout_mode = 2
@@ -137,7 +136,7 @@ crumpled_texture = ExtResource("tex_crumpled_2")
 tilt_degrees = 3.0
 paper_offset = Vector2(20, 0)
 
-[node name="QuitButton" type="Button" parent="Menu/HBox/VBox"]
+[node name="QuitButton" type="Button" parent="Menu/HBox/VBox" unique_id=2041898729]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 128)
 layout_mode = 2
@@ -148,7 +147,7 @@ crumpled_texture = ExtResource("tex_crumpled_1")
 tilt_degrees = -2.0
 paper_offset = Vector2(2, 0)
 
-[node name="Version" type="Label" parent="."]
+[node name="Version" type="Label" parent="." unique_id=1481900582]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 3
@@ -170,17 +169,17 @@ theme_override_font_sizes/font_size = 26
 text = "demo v0.1"
 horizontal_alignment = 2
 
-[node name="SettingsMenu" parent="." instance=ExtResource("3_settings")]
+[node name="SettingsMenu" parent="." unique_id=910235777 instance=ExtResource("3_settings")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[node name="CreditsScreen" parent="." instance=ExtResource("4_credits")]
+[node name="CreditsScreen" parent="." unique_id=145167620 instance=ExtResource("4_credits")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[node name="LoadMenu" type="Control" parent="."]
+[node name="LoadMenu" type="Control" parent="." unique_id=1003877079]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1

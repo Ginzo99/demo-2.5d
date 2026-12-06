@@ -35,6 +35,9 @@ static var _pending_door_id: String = ""
 @export var required_flag: String = ""
 @export var locked_speaker: String = "Evan"
 @export var locked_lines: PackedStringArray = PackedStringArray(["(Ahora no tengo nada que hacer ahí fuera.)"])
+## Si esta flag es true (y la puerta sigue cerrada) se usan locked_flag_lines en lugar de locked_lines.
+@export var locked_flag_condition: String = ""
+@export var locked_flag_lines: PackedStringArray = PackedStringArray()
 
 @export_group("Texto al entrar")
 ## Se muestran antes de cruzar la puerta; al terminar el diálogo se cambia de escena.
@@ -124,11 +127,15 @@ func _show_locked() -> void:
 	door_locked.emit()
 	if locked_sfx != null:
 		AudioManager.play_sfx(locked_sfx)
-	if locked_lines.is_empty():
+	var lines: PackedStringArray = locked_lines
+	if not locked_flag_condition.is_empty() and not locked_flag_lines.is_empty() \
+			and SaveManager.get_flag(locked_flag_condition, false) == true:
+		lines = locked_flag_lines
+	if lines.is_empty():
 		return
 	var box: DialogueBox = get_tree().get_first_node_in_group(DialogueBox.GROUP) as DialogueBox
 	if box != null:
-		box.start_dialogue(DialogueBox.build_lines(locked_lines, locked_speaker), self)
+		box.start_dialogue(DialogueBox.build_lines(lines, locked_speaker), self)
 
 
 func _place_arriving_player() -> void:

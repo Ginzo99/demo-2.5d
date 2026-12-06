@@ -1,0 +1,104 @@
+[gd_resource type="SpriteFrames" load_steps=16 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/idle_down.png" id="tex_idle_down"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/idle_side.png" id="tex_idle_side"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/idle_up.png" id="tex_idle_up"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_down_0.png" id="tex_walk_down_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_down_1.png" id="tex_walk_down_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_down_2.png" id="tex_walk_down_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_down_3.png" id="tex_walk_down_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_side_0.png" id="tex_walk_side_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_side_1.png" id="tex_walk_side_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_side_2.png" id="tex_walk_side_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_side_3.png" id="tex_walk_side_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_up_0.png" id="tex_walk_up_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_up_1.png" id="tex_walk_up_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_up_2.png" id="tex_walk_up_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_up_3.png" id="tex_walk_up_3"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_idle_down")
+}],
+"loop": true,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_idle_up")
+}],
+"loop": true,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_idle_side")
+}],
+"loop": true,
+"name": &"idle_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_walk_down_0")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex_walk_down_1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex_walk_down_2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex_walk_down_3")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_walk_up_0")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex_walk_up_1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex_walk_up_2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex_walk_up_3")
+}],
+"loop": true,
+"name": &"walk_up",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_walk_side_0")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex_walk_side_1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex_walk_side_2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex_walk_side_3")
+}],
+"loop": true,
+"name": &"walk_side",
+"speed": 6.0
+}]

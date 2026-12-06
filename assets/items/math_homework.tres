@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/ItemData.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/ui/collectibles/icon_homework.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/collectibles/pov_homework.png" id="3_pov"]
+
+[resource]
+script = ExtResource("1_data")
+id = "math_homework"
+display_name = "Deberes de mates"
+description = "Tema 5: ecuaciones. A medias, pero algo es algo. Y abajo, en rojo: EXAMEN EL VIERNES."
+category = 0
+icon = ExtResource("2_icon")
+pov_image = ExtResource("3_pov")
+can_drop = false
+pickup_lines = PackedStringArray("(Los deberes de mates. A medias, pero ahí están.)")
+view_lines = PackedStringArray("(«Tema 5: ecuaciones». Y en rojo: EXAMEN EL VIERNES, subrayado tres veces.)", "(Danny me los va a pedir. Seguro.)")

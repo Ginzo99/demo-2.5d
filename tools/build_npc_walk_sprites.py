@@ -27,6 +27,11 @@ NPC_KEYS = {
         # De espaldas el «paso» tiene un pie levantado: idle = contacto.
         "up": ([58, 66, 74, 82], 0),
     },
+    "daniel": {
+        "down": ([14, 19, 28, 35], 1),
+        "side": ([15, 22, 30, 38], 1),
+        "up": ([182, 191, 200, 208], 1),
+    },
 }
 
 BG_DIFF = 14

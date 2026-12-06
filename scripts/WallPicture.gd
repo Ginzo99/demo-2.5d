@@ -20,6 +20,15 @@ const GENERATED_NAME: String = "_Generated"
 	set(value):
 		shaded = value
 		_rebuild_if_ready()
+## Máscara emisiva opcional (p. ej. ventanas encendidas al amanecer). Negro = sin brillo.
+@export var emission_texture: Texture2D:
+	set(value):
+		emission_texture = value
+		_rebuild_if_ready()
+@export var emission_energy: float = 1.6:
+	set(value):
+		emission_energy = maxf(value, 0.0)
+		_rebuild_if_ready()
 
 @export_group("Marco")
 ## 0 = sin marco (carteles, pegatinas).
@@ -67,6 +76,12 @@ func rebuild() -> void:
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	mat.roughness = 0.9
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL if shaded else BaseMaterial3D.SHADING_MODE_UNSHADED
+	if emission_texture != null:
+		mat.emission_enabled = true
+		mat.emission = Color.WHITE
+		mat.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+		mat.emission_texture = emission_texture
+		mat.emission_energy_multiplier = emission_energy
 	var quad: QuadMesh = QuadMesh.new()
 	quad.size = size
 	quad.material = mat
