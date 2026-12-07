@@ -23,6 +23,8 @@ const SCENE_NAMES: Dictionary = {
 	"street": "Calle",
 	"bus": "Autobús",
 	"school_street": "Calle del instituto",
+	"school": "Instituto",
+	"classroom": "Clase de mates",
 }
 const PLAYER_GROUP: StringName = &"player"
 

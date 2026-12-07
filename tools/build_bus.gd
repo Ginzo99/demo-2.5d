@@ -349,7 +349,7 @@ func _facade_school(part: int) -> Image:
 		# Rótulo y entrada con marquesina.
 		_rect(img, Rect2i(16, 108, 130, 16), Color("2f5fa8"))
 		_rect(img, Rect2i(16, 108, 130, 2), Color("9cc3e6"))
-		_text(img, "IES LOS ALAMOS", Vector2i(23, 112), WHITE)
+		_text(img, "LOS ALAMOS HIGH", Vector2i(23, 112), WHITE)
 		_rect(img, Rect2i(46, 128, 70, 32), Color("5a6c80"))
 		_rect(img, Rect2i(48, 130, 32, 30), Color("9cc3e6"))
 		_rect(img, Rect2i(82, 130, 32, 30), Color("9cc3e6"))
@@ -361,7 +361,7 @@ func _facade_school(part: int) -> Image:
 			_window(img, Rect2i(10 + i * 38, 112, 28, 26), WHITE)
 		if part == 0:
 			_rect(img, Rect2i(8, 146, 40, 12), Color("3a7a47"))
-			_text(img, "AULAS", Vector2i(12, 149), WHITE)
+			_text(img, "CLASSES", Vector2i(12, 149), WHITE)
 		else:
 			# Banderas sobre la puerta lateral.
 			for i: int in 3:
@@ -402,12 +402,17 @@ func _facade_kiosk() -> Image:
 			img.set_pixel(x, y, Color("3f7f5a") if ((x - 8) / 8) % 2 == 0 else Color("f6f2e6"))
 	_rect(img, Rect2i(8, h - 8 - 52, w - 16, 1), INK)
 	_rect(img, Rect2i(40, h - 8 - 80, 82, 12), INK)
-	_text(img, "PAPELERIA", Vector2i(46, h - 8 - 77), Color("f0c23a"))
+	_text(img, "STATIONERY", Vector2i(46, h - 8 - 77), Color("f0c23a"))
 	return img
 
 
 ## Fuente de 3x5 píxeles (solo mayúsculas que se usan).
 const FONT: Dictionary = {
+	"G": ["011", "100", "101", "101", "011"],
+	"H": ["101", "101", "111", "101", "101"],
+	"N": ["110", "101", "101", "101", "101"],
+	"T": ["111", "010", "010", "010", "010"],
+	"Y": ["101", "101", "010", "010", "010"],
 	"A": ["010", "101", "111", "101", "101"], "C": ["011", "100", "100", "100", "011"],
 	"E": ["111", "100", "110", "100", "111"], "I": ["111", "010", "010", "010", "111"],
 	"L": ["100", "100", "100", "100", "111"], "M": ["101", "111", "111", "101", "101"],

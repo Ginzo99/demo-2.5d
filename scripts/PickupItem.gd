@@ -21,6 +21,10 @@ const FLAG_PREFIX: String = "picked_"
 @export var sparkle: bool = true
 @export var sparkle_color: Color = Color(1.0, 0.93, 0.6)
 @export var pickup_sfx: AudioStream
+## true: el objeto no se ve en el mapa; se encuentra al examinar el mueble/zona (taquilla...).
+@export var hidden_in_world: bool = false
+## Líneas previas al hallazgo (lo que dice Evan al examinar), antes de coger el objeto.
+@export var pre_lines: PackedStringArray = PackedStringArray()
 
 var _visual: Node3D
 
@@ -39,7 +43,7 @@ func _ready() -> void:
 			(item.is_collectible() and Inventory.has_item(item.id)):
 		queue_free()
 		return
-	_build_visual() # Antes de super._ready(): el prompt (Label3D) no cuenta como visual propio.
+	_build_visual() # Antes de super._ready(): el prompt no cuenta como visual propio.
 	_ensure_collision()
 	super._ready()
 	interacted.connect(_on_interacted)
@@ -47,6 +51,10 @@ func _ready() -> void:
 
 func _on_interacted(_player: PlayerController) -> void:
 	enabled = false
+	if not pre_lines.is_empty():
+		var intro: DialogueBox = get_tree().get_first_node_in_group(DialogueBox.GROUP) as DialogueBox
+		if intro != null and intro.start_dialogue(DialogueBox.build_lines(pre_lines, item.speaker), self):
+			await intro.dialogue_finished
 	SaveManager.set_flag(FLAG_PREFIX + item.id, true)
 	Inventory.add_item(item.id)
 	if pickup_sfx != null:
@@ -69,6 +77,8 @@ func _on_interacted(_player: PlayerController) -> void:
 
 
 func _build_visual() -> void:
+	if hidden_in_world:
+		return
 	for child: Node in get_children():
 		if child is VisualInstance3D:
 			return # Ya tiene su propio modelo/sprite en la escena.

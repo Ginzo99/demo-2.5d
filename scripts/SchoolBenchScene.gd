@@ -14,10 +14,15 @@ signal scene_finished
 ## Dónde aparece Daniel (fuera de plano) y dónde se pone Evan al levantarse.
 @export var daniel_start: Marker3D
 @export var stand_point: Marker3D
+## Puerta de la verja: si se vuelve del instituto, Daniel sale por aquí detrás de Evan.
+@export var exit_point: Marker3D
 @export_group("Tiempos")
 @export var wait_before_card: float = 3.0
 @export var card_text: String = "5 MINUTOS DESPUÉS"
 @export var fade_time: float = 0.8
+## Espera antes de que Daniel salga por la puerta al volver del instituto.
+@export var exit_delay: float = 0.9
+@export var exit_fade: float = 0.3
 @export var stand_duration: float = 0.35
 ## Daniel echa a andar hacia Evan si se queda a más de esta distancia.
 @export var follow_distance: float = 1.7
@@ -39,15 +44,12 @@ func _ready() -> void:
 	if daniel_talk != null:
 		daniel_talk.enabled = false
 	if SaveManager.get_flag(done_flag, false):
-		# Partida cargada después de la escena: Daniel ya va con Evan.
-		var player: PlayerController = _player()
-		if player != null:
-			daniel.global_position = player.global_position + Vector3(-1.0, 0.0, 0.3)
-		_following = true
+		# Ya se hizo la escena (o se vuelve del instituto): Daniel sale por la puerta tras Evan.
 		if daniel_talk != null:
 			daniel_talk.enabled = true
 		if seat != null:
 			seat.enabled = false
+		_exit_through_gate.call_deferred()
 	else:
 		_hide_daniel()
 
@@ -62,6 +64,25 @@ func _process(_delta: float) -> void:
 	flat.y = 0.0
 	if flat.length() > follow_distance:
 		daniel.approach(player, follow_stop)
+
+
+func _exit_through_gate() -> void:
+	if exit_point == null:
+		var player: PlayerController = _player()
+		if player != null:
+			daniel.global_position = player.global_position + Vector3(-1.0, 0.0, 0.3)
+		_following = true
+		return
+	daniel.global_position = exit_point.global_position
+	daniel.visible = false
+	await get_tree().create_timer(exit_delay).timeout
+	var spr: AnimatedSprite3D = daniel.sprite
+	if spr != null:
+		spr.modulate.a = 0.0
+	daniel.visible = true
+	if spr != null:
+		create_tween().tween_property(spr, "modulate:a", 1.0, exit_fade)
+	_following = true
 
 
 func _on_sat_down() -> void:

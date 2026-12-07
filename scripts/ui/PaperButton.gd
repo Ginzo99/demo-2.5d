@@ -15,6 +15,11 @@ signal crumple_started
 @export_range(-15.0, 15.0) var tilt_degrees: float = 0.0
 ## Desplazamiento horizontal del papel (columna «desordenada»).
 @export var paper_offset: Vector2 = Vector2.ZERO
+## Tamaño de la hoja respecto a su textura (para columnas con más aire).
+@export_range(0.5, 1.5) var paper_scale: float = 1.0:
+	set(value):
+		paper_scale = value
+		_layout()
 
 @export_group("Texto")
 @export var ink_color: Color = Color("2b2d42")
@@ -234,8 +239,8 @@ func _set_texture(tex: Texture2D) -> void:
 		return
 	_paper.texture = tex
 	_shadow.texture = tex
-	_paper.size = tex.get_size()
-	_shadow.size = tex.get_size()
+	_paper.size = tex.get_size() * paper_scale
+	_shadow.size = tex.get_size() * paper_scale
 	_paper.position = (_visual.size - _paper.size) * 0.5
 	_shadow.position = _paper.position + Vector2(5.0, 7.0)
 
@@ -247,7 +252,7 @@ func _base_pos() -> Vector2:
 func _layout() -> void:
 	if _visual == null:
 		return
-	var paper_size: Vector2 = paper_texture.get_size() if paper_texture != null else Vector2(240.0, 136.0)
+	var paper_size: Vector2 = (paper_texture.get_size() if paper_texture != null else Vector2(240.0, 136.0)) * paper_scale
 	_visual.size = paper_size
 	_visual.pivot_offset = paper_size * 0.5
 	if not _busy:
@@ -262,7 +267,7 @@ func _layout() -> void:
 func _fit_label() -> void:
 	if _label == null or paper_texture == null:
 		return
-	var max_w: float = paper_texture.get_size().x - text_margin * 2.0
+	var max_w: float = (paper_texture.get_size().x - text_margin * 2.0) * paper_scale
 	var fs: int = font_size
 	var font: Font = _label.get_theme_font(&"font")
 	while fs > 18 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > max_w:
@@ -285,10 +290,12 @@ func _build() -> void:
 	_shadow.modulate = Color(0.0, 0.0, 0.0, 0.22)
 	_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_shadow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_visual.add_child(_shadow)
 	_paper = TextureRect.new()
 	_paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_paper.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_paper.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_visual.add_child(_paper)
 	_underline = ColorRect.new()
 	_underline.size = Vector2(0.0, 3.0)

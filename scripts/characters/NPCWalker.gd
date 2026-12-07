@@ -2,7 +2,7 @@ class_name NPCWalker
 extends CharacterBody3D
 ## NPC que camina entre puntos de ruta (Marker3D) con un AnimatedSprite3D 2.5D.
 ## Animaciones: idle_/walk_ + down/up/side (side mira a la derecha; flip_h = izquierda).
-## Se para mientras hay un diálogo abierto y, si el diálogo es con él, mira al Player.
+## Se para mientras hay un diálogo abierto y, si le hablas, se gira hacia el Player.
 
 signal waypoint_reached(index: int)
 signal walking_changed(is_walking: bool)
@@ -34,6 +34,13 @@ const FACING_SIDE: StringName = &"side"
 @export_range(0.3, 2.0) var side_bias: float = 1.0
 @export var walk_anim_threshold: float = 0.15
 
+@export_group("Reposo")
+## Respiración y balanceo leves cuando está quieto (mismos valores que el Player). 0 = desactivado.
+@export var idle_breath: float = 0.012
+@export var idle_breath_speed: float = 1.7
+@export var idle_sway_degrees: float = 0.9
+@export var idle_sway_speed: float = 0.7
+
 @export_group("Persistencia")
 ## Si no está vacío, la posición y el punto de ruta se guardan (SaveManager) y se recuperan
 ## al volver a la escena o al cargar partida, en vez de empezar siempre donde está en el editor.
@@ -56,6 +63,9 @@ var _stuck_left: float = 0.0
 var _last_distance: float = INF
 var _dialogue_box: DialogueBox = null
 var _persist_left: float = 0.0
+var _idle_clock: float = 0.0
+var _idle_weight: float = 0.0
+var _sprite_base_y: float = 0.0
 # Destino puntual (cinemáticas): tiene prioridad sobre la ruta.
 var _goal_active: bool = false
 var _goal_node: Node3D = null
@@ -68,6 +78,13 @@ func _ready() -> void:
 	_stuck_left = stuck_time
 	_restore_state()
 	_play_animation(false)
+	# Por señal: se gira aunque su física esté parada (cinemáticas).
+	var talk: Interactable = talk_area as Interactable
+	if talk != null:
+		talk.interacted.connect(_on_talked_to)
+	if sprite != null:
+		_sprite_base_y = sprite.position.y
+		_idle_clock = randf() * TAU
 
 
 func _exit_tree() -> void:
@@ -75,6 +92,7 @@ func _exit_tree() -> void:
 
 
 func _process(delta: float) -> void:
+	_update_idle(delta)
 	if persist_id.is_empty():
 		return
 	_persist_left -= delta
@@ -101,6 +119,18 @@ func _physics_process(delta: float) -> void:
 	velocity.z = horizontal.z
 	move_and_slide()
 	_update_animation(Vector3(velocity.x, 0.0, velocity.z))
+
+
+func _update_idle(delta: float) -> void:
+	if sprite == null or idle_breath <= 0.0:
+		return
+	var at_rest: bool = Vector2(velocity.x, velocity.z).length() < 0.05 and sprite.visible
+	_idle_weight = move_toward(_idle_weight, 1.0 if at_rest else 0.0, delta * 4.0)
+	_idle_clock += delta
+	var breath: float = sin(_idle_clock * idle_breath_speed) * idle_breath * _idle_weight
+	sprite.scale = Vector3(1.0 - breath * 0.35, 1.0 + breath, 1.0)
+	sprite.position.y = _sprite_base_y * (1.0 + breath)
+	sprite.rotation.z = deg_to_rad(sin(_idle_clock * idle_sway_speed) * idle_sway_degrees * _idle_weight)
 
 
 ## Detiene la ruta (cinemáticas) o la reanuda.
@@ -227,8 +257,16 @@ func _is_dialogue_open() -> bool:
 	return _dialogue_box != null and _dialogue_box.is_active()
 
 
+func _on_talked_to(player: PlayerController) -> void:
+	velocity.x = 0.0
+	velocity.z = 0.0
+	face_towards(player.global_position)
+
+
 func _face_player_if_talking() -> void:
-	if talk_area == null or _dialogue_box.get_focus_target() != talk_area:
+	# El foco del diálogo es el NPC (InspectableItem usa su padre) o su área de conversación.
+	var focus: Node3D = _dialogue_box.get_focus_target()
+	if focus != self and (talk_area == null or focus != talk_area):
 		return
 	var player: Node3D = get_tree().get_first_node_in_group(PlayerController.PLAYER_GROUP) as Node3D
 	if player == null:

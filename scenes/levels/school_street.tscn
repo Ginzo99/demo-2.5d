@@ -551,22 +551,24 @@ shape = SubResource("Shape_talk")
 
 [node name="Doors" type="Node3D" parent="."]
 
-[node name="SchoolGate" type="Area3D" parent="Doors"]
+[node name="SchoolGate" type="Area3D" parent="Doors" node_paths=PackedStringArray("spawn_point")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.0)
 script = ExtResource("s_scene_door")
 prompt_text = "Entrar al instituto"
 door_id = "school_gate"
 target_scene = "res://scenes/levels/school.tscn"
 target_door_id = "school_entrance"
-required_flag = "school_gate_enterable"
+required_flag = "school_open"
+spawn_point = NodePath("SpawnPoint")
 locked_speaker = "Evan"
 locked_lines = PackedStringArray("(Cerrada. La tiene que abrir el conserje... y siempre tarda una eternidad.)")
-locked_flag_condition = "school_friend_met"
-locked_flag_lines = PackedStringArray("(...)")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/SchoolGate"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("Shape_gate_door")
+
+[node name="SpawnPoint" type="Marker3D" parent="Doors/SchoolGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4)
 
 [node name="SchoolStory" type="Node3D" parent="."]
 
@@ -624,16 +626,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -1.3)
 [node name="DanielStart" type="Marker3D" parent="SchoolStory"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.2)
 
+[node name="GateExit" type="Marker3D" parent="SchoolStory"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.9)
+
 [node name="Daniel" parent="SchoolStory" instance=ExtResource("p_daniel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.2)
 
-[node name="BenchScene" type="Node" parent="SchoolStory" node_paths=PackedStringArray("seat", "daniel", "daniel_talk", "daniel_start", "stand_point")]
+[node name="BenchScene" type="Node" parent="SchoolStory" node_paths=PackedStringArray("seat", "daniel", "daniel_talk", "daniel_start", "stand_point", "exit_point")]
 script = ExtResource("s_bench_scene")
 seat = NodePath("../BenchSeat")
 daniel = NodePath("../Daniel")
 daniel_talk = NodePath("../Daniel/Talk")
 daniel_start = NodePath("../DanielStart")
 stand_point = NodePath("../StandPoint")
+exit_point = NodePath("../GateExit")
 joke_lines = PackedStringArray("Daniel::¡Evan! ¿Qué haces ahí sentado con cara de funeral? ¿Esperando a que te adopten?", "Evan::Muy gracioso. Llevo aquí un siglo.", "Daniel::Cinco minutos, como mucho. Aunque con esa cara parece que te haya atropellado el bus. Otra vez.", "Evan::...Gracias, Daniel. De verdad.", "Daniel::Anda, que no es para tanto. Mira, acaban de abrir la puerta. Vamos, antes de que se nos adelante todo el instituto.")
 
 [node name="Player" parent="." instance=ExtResource("p_player")]

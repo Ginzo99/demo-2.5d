@@ -63,12 +63,12 @@ def sheet(w, h, lines=True):
     for y in range(12, ch - 6, 5):
         d.line([(1, y), (cw - 2, y)], fill=(176, 196, 222, 255))
     fnt = ImageFont.load_default()
-    d.text((9, 2), "Tema 5", fill=(40, 50, 120, 255), font=fnt)
+    d.text((9, 2), "Unit 5", fill=(40, 50, 120, 255), font=fnt)
     for i, t in enumerate(["2x + 3 = 11", "x = 4 ?", "x2 - 5x + 6", "(x-2)(x-3)"]):
         d.text((9, 14 + i * 10), t, fill=(50, 60, 130, 255), font=fnt)
     ty = int(ch * 0.56)
-    d.text((22, ty), "EXAMEN", fill=(210, 40, 40, 255), font=fnt)
-    d.text((22, ty + 10), "EL VIERNES", fill=(210, 40, 40, 255), font=fnt)
+    d.text((22, ty), "EXAM", fill=(210, 40, 40, 255), font=fnt)
+    d.text((22, ty + 10), "ON FRIDAY", fill=(210, 40, 40, 255), font=fnt)
     for k in range(3):
         yy = ty + 21 + k * 2
         d.line([(20, yy + (k % 2)), (cw - 12, yy - (k == 2))], fill=(210, 40, 40, 255))

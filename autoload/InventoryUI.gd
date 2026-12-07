@@ -204,14 +204,15 @@ func _show_next_toast() -> void:
 		_toast_tween.kill()
 	_toast.show()
 	_toast.reset_size()
-	var shown_x: float = 1280.0 - _toast.size.x - 24.0
-	_toast.position = Vector2(1300.0, 24.0)
+	var screen_width: float = get_viewport().get_visible_rect().size.x
+	var shown_x: float = screen_width - _toast.size.x - 24.0
+	_toast.position = Vector2(screen_width + 20.0, 24.0)
 	_toast.rotation_degrees = 2.0
 	_toast_tween = create_tween()
 	_toast_tween.tween_property(_toast, "position:x", shown_x, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_toast_tween.parallel().tween_property(_toast, "rotation_degrees", -1.0, 0.45).set_trans(Tween.TRANS_BACK)
 	_toast_tween.tween_interval(3.2)
-	_toast_tween.tween_property(_toast, "position:x", 1300.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_toast_tween.tween_property(_toast, "position:x", screen_width + 20.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_toast_tween.tween_callback(_show_next_toast)
 
 

@@ -11,6 +11,7 @@ const H: int = 170
 
 ## Fuente 3x5 (mayúsculas, cifras y algunos signos).
 const FONT: Dictionary = {
+	"K": ["101", "101", "110", "101", "101"],
 	"A": ["010", "101", "111", "101", "101"], "B": ["110", "101", "110", "101", "110"],
 	"C": ["011", "100", "100", "100", "011"], "D": ["110", "101", "101", "101", "110"],
 	"E": ["111", "100", "110", "100", "111"], "F": ["111", "100", "110", "100", "100"],
@@ -205,9 +206,9 @@ func _bakery() -> Image:
 	_rect(img, sign.grow(1), INK)
 	_rect(img, sign, Color("2f4a3a"))
 	_frame(img, sign.grow(-2), Color("c9a24a"))
-	var tx: int = sign.position.x + (sign.size.x - _text_width("PANADERIA", 2)) / 2
-	_text(img, "PANADERIA", Vector2i(tx, sign.position.y + 3), Color("f0c85a"), 2)
-	var sub: String = "HORNO TRADICIONAL"
+	var tx: int = sign.position.x + (sign.size.x - _text_width("BAKERY", 2)) / 2
+	_text(img, "BAKERY", Vector2i(tx, sign.position.y + 3), Color("f0c85a"), 2)
+	var sub: String = "TRADITIONAL OVEN"
 	_text(img, sub, Vector2i(sign.position.x + (sign.size.x - _text_width(sub, 1)) / 2, sign.position.y + 14), Color("e8dcb0"))
 	for ex: int in [sign.position.x + 6, sign.end.x - 8]: # Espigas.
 		_rect(img, Rect2i(ex, sign.position.y + 4, 1, 12), Color("c9a24a"))
@@ -251,8 +252,8 @@ func _bakery() -> Image:
 	var note: Rect2i = Rect2i(shop.end.x - 30, shop.position.y + 2, 27, 13)
 	_rect(img, note, Color("f6f2e6"))
 	_frame(img, note, Color("a8774a"))
-	_text(img, "PAN", Vector2i(note.position.x + 8, note.position.y + 2), Color("7a2f26"))
-	_text(img, "FRESCO", Vector2i(note.position.x + 2, note.position.y + 7), Color("d9483b"))
+	_text(img, "FRESH", Vector2i(note.position.x + 2, note.position.y + 2), Color("7a2f26"))
+	_text(img, "BREAD", Vector2i(note.position.x + 2, note.position.y + 7), Color("d9483b"))
 	# Estante medio: croissants, donuts y una tarta con cereza.
 	for k: int in 3:
 		var cx2: int = shop.position.x + 6 + k * 11
@@ -359,7 +360,7 @@ func _stationery() -> Image:
 	_rect(img, sign.grow(1), INK)
 	_rect(img, sign, Color("1f3a5f"))
 	_frame(img, sign.grow(-1), Color("c9a24a"))
-	_text(img, "PAPELERIA", Vector2i(sign.position.x + (sign.size.x - _text_width("PAPELERIA", 2)) / 2, sign.position.y + 3), Color("f0c23a"), 2)
+	_text(img, "STATIONERY", Vector2i(sign.position.x + (sign.size.x - _text_width("STATIONERY", 2)) / 2, sign.position.y + 3), Color("f0c23a"), 2)
 	_pencil(img, sign.position.x + 5, sign.position.y + 6, Color("f0c23a"))
 	_pencil(img, sign.end.x - 20, sign.position.y + 6, Color("4f9ad8"))
 	# Toldo verde y crema con festón.

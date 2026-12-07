@@ -40,7 +40,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/props/floorlamp.res" id="m_lamp"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/bookshelf.res" id="m_shelf"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/tvstand.res" id="m_tv"]
-[ext_resource type="Resource" path="res://assets/items/broken_phone.tres" id="pk_r"]
 [ext_resource type="Resource" path="res://assets/items/stiff_sock.tres" id="pk_sock"]
 [ext_resource type="Script" uid="uid://ckkvs40rxg675" path="res://scripts/PickupItem.gd" id="pk_s"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="p_dlg"]
@@ -1181,11 +1180,6 @@ repeat_lines = PackedStringArray("(Ya lo sé. El examen. No hace falta que me lo
 inspect_image = ExtResource("tex_homework")
 set_flag_on_finish = "saw_homework"
 prompt_text = "Leer"
-
-[node name="PhoneCollectible" type="Area3D" parent="." unique_id=1184867985]
-transform = Transform3D(0.92388, 0, 0.382683, 0, 1, 0, -0.382683, 0, 0.92388, -1.3, 0.01, 0.6)
-script = ExtResource("pk_s")
-item = ExtResource("pk_r")
 
 [node name="Player" parent="." unique_id=813333093 instance=ExtResource("p_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, -0.7)

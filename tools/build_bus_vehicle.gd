@@ -68,6 +68,9 @@ const INK: Color = Color("2b2d42")
 const WHITE: Color = Color("f4f2ea")
 
 const FONT: Dictionary = {
+	"G": ["011", "100", "101", "101", "011"],
+	"X": ["101", "101", "010", "101", "101"],
+	"Y": ["101", "101", "010", "010", "010"],
 	"A": ["010", "101", "111", "101", "101"], "C": ["011", "100", "100", "100", "011"],
 	"E": ["111", "100", "110", "100", "111"], "H": ["101", "101", "111", "101", "101"],
 	"I": ["111", "010", "010", "010", "111"], "L": ["100", "100", "100", "100", "111"],
@@ -291,7 +294,7 @@ func _near() -> VoxelBuilder:
 		for yy: int in range(9, 25):
 			var xx: int = -96 + k * 4 + (yy - 9) / 3
 			b.set_voxel(Vector3i(xx, yy, ZN + 2), Color("f2a33a") if k % 2 == 0 else WHITE, 0.0)
-	_text(b, "AUTOBUS", Vector3i(-62, 9, ZN + 3), Vector3i(1, 0, 0), Vector3i(0, 1, 0), 3, WHITE)
+	_text(b, "CITY BUS", Vector3i(-62, 9, ZN + 3), Vector3i(1, 0, 0), Vector3i(0, 1, 0), 3, WHITE)
 	# Número de línea en un rombo detrás de la ventanilla del conductor.
 	b.box(Vector3i(-118, 78, ZN + 1), Vector3i(-104, 88, ZN + 2), FRAME, 0.0)
 	_text(b, "7", Vector3i(-114, 80, ZN + 2), Vector3i(1, 0, 0), Vector3i(0, 1, 0), 1, Color("ffb030"))
@@ -395,10 +398,10 @@ func _lights() -> VoxelBuilder:
 	for zc: int in [-30, 24]:
 		b.box(Vector3i(X0 - 1, 12, zc), Vector3i(X0, 20, zc + 7), head, 0.0)
 		b.box(Vector3i(X0 - 1, 22, zc + 1), Vector3i(X0, 24, zc + 6), amber, 0.0)
-	# Letrero LED frontal: «7 IES LOS ALAMOS».
-	_text(b, "7 IES LOS ALAMOS", Vector3i(X0 - 1, 85, ZN - 7), Vector3i(0, 0, -1), Vector3i(0, 1, 0), 1, amber)
+	# Letrero LED frontal: «7 ALAMOS HIGH».
+	_text(b, "7 ALAMOS HIGH", Vector3i(X0 - 1, 85, ZN - 7), Vector3i(0, 0, -1), Vector3i(0, 1, 0), 1, amber)
 	# Letrero lateral pequeño (lado acera) sobre la puerta delantera.
-	_text(b, "7 IES", Vector3i(-112, 86, ZF - 1), Vector3i(1, 0, 0), Vector3i(0, 1, 0), 1, amber)
+	_text(b, "7 HIGH", Vector3i(-112, 86, ZF - 1), Vector3i(1, 0, 0), Vector3i(0, 1, 0), 1, amber)
 	# Pilotos traseros y luz de freno alta.
 	for zc: int in [-34, 26]:
 		b.box(Vector3i(X1 - 1, 16, zc), Vector3i(X1, 30, zc + 8), tail, 0.0)
@@ -411,7 +414,7 @@ func _lights() -> VoxelBuilder:
 	# Tiras de luz interior: en lo alto del lateral de la acera y en la pantalla de parada.
 	b.box(Vector3i(X0 + 6, 86, ZF + 2), Vector3i(X1 - 6, 88, ZF + 3), Color("ffc68a"), 0.0)
 	b.box(Vector3i(-114, 78, -16), Vector3i(-113, 82, 16), Color("2a1a08"), 0.0)
-	_text(b, "PROXIMA PARADA", Vector3i(-114, 78, -14), Vector3i(0, 0, 1), Vector3i(0, 1, 0), 1, Color("ff7a30"))
+	_text(b, "NEXT STOP", Vector3i(-114, 78, -14), Vector3i(0, 0, 1), Vector3i(0, 1, 0), 1, Color("ff7a30"))
 	# Indicadores de puerta (verdes) encima de cada puerta, por dentro y por fuera.
 	for d: Vector2i in [DOOR_FRONT, DOOR_MID]:
 		b.box(Vector3i(d.x + 6, DOOR_TOP + 2, ZF - 1), Vector3i(d.y - 6, DOOR_TOP + 4, ZF), Color("6fe08a"), 0.0)

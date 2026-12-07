@@ -1,0 +1,1271 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/LevelRoot.gd" id="s_levelroot"]
+[ext_resource type="Script" path="res://scripts/SchoolHallBuilder.gd" id="s_schoolhallbuilder"]
+[ext_resource type="Script" path="res://scripts/DynamicLight.gd" id="s_dynamiclight"]
+[ext_resource type="Script" path="res://scripts/SchoolProp3D.gd" id="s_schoolprop3d"]
+[ext_resource type="Script" path="res://scripts/WallPicture.gd" id="s_wallpicture"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/window.png" id="t_window"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/window_lit.png" id="t_window_lit"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/board_a.png" id="t_board_a"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/door_1a.png" id="t_door_1a"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/door_1a_lit.png" id="t_door_1a_lit"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/plate_1a.png" id="t_plate_1a"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/note_1a.png" id="t_note_1a"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/door_staff.png" id="t_door_staff"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/plate_staff.png" id="t_plate_staff"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/note_staff.png" id="t_note_staff"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/poster_pen.png" id="t_poster_pen"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/trophy.png" id="t_trophy"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/poster_run.png" id="t_poster_run"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/door_2b.png" id="t_door_2b"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/door_2b_lit.png" id="t_door_2b_lit"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/plate_2b.png" id="t_plate_2b"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/note_2b.png" id="t_note_2b"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/door_library.png" id="t_door_library"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/door_library_lit.png" id="t_door_library_lit"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/plate_library.png" id="t_plate_library"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/note_library.png" id="t_note_library"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/door_3a.png" id="t_door_3a"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/door_3a_lit.png" id="t_door_3a_lit"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/plate_3a.png" id="t_plate_3a"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/clock.png" id="t_clock"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/board_b.png" id="t_board_b"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/plate_stairs.png" id="t_plate_stairs"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/blade_1a.png" id="t_blade_1a"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/blade_2b.png" id="t_blade_2b"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/blade_staff.png" id="t_blade_staff"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/blade_lib.png" id="t_blade_lib"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/blade_3a.png" id="t_blade_3a"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/door_math.png" id="t_door_math"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/door_math_lit.png" id="t_door_math_lit"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/plate_math.png" id="t_plate_math"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/banner.png" id="t_banner"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/sign_quiet.png" id="t_sign_quiet"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/sign_math_hint.png" id="t_sign_math_hint"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/doormat.png" id="t_doormat"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/lostfound.png" id="t_lostfound"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/wet_floor.png" id="t_wet_floor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kids/stand_marcus.png" id="k_marcus"]
+[ext_resource type="Script" path="res://scripts/SpriteIdle.gd" id="s_spriteidle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kids/stand_lily.png" id="k_lily"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chica_0_down.png" id="w_chica_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico1_0_down.png" id="w_chico1_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico2_0_down.png" id="w_chico2_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico3_0_down.png" id="w_chico3_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chica_1_down.png" id="w_chica_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico1_1_down.png" id="w_chico1_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico2_1_down.png" id="w_chico2_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico3_1_down.png" id="w_chico3_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chica_2_down.png" id="w_chica_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico1_2_down.png" id="w_chico1_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico2_2_down.png" id="w_chico2_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico3_2_down.png" id="w_chico3_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chica_3_down.png" id="w_chica_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico1_3_down.png" id="w_chico1_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico2_3_down.png" id="w_chico2_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico3_3_down.png" id="w_chico3_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chica_0_up.png" id="wu_chica_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico2_0_up.png" id="wu_chico2_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico3_0_up.png" id="wu_chico3_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chica_1_up.png" id="wu_chica_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico2_1_up.png" id="wu_chico2_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico3_1_up.png" id="wu_chico3_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chica_2_up.png" id="wu_chica_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico2_2_up.png" id="wu_chico2_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico3_2_up.png" id="wu_chico3_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chica_3_up.png" id="wu_chica_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico2_3_up.png" id="wu_chico2_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/walkers/chico3_3_up.png" id="wu_chico3_3"]
+[ext_resource type="Script" path="res://scripts/SpriteWalker.gd" id="s_spritewalker"]
+[ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="p_insp"]
+[ext_resource type="Script" path="res://scripts/CameraLimitZone.gd" id="s_cameralimitzone"]
+[ext_resource type="Script" path="res://scripts/StairBlocker.gd" id="s_stairblocker"]
+[ext_resource type="Script" path="res://scripts/PickupItem.gd" id="s_pickupitem"]
+[ext_resource type="Resource" path="res://assets/items/broken_phone.tres" id="r_broken_phone"]
+[ext_resource type="Script" path="res://scripts/SceneDoor.gd" id="s_scenedoor"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="p_player"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Daniel.tscn" id="p_daniel"]
+[ext_resource type="Script" path="res://scripts/FollowerNPC.gd" id="s_followernpc"]
+[ext_resource type="Script" path="res://scripts/Camera25D.gd" id="s_camera25d"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="p_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="p_pause"]
+[ext_resource type="Script" path="res://scripts/PixelArtRenderer.gd" id="s_pixelartrenderer"]
+
+[sub_resource type="Environment" id="Environment_school"]
+background_mode = 1
+background_color = Color(0.03, 0.04, 0.07, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.56, 0.62, 0.8, 1)
+ambient_light_energy = 0.34
+tonemap_mode = 3
+tonemap_white = 4.5
+glow_enabled = true
+glow_intensity = 0.5
+glow_strength = 0.95
+glow_bloom = 0.05
+glow_hdr_threshold = 0.9
+fog_enabled = true
+fog_light_color = Color(0.62, 0.66, 0.78, 1)
+fog_light_energy = 0.5
+fog_density = 0.006
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.1
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+albedo_color = Color(0.36, 0.23, 0.13, 1)
+roughness = 0.55
+metallic = 0.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+albedo_color = Color(0.16, 0.18, 0.23, 1)
+roughness = 0.45
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_white"]
+albedo_color = Color(0.9, 0.88, 0.8, 1)
+roughness = 0.6
+metallic = 0.0
+
+[sub_resource type="BoxShape3D" id="Shape_talk"]
+size = Vector3(1.6, 1.8, 1.6)
+
+[sub_resource type="BoxShape3D" id="Shape_wide"]
+size = Vector3(1.6, 1.8, 2.6)
+
+[sub_resource type="BoxShape3D" id="Shape_door"]
+size = Vector3(1.4, 2, 1.6)
+
+[sub_resource type="BoxShape3D" id="Shape_exit"]
+size = Vector3(4.6, 2, 1.0)
+
+[sub_resource type="BoxShape3D" id="Shape_math"]
+size = Vector3(3.4, 2, 1.6)
+
+[sub_resource type="BoxShape3D" id="Shape_kid"]
+size = Vector3(0.6, 1.8, 0.5)
+
+[sub_resource type="BoxShape3D" id="Col_LostFound"]
+size = Vector3(1.4, 0.8, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_alcovecam"]
+size = Vector3(7.6, 3.0, 5.8)
+
+[sub_resource type="BoxShape3D" id="Shape_stairs"]
+size = Vector3(1.0, 2.4, 2.2)
+
+[node name="School" type="Node3D"]
+script = ExtResource("s_levelroot")
+level_id = "school"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_school")
+
+[node name="Hall" type="Node3D" parent="."]
+script = ExtResource("s_schoolhallbuilder")
+half_width = 2.5
+z_north = -33.0
+alcove_depth = 7.6
+alcove_ceiling = 4.9
+alcove_z_south = -25.2
+alcove_z_north = -30.8
+rib_z = PackedFloat32Array(-1.4, -10.0, -22.6)
+sun_left = PackedFloat32Array(-6.4, -19.0, -31.0)
+sun_right = PackedFloat32Array(-16.6)
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Tube0" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 3.0, -1.6)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 0.95
+omni_range = 6.4
+omni_attenuation = 1.1
+
+[node name="Tube1" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 3.0, -5.6)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 0.95
+omni_range = 6.4
+omni_attenuation = 1.1
+
+[node name="Tube2" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 3.0, -9.6)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 0.95
+omni_range = 6.4
+omni_attenuation = 1.1
+
+[node name="Tube3" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 3.0, -13.6)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 0.95
+omni_range = 6.4
+omni_attenuation = 1.1
+
+[node name="DynamicLight" type="Node" parent="Lights/Tube3"]
+script = ExtResource("s_dynamiclight")
+amount = 0.2
+speed = 3.0
+
+[node name="Tube4" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 3.0, -17.6)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 0.95
+omni_range = 6.4
+omni_attenuation = 1.1
+
+[node name="Tube5" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 3.0, -21.6)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 0.95
+omni_range = 6.4
+omni_attenuation = 1.1
+
+[node name="Tube6" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 3.0, -25.6)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 0.95
+omni_range = 6.4
+omni_attenuation = 1.1
+
+[node name="DynamicLight" type="Node" parent="Lights/Tube6"]
+script = ExtResource("s_dynamiclight")
+amount = 0.55
+speed = 7.0
+
+[node name="Tube7" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 3.0, -29.6)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 0.95
+omni_range = 6.4
+omni_attenuation = 1.1
+
+[node name="Sun0" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -2.2, 1.9, -6.4)
+light_color = Color(1, 0.72, 0.46, 1)
+light_energy = 2.4
+omni_range = 5.5
+omni_attenuation = 1.2
+shadow_enabled = true
+
+[node name="Sun1" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -2.2, 1.9, -19.0)
+light_color = Color(1, 0.72, 0.46, 1)
+light_energy = 2.4
+omni_range = 5.5
+omni_attenuation = 1.2
+shadow_enabled = true
+
+[node name="Sun2" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -2.2, 1.9, -31.0)
+light_color = Color(1, 0.72, 0.46, 1)
+light_energy = 2.4
+omni_range = 5.5
+omni_attenuation = 1.2
+shadow_enabled = false
+
+[node name="Sun3" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.2, 1.9, -16.6)
+light_color = Color(1, 0.72, 0.46, 1)
+light_energy = 2.4
+omni_range = 5.5
+omni_attenuation = 1.2
+shadow_enabled = false
+
+[node name="AlcoveLamp" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 6.2, 3.8, -28.0)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 1.3
+omni_range = 8.0
+
+[node name="AlcoveSun" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 5.0, 2.2, -29.4)
+light_color = Color(1, 0.72, 0.46, 1)
+light_energy = 2.4
+omni_range = 5.5
+
+[node name="EndGlow" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 2.2, -31.4)
+light_color = Color(1, 0.84, 0.6, 1)
+light_energy = 1.4
+omni_range = 5.0
+
+[node name="DynamicLight" type="Node" parent="Lights/EndGlow"]
+script = ExtResource("s_dynamiclight")
+amount = 0.06
+speed = 0.7
+
+[node name="Fill" type="DirectionalLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 5, 6)
+light_color = Color(0.55, 0.62, 0.95, 1)
+light_energy = 0.16
+light_specular = 0.0
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Props3D" type="Node3D" parent="."]
+
+[node name="LockersA" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.5, 0, -3.4)
+script = ExtResource("s_schoolprop3d")
+kind = 0
+count = 6
+styles = PackedStringArray("blue", "red", "blue", "green")
+sock_index = 2
+seed_value = 11
+
+[node name="WindowL1" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.5, 0, -6.4)
+script = ExtResource("s_schoolprop3d")
+kind = 4
+opening = Vector2(1.8, 1.92)
+center_y = 1.95
+
+[node name="WindowL1Glass" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.45, 1.95, -6.4)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_window")
+texel_size = 0.03
+frame_width = 0.0
+emission_texture = ExtResource("t_window_lit")
+emission_energy = 1.7
+
+[node name="BoardA" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.48, 1.75, -8.8)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_board_a")
+texel_size = 0.03
+frame_width = 0.05
+frame_material = SubResource("Mat_wood")
+frame_depth = 0.05
+
+[node name="Door1A" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.5, 0, -11.4)
+script = ExtResource("s_schoolprop3d")
+kind = 1
+accent = Color(0.361, 0.604, 0.478, 1)
+opening = Vector2(0.9, 2.0)
+center_y = 1.0
+
+[node name="Door1ASlab" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.45, 1.0, -11.4)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_door_1a")
+texel_size = 0.025
+frame_width = 0.0
+emission_texture = ExtResource("t_door_1a_lit")
+emission_energy = 1.2
+
+[node name="Door1APlate" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.36, 2.3, -11.4)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_plate_1a")
+texel_size = 0.025
+frame_width = 0.0
+
+[node name="Door1ANote" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.41, 0.62, -11.4)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_note_1a")
+texel_size = 0.02
+frame_width = 0.0
+
+[node name="LockersB" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.5, 0, -15.6)
+script = ExtResource("s_schoolprop3d")
+kind = 0
+count = 6
+styles = PackedStringArray("red", "yellow", "blue")
+open_index = 4
+eyes = true
+seed_value = 12
+
+[node name="WindowL2" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.5, 0, -19.0)
+script = ExtResource("s_schoolprop3d")
+kind = 4
+opening = Vector2(1.8, 1.92)
+center_y = 1.95
+
+[node name="WindowL2Glass" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.45, 1.95, -19.0)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_window")
+texel_size = 0.03
+frame_width = 0.0
+emission_texture = ExtResource("t_window_lit")
+emission_energy = 1.7
+
+[node name="DoorStaff" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.5, 0, -21.6)
+script = ExtResource("s_schoolprop3d")
+kind = 1
+accent = Color(0.478, 0.361, 0.604, 1)
+opening = Vector2(0.9, 2.0)
+center_y = 1.0
+
+[node name="DoorStaffSlab" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.45, 1.0, -21.6)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_door_staff")
+texel_size = 0.025
+frame_width = 0.0
+
+[node name="DoorStaffPlate" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.36, 2.3, -21.6)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_plate_staff")
+texel_size = 0.025
+frame_width = 0.0
+
+[node name="DoorStaffNote" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.41, 0.62, -21.6)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_note_staff")
+texel_size = 0.02
+frame_width = 0.0
+
+[node name="PosterPen" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.48, 1.7, -23.9)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_poster_pen")
+texel_size = 0.0111
+frame_width = 0.012
+frame_material = SubResource("Mat_dark")
+
+[node name="LockersC" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.5, 0, -27.3)
+script = ExtResource("s_schoolprop3d")
+kind = 0
+count = 6
+styles = PackedStringArray("green", "blue", "red")
+seed_value = 13
+
+[node name="WindowL3" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.5, 0, -31.0)
+script = ExtResource("s_schoolprop3d")
+kind = 4
+opening = Vector2(1.8, 1.92)
+center_y = 1.95
+
+[node name="WindowL3Glass" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.45, 1.95, -31.0)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_window")
+texel_size = 0.03
+frame_width = 0.0
+emission_texture = ExtResource("t_window_lit")
+emission_energy = 1.7
+
+[node name="Fountain" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, -2.5, 0, -13.5)
+script = ExtResource("s_schoolprop3d")
+kind = 3
+
+[node name="Trophy3D" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.5, 0, -3.1)
+script = ExtResource("s_schoolprop3d")
+kind = 7
+opening = Vector2(1.5, 1.633)
+front_texture = ExtResource("t_trophy")
+
+[node name="PosterRun" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.48, 1.75, -5.7)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_poster_run")
+texel_size = 0.0111
+frame_width = 0.0
+
+[node name="Door2B" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.5, 0, -7.8)
+script = ExtResource("s_schoolprop3d")
+kind = 1
+accent = Color(0.361, 0.478, 0.604, 1)
+opening = Vector2(0.9, 2.0)
+center_y = 1.0
+
+[node name="Door2BSlab" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.45, 1.0, -7.8)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_door_2b")
+texel_size = 0.025
+frame_width = 0.0
+emission_texture = ExtResource("t_door_2b_lit")
+emission_energy = 1.2
+
+[node name="Door2BPlate" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.36, 2.3, -7.8)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_plate_2b")
+texel_size = 0.025
+frame_width = 0.0
+
+[node name="Door2BNote" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.41, 0.62, -7.8)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_note_2b")
+texel_size = 0.02
+frame_width = 0.0
+
+[node name="DoorLibrary" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.5, 0, -14.0)
+script = ExtResource("s_schoolprop3d")
+kind = 1
+accent = Color(0.541, 0.353, 0.227, 1)
+opening = Vector2(0.9, 2.0)
+center_y = 1.0
+
+[node name="DoorLibrarySlab" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.45, 1.0, -14.0)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_door_library")
+texel_size = 0.025
+frame_width = 0.0
+emission_texture = ExtResource("t_door_library_lit")
+emission_energy = 1.2
+
+[node name="DoorLibraryPlate" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.36, 2.3, -14.0)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_plate_library")
+texel_size = 0.025
+frame_width = 0.0
+
+[node name="DoorLibraryNote" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.41, 0.62, -14.0)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_note_library")
+texel_size = 0.02
+frame_width = 0.0
+
+[node name="WindowR1" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.5, 0, -16.6)
+script = ExtResource("s_schoolprop3d")
+kind = 4
+opening = Vector2(1.8, 1.92)
+center_y = 1.95
+
+[node name="WindowR1Glass" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.45, 1.95, -16.6)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_window")
+texel_size = 0.03
+frame_width = 0.0
+emission_texture = ExtResource("t_window_lit")
+emission_energy = 1.7
+
+[node name="Extinguisher3D" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.5, 0, -18.9)
+script = ExtResource("s_schoolprop3d")
+kind = 8
+tank_uv_offset = 0.1
+
+[node name="Door3A" type="Node3D" parent="Props3D"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.5, 0, -21.3)
+script = ExtResource("s_schoolprop3d")
+kind = 1
+accent = Color(0.604, 0.478, 0.361, 1)
+opening = Vector2(0.9, 2.0)
+center_y = 1.0
+
+[node name="Door3ASlab" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.45, 1.0, -21.3)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_door_3a")
+texel_size = 0.025
+frame_width = 0.0
+emission_texture = ExtResource("t_door_3a_lit")
+emission_energy = 1.2
+
+[node name="Door3APlate" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.36, 2.3, -21.3)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_plate_3a")
+texel_size = 0.025
+frame_width = 0.0
+
+[node name="Clock" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.48, 2.85, -22.4)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_clock")
+texel_size = 0.0111
+frame_width = 0.0
+
+[node name="BoardB" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.48, 1.55, -23.8)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_board_b")
+texel_size = 0.03
+frame_width = 0.05
+frame_material = SubResource("Mat_wood")
+frame_depth = 0.05
+
+[node name="Stairs" type="Node3D" parent="Props3D"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 3.6, 0, -30.8)
+script = ExtResource("s_schoolprop3d")
+kind = 9
+count = 13
+opening = Vector2(2.6, 0.15)
+stair_tread = 0.4
+
+[node name="AlcoveWindow" type="Node3D" parent="Props3D"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 5.0, 0, -30.8)
+script = ExtResource("s_schoolprop3d")
+kind = 4
+opening = Vector2(1.8, 1.92)
+center_y = 1.95
+
+[node name="AlcoveWindowGlass" type="Node3D" parent="Decor"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 5.0, 1.95, -30.75)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_window")
+texel_size = 0.03
+frame_width = 0.0
+emission_texture = ExtResource("t_window_lit")
+emission_energy = 1.7
+
+[node name="PlateStairs" type="Node3D" parent="Decor"]
+transform = Transform3D(0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, 0.00000, 2.3, 3.15, -28.0)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_plate_stairs")
+texel_size = 0.025
+frame_width = 0.0
+
+[node name="BladeA" type="Node3D" parent="Decor"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -2.05, 2.8, -11.38)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_blade_1a")
+texel_size = 0.03
+frame_width = 0.0
+
+[node name="BladeB" type="Node3D" parent="Decor"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.05, 2.8, -7.78)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_blade_2b")
+texel_size = 0.03
+frame_width = 0.0
+
+[node name="BladeS" type="Node3D" parent="Decor"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -2.05, 2.8, -21.580000000000002)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_blade_staff")
+texel_size = 0.03
+frame_width = 0.0
+
+[node name="BladeL" type="Node3D" parent="Decor"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.05, 2.8, -13.98)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_blade_lib")
+texel_size = 0.03
+frame_width = 0.0
+
+[node name="BladeC" type="Node3D" parent="Decor"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.05, 2.8, -21.28)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_blade_3a")
+texel_size = 0.03
+frame_width = 0.0
+
+[node name="MathFrame" type="Node3D" parent="Props3D"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.0, 0, -32.955)
+script = ExtResource("s_schoolprop3d")
+kind = 2
+accent = Color(0.64, 0.36, 0.23, 1)
+opening = Vector2(2.2, 2.2)
+center_y = 1.1
+
+[node name="DoorMath" type="Node3D" parent="Decor"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.0, 1.1, -32.905)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_door_math")
+texel_size = 0.025
+frame_width = 0.0
+emission_texture = ExtResource("t_door_math_lit")
+emission_energy = 1.3
+
+[node name="PlateMath" type="Node3D" parent="Decor"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.0, 2.58, -32.785)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_plate_math")
+texel_size = 0.025
+frame_width = 0.0
+
+[node name="Banner" type="Node3D" parent="Decor"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.0, 3.03, -32.91)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_banner")
+texel_size = 0.03
+frame_width = 0.0
+
+[node name="SignQuiet" type="Node3D" parent="Decor"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.9, 2.8, -28.98)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_sign_quiet")
+texel_size = 0.025
+frame_width = 0.0
+
+[node name="SignHint" type="Node3D" parent="Decor"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.9, 2.8, -25.580000000000002)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_sign_math_hint")
+texel_size = 0.025
+frame_width = 0.0
+
+[node name="Doormat" type="Node3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.0, 0.015, -0.1)
+script = ExtResource("s_wallpicture")
+texture = ExtResource("t_doormat")
+texel_size = 0.0111
+frame_width = 0.0
+
+[node name="SpillDoor1A" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -2.0, 1.5, -11.4)
+light_color = Color(1, 0.86, 0.55, 1)
+light_energy = 0.55
+omni_range = 2.6
+
+[node name="SpillDoor2B" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.0, 1.5, -7.8)
+light_color = Color(1, 0.86, 0.55, 1)
+light_energy = 0.55
+omni_range = 2.6
+
+[node name="SpillDoorLib" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.0, 1.5, -14.0)
+light_color = Color(1, 0.86, 0.55, 1)
+light_energy = 0.55
+omni_range = 2.6
+
+[node name="SpillDoor3A" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.0, 1.5, -21.3)
+light_color = Color(1, 0.86, 0.55, 1)
+light_energy = 0.55
+omni_range = 2.6
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="LostFound" type="Sprite3D" parent="Props"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.55, 0.3663, -24.6)
+pixel_size = 0.0111
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("t_lostfound")
+
+[node name="WetFloor" type="Sprite3D" parent="Props"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.2, 0.3996, -4.6)
+pixel_size = 0.0111
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("t_wet_floor")
+
+[node name="LostFoundBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.55, 0.4, -24.6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/LostFoundBody"]
+shape = SubResource("Col_LostFound")
+
+[node name="Students" type="Node3D" parent="."]
+
+[node name="Marcus" type="Sprite3D" parent="Students"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.35, 0.8364, -12.3)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("k_marcus")
+script = ExtResource("s_spriteidle")
+
+[node name="Lily" type="Sprite3D" parent="Students"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.3, 0.918, -29.9)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("k_lily")
+script = ExtResource("s_spriteidle")
+
+[node name="MarcusBody" type="StaticBody3D" parent="Students"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.35, 0.9, -12.3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Students/MarcusBody"]
+shape = SubResource("Shape_kid")
+
+[node name="LilyBody" type="StaticBody3D" parent="Students"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.3, 0.9, -29.9)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Students/LilyBody"]
+shape = SubResource("Shape_kid")
+
+[node name="Walkers" type="Node3D" parent="."]
+
+[node name="BrandonRoute" type="Node3D" parent="Walkers"]
+
+[node name="P0" type="Marker3D" parent="Walkers/BrandonRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.2, 0, -21.3)
+
+[node name="P1" type="Marker3D" parent="Walkers/BrandonRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1.3, 0, -21.0)
+
+[node name="P2" type="Marker3D" parent="Walkers/BrandonRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.9, 0, -17.0)
+
+[node name="P3" type="Marker3D" parent="Walkers/BrandonRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1.0, 0, -9.6)
+
+[node name="P4" type="Marker3D" parent="Walkers/BrandonRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1.4, 0, -7.8)
+
+[node name="P5" type="Marker3D" parent="Walkers/BrandonRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.2, 0, -7.8)
+
+[node name="Brandon" type="Sprite3D" parent="Walkers" node_paths=PackedStringArray("route")]
+route = [NodePath("../BrandonRoute/P0"), NodePath("../BrandonRoute/P1"), NodePath("../BrandonRoute/P2"), NodePath("../BrandonRoute/P3"), NodePath("../BrandonRoute/P4"), NodePath("../BrandonRoute/P5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.2, 0.8908, -21.3)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("w_chica_0")
+hframes = 8
+script = ExtResource("s_spritewalker")
+start_delay = 1.0
+looks_down = Array[Texture2D]([ExtResource("w_chica_0"), ExtResource("w_chico1_0"), ExtResource("w_chico2_0"), ExtResource("w_chico3_0"), ExtResource("w_chica_1"), ExtResource("w_chico1_1"), ExtResource("w_chico2_1"), ExtResource("w_chico3_1"), ExtResource("w_chica_2"), ExtResource("w_chico1_2"), ExtResource("w_chico2_2"), ExtResource("w_chico3_2"), ExtResource("w_chica_3"), ExtResource("w_chico1_3"), ExtResource("w_chico2_3"), ExtResource("w_chico3_3")])
+visible = false
+
+[node name="SarahRoute" type="Node3D" parent="Walkers"]
+
+[node name="P0" type="Marker3D" parent="Walkers/SarahRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -2.2, 0, -21.6)
+
+[node name="P1" type="Marker3D" parent="Walkers/SarahRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.3, 0, -21.4)
+
+[node name="P2" type="Marker3D" parent="Walkers/SarahRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -0.7, 0, -19.0)
+
+[node name="P3" type="Marker3D" parent="Walkers/SarahRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -0.4, 0, -12.4)
+
+[node name="P4" type="Marker3D" parent="Walkers/SarahRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.3, 0, -11.4)
+
+[node name="P5" type="Marker3D" parent="Walkers/SarahRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -2.2, 0, -11.4)
+
+[node name="Sarah" type="Sprite3D" parent="Walkers" node_paths=PackedStringArray("route")]
+route = [NodePath("../SarahRoute/P0"), NodePath("../SarahRoute/P1"), NodePath("../SarahRoute/P2"), NodePath("../SarahRoute/P3"), NodePath("../SarahRoute/P4"), NodePath("../SarahRoute/P5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -2.2, 0.8908, -21.6)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("w_chica_0")
+hframes = 8
+script = ExtResource("s_spritewalker")
+start_delay = 6.0
+looks_down = Array[Texture2D]([ExtResource("w_chica_0"), ExtResource("w_chico1_0"), ExtResource("w_chico2_0"), ExtResource("w_chico3_0"), ExtResource("w_chica_1"), ExtResource("w_chico1_1"), ExtResource("w_chico2_1"), ExtResource("w_chico3_1"), ExtResource("w_chica_2"), ExtResource("w_chico1_2"), ExtResource("w_chico2_2"), ExtResource("w_chico3_2"), ExtResource("w_chica_3"), ExtResource("w_chico1_3"), ExtResource("w_chico2_3"), ExtResource("w_chico3_3")])
+visible = false
+
+[node name="Chris2Route" type="Node3D" parent="Walkers"]
+
+[node name="P0" type="Marker3D" parent="Walkers/Chris2Route"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.0, 0, -32.6)
+
+[node name="P1" type="Marker3D" parent="Walkers/Chris2Route"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.2, 0, -30.0)
+
+[node name="P2" type="Marker3D" parent="Walkers/Chris2Route"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -0.4, 0, -22.0)
+
+[node name="P3" type="Marker3D" parent="Walkers/Chris2Route"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.8, 0, -16.0)
+
+[node name="P4" type="Marker3D" parent="Walkers/Chris2Route"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1.4, 0, -14.0)
+
+[node name="P5" type="Marker3D" parent="Walkers/Chris2Route"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.2, 0, -14.0)
+
+[node name="Chris2" type="Sprite3D" parent="Walkers" node_paths=PackedStringArray("route")]
+route = [NodePath("../Chris2Route/P0"), NodePath("../Chris2Route/P1"), NodePath("../Chris2Route/P2"), NodePath("../Chris2Route/P3"), NodePath("../Chris2Route/P4"), NodePath("../Chris2Route/P5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.0, 0.8908, -32.6)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("w_chica_0")
+hframes = 8
+script = ExtResource("s_spritewalker")
+start_delay = 11.0
+looks_down = Array[Texture2D]([ExtResource("w_chica_0"), ExtResource("w_chico1_0"), ExtResource("w_chico2_0"), ExtResource("w_chico3_0"), ExtResource("w_chica_1"), ExtResource("w_chico1_1"), ExtResource("w_chico2_1"), ExtResource("w_chico3_1"), ExtResource("w_chica_2"), ExtResource("w_chico1_2"), ExtResource("w_chico2_2"), ExtResource("w_chico3_2"), ExtResource("w_chica_3"), ExtResource("w_chico1_3"), ExtResource("w_chico2_3"), ExtResource("w_chico3_3")])
+visible = false
+
+[node name="KevinRoute" type="Node3D" parent="Walkers"]
+
+[node name="P0" type="Marker3D" parent="Walkers/KevinRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.8, 0, 0.7)
+
+[node name="P1" type="Marker3D" parent="Walkers/KevinRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.9, 0, -4.0)
+
+[node name="P2" type="Marker3D" parent="Walkers/KevinRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.9, 0, -14.0)
+
+[node name="P3" type="Marker3D" parent="Walkers/KevinRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.7, 0, -19.5)
+
+[node name="P4" type="Marker3D" parent="Walkers/KevinRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1.4, 0, -21.3)
+
+[node name="P5" type="Marker3D" parent="Walkers/KevinRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.2, 0, -21.3)
+
+[node name="Kevin" type="Sprite3D" parent="Walkers" node_paths=PackedStringArray("route")]
+route = [NodePath("../KevinRoute/P0"), NodePath("../KevinRoute/P1"), NodePath("../KevinRoute/P2"), NodePath("../KevinRoute/P3"), NodePath("../KevinRoute/P4"), NodePath("../KevinRoute/P5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.8, 0.8908, 0.7)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("w_chica_0")
+hframes = 8
+script = ExtResource("s_spritewalker")
+start_delay = 3.5
+looks_down = Array[Texture2D]([ExtResource("w_chica_0"), ExtResource("w_chico2_0"), ExtResource("w_chico3_0"), ExtResource("w_chica_1"), ExtResource("w_chico2_1"), ExtResource("w_chico3_1"), ExtResource("w_chica_2"), ExtResource("w_chico2_2"), ExtResource("w_chico3_2"), ExtResource("w_chica_3"), ExtResource("w_chico2_3"), ExtResource("w_chico3_3")])
+visible = false
+looks_up = Array[Texture2D]([ExtResource("wu_chica_0"), ExtResource("wu_chico2_0"), ExtResource("wu_chico3_0"), ExtResource("wu_chica_1"), ExtResource("wu_chico2_1"), ExtResource("wu_chico3_1"), ExtResource("wu_chica_2"), ExtResource("wu_chico2_2"), ExtResource("wu_chico3_2"), ExtResource("wu_chica_3"), ExtResource("wu_chico2_3"), ExtResource("wu_chico3_3")])
+
+[node name="MeganRoute" type="Node3D" parent="Walkers"]
+
+[node name="P0" type="Marker3D" parent="Walkers/MeganRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -0.8, 0, 0.7)
+
+[node name="P1" type="Marker3D" parent="Walkers/MeganRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -0.9, 0, -5.0)
+
+[node name="P2" type="Marker3D" parent="Walkers/MeganRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -0.4, 0, -12.4)
+
+[node name="P3" type="Marker3D" parent="Walkers/MeganRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -0.7, 0, -19.5)
+
+[node name="P4" type="Marker3D" parent="Walkers/MeganRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.3, 0, -21.6)
+
+[node name="P5" type="Marker3D" parent="Walkers/MeganRoute"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -2.2, 0, -21.6)
+
+[node name="Megan" type="Sprite3D" parent="Walkers" node_paths=PackedStringArray("route")]
+route = [NodePath("../MeganRoute/P0"), NodePath("../MeganRoute/P1"), NodePath("../MeganRoute/P2"), NodePath("../MeganRoute/P3"), NodePath("../MeganRoute/P4"), NodePath("../MeganRoute/P5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -0.8, 0.8908, 0.7)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("w_chica_0")
+hframes = 8
+script = ExtResource("s_spritewalker")
+start_delay = 12.0
+looks_down = Array[Texture2D]([ExtResource("w_chica_0"), ExtResource("w_chico2_0"), ExtResource("w_chico3_0"), ExtResource("w_chica_1"), ExtResource("w_chico2_1"), ExtResource("w_chico3_1"), ExtResource("w_chica_2"), ExtResource("w_chico2_2"), ExtResource("w_chico3_2"), ExtResource("w_chica_3"), ExtResource("w_chico2_3"), ExtResource("w_chico3_3")])
+visible = false
+looks_up = Array[Texture2D]([ExtResource("wu_chica_0"), ExtResource("wu_chico2_0"), ExtResource("wu_chico3_0"), ExtResource("wu_chica_1"), ExtResource("wu_chico2_1"), ExtResource("wu_chico3_1"), ExtResource("wu_chica_2"), ExtResource("wu_chico2_2"), ExtResource("wu_chico3_2"), ExtResource("wu_chica_3"), ExtResource("wu_chico2_3"), ExtResource("wu_chico3_3")])
+
+[node name="Inspectables" type="Node3D" parent="."]
+
+[node name="Marcus" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.35, 0.0, -12.3)
+item_id = "school_hall_marcus"
+speaker_name = "Marcus"
+lines = PackedStringArray("Marcus::Chsss. Espera. Estoy en el jefe final.", "Evan::¿En serio? ¿Antes del examen?", "Marcus::Hay prioridades, tío. El examen no tiene barra de vida.", "Evan::(Un móvil con la pantalla entera. Qué envidia.)", "Marcus::...Me han matado. Gracias, ¿eh?")
+repeat_lines = PackedStringArray("Marcus::Voy por el nivel 47. En mates sigo en el tutorial.")
+prompt_text = "Hablar"
+
+[node name="CollisionShape3D" parent="Inspectables/Marcus" index="0"]
+shape = SubResource("Shape_talk")
+
+[node name="Lily" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.3, 0.0, -29.9)
+item_id = "school_hall_lily"
+speaker_name = "Lily"
+lines = PackedStringArray("Lily::Estirar antes de un examen oxigena el cerebro. Lo he leído.", "Evan::¿Dónde?", "Lily::En un sitio muy serio. Un vídeo de quince segundos.", "Lily::Deberías probarlo. Tienes cara de no haber oxigenado nada en semanas.")
+repeat_lines = PackedStringArray("Lily::Uno... dos... Si suspendo, por lo menos estaré flexible.")
+prompt_text = "Hablar"
+
+[node name="CollisionShape3D" parent="Inspectables/Lily" index="0"]
+shape = SubResource("Shape_talk")
+
+[node name="Fountain" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.5, 0.0, -13.5)
+item_id = "school_fountain"
+speaker_name = "Evan"
+lines = PackedStringArray("(La fuente. Tiene un chicle pegado en el grifo.)", "(Y otro en el botón. Y otro encima del otro. Es una obra de arte asquerosa.)", "(...Y encima hay un charquito. Genial.)")
+repeat_lines = PackedStringArray("(No. Ni loco.)")
+
+[node name="CollisionShape3D" parent="Inspectables/Fountain" index="0"]
+shape = SubResource("Shape_talk")
+
+[node name="LostFound" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.5, 0.0, -24.6)
+item_id = "school_lostfound"
+speaker_name = "Evan"
+lines = PackedStringArray("(Objetos perdidos. «Para siempre», dice el cartel. Qué optimista.)", "(Un bolígrafo, un gorro rosa y... un calcetín tieso.)", "(...Me suena. Mejor no pensar en de quién era.)")
+repeat_lines = PackedStringArray("(El calcetín sigue mirándome.)")
+
+[node name="CollisionShape3D" parent="Inspectables/LostFound" index="0"]
+shape = SubResource("Shape_wide")
+
+[node name="WetFloor" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.2, 0.0, -4.6)
+item_id = "school_wetfloor"
+speaker_name = "Evan"
+lines = PackedStringArray("(Cartel de «suelo mojado». El suelo está perfectamente seco.)", "(Creo que lo pusieron una vez y se olvidaron de que el suelo se seca.)")
+repeat_lines = PackedStringArray("(Lo he pisado a propósito. Seco. Qué decepción.)")
+
+[node name="CollisionShape3D" parent="Inspectables/WetFloor" index="0"]
+shape = SubResource("Shape_talk")
+
+[node name="Trophy" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1.5, 0.0, -3.0)
+item_id = "school_trophy"
+speaker_name = "Evan"
+lines = PackedStringArray("(La vitrina de trofeos. Hay una copa de 1998, un trofeo de ajedrez de cartón...)", "(«Mejor asistencia: el conserje». Ni siquiera es una broma. Es un hecho.)")
+
+[node name="CollisionShape3D" parent="Inspectables/Trophy" index="0"]
+shape = SubResource("Shape_wide")
+
+[node name="PosterRun" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1.5, 0.0, -5.4)
+item_id = "school_poster_run"
+speaker_name = "Evan"
+lines = PackedStringArray("(«PROHIBIDO CORRER». Y debajo: «salvo exámenes».)", "(Alguien con sentido común escribió eso.)")
+
+[node name="CollisionShape3D" parent="Inspectables/PosterRun" index="0"]
+shape = SubResource("Shape_talk")
+
+[node name="BoardA" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.5, 0.0, -8.8)
+item_id = "school_board_a"
+speaker_name = "Evan"
+lines = PackedStringArray("(El tablón: «Vendo libro de mates (sin usar)». Qué mala señal.)", "(Otro: «Perdido: mi dignidad, 3ºA». Alguien la perdió. Qué misterio.)", "(Y «Delegado dimite otra vez». Seguimos.)")
+
+[node name="CollisionShape3D" parent="Inspectables/BoardA" index="0"]
+shape = SubResource("Shape_wide")
+
+[node name="BoardB" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1.5, 0.0, -23.8)
+item_id = "school_board_b"
+speaker_name = "Evan"
+lines = PackedStringArray("(Avisos: «Gato visto en el patio». «Clases particulares de siesta».)", "(Y «Taquilla 12 huele RARO». Todos sabemos qué taquilla es.)")
+
+[node name="CollisionShape3D" parent="Inspectables/BoardB" index="0"]
+shape = SubResource("Shape_wide")
+
+[node name="PosterPen" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.5, 0.0, -23.9)
+item_id = "school_poster_pen"
+speaker_name = "Evan"
+lines = PackedStringArray("(Cartel de «SE BUSCA»: un bolígrafo azul. Recompensa: 2 € y gratitud eterna.)", "(Es el boli que me falta. Tiene que serlo. Siempre es el mío.)")
+
+[node name="CollisionShape3D" parent="Inspectables/PosterPen" index="0"]
+shape = SubResource("Shape_talk")
+
+[node name="Clock" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1.5, 0.0, -23.6)
+item_id = "school_clock"
+speaker_name = "Evan"
+lines = PackedStringArray("(El reloj del pasillo marca las 8:15. Lleva marcando las 8:15 desde que entré en primero.)", "(Al menos acierta dos veces al día. Hoy no es una de ellas.)")
+
+[node name="CollisionShape3D" parent="Inspectables/Clock" index="0"]
+shape = SubResource("Shape_talk")
+
+[node name="Extinguisher" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1.5, 0.0, -18.9)
+item_id = "school_extinguisher"
+speaker_name = "Evan"
+lines = PackedStringArray("(Un extintor. «En caso de examen: romper el cristal y huir», dicen que dicen.)", "(Alguien ha dibujado una flecha hacia la puerta de salida. Muy considerado.)")
+
+[node name="CollisionShape3D" parent="Inspectables/Extinguisher" index="0"]
+shape = SubResource("Shape_talk")
+
+[node name="LockersA" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.5, 0.0, -3.4)
+item_id = "school_lockers_a"
+speaker_name = "Evan"
+lines = PackedStringArray("(Taquillas. Una tiene pegada una nota: «Quien se haya llevado mi bocadillo, lo sé».)", "(Nadie confiesa. Qué tensión para ser solo un bocadillo.)")
+
+[node name="CollisionShape3D" parent="Inspectables/LockersA" index="0"]
+shape = SubResource("Shape_wide")
+
+[node name="LockersB" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.5, 0.0, -15.6)
+item_id = "school_lockers_b"
+speaker_name = "Evan"
+lines = PackedStringArray("(Una de las taquillas está entreabierta. Dentro hay... oscuridad.)", "(Prefiero no mirar. Hay taquillas que no quieren ser abiertas.)")
+
+[node name="CollisionShape3D" parent="Inspectables/LockersB" index="0"]
+shape = SubResource("Shape_wide")
+
+[node name="Door1A" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.5, 0.0, -11.4)
+item_id = "school_door_1a"
+speaker_name = "Evan"
+lines = PackedStringArray("(1ºA. Oigo a un profesor decir: «¡Sacad un folio!» y a treinta personas suspirar a la vez.)")
+repeat_lines = PackedStringArray("(Mejor no entrar. Es la clase del suspiro.)")
+
+[node name="CollisionShape3D" parent="Inspectables/Door1A" index="0"]
+shape = SubResource("Shape_door")
+
+[node name="DoorStaff" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.5, 0.0, -21.6)
+item_id = "school_door_staff"
+speaker_name = "Evan"
+lines = PackedStringArray("(Sala de profesores. «NO MOLESTAR. Hay café. Y rencor.»)", "(Se oye una cafetera y alguien susurrando «treinta y ocho exámenes... treinta y ocho exámenes...».)")
+repeat_lines = PackedStringArray("(Ni de coña.)")
+
+[node name="CollisionShape3D" parent="Inspectables/DoorStaff" index="0"]
+shape = SubResource("Shape_door")
+
+[node name="Door2B" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1.5, 0.0, -7.8)
+item_id = "school_door_2b"
+speaker_name = "Evan"
+lines = PackedStringArray("(2ºB. «Silencio: aquí se duerme». Se oye un ronquido colectivo.)")
+repeat_lines = PackedStringArray("(Le doy cinco minutos y se desmaya hasta el profe.)")
+
+[node name="CollisionShape3D" parent="Inspectables/Door2B" index="0"]
+shape = SubResource("Shape_door")
+
+[node name="DoorLibrary" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1.5, 0.0, -14.0)
+item_id = "school_door_library"
+speaker_name = "Evan"
+lines = PackedStringArray("(Biblioteca. «Prohibido respirar fuerte».)", "(Contengo la respiración por si acaso. ...Vale, ya no puedo.)")
+
+[node name="CollisionShape3D" parent="Inspectables/DoorLibrary" index="0"]
+shape = SubResource("Shape_door")
+
+[node name="Door3A" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1.5, 0.0, -21.3)
+item_id = "school_door_3a"
+speaker_name = "Evan"
+lines = PackedStringArray("(3ºA. Se oye música de fondo... y un profe diciendo «¡apagad eso!». La música sigue.)")
+
+[node name="CollisionShape3D" parent="Inspectables/Door3A" index="0"]
+shape = SubResource("Shape_door")
+
+[node name="Windows" parent="Inspectables" instance=ExtResource("p_insp")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.5, 0.0, -19.0)
+item_id = "school_window"
+speaker_name = "Evan"
+lines = PackedStringArray("(Por la ventana se ve el patio y un árbol enorme. Amanece.)", "(Qué bonito sería estar fuera... durmiendo bajo ese árbol.)")
+
+[node name="CollisionShape3D" parent="Inspectables/Windows" index="0"]
+shape = SubResource("Shape_wide")
+
+[node name="AlcoveCamera" type="Area3D" parent="."]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 6.3, 1.5, -28.0)
+script = ExtResource("s_cameralimitzone")
+limit_x = Vector2(0, 6.6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AlcoveCamera"]
+shape = SubResource("Shape_alcovecam")
+
+[node name="StairBlocker" type="Area3D" parent="."]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 3.4, 1.2, -29.7)
+script = ExtResource("s_stairblocker")
+unlock_flag = "math_exam_done"
+speaker_name = "Daniel"
+push_back_x = 1.2
+lines = PackedStringArray("¡Eh, eh, eh! ¿Adónde vas?", "Arriba están las clases de los mayores, Evan. No se sube.", "Primero el examen de mates. Luego ya veremos lo que se puede.", "Evan::...Tenía que intentarlo.", "Daniel::Anda, vamos. Que tu examen no se hace solo.")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StairBlocker"]
+shape = SubResource("Shape_stairs")
+
+[node name="PhoneCollectible" type="Area3D" parent="."]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -1.5, 0, -27.3)
+script = ExtResource("s_pickupitem")
+item = ExtResource("r_broken_phone")
+hidden_in_world = true
+prompt_text = "Examinar"
+pre_lines = PackedStringArray("(Alguien ha pintado con rotulador: «Mr. Harris es un robot». Debajo: «Confirmado. Lo vi enchufarse».)", "(Esta es mi taquilla. Dentro, escondido al fondo...)")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PhoneCollectible"]
+shape = SubResource("Shape_wide")
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="ExitDoor" type="Area3D" parent="Doors" node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 0, 1.0)
+script = ExtResource("s_scenedoor")
+prompt_text = "Salir a la calle"
+door_id = "school_entrance"
+target_scene = "res://scenes/levels/school_street.tscn"
+target_door_id = "school_gate"
+spawn_point = NodePath("SpawnPoint")
+arrive_facing = &"up"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/ExitDoor"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 1, 0)
+shape = SubResource("Shape_exit")
+
+[node name="SpawnPoint" type="Marker3D" parent="Doors/ExitDoor"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 0, -1.6)
+
+[node name="MathDoor" type="Area3D" parent="Doors"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 0, -31.9)
+script = ExtResource("s_scenedoor")
+prompt_text = "Entrar a Matemáticas"
+door_id = "math_class"
+target_scene = "res://scenes/levels/classroom.tscn"
+target_door_id = "classroom_door"
+enter_lines = PackedStringArray("(3ºB. Matemáticas. Ahí dentro hay un examen con mi nombre.)", "(...Cojo aire. Vamos allá.)")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/MathDoor"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 1, 0)
+shape = SubResource("Shape_math")
+
+[node name="Player" parent="." instance=ExtResource("p_player")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 0, -0.6)
+
+[node name="Daniel" parent="." instance=ExtResource("p_daniel")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.9, 0, -0.1)
+
+[node name="DanielFollow" type="Node" parent="." node_paths=PackedStringArray("walker", "talk")]
+script = ExtResource("s_followernpc")
+walker = NodePath("../Daniel")
+talk = NodePath("../Daniel/Talk")
+
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target", "dialogue_box")]
+transform = Transform3D(1, 0, 0, 0, 0.932427, 0.361359, 0, -0.361359, 0.932427, 0, 2.9, 4.5)
+current = true
+fov = 42.0
+script = ExtResource("s_camera25d")
+target = NodePath("../Player")
+offset = Vector3(0, 2.9, 4.9)
+look_at_on_ready = false
+align_to_offset_on_ready = true
+follow_speed = 3.5
+look_ahead = 0.25
+look_ahead_speed = 2.0
+dialogue_box = NodePath("../DialogueBox")
+dialogue_zoom = 0.8
+dialogue_focus_blend = 0.4
+dialogue_transition_speed = 2.5
+limit_x = Vector2(0, 0)
+limit_z = Vector2(-31.5, 0.4)
+
+[node name="DialogueBox" parent="." instance=ExtResource("p_dlg")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("p_pause")]
+
+[node name="PixelArtRenderer" type="CanvasLayer" parent="."]
+layer = -1
+script = ExtResource("s_pixelartrenderer")
+target_lines = 240
+color_levels = 18
+dither_strength = 0.5

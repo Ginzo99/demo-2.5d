@@ -10,6 +10,7 @@ const LAYER: int = 99
 const IMAGE_SIZE: Vector2 = Vector2(816.0, 456.0)
 const FRAME: float = 8.0
 const IMAGE_TOP: float = 52.0
+const BANNER_TOP: float = 8.0
 const GOLD: Color = Color("f2c14e")
 const PAPER: Color = Color(0.976, 0.953, 0.894)
 const INK: Color = Color("2b2d42")
@@ -53,7 +54,6 @@ func _build() -> void:
 	var frame_size: Vector2 = IMAGE_SIZE + Vector2(FRAME, FRAME) * 2.0
 	_frame = Control.new()
 	_frame.size = frame_size
-	_frame.position = Vector2((1280.0 - frame_size.x) * 0.5, IMAGE_TOP)
 	_frame.pivot_offset = frame_size * 0.5
 	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_frame)
@@ -89,9 +89,18 @@ func _build() -> void:
 	_banner.add_theme_color_override(&"font_outline_color", Color(0.08, 0.04, 0.02))
 	_banner.add_theme_constant_override(&"outline_size", 8)
 	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_banner.position = Vector2(0.0, 8.0)
-	_banner.size = Vector2(1280.0, 40.0)
 	add_child(_banner)
+	_layout()
+	get_viewport().size_changed.connect(_layout)
+
+
+## Centra el marco y el rótulo en la pantalla, sea cual sea su proporción.
+func _layout() -> void:
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	var top: float = maxf((view.y - 720.0) * 0.5, 0.0)
+	_frame.position = Vector2((view.x - _frame.size.x) * 0.5, top + IMAGE_TOP).round()
+	_banner.position = Vector2(0.0, top + BANNER_TOP)
+	_banner.size = Vector2(view.x, 40.0)
 
 
 func _banner_text() -> String:
@@ -127,7 +136,8 @@ func _run() -> void:
 func _animate_in() -> Signal:
 	_dim.modulate.a = 0.0
 	_banner.modulate.a = 0.0
-	_banner.position.y = -30.0
+	var banner_y: float = _banner.position.y
+	_banner.position.y = banner_y - 38.0
 	_frame.modulate.a = 0.0
 	_frame.scale = Vector2(0.86, 0.86)
 	_frame.rotation_degrees = -4.0
@@ -137,7 +147,7 @@ func _animate_in() -> Signal:
 	tw.tween_property(_frame, "scale", Vector2.ONE, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(_frame, "rotation_degrees", -0.8, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(_banner, "modulate:a", 1.0, 0.25).set_delay(0.2)
-	tw.tween_property(_banner, "position:y", 8.0, 0.35).set_delay(0.2) \
+	tw.tween_property(_banner, "position:y", banner_y, 0.35).set_delay(0.2) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if is_new:
 		# Destello al «sacar» el objeto.

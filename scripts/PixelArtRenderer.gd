@@ -21,6 +21,8 @@ const POST_SHADER: Shader = preload("res://assets/shaders/pixel_post.gdshader")
 			_update_scale()
 ## Cámara de juego a imitar. Vacío = cámara activa de la escena (Camera25D).
 @export var source_camera: Camera3D
+## Ningún personaje se ve con más detalle (píxeles) que el protagonista, aunque esté más cerca.
+@export var cap_character_pixels: bool = true
 
 @export_group("Color")
 @export var posterize: bool = true:
@@ -45,6 +47,7 @@ var _sub: SubViewport
 var _cam: Camera3D
 var _material: ShaderMaterial
 var _root_viewport: Viewport
+var _pixel_scale: int = 1
 
 
 func _ready() -> void:
@@ -57,8 +60,6 @@ func _ready() -> void:
 	_material.shader = POST_SHADER
 	_container = SubViewportContainer.new()
 	_container.name = "PixelView"
-	_container.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_container.stretch = true
 	_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_container.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_container.material = _material
@@ -85,6 +86,12 @@ func _ready() -> void:
 	_update_scale()
 	_apply_enabled()
 	_sync_camera()
+	if cap_character_pixels and enabled:
+		var cap: SpritePixelCap = SpritePixelCap.new()
+		cap.name = "SpritePixelCap"
+		cap.render_view = _sub
+		cap.camera = _cam
+		add_child(cap)
 
 
 func _exit_tree() -> void:
@@ -100,7 +107,7 @@ func _process(_delta: float) -> void:
 
 ## Factor entero de escalado aplicado ahora mismo.
 func get_pixel_scale() -> int:
-	return _container.stretch_shrink if _container != null else 1
+	return _pixel_scale
 
 
 func _apply_enabled() -> void:
@@ -111,10 +118,19 @@ func _apply_enabled() -> void:
 
 
 func _update_scale() -> void:
-	if _container == null:
+	if _container == null or _sub == null:
 		return
-	var h: float = _root_viewport.get_visible_rect().size.y
-	_container.stretch_shrink = maxi(1, roundi(h / float(maxi(target_lines, 1))))
+	# La UI se escala con la ventana, así que el 3D se calcula con los píxeles reales:
+	# cada píxel del render ocupa un número entero de píxeles de pantalla.
+	var visible_size: Vector2 = _root_viewport.get_visible_rect().size
+	var real_size: Vector2 = visible_size
+	var window: Window = _root_viewport as Window
+	if window != null:
+		real_size = Vector2(window.size)
+	_pixel_scale = maxi(1, roundi(real_size.y / float(maxi(target_lines, 1))))
+	_sub.size = Vector2i((real_size / float(_pixel_scale)).ceil())
+	_container.size = Vector2(_sub.size)
+	_container.scale = visible_size / real_size * float(_pixel_scale)
 
 
 func _update_shader() -> void:

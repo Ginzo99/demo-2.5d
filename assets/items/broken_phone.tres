@@ -8,11 +8,11 @@
 script = ExtResource("1_data")
 id = "broken_phone"
 display_name = "Móvil roto"
-description = "Mi móvil. Se me cayó por la ventana de clase por hacer el imbécil delante de todos. La pantalla es una telaraña y ya no enciende."
+description = "Mi móvil. Se me cayó por la ventana de clase por hacer el imbécil delante de todos. La pantalla es una telaraña y ya no enciende. Lo escondí en mi taquilla para que mamá no se enterara."
 category = 1
-number = 1
+number = 3
 icon = ExtResource("2_icon")
 pov_image = ExtResource("3_pov")
 speaker = "Evan"
-pickup_lines = PackedStringArray("(Mi móvil... o lo que queda de él.)", "(Se me cayó por la ventana de clase por estar haciendo el imbécil delante de todos.)", "(Tres pisos. La pantalla parece una telaraña y ya no enciende ni de broma.)", "(Mamá todavía no lo sabe. Y prefiero que siga siendo así un tiempo.)")
+pickup_lines = PackedStringArray("(Ahí está. Lo escondí en la taquilla para que mamá no lo viera.)", "(Mi móvil... o lo que queda de él.)", "(Se me cayó por la ventana de clase por estar haciendo el imbécil delante de todos.)", "(Tres pisos. La pantalla parece una telaraña y ya no enciende ni de broma.)", "(Mamá todavía no lo sabe. Por eso está aquí y no en casa. Y prefiero que siga siendo así un tiempo.)")
 view_lines = PackedStringArray("(Mi pobre móvil. Tres pisos de caída libre.)", "(La próxima vez, el imbécil lo hago con las manos vacías.)")

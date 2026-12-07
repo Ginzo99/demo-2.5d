@@ -18,6 +18,12 @@ extends Control
 @export var title_sway: float = 0.018
 @export var title_sway_period: float = 6.0
 
+@export_group("Columna de botones")
+## Tamaño de las hojas y hueco entre ellas (diseño a 720 de alto).
+@export var paper_scale: float = 0.82
+@export var button_height: float = 108.0
+@export var button_separation: int = 20
+
 @onready var _menu: Control = %Menu
 @onready var _continue_button: Button = %ContinueButton
 @onready var _new_game_button: Button = %NewGameButton
@@ -50,6 +56,7 @@ func _ready() -> void:
 	SaveManager.load_failed.connect(_on_load_failed)
 
 	UIFocus.link_vertical(_buttons())
+	_space_buttons()
 	_play_intro()
 	_focus_first_button()
 
@@ -60,6 +67,16 @@ func _process(delta: float) -> void:
 	_title.pivot_offset = _title.size * 0.5
 	_title.rotation = sin(w) * title_sway
 	_title.scale = Vector2.ONE * (1.0 + sin(w * 1.7) * 0.012)
+
+
+## Hojas algo más pequeñas y separadas para que la columna respire.
+func _space_buttons() -> void:
+	(_new_game_button.get_parent() as VBoxContainer).add_theme_constant_override(&"separation", button_separation)
+	for c: Control in _buttons():
+		var paper: PaperButton = c as PaperButton
+		if paper != null:
+			paper.custom_minimum_size.y = button_height
+			paper.paper_scale = paper_scale
 
 
 ## Título que aparece, hojas que caen una a una sobre la mesa y versión.

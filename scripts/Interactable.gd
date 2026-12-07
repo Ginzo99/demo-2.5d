@@ -26,14 +26,18 @@ static var _in_range: Array[Interactable] = []
 @export_group("Prompt")
 @export var show_prompt: bool = true
 @export var prompt_offset: Vector3 = Vector3(0.0, 2.3, 0.0)
-@export var prompt_font_size: int = 48
+## Tamaño en píxeles a 720p (escala con la ventana).
+@export var prompt_font_size: int = 28
+## Capa de interfaz del aviso: por encima del mundo pixelado y por debajo de diálogos y menús.
+@export var prompt_layer: int = 1
 
 var _player: PlayerController = null
-var _prompt_label: Label3D = null
+var _prompt_label: Label = null
 
 
 func _ready() -> void:
 	ensure_interact_action()
+	process_priority = 900 # Después de la cámara: el aviso no va un fotograma por detrás.
 	monitoring = true
 	monitorable = false
 	collision_layer = 0
@@ -127,22 +131,39 @@ func _distance_to_player() -> float:
 	return Vector2(a.x - b.x, a.z - b.z).length()
 
 
+## En 2D y no en un Label3D: el mundo se dibuja a baja resolución y el texto no se leería.
 func _create_prompt() -> void:
-	_prompt_label = Label3D.new()
+	var layer: CanvasLayer = CanvasLayer.new()
+	layer.name = "PromptLayer"
+	layer.layer = prompt_layer
+	add_child(layer)
+	_prompt_label = Label.new()
 	_prompt_label.name = "Prompt"
 	_prompt_label.text = "[E]  " + prompt_text
-	_prompt_label.position = prompt_offset
-	_prompt_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	_prompt_label.no_depth_test = true
-	_prompt_label.pixel_size = 0.005
-	_prompt_label.font_size = prompt_font_size
-	_prompt_label.outline_size = 12
-	add_child(_prompt_label)
+	_prompt_label.visible = false
+	_prompt_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_prompt_label.add_theme_color_override(&"font_color", Color.WHITE)
+	_prompt_label.add_theme_color_override(&"font_outline_color", Color(0.06, 0.04, 0.1))
+	layer.add_child(_prompt_label)
 
 
+## Coloca el aviso sobre el punto 3D `prompt_offset` de este nodo.
 func _update_prompt() -> void:
-	if _prompt_label != null:
-		_prompt_label.visible = can_interact()
+	if _prompt_label == null:
+		return
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	var anchor: Vector3 = to_global(prompt_offset)
+	var shown: bool = can_interact() and is_visible_in_tree() and camera != null 			and not camera.is_position_behind(anchor)
+	_prompt_label.visible = shown
+	if not shown:
+		return
+	var screen: Vector2 = get_viewport().get_visible_rect().size
+	var ui_scale: float = screen.y / 720.0
+	_prompt_label.add_theme_font_size_override(&"font_size", roundi(prompt_font_size * ui_scale))
+	_prompt_label.add_theme_constant_override(&"outline_size", roundi(8.0 * ui_scale))
+	_prompt_label.reset_size()
+	var corner: Vector2 = camera.unproject_position(anchor) - _prompt_label.size * 0.5
+	_prompt_label.position = corner.clamp(Vector2.ZERO, screen - _prompt_label.size).round()
 
 
 func _check_initial_overlap() -> void:
