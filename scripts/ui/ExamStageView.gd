@@ -1,19 +1,25 @@
 class_name ExamStageView
 extends Control
-## Todo lo visual del examen de ritmo: fondo de pizarra, pista en perspectiva, marcador, reacciones
-## de Mr. Harris y Daniel, partículas, carteles y boletín final. Diseño en 1280x720, escalado.
+## Todo lo visual del examen de ritmo, ambientado en clase: pizarra con marco de madera, la hoja del
+## examen como pista, respuestas en pósits, fichas de cartulina, fotos con celo y boletín final. Diseño en 1280x720, escalado.
 
 const TITLE_FONT: Font = preload("res://assets/fonts/Silkscreen-Regular.ttf")
 const BODY_FONT: Font = preload("res://assets/fonts/VT323-Regular.ttf")
 
 const DESIGN: Vector2 = Vector2(1280.0, 720.0)
-const LANE_COLORS: PackedColorArray = [Color("ff5d73"), Color("48b7ff"), Color("5fe08a"), Color("ffc23d")]
+const LANE_COLORS: PackedColorArray = [Color("e8596a"), Color("3f9ee0"), Color("48b86a"), Color("efa21f")]
 const KEY_HINTS: PackedStringArray = ["A", "S", "W", "D"]
 const INK: Color = Color("14152a")
 const PAPER: Color = Color("fbf3dc")
 const CHALK: Color = Color("e9f4ec")
 const RED: Color = Color("d6404f")
 const GOLD: Color = Color("ffd45e")
+const PEN: Color = Color("2f4a8c")
+const BOARD: Color = Color("2f5946")
+const WOOD: Color = Color("9a6638")
+const WOOD_DARK: Color = Color("5c3a22")
+const RULE: Color = Color("a9c6e8")
+const TAPE: Color = Color(0.95, 0.9, 0.7, 0.72)
 
 # Pista: perspectiva con la línea de golpe cerca del borde inferior.
 const CENTER_X: float = 640.0
@@ -25,6 +31,12 @@ const DEPTH: float = 1.6
 const FORMULAS: PackedStringArray = [
 	"a² + b² = c²", "∫ x dx", "e^iπ + 1 = 0", "∑ 1/n²", "x = -b±√Δ / 2a", "sin² + cos² = 1",
 	"π ≈ 3.14159", "f'(x) = lim", "√-1 = i", "log(ab)", "A = πr²", "n!", "Δ = b² - 4ac", "∞",
+]
+## Dónde está escrita cada fórmula en la pizarra (huecos que dejan la hoja y las fichas).
+const FORMULA_SPOTS: PackedVector2Array = [
+	Vector2(330, 140), Vector2(790, 136), Vector2(322, 232), Vector2(852, 226), Vector2(318, 318), Vector2(826, 330),
+	Vector2(310, 406), Vector2(880, 420), Vector2(40, 78), Vector2(1000, 74), Vector2(306, 500), Vector2(878, 512),
+	Vector2(40, 668), Vector2(912, 628),
 ]
 const TEACHER_IDLE: PackedStringArray = ["Silencio.", "La vista en SU hoja.", "Mmm.", "El reloj corre."]
 const TEACHER_GOOD: PackedStringArray = ["¿Está copiando?", "Interesante...", "No me lo creo.", "Siga. Siga."]
@@ -272,46 +284,69 @@ func _beat_pulse() -> float:
 	return pow(1.0 - phase, 3.0) if _game.is_playing() else 0.0
 
 
-## Pizarra nocturna con fórmulas de tiza flotando; se calienta cuando hay racha.
+## La pizarra de clase: marco de madera, fórmulas y dibujos de tiza, y la repisa con tizas.
+## Con racha, la tiza se vuelve de colores.
 func _draw_background() -> void:
 	var fever: float = clampf(float(_game.get_combo() - 10) / 20.0, 0.0, 1.0)
 	var pulse: float = _beat_pulse()
-	var top: Color = Color("0d1b2e").lerp(Color("2a1038"), fever)
-	var bottom: Color = Color("14382f").lerp(Color("6a2a2c"), fever)
-	for i: int in 24:
-		draw_rect(Rect2(0.0, 30.0 * float(i), DESIGN.x, 30.0), top.lerp(bottom, float(i) / 23.0).lightened(pulse * 0.025))
-	# Rayos desde el punto de fuga.
-	for i: int in 14:
-		var angle: float = PI * (float(i) / 13.0) + sin(_clock * 0.15) * 0.06
-		var from: Vector2 = Vector2(CENTER_X, 40.0)
-		var dir: Vector2 = Vector2.from_angle(angle)
-		var side: Vector2 = dir.orthogonal() * 34.0
-		draw_colored_polygon(PackedVector2Array([from, from + dir * 900.0 + side, from + dir * 900.0 - side]),
-				Color(1.0, 0.95, 0.8, 0.018 + 0.03 * pulse * fever + 0.008 * pulse))
+	var full: Rect2 = Rect2(Vector2.ZERO, DESIGN)
+	draw_rect(full, BOARD.lightened(pulse * 0.02))
+	# Restos de tiza mal borrada.
+	for i: int in 16:
+		var at: Vector2 = Vector2(fposmod(float(i) * 353.0, 1100.0) + 40.0, fposmod(float(i) * 149.0, 600.0) + 40.0)
+		for k: int in 4:
+			draw_rect(Rect2(at + Vector2(float(k) * 13.0, float(k % 2) * 17.0), Vector2(150.0 - float(k) * 24.0, 14.0)), Color(CHALK, 0.016))
+	var tints: PackedColorArray = [CHALK, Color("ffe08a"), Color("ffb3c6"), Color("a8e0ff")]
 	for i: int in FORMULAS.size():
-		var column: float = fposmod(float(i) * 397.0, 1200.0) + 20.0
-		var y: float = fposmod(float(i) * 131.0 - _clock * (14.0 + float(i % 4) * 7.0), 780.0) - 30.0
-		_text(FORMULAS[i], Vector2(column, y), 26 + (i % 3) * 8, Color(CHALK, 0.07 + 0.05 * pulse), -1.0)
+		var tint: Color = CHALK.lerp(tints[i % tints.size()], fever)
+		_text(FORMULAS[i], FORMULA_SPOTS[i], 30 + (i % 3) * 4, Color(tint, 0.26 + 0.2 * pulse * fever), -1.0)
+	_chalk_doodles(Color(CHALK, 0.24))
 	if fever > 0.0:
-		for i: int in 26:
-			var x: float = fposmod(float(i) * 227.0, DESIGN.x)
-			var y: float = DESIGN.y - fposmod(float(i) * 83.0 + _clock * (220.0 + float(i % 5) * 50.0), DESIGN.y + 60.0)
-			draw_rect(Rect2(x, y, 3.0, 26.0), Color(GOLD, 0.35 * fever))
+		for i: int in 18:
+			var star: Vector2 = Vector2(fposmod(float(i) * 227.0, 1200.0) + 40.0, fposmod(float(i) * 83.0, 560.0) + 60.0)
+			var r: float = (5.0 + float(i % 3) * 3.0) * (0.6 + 0.4 * sin(_clock * 6.0 + float(i)))
+			var tint: Color = Color(tints[1 + i % 3], 0.65 * fever)
+			draw_line(star - Vector2(r, 0.0), star + Vector2(r, 0.0), tint, 3.0)
+			draw_line(star - Vector2(0.0, r), star + Vector2(0.0, r), tint, 3.0)
+	_wood_frame(full.grow(-22.0), 22.0)
+	# Repisa: tizas y borrador.
+	draw_rect(Rect2(0.0, 690.0, DESIGN.x, 30.0), WOOD)
+	draw_rect(Rect2(0.0, 690.0, DESIGN.x, 5.0), WOOD.lightened(0.3))
+	draw_rect(Rect2(0.0, 712.0, DESIGN.x, 8.0), WOOD_DARK)
+	for i: int in 3:
+		draw_rect(Rect2(86.0 + 58.0 * float(i), 682.0, 42.0, 10.0), [CHALK, Color("ffe08a"), Color("ffb3c6")][i])
+	draw_rect(Rect2(1130.0, 668.0, 90.0, 16.0), Color("c98f5a"))
+	draw_rect(Rect2(1130.0, 684.0, 90.0, 9.0), Color("3a3f4e"))
+
+
+## Dibujos de tiza: ejes con parábola, triángulo rectángulo y círculo con radio.
+func _chalk_doodles(tint: Color) -> void:
+	draw_line(Vector2(352.0, 660.0), Vector2(352.0, 540.0), tint, 3.0)
+	draw_line(Vector2(312.0, 626.0), Vector2(468.0, 626.0), tint, 3.0)
+	var curve: PackedVector2Array = PackedVector2Array()
+	for i: int in 17:
+		var x: float = float(i - 8) / 8.0
+		curve.append(Vector2(396.0 + x * 52.0, 646.0 - x * x * 92.0))
+	draw_polyline(curve, tint, 3.0)
+	draw_polyline(PackedVector2Array([Vector2(828, 640), Vector2(938, 640), Vector2(938, 566), Vector2(828, 640)]), tint, 3.0)
+	draw_rect(Rect2(922.0, 624.0, 16.0, 16.0), tint, false, 2.0)
+	draw_arc(Vector2(918.0, 174.0), 34.0, 0.0, TAU, 32, tint, 3.0)
+	draw_line(Vector2(918.0, 174.0), Vector2(949.0, 160.0), tint, 3.0)
 
 
 func _draw_header() -> void:
-	_panel(Rect2(380.0, 12.0, 520.0, 74.0), Color("1b1e38"), Color("5a628f"))
-	_text("EXAMEN FINAL · MATEMÁTICAS 3ºB", Vector2(380.0, 40.0), 28, CHALK, 520.0)
+	_card(Rect2(380.0, 14.0, 520.0, 74.0))
+	_text("EXAMEN FINAL · MATEMÁTICAS 3ºB", Vector2(380.0, 44.0), 28, INK, 520.0)
 	var start: float = 404.0
 	var progress: float = _game.get_progress()
 	for i: int in 3:
-		var cell: Rect2 = Rect2(start + 158.0 * float(i), 52.0, 150.0, 20.0)
+		var cell: Rect2 = Rect2(start + 158.0 * float(i), 55.0, 150.0, 22.0)
 		var filled: float = clampf(progress * 3.0 - float(i), 0.0, 1.0)
-		draw_rect(cell, INK)
-		draw_rect(Rect2(cell.position, Vector2(cell.size.x * filled, cell.size.y)), LANE_COLORS[[1, 2, 3][i]])
-		draw_rect(Rect2(cell.position, Vector2(cell.size.x * filled, 5.0)), Color(1.0, 1.0, 1.0, 0.35))
-		draw_rect(cell, Color("5a628f"), false, 2.0)
-		_text("P%d" % (i + 1), Vector2(cell.position.x, 69.0), 20, Color(CHALK, 0.9), cell.size.x)
+		draw_rect(cell, Color("fffaf0"))
+		# Subrayado con fluorescente.
+		draw_rect(Rect2(cell.position, Vector2(cell.size.x * filled, cell.size.y)), Color(LANE_COLORS[[1, 2, 3][i]], 0.7))
+		draw_rect(cell, PEN, false, 2.0)
+		_text("Pregunta %d" % (i + 1), Vector2(cell.position.x, 72.0), 20, INK, cell.size.x)
 
 
 # ------------------------------------------------------------- Pista
@@ -336,36 +371,39 @@ func _strip(left: float, right: float, near: float, far: float) -> PackedVector2
 		Vector2(_lane_x(right, far), _y_at(far)), Vector2(_lane_x(left, far), _y_at(far))])
 
 
+## La pista es la hoja del examen: pautas azules que bajan con la música, márgenes rojos y anillas.
 func _draw_track() -> void:
 	var near: float = 1.16
 	var far: float = _scale_at(1.0)
-	draw_colored_polygon(_strip(-0.62, 3.62, near, far), Color(0.03, 0.04, 0.09, 0.82))
+	draw_colored_polygon(_strip(-0.78, 3.86, near, far), Color(0.0, 0.0, 0.0, 0.3))
+	draw_colored_polygon(_strip(-0.78, 3.72, near, far), PAPER)
 	for lane: int in 4:
 		var color: Color = LANE_COLORS[lane]
-		draw_colored_polygon(_strip(float(lane) - 0.47, float(lane) + 0.47, near, far), Color(color, 0.07))
+		draw_colored_polygon(_strip(float(lane) - 0.47, float(lane) + 0.47, near, far), Color(color, 0.06))
 		if _flash[lane] > 0.0:
 			var beam: float = _scale_at(0.55)
 			draw_polygon(_strip(float(lane) - 0.47, float(lane) + 0.47, 1.0, beam), PackedColorArray([
-					Color(color, 0.5 * _flash[lane]), Color(color, 0.5 * _flash[lane]), Color(color, 0.0), Color(color, 0.0)]))
-	# Líneas de compás que avanzan con la música.
-	var beat: float = _game.get_beat()
+					Color(color, 0.55 * _flash[lane]), Color(color, 0.55 * _flash[lane]), Color(color, 0.0), Color(color, 0.0)]))
+	# Renglones: dos por tiempo.
+	var beat: float = _game.get_beat() * 0.5
 	var first: int = ceili((_game.get_time() - _game.first_beat_offset) / beat)
-	for i: int in range(first, first + 6):
+	for i: int in range(first, first + 12):
 		var depth: float = (_game.first_beat_offset + float(i) * beat - _game.get_time()) / _game.travel_time
 		if depth > 1.0:
 			break
 		var s: float = _scale_at(depth)
-		draw_line(Vector2(_lane_x(-0.5, s), _y_at(s)), Vector2(_lane_x(3.5, s), _y_at(s)),
-				Color(1.0, 1.0, 1.0, 0.28 if i % 4 == 0 else 0.1), 4.0 * s if i % 4 == 0 else 2.0)
-	for edge: int in 5:
+		draw_line(Vector2(_lane_x(-0.76, s), _y_at(s)), Vector2(_lane_x(3.7, s), _y_at(s)), RULE, 3.0 if i % 8 == 0 else 2.0)
+	for edge: int in range(1, 4):
 		var x: float = float(edge) - 0.5
-		draw_line(Vector2(_lane_x(x, near), _y_at(near)), Vector2(_lane_x(x, far), _y_at(far)), Color(1.0, 1.0, 1.0, 0.16), 2.0)
-	var glow: Color = Color("8fd7ff").lerp(GOLD, clampf(float(_game.get_combo()) / 20.0, 0.0, 1.0))
-	for side: float in [-0.62, 3.62]:
-		var a: Vector2 = Vector2(_lane_x(side, near), _y_at(near))
-		var b: Vector2 = Vector2(_lane_x(side, far), _y_at(far))
-		draw_line(a, b, Color(glow, 0.25 + 0.25 * _beat_pulse()), 14.0)
-		draw_line(a, b, glow, 4.0)
+		draw_line(Vector2(_lane_x(x, near), _y_at(near)), Vector2(_lane_x(x, far), _y_at(far)), Color(PEN, 0.22), 2.0)
+	for side: float in [-0.53, 3.53]:
+		draw_line(Vector2(_lane_x(side, near), _y_at(near)), Vector2(_lane_x(side, far), _y_at(far)), Color(RED, 0.65), 3.0)
+	# Agujeros y anillas del cuaderno en el borde izquierdo.
+	for i: int in 9:
+		var s: float = _scale_at(float(i) / 9.0)
+		var hole: Vector2 = Vector2(_lane_x(-0.66, s), _y_at(s))
+		draw_circle(hole, 7.0 * s, BOARD.darkened(0.35))
+		draw_line(hole, hole + Vector2(-26.0, -5.0) * s, Color("c8ccd8"), maxf(5.0 * s, 2.0))
 
 
 func _draw_notes() -> void:
@@ -381,14 +419,14 @@ func _draw_notes() -> void:
 		if left > _game.travel_time or left + length < -0.25 or (note["done"] and not holding and not missed):
 			continue
 		var lane: int = int(note["lane"])
-		var color: Color = Color("6b708a") if missed else LANE_COLORS[lane]
+		var color: Color = Color("9a9488") if missed else LANE_COLORS[lane]
 		var head: float = maxf(left, 0.0) if holding else left
 		if length > 0.0:
 			var near: float = _scale_at(maxf(head, -0.1) / _game.travel_time)
 			var far: float = _scale_at(clampf((left + length) / _game.travel_time, 0.0, 1.0))
 			if near > far:
 				draw_colored_polygon(_strip(float(lane) - 0.2, float(lane) + 0.2, near, far), Color(color, 0.85 if holding else 0.55))
-				draw_colored_polygon(_strip(float(lane) - 0.06, float(lane) + 0.06, near, far), Color(1.0, 1.0, 1.0, 0.9 if holding else 0.45))
+				draw_colored_polygon(_strip(float(lane) - 0.06, float(lane) + 0.06, near, far), Color(color.lightened(0.6), 1.0 if holding else 0.8))
 		if left < -0.25 and not holding:
 			continue
 		var s: float = _scale_at(maxf(head, -0.12) / _game.travel_time)
@@ -397,18 +435,23 @@ func _draw_notes() -> void:
 		_note_chip(at, s, lane, color, alpha, str(note["symbol"]))
 
 
-## Ficha de respuesta: un taco con canto, brillo, flecha y el símbolo encima.
+## Respuesta en un pósit: sombra, esquina doblada, flecha y el símbolo escrito a boli.
 func _note_chip(at: Vector2, s: float, lane: int, color: Color, alpha: float, symbol: String) -> void:
-	var half: Vector2 = Vector2(56.0, 31.0) * s
-	draw_colored_polygon(_chip_shape(at + Vector2(0.0, 12.0 * s), half), Color(0.0, 0.0, 0.0, 0.4 * alpha))
-	draw_colored_polygon(_chip_shape(at + Vector2(0.0, 7.0 * s), half), Color(color.darkened(0.5), alpha))
-	draw_colored_polygon(_chip_shape(at, half), Color(color, alpha))
-	draw_rect(Rect2(at.x - half.x * 0.7, at.y - half.y * 0.82, half.x * 1.4, half.y * 0.34), Color(1.0, 1.0, 1.0, 0.45 * alpha))
-	var outline: PackedVector2Array = _chip_shape(at, half)
-	outline.append(outline[0])
-	draw_polyline(outline, Color(INK, alpha), maxf(3.0 * s, 1.5))
-	_arrow(at + Vector2(0.0, 3.0 * s), lane, 22.0 * s, Color(1.0, 1.0, 1.0, alpha))
-	_text(symbol, at + Vector2(-60.0, -half.y - 6.0 * s), maxi(int(40.0 * s), 18), Color(CHALK, alpha * 0.9), 120.0)
+	var half: Vector2 = Vector2(54.0, 30.0) * s
+	var fold: float = half.y * 0.55
+	var note: PackedVector2Array = PackedVector2Array([
+		at + Vector2(-half.x, -half.y), at + Vector2(half.x, -half.y), at + Vector2(half.x, half.y - fold),
+		at + Vector2(half.x - fold, half.y), at + Vector2(-half.x, half.y)])
+	draw_rect(Rect2(at - half + Vector2(6.0, 9.0) * s, half * 2.0), Color(0.0, 0.0, 0.0, 0.28 * alpha))
+	draw_colored_polygon(note, Color(color.lightened(0.12), alpha))
+	draw_colored_polygon(PackedVector2Array([at + Vector2(half.x, half.y - fold), at + Vector2(half.x - fold, half.y),
+			at + Vector2(half.x - fold, half.y - fold)]), Color(color.darkened(0.3), alpha))
+	note.append(note[0])
+	draw_polyline(note, Color(INK, alpha), maxf(3.0 * s, 1.5))
+	draw_rect(Rect2(at.x - half.x * 0.34, at.y - half.y - 6.0 * s, half.x * 0.68, 12.0 * s), Color(TAPE, TAPE.a * alpha))
+	_arrow(at + Vector2(0.0, 2.0 * s), lane, 24.0 * s, Color(INK, alpha))
+	_arrow(at + Vector2(0.0, 2.0 * s), lane, 17.0 * s, Color(1.0, 1.0, 1.0, alpha))
+	_text(symbol, at + Vector2(-60.0, -half.y - 8.0 * s), maxi(int(40.0 * s), 18), Color(PEN, alpha), 120.0)
 
 
 func _chip_shape(at: Vector2, half: Vector2) -> PackedVector2Array:
@@ -421,20 +464,20 @@ func _chip_shape(at: Vector2, half: Vector2) -> PackedVector2Array:
 
 func _draw_receptors() -> void:
 	var pulse: float = _beat_pulse()
-	draw_line(Vector2(_lane_x(-0.55, 1.0), HIT_Y), Vector2(_lane_x(3.55, 1.0), HIT_Y), Color(1.0, 1.0, 1.0, 0.45 + 0.4 * pulse), 3.0 + 3.0 * pulse)
+	draw_line(Vector2(_lane_x(-0.55, 1.0), HIT_Y), Vector2(_lane_x(3.55, 1.0), HIT_Y), RED, 5.0 + 3.0 * pulse)
 	for lane: int in 4:
 		var color: Color = LANE_COLORS[lane]
 		var at: Vector2 = Vector2(_lane_x(float(lane), 1.0), HIT_Y)
 		var held: bool = Input.is_action_pressed(RhythmExamMinigame.ACTIONS[lane])
 		var grow: float = 1.0 + 0.1 * _flash[lane] + 0.04 * pulse
 		var shape: PackedVector2Array = _chip_shape(at, Vector2(54.0, 30.0) * grow)
-		draw_colored_polygon(shape, Color(color, 0.55 if held else 0.16))
+		draw_colored_polygon(shape, Color(color, 0.6) if held else Color(PAPER, 0.82))
 		shape.append(shape[0])
-		draw_polyline(shape, color.lightened(0.4 * _flash[lane]), 5.0)
-		_arrow(at, lane, 20.0 * grow, Color(color.lightened(0.5), 0.9))
+		draw_polyline(shape, color.darkened(0.15).lightened(0.4 * _flash[lane]), 5.0)
+		_arrow(at, lane, 20.0 * grow, Color(INK if held else color.darkened(0.2), 0.9))
 		if _burst[lane] > 0.0:
 			var radius: float = 40.0 + (1.0 - _burst[lane]) * 70.0
-			draw_arc(at, radius, 0.0, TAU, 32, Color(color.lightened(0.5), _burst[lane]), 3.0 + 7.0 * _burst[lane])
+			draw_arc(at, radius, 0.0, TAU, 32, Color(color, _burst[lane]), 3.0 + 7.0 * _burst[lane])
 		# Tecla física debajo.
 		var key: Rect2 = Rect2(at.x - 22.0, HIT_Y + 46.0 + (4.0 if held else 0.0), 44.0, 40.0)
 		draw_rect(Rect2(key.position.x, HIT_Y + 54.0, 44.0, 40.0), Color("5a5f7a"))
@@ -447,9 +490,9 @@ func _draw_receptors() -> void:
 
 func _draw_scoreboard() -> void:
 	var x: float = 34.0 - (1.0 - ease(_open, 0.35)) * 340.0
-	_panel(Rect2(x, 110.0, 270.0, 100.0), Color("1b1e38"), Color("5a628f"))
-	_text("PUNTOS", Vector2(x, 140.0), 22, Color("9aa3d0"), 270.0, TITLE_FONT)
-	_text("%07d" % roundi(_shown_score), Vector2(x, 194.0), 58, CHALK, 270.0)
+	_card(Rect2(x, 110.0, 270.0, 100.0))
+	_text("PUNTOS", Vector2(x, 140.0), 22, PEN, 270.0, TITLE_FONT)
+	_text("%07d" % roundi(_shown_score), Vector2(x, 194.0), 58, INK, 270.0)
 
 	# Racha en un pósit que da saltos.
 	var combo: int = _game.get_combo()
@@ -467,15 +510,16 @@ func _draw_scoreboard() -> void:
 
 	# Termómetro de la nota que llevas.
 	var live: int = _game.get_live_grade()
-	_panel(Rect2(x, 470.0, 270.0, 128.0), Color("1b1e38"), Color("5a628f"))
-	_text("NOTA PREVISTA", Vector2(x, 500.0), 18, Color("9aa3d0"), 270.0, TITLE_FONT)
+	_card(Rect2(x, 470.0, 270.0, 132.0))
+	_text("NOTA PREVISTA", Vector2(x, 500.0), 18, PEN, 270.0, TITLE_FONT)
 	for i: int in 10:
 		var cell: Rect2 = Rect2(x + 16.0 + 24.0 * float(i), 512.0 + 18.0 - 2.0 * float(i), 20.0, 24.0 + 2.0 * float(i))
 		var tone: Color = _grade_color(i + 1)
-		draw_rect(cell, tone if i < live else Color("2b2f52"))
+		draw_rect(cell, tone if i < live else Color("e4dac0"))
+		draw_rect(cell, Color(INK, 0.55), false, 2.0)
 		if i < live:
 			draw_rect(Rect2(cell.position, Vector2(20.0, 5.0)), Color(1.0, 1.0, 1.0, 0.35))
-	_text("%d / 10" % live, Vector2(x, 590.0), 32, _grade_color(live), 270.0)
+	_text("%d / 10" % live, Vector2(x, 592.0), 34, _grade_color(live).darkened(0.35), 270.0)
 
 
 func _grade_color(grade: int) -> Color:
@@ -496,7 +540,7 @@ func _draw_portraits() -> void:
 
 ## Retrato (al doble de su tamaño de píxel) con su bocadillo. `tone` es el fondo de la imagen.
 func _portrait(rect: Rect2, title: String, texture: Texture2D, line: String, hop: float, tone: Color) -> void:
-	_panel(rect, Color("1b1e38"), Color("5a628f"))
+	_card(rect)
 	var frame: Rect2 = Rect2(rect.position + Vector2(47.0, 36.0), Vector2(176.0, 176.0))
 	draw_rect(frame, tone)
 	if texture != null:
@@ -505,12 +549,14 @@ func _portrait(rect: Rect2, title: String, texture: Texture2D, line: String, hop
 		var shown: float = (frame.size.y - drop) / frame.size.y
 		draw_texture_rect_region(texture, Rect2(frame.position + Vector2(0.0, drop), Vector2(frame.size.x, frame.size.y - drop)),
 				Rect2(Vector2.ZERO, Vector2(size_px.x, size_px.y * shown)))
-	draw_rect(frame, PAPER, false, 4.0)
-	_text(title, rect.position + Vector2(0.0, 26.0), 18, Color("9aa3d0"), rect.size.x, TITLE_FONT)
+	draw_rect(frame, Color.WHITE, false, 6.0)
+	draw_rect(frame.grow(3.0), Color(INK, 0.5), false, 2.0)
+	_text(title, rect.position + Vector2(0.0, 28.0), 18, PEN, rect.size.x, TITLE_FONT)
 	var bubble: Rect2 = Rect2(rect.position + Vector2(14.0, 224.0), Vector2(rect.size.x - 28.0, 44.0))
 	draw_colored_polygon(PackedVector2Array([bubble.position + Vector2(112.0, 1.0), bubble.position + Vector2(130.0, -14.0),
-			bubble.position + Vector2(142.0, 1.0)]), PAPER)
-	draw_rect(bubble, PAPER)
+			bubble.position + Vector2(142.0, 1.0)]), Color.WHITE)
+	draw_rect(bubble, Color.WHITE)
+	draw_rect(bubble, Color(PEN, 0.6), false, 2.0)
 	_text(line, bubble.position + Vector2(0.0, 30.0), 28, INK, bubble.size.x)
 
 
@@ -533,9 +579,9 @@ func _draw_banner() -> void:
 	var leave: float = clampf((_banner_age - 1.3) / 0.3, 0.0, 1.0)
 	var x: float = lerpf(-DESIGN.x, 0.0, enter) + leave * leave * DESIGN.x
 	draw_colored_polygon(PackedVector2Array([Vector2(x - 40.0, 214.0), Vector2(x + DESIGN.x + 40.0, 196.0),
-			Vector2(x + DESIGN.x + 40.0, 276.0), Vector2(x - 40.0, 294.0)]), Color(INK, 0.9))
-	draw_line(Vector2(x - 40.0, 214.0), Vector2(x + DESIGN.x + 40.0, 196.0), GOLD, 6.0)
-	draw_line(Vector2(x - 40.0, 294.0), Vector2(x + DESIGN.x + 40.0, 276.0), GOLD, 6.0)
+			Vector2(x + DESIGN.x + 40.0, 276.0), Vector2(x - 40.0, 294.0)]), Color(BOARD.darkened(0.3), 0.97))
+	draw_line(Vector2(x - 40.0, 214.0), Vector2(x + DESIGN.x + 40.0, 196.0), WOOD, 14.0)
+	draw_line(Vector2(x - 40.0, 294.0), Vector2(x + DESIGN.x + 40.0, 276.0), WOOD, 14.0)
 	_outlined(_banner_text, Vector2(x, 262.0), 42, CHALK, DESIGN.x)
 
 
@@ -546,11 +592,13 @@ func _draw_countdown() -> void:
 		return
 	var beats_left: int = ceili(left / beat)
 	if beats_left > 4:
-		_panel(Rect2(390.0, 180.0, 500.0, 220.0), Color("1b1e38", 0.95), GOLD)
+		var slate: Rect2 = Rect2(390.0, 180.0, 500.0, 220.0)
+		draw_rect(slate, BOARD.darkened(0.25))
+		_wood_frame(slate, 14.0)
 		_outlined("¡A EXAMEN!", Vector2(390.0, 244.0), 46, GOLD, 500.0)
 		_text("Pulsa la flecha cuando la ficha", Vector2(390.0, 292.0), 30, CHALK, 500.0)
 		_text("llegue a la línea.", Vector2(390.0, 320.0), 30, CHALK, 500.0)
-		_text("Si tiene cola, ¡mantén pulsado!", Vector2(390.0, 366.0), 30, Color("c9a2ff"), 500.0)
+		_text("Si tiene cola, ¡mantén pulsado!", Vector2(390.0, 366.0), 30, Color("ffe08a"), 500.0)
 		return
 	var message: String = "¡YA!" if beats_left <= 0 else str(beats_left)
 	var phase: float = fposmod(left / beat, 1.0)
@@ -581,6 +629,8 @@ func _draw_report() -> void:
 		line += 34.0
 	draw_rect(Rect2(sheet.position.x + 56.0, sheet.position.y, 3.0, sheet.size.y), Color("eaa0a8"))
 	draw_rect(sheet, INK, false, 4.0)
+	for corner: float in [sheet.position.x - 30.0, sheet.end.x - 70.0]:
+		draw_rect(Rect2(corner, sheet.position.y - 12.0, 100.0, 30.0), TAPE)
 	var y: float = sheet.position.y
 	_text("BOLETÍN DE EXAMEN", Vector2(sheet.position.x, y + 58.0), 40, INK, sheet.size.x, TITLE_FONT)
 	_text("Alumno: Evan     Asignatura: Matemáticas     Curso: 3ºB", Vector2(sheet.position.x, y + 94.0), 28, Color("3a4a8a"), sheet.size.x)
@@ -656,11 +706,28 @@ func _pop() -> void:
 	draw_set_transform_matrix(_base)
 
 
-func _panel(rect: Rect2, fill: Color, border: Color) -> void:
-	draw_rect(Rect2(rect.position + Vector2(8.0, 9.0), rect.size), Color(0.0, 0.0, 0.0, 0.35))
-	draw_rect(rect, fill)
-	draw_rect(Rect2(rect.position, Vector2(rect.size.x, 6.0)), border.lightened(0.15))
-	draw_rect(rect, border, false, 4.0)
+## Ficha de cartulina pegada con celo.
+func _card(rect: Rect2) -> void:
+	draw_rect(Rect2(rect.position + Vector2(8.0, 9.0), rect.size), Color(0.0, 0.0, 0.0, 0.32))
+	draw_rect(rect, PAPER)
+	var line: float = rect.position.y + 40.0
+	while line < rect.end.y - 8.0:
+		draw_rect(Rect2(rect.position.x, line, rect.size.x, 2.0), Color(RULE, 0.55))
+		line += 24.0
+	draw_rect(rect, Color(INK, 0.75), false, 3.0)
+	draw_rect(Rect2(rect.get_center().x - 36.0, rect.position.y - 10.0, 72.0, 20.0), TAPE)
+
+
+## Marco de madera alrededor de `inner`.
+func _wood_frame(inner: Rect2, thickness: float) -> void:
+	var outer: Rect2 = inner.grow(thickness)
+	draw_rect(Rect2(outer.position, Vector2(outer.size.x, thickness)), WOOD)
+	draw_rect(Rect2(outer.position.x, inner.end.y, outer.size.x, thickness), WOOD)
+	draw_rect(Rect2(outer.position.x, inner.position.y, thickness, inner.size.y), WOOD)
+	draw_rect(Rect2(inner.end.x, inner.position.y, thickness, inner.size.y), WOOD)
+	draw_rect(Rect2(outer.position, Vector2(outer.size.x, 4.0)), WOOD.lightened(0.28))
+	draw_rect(inner.grow(2.0), WOOD_DARK, false, 4.0)
+	draw_rect(outer, WOOD_DARK, false, 3.0)
 
 
 func _arrow(center: Vector2, lane: int, radius: float, color: Color) -> void:

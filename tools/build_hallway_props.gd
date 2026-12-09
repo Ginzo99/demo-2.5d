@@ -146,10 +146,7 @@ func _sideboard() -> VoxelBuilder:
 	b.box(Vector3i(7, 28, 0), Vector3i(9, 29, 1), BRASS, 0.0)
 	b.set_voxel(Vector3i(9, 28, 1), Color("e8645a"), 0.0) # Llavero.
 
-	# Maceta pequeña con suculenta.
-	b.box(Vector3i(13, 27, -4), Vector3i(17, 31, 0), TERRACOTTA, 0.04)
-	b.box(Vector3i(14, 31, -3), Vector3i(16, 32, -1), SOIL, 0.02)
-	_ellipsoid(b, Vector3i(15, 33, -2), Vector3(2.2, 1.6, 2.2), LEAF, 0.08)
+	# La planta es un sprite (assets/sprites/decor) puesto en la escena.
 	return b
 
 

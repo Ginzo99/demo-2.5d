@@ -24,17 +24,11 @@ signal scene_finished
 @export var exit_delay: float = 0.9
 @export var exit_fade: float = 0.3
 @export var stand_duration: float = 0.35
-## Daniel echa a andar hacia Evan si se queda a más de esta distancia.
-@export var follow_distance: float = 1.7
-@export var follow_stop: float = 1.2
 @export_group("Textos")
 @export var joke_lines: PackedStringArray = PackedStringArray()
 @export_group("Flags")
 @export var done_flag: String = "school_friend_met"
 @export var open_flag: String = "school_open"
-
-var _following: bool = false
-
 
 func _ready() -> void:
 	if seat != null:
@@ -54,24 +48,12 @@ func _ready() -> void:
 		_hide_daniel()
 
 
-func _process(_delta: float) -> void:
-	if not _following or daniel == null or daniel.is_walking_to_goal():
-		return
-	var player: PlayerController = _player()
-	if player == null:
-		return
-	var flat: Vector3 = daniel.global_position - player.global_position
-	flat.y = 0.0
-	if flat.length() > follow_distance:
-		daniel.approach(player, follow_stop)
-
-
 func _exit_through_gate() -> void:
 	if exit_point == null:
 		var player: PlayerController = _player()
 		if player != null:
 			daniel.global_position = player.global_position + Vector3(-1.0, 0.0, 0.3)
-		_following = true
+		_start_following()
 		return
 	daniel.global_position = exit_point.global_position
 	daniel.visible = false
@@ -82,7 +64,7 @@ func _exit_through_gate() -> void:
 	daniel.visible = true
 	if spr != null:
 		create_tween().tween_property(spr, "modulate:a", 1.0, exit_fade)
-	_following = true
+	_start_following()
 
 
 func _on_sat_down() -> void:
@@ -110,10 +92,20 @@ func _run() -> void:
 	await _stand_up(player)
 	SaveManager.set_flag(open_flag, true)
 	SaveManager.set_flag(done_flag, true)
-	_following = true
+	_start_following()
 	if daniel_talk != null:
 		daniel_talk.enabled = true
 	scene_finished.emit()
+
+
+func _start_following() -> void:
+	var follower: FollowerNPC = FollowerNPC.new()
+	follower.name = "DanielFollow"
+	follower.walker = daniel
+	follower.flag = done_flag
+	follower.talk = daniel_talk
+	follower.place_on_ready = false
+	add_child(follower)
 
 
 func _stand_up(player: PlayerController) -> void:

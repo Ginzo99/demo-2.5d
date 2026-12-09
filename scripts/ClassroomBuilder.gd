@@ -138,8 +138,7 @@ func _windows() -> void:
 		_box(Vector3(0.05, 0.05, WINDOW_WIDTH + 0.65), Vector3(x + 0.11, WINDOW_TOP + 0.17, z), _color(Color("8a6a3a"), 0.4), false)
 		_model("radiator", Vector3(x + 0.07, 0.0, z), turn)
 		var sill: Vector3 = Vector3(x + 0.05, WINDOW_BOTTOM + 0.03, z + (0.45 if i % 2 == 0 else -0.45))
-		_model("sill_pot", sill)
-		_foliage("sprout", sill + Vector3(0.0, 0.16, 0.0), 0.0085, [0.2, 1.75])
+		_plant("plant_c", sill, 0.0042)
 	# Paisaje exterior (no proyecta sombra: el sol lo atraviesa).
 	var outside: StandardMaterial3D = StandardMaterial3D.new()
 	outside.albedo_texture = load(TEX + "outside.png")
@@ -221,7 +220,7 @@ func _students() -> void:
 			var desk: Vector3 = Vector3(column_x[column], 0.0, row_z[row])
 			_model("desk_%d" % (index % 3), desk)
 			_model("chair", seat_position(column, row))
-			_collider(Vector3(0.95, 1.0, 1.05), desk + Vector3(0.0, 0.5, 0.24))
+			_collider(Vector3(0.95, 1.0, 0.92), desk + Vector3(0.0, 0.5, 0.22))
 			_desk_items(desk)
 			# Sin nadie sentado (incluidos Evan y Daniel) no hay mochila.
 			if empty_seats.has(index):
@@ -301,9 +300,9 @@ func _floor_details() -> void:
 		mi.transform = wing * Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(side * 0.045, 0.0, 0.0))
 		_root.add_child(mi)
 	# Plantas grandes junto a la mesa del profesor y al fondo del aula.
+	_plant("plant_a", Vector3(-4.12, 0.0, -4.95), 0.011)
+	_plant("plant_b", Vector3(4.1, 0.0, 2.1), 0.011)
 	for p: Vector3 in [Vector3(-4.12, 0.0, -4.95), Vector3(4.1, 0.0, 2.1)]:
-		_model("plant_pot", p)
-		_foliage("leaves", p + Vector3(0.0, 0.37, 0.0), 0.0088, [0.0, 1.1, -1.1])
 		_collider(Vector3(0.7, 1.4, 0.55), p + Vector3(0.0, 0.7, 0.0))
 
 
@@ -346,15 +345,18 @@ func _ornament(texture_name: String, base: Vector3, texel: float) -> void:
 
 ## Follaje: planos con hojas recortadas, cruzados en varios ángulos para dar volumen.
 ## `base` es el punto de la tierra del que nacen los tallos.
-func _foliage(texture_name: String, base: Vector3, texel: float, yaws: Array[float]) -> void:
-	for i: int in yaws.size():
-		var path: String = TEX + texture_name + ("_%d.png" % i if texture_name == "leaves" else ".png")
-		var texture: Texture2D = load(path)
-		var mat: StandardMaterial3D = _flat(path, 0.9)
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		var size: Vector2 = texture.get_size() * texel
-		_quad(size, Transform3D(Basis(Vector3.UP, yaws[i]), base + Vector3(0.0, size.y * 0.5, 0.0)), mat, true)
+## Planta en maceta (assets/sprites/decor): todas las del juego usan estos tres sprites.
+func _plant(sprite_name: String, base: Vector3, pixel: float) -> void:
+	var sprite: Sprite3D = Sprite3D.new()
+	sprite.texture = load("res://assets/sprites/decor/%s.png" % sprite_name)
+	sprite.pixel_size = pixel
+	sprite.offset = Vector2(0.0, float(sprite.texture.get_height()) * 0.5)
+	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	sprite.shaded = true
+	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	sprite.position = base
+	_root.add_child(sprite)
 
 
 # ------------------------------------------------------------- Luz y atmósfera

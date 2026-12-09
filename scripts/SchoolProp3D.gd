@@ -366,22 +366,17 @@ func _trophy(root: Node3D) -> void:
 
 
 func _extinguisher(root: Node3D) -> void:
-	var dark: StandardMaterial3D = _flat(Color("23262e"))
-	var steel: StandardMaterial3D = _flat(Color("c9d1dc"))
-	# Placa de pared pixelada y soportes.
-	_box(root, Vector3(0.36, 0.78, 0.02), Vector3(0.0, 1.12, 0.01), _flat(Color("f4efe0")))
-	_quad(root, Vector2(0.36, 0.775), Vector3(0.0, 1.12, 0.0215), _pixel_mat(TEX + "ext_plate.png"), 0.0)
-	for sy: float in [0.94, 1.22]:
-		_box(root, Vector3(0.2, 0.035, 0.06), Vector3(0.0, sy, 0.05), dark)
-	# Cilindro con su textura, contorno, cúpula inferior, cuello y cabezal.
-	var tank: StandardMaterial3D = _pixel_mat(TEX + "ext_tank.png")
-	tank.uv1_offset = Vector3(tank_uv_offset, 0.0, 0.0)
-	_cyl(root, 0.08, 0.46, Vector3(0.0, 1.08, 0.12), tank, false)
-	_cyl(root, 0.094, 0.48, Vector3(0.0, 1.08, 0.12), _ink_hull(), false)
-	_sphere(root, 0.08, Vector3(0.0, 0.85, 0.12), _flat(Color("a82823")))
-	_cyl(root, 0.036, 0.07, Vector3(0.0, 1.345, 0.12), steel, false)
-	_box(root, Vector3(0.1, 0.05, 0.07), Vector3(0.0, 1.4, 0.12), dark)
-	_box(root, Vector3(0.15, 0.016, 0.03), Vector3(0.0, 1.44, 0.12), dark)
+	# Soporte de pared; el extintor es un sprite que siempre se ve de frente.
+	_box(root, Vector3(0.2, 0.035, 0.2), Vector3(0.0, 0.72, 0.12), _flat(Color("23262e")))
+	var sprite: Sprite3D = Sprite3D.new()
+	sprite.texture = load("res://assets/sprites/decor/extinguisher.png")
+	sprite.pixel_size = 0.01174
+	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	sprite.shaded = true
+	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+	sprite.position = Vector3(0.0, 0.735 + 72.0 * 0.5 * 0.01174, 0.24)
+	root.add_child(sprite)
 
 
 # ------------------------------------------------------------------ escalera

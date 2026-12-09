@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/screen_image.gdshader" id="1_sh"]
+[ext_resource type="Texture2D" path="res://assets/textures/livingroom/tv_news.png" id="2_img"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/image = ExtResource("2_img")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/emission_energy = 0.95
+shader_parameter/flicker_amount = 0.08
+shader_parameter/flicker_speed = 5.0

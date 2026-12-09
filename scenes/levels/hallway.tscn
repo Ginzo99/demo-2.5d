@@ -8,9 +8,7 @@
 [ext_resource type="Material" uid="uid://bep3e5m2n5g6h" path="res://assets/materials/props/wood.tres" id="mat_wood"]
 [ext_resource type="Material" uid="uid://bdqnuho58diev" path="res://assets/materials/props/wood_dark.tres" id="mat_wood_dark"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/hallway/basket.res" id="m_basket"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/hallway/coat_rack.res" id="m_coat_rack"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/hallway/picture_lamp.res" id="m_picture_lamp"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/hallway/plant.res" id="m_plant"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/hallway/shoe_rack.res" id="m_shoe_rack"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/hallway/sideboard.res" id="m_sideboard"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="p_dlg"]
@@ -31,13 +29,16 @@
 [ext_resource type="Texture2D" uid="uid://dwlf86semyy3o" path="res://assets/textures/hallway/painting_mountains.png" id="tex_mountains"]
 [ext_resource type="Texture2D" uid="uid://cp4thw5rblchm" path="res://assets/textures/hallway/painting_sea.png" id="tex_sea"]
 [ext_resource type="Texture2D" uid="uid://delqbkg2g7d0j" path="res://assets/textures/hallway/sign_bathroom.png" id="tex_sign_wc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_b.png" id="dc_plant_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/coat_rack.png" id="dc_coat_rack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_c.png" id="dc_plant_c"]
 
 [sub_resource type="Environment" id="Environment_hall"]
 background_mode = 1
 background_color = Color(0.015, 0.018, 0.035, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.36, 0.4, 0.68, 1)
-ambient_light_energy = 0.34
+ambient_light_color = Color(0.56, 0.62, 0.8, 1)
+ambient_light_energy = 0.95
 tonemap_mode = 3
 tonemap_white = 5.0
 glow_enabled = true
@@ -154,15 +155,30 @@ light_energy = 0.5
 omni_range = 1.6
 omni_attenuation = 1.4
 
+[node name="Plant" type="Sprite3D" parent="Furniture/Sideboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4688, 0.8438, -0.0625)
+offset = Vector2(0, 40)
+pixel_size = 0.0042
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("dc_plant_c")
+
 [node name="Plant" type="StaticBody3D" parent="Furniture" unique_id=1806463980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45, 0, -0.8)
-
-[node name="Model" type="MeshInstance3D" parent="Furniture/Plant" unique_id=1542958844]
-mesh = ExtResource("m_plant")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/Plant" unique_id=967652040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 shape = SubResource("Shape_plant")
+
+[node name="Art" type="Sprite3D" parent="Furniture/Plant"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+offset = Vector2(0, 64)
+pixel_size = 0.0095
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("dc_plant_b")
 
 [node name="Basket" type="StaticBody3D" parent="Furniture" unique_id=402000070]
 transform = Transform3D(0.97, 0, 0.243, 0, 1, 0, -0.243, 0, 0.97, -1, 0, -1.06)
@@ -187,12 +203,18 @@ shape = SubResource("Shape_shoe_rack")
 [node name="CoatRack" type="StaticBody3D" parent="Furniture" unique_id=1538268875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.35, 0, -0.7)
 
-[node name="Model" type="MeshInstance3D" parent="Furniture/CoatRack" unique_id=81722599]
-mesh = ExtResource("m_coat_rack")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/CoatRack" unique_id=1482447730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.9, 0)
 shape = SubResource("Shape_coat_rack")
+
+[node name="Art" type="Sprite3D" parent="Furniture/CoatRack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+offset = Vector2(0, 39.5)
+pixel_size = 0.0222
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("dc_coat_rack")
 
 [node name="Pictures" type="Node3D" parent="." unique_id=1504263598]
 
@@ -371,6 +393,7 @@ script = ExtResource("s_pixel")
 target_lines = 240
 color_levels = 18
 dither_strength = 0.5
+mood_exposure = 1.2
 
 [node name="GuideArrows" type="Node3D" parent="." unique_id=1290409503]
 

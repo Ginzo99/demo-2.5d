@@ -133,6 +133,15 @@ func _update_idle(delta: float) -> void:
 	sprite.rotation.z = deg_to_rad(sin(_idle_clock * idle_sway_speed) * idle_sway_degrees * _idle_weight)
 
 
+## Movimiento llevado desde fuera (FollowerNPC): solo velocidad, orientación y animación.
+func drive(horizontal: Vector3, anim_reference_speed: float) -> void:
+	velocity = horizontal
+	_update_animation(horizontal)
+	if sprite != null:
+		var speed: float = horizontal.length()
+		sprite.speed_scale = clampf(speed / maxf(anim_reference_speed, 0.1), 0.7, 1.5) if speed > walk_anim_threshold else 1.0
+
+
 ## Detiene la ruta (cinemáticas) o la reanuda.
 func set_active(value: bool) -> void:
 	active = value

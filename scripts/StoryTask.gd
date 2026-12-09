@@ -36,6 +36,13 @@ signal task_completed(done_flag: String)
 ## Primer plano que se muestra mientras dura el texto (opcional).
 @export var inspect_image: Texture2D
 
+@export_group("Cambio en escena")
+## A partir de la línea `swap_at_line` se muestra `swap_show` y se oculta `swap_hide`
+## (p. ej. el desayuno lleno por el ya acabado).
+@export var swap_at_line: int = -1
+@export var swap_show: Node3D
+@export var swap_hide: Node3D
+
 @export_group("Audio")
 @export var done_sfx: AudioStream
 
@@ -76,10 +83,24 @@ func _on_interacted(_player: PlayerController) -> void:
 		box.dialogue_finished.connect(_complete, CONNECT_ONE_SHOT)
 		if inspect_image != null:
 			box.show_image(inspect_image)
+		if swap_at_line > 0:
+			box.line_started.connect(_on_line_started)
+
+
+func _on_line_started(index: int, _speaker: String) -> void:
+	if not _running or index != swap_at_line:
+		return
+	if swap_show != null:
+		swap_show.visible = true
+	if swap_hide != null:
+		swap_hide.visible = false
 
 
 func _complete() -> void:
 	_running = false
+	var box: DialogueBox = get_tree().get_first_node_in_group(DialogueBox.GROUP) as DialogueBox
+	if box != null and box.line_started.is_connected(_on_line_started):
+		box.line_started.disconnect(_on_line_started)
 	if done_sfx != null:
 		AudioManager.play_sfx(done_sfx)
 	for item_id: String in give_items:

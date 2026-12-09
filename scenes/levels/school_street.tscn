@@ -1,8 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/padlock.png" id="dc_padlock"]
+[ext_resource type="Script" path="res://scripts/FlagLighting.gd" id="s_flaglight"]
 [ext_resource type="Script" path="res://scripts/LevelRoot.gd" id="s_level"]
 [ext_resource type="Script" path="res://scripts/SceneDoor.gd" id="s_scene_door"]
-[ext_resource type="Script" path="res://scripts/WallPicture.gd" id="s_picture"]
 [ext_resource type="Script" path="res://scripts/GuideArrow.gd" id="s_arrow"]
 [ext_resource type="Script" path="res://scripts/StoryTrigger.gd" id="s_trigger"]
 [ext_resource type="Script" path="res://scripts/Camera25D.gd" id="s_cam"]
@@ -11,47 +12,37 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="p_dlg"]
 [ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="p_pause"]
 [ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="p_insp"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/facade_flats_ochre.png" id="tex_flats_ochre"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/sidewalk.png" id="tex_sidewalk"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/asphalt.png" id="tex_asphalt"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/street/lamp_post.res" id="m_lamp"]
 [ext_resource type="PackedScene" path="res://scenes/props/TreeSprite.tscn" id="p_tree"]
 [ext_resource type="PackedScene" path="res://scenes/props/StreetGrime.tscn" id="p_grime"]
 [ext_resource type="PackedScene" path="res://scenes/props/ParkedCar.tscn" id="p_pcar"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kids/stand_chris.png" id="st_chris"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kids/stand_sarah.png" id="st_sarah"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kids/stand_beanie.png" id="st_chris"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kids/stand_red.png" id="st_sarah"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kids/stand_chloe.png" id="st_chloe"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/car_red.png" id="tex_car_red"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/van_white.png" id="tex_van"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/street/bench.res" id="m_bench"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/street/bin.res" id="m_bin"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/street/bus_stop.res" id="m_bus_stop"]
 [ext_resource type="PackedScene" path="res://scenes/props/BusModel.tscn" id="p_bus"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/facade_flats_ochre_lit.png" id="lit_flats_ochre"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/facade_school_left_lit.png" id="lit_school_l"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/facade_school_center_lit.png" id="lit_school_c"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/facade_school_right_lit.png" id="lit_school_r"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/facade_kiosk_lit.png" id="lit_kiosk"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/facade_school_left.png" id="tex_school_l"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/facade_school_center.png" id="tex_school_c"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/facade_school_right.png" id="tex_school_r"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/facade_kiosk.png" id="tex_kiosk"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/bus/school_gate.res" id="m_gate"]
 [ext_resource type="Script" path="res://scripts/BusDeparture.gd" id="s_bus_leave"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kids/kid_1_idle.png" id="kid1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kids/kid_3_idle.png" id="kid3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kids/kid_5_idle.png" id="kid5"]
 [ext_resource type="Script" path="res://scripts/SpriteIdle.gd" id="s_idle"]
 [ext_resource type="Script" path="res://scripts/BusSeat.gd" id="s_seat"]
 [ext_resource type="Script" path="res://scripts/SchoolBenchScene.gd" id="s_bench_scene"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Daniel.tscn" id="p_daniel"]
+[ext_resource type="Script" path="res://scripts/SchoolStreetBuilder.gd" id="s_school_builder"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/paving.png" id="tex_paving"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/paving_n.png" id="tex_paving_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/road.png" id="tex_road"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/road_n.png" id="tex_road_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/bin.png" id="dc_bin"]
 
 [sub_resource type="Environment" id="Environment_street"]
 background_mode = 1
 background_color = Color(0.26, 0.27, 0.44, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.5, 0.54, 0.76, 1)
-ambient_light_energy = 0.55
+ambient_light_color = Color(0.62, 0.64, 0.86, 1)
+ambient_light_energy = 0.48
 tonemap_mode = 3
 tonemap_white = 4.0
 glow_enabled = true
@@ -62,7 +53,7 @@ glow_hdr_threshold = 1.0
 fog_enabled = true
 fog_light_color = Color(0.42, 0.42, 0.6, 1)
 fog_light_energy = 0.8
-fog_density = 0.01
+fog_density = 0.006
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.005
 volumetric_fog_albedo = Color(0.7, 0.68, 0.86, 1)
@@ -74,19 +65,24 @@ adjustment_contrast = 1.1
 adjustment_saturation = 1.05
 
 [sub_resource type="StandardMaterial3D" id="Mat_sidewalk"]
-albedo_texture = ExtResource("tex_sidewalk")
+albedo_texture = ExtResource("tex_paving")
 roughness = 0.9
 uv1_triplanar = true
 uv1_world_triplanar = true
-texture_filter = 2
+texture_filter = 0
+normal_enabled = true
+normal_texture = ExtResource("tex_paving_n")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
 
 [sub_resource type="StandardMaterial3D" id="Mat_asphalt"]
-albedo_texture = ExtResource("tex_asphalt")
+albedo_texture = ExtResource("tex_road")
 roughness = 0.95
-uv1_scale = Vector3(1.5, 1.5, 1.5)
+uv1_scale = Vector3(0.25, 0.25, 0.25)
 uv1_triplanar = true
 uv1_world_triplanar = true
-texture_filter = 2
+texture_filter = 0
+normal_enabled = true
+normal_texture = ExtResource("tex_road_n")
 
 [sub_resource type="StandardMaterial3D" id="Mat_curb"]
 albedo_color = Color(0.82, 0.8, 0.75, 1)
@@ -124,12 +120,6 @@ size = Vector3(34, 3, 0.4)
 [sub_resource type="BoxShape3D" id="Shape_wall_z"]
 size = Vector3(0.4, 3, 6)
 
-[sub_resource type="BoxShape3D" id="Shape_door"]
-size = Vector3(1.2, 2, 1)
-
-[sub_resource type="BoxShape3D" id="Shape_task"]
-size = Vector3(1.6, 1.8, 1.2)
-
 [sub_resource type="BoxShape3D" id="Shape_trigger"]
 size = Vector3(1.6, 2, 1.2)
 
@@ -141,9 +131,6 @@ size = Vector3(1.5, 0.9, 0.5)
 
 [sub_resource type="BoxShape3D" id="Shape_small"]
 size = Vector3(0.45, 1.0, 0.45)
-
-[sub_resource type="BoxShape3D" id="Shape_planter"]
-size = Vector3(0.65, 0.8, 0.4)
 
 [sub_resource type="BoxShape3D" id="Shape_bus_stop"]
 size = Vector3(2.6, 2.5, 0.25)
@@ -175,7 +162,7 @@ environment = SubResource("Environment_street")
 [node name="Sun" type="DirectionalLight3D" parent="Lights"]
 transform = Transform3D(0.53, -0.295, 0.795, 0, 0.937, 0.348, -0.848, -0.184, 0.497, 0, 8, 0)
 light_color = Color(1, 0.68, 0.46, 1)
-light_energy = 0.75
+light_energy = 0.9
 light_volumetric_fog_energy = 0.3
 shadow_enabled = true
 directional_shadow_max_distance = 30.0
@@ -230,7 +217,7 @@ surface_material_override/0 = SubResource("Mat_asphalt")
 [node name="Grime" parent="Ground" instance=ExtResource("p_grime")]
 
 [node name="Backing" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -3.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -3.75)
 mesh = SubResource("Mesh_backing")
 surface_material_override/0 = SubResource("Mat_base")
 
@@ -311,52 +298,8 @@ shape = SubResource("Shape_wall_z")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.5, -1.3)
 shape = SubResource("Shape_wall_z")
 
-[node name="Facades" type="Node3D" parent="."]
-
-[node name="FlatsOchre" type="Node3D" parent="Facades"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3.42, -3.04)
-script = ExtResource("s_picture")
-texture = ExtResource("tex_flats_ochre")
-emission_texture = ExtResource("lit_flats_ochre")
-emission_energy = 1.5
-texel_size = 0.0402
-frame_width = 0.0
-
-[node name="SchoolLeft" type="Node3D" parent="Facades"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3.42, -3.04)
-script = ExtResource("s_picture")
-texture = ExtResource("tex_school_l")
-emission_texture = ExtResource("lit_school_l")
-emission_energy = 1.5
-texel_size = 0.0402
-frame_width = 0.0
-
-[node name="SchoolCenter" type="Node3D" parent="Facades"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.42, -3.04)
-script = ExtResource("s_picture")
-texture = ExtResource("tex_school_c")
-emission_texture = ExtResource("lit_school_c")
-emission_energy = 1.5
-texel_size = 0.0402
-frame_width = 0.0
-
-[node name="SchoolRight" type="Node3D" parent="Facades"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 3.42, -3.04)
-script = ExtResource("s_picture")
-texture = ExtResource("tex_school_r")
-emission_texture = ExtResource("lit_school_r")
-emission_energy = 1.5
-texel_size = 0.0402
-frame_width = 0.0
-
-[node name="Kiosk" type="Node3D" parent="Facades"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.42, -3.04)
-script = ExtResource("s_picture")
-texture = ExtResource("tex_kiosk")
-emission_texture = ExtResource("lit_kiosk")
-emission_energy = 1.5
-texel_size = 0.0402
-frame_width = 0.0
+[node name="StreetBuilder" type="Node3D" parent="."]
+script = ExtResource("s_school_builder")
 
 [node name="Props" type="Node3D" parent="."]
 
@@ -365,6 +308,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.55)
 
 [node name="Model" type="MeshInstance3D" parent="Props/Gate"]
 mesh = ExtResource("m_gate")
+
+[node name="Padlock" type="Sprite3D" parent="Props/Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.08)
+pixel_size = 0.0105
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("dc_padlock")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Gate"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
@@ -412,12 +363,18 @@ shape = SubResource("Shape_bench")
 [node name="Bin" type="StaticBody3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 0, -2.75)
 
-[node name="Model" type="MeshInstance3D" parent="Props/Bin"]
-mesh = ExtResource("m_bin")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Bin"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("Shape_small")
+
+[node name="Art" type="Sprite3D" parent="Props/Bin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+offset = Vector2(0, 54)
+pixel_size = 0.0103
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("dc_bin")
 
 [node name="BusStop" type="StaticBody3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, -0.75)
@@ -447,12 +404,11 @@ pixel_size = 0.026
 [node name="Students" type="Node3D" parent="."]
 
 [node name="Pablo" type="Sprite3D" parent="Students"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0.8908, -2.2)
-pixel_size = 0.0068
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22, 0.9109, -2.2)
+pixel_size = 0.00696
 shaded = true
 alpha_cut = 1
 texture_filter = 2
-flip_h = true
 texture = ExtResource("st_chris")
 script = ExtResource("s_idle")
 
@@ -462,8 +418,8 @@ script = ExtResource("s_idle")
 shape = SubResource("Shape_kid")
 
 [node name="Sara" type="Sprite3D" parent="Students"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 0.8908, -2.3)
-pixel_size = 0.0068
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05, 0.8493, -2.3)
+pixel_size = 0.00646
 shaded = true
 alpha_cut = 1
 texture_filter = 2
@@ -476,8 +432,8 @@ script = ExtResource("s_idle")
 shape = SubResource("Shape_kid")
 
 [node name="Chloe" type="Sprite3D" parent="Students"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0.8908, -2.15)
-pixel_size = 0.0068
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0.9263, -2.15)
+pixel_size = 0.00703
 shaded = true
 alpha_cut = 1
 texture_filter = 2
@@ -586,6 +542,7 @@ bus = NodePath("../Bus")
 camera = NodePath("../../Camera3D")
 end_x = -34.0
 delay = 1.2
+shot_offset = Vector3(0, 4, 13)
 
 [node name="ArriveTrigger" type="Area3D" parent="SchoolStory"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.54, 0, -0.2)
@@ -632,6 +589,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.9)
 [node name="Daniel" parent="SchoolStory" instance=ExtResource("p_daniel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.2)
 
+[node name="GateOpened" type="Node" parent="SchoolStory" node_paths=PackedStringArray("hide_when_active")]
+script = ExtResource("s_flaglight")
+flag = "school_open"
+hide_when_active = [NodePath("../../Props/Gate/Padlock")]
+
 [node name="BenchScene" type="Node" parent="SchoolStory" node_paths=PackedStringArray("seat", "daniel", "daniel_talk", "daniel_start", "stand_point", "exit_point")]
 script = ExtResource("s_bench_scene")
 seat = NodePath("../BenchSeat")
@@ -651,7 +613,7 @@ current = true
 fov = 42.0
 script = ExtResource("s_cam")
 target = NodePath("../Player")
-offset = Vector3(0, 2.9, 4.9)
+offset = Vector3(0, 3.05, 5.45)
 look_at_on_ready = false
 align_to_offset_on_ready = true
 follow_speed = 3.5
@@ -663,6 +625,7 @@ dialogue_focus_blend = 0.4
 dialogue_transition_speed = 2.5
 limit_x = Vector2(-9, 9)
 limit_z = Vector2(-1.2, -0.4)
+look_offset = Vector3(0, 1.45, 0)
 
 [node name="DialogueBox" parent="." instance=ExtResource("p_dlg")]
 
@@ -674,3 +637,4 @@ script = ExtResource("s_pixel")
 target_lines = 240
 color_levels = 18
 dither_strength = 0.5
+mood_exposure = 0.7

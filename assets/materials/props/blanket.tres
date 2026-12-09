@@ -2,8 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://1lrl28iqtf6f" path="res://assets/textures/props/blanket_knit.png" id="1_albedo"]
 [ext_resource type="Material" uid="uid://dlrr7w4rbqosc" path="res://assets/materials/outline.tres" id="1_outline"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/blanket_knit_n.png" id="9_normal"]
 
 [resource]
+normal_enabled = true
+normal_scale = 1.0
+normal_texture = ExtResource("9_normal")
 resource_name = "blanket"
 next_pass = ExtResource("1_outline")
 albedo_texture = ExtResource("1_albedo")

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_c.png" id="dc_plant_c"]
 [ext_resource type="Script" path="res://scripts/PickupItem.gd" id="pk_s"]
 [ext_resource type="Resource" path="res://assets/items/holo_card.tres" id="pk_r"]
 [ext_resource type="Script" path="res://scripts/LevelRoot.gd" id="s_level"]
@@ -36,7 +37,7 @@
 [ext_resource type="Material" path="res://assets/materials/props/brass.tres" id="mat_brass"]
 [ext_resource type="Material" path="res://assets/materials/props/door_yellow.tres" id="mat_door_yellow"]
 [ext_resource type="Material" path="res://assets/materials/props/white.tres" id="mat_white"]
-[ext_resource type="ShaderMaterial" path="res://assets/materials/voxel/screen_tv.tres" id="mat_screen"]
+[ext_resource type="ShaderMaterial" path="res://assets/materials/props/screen_news.tres" id="mat_screen"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/livingroom/sofa.res" id="m_sofa"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/livingroom/coffee_table.res" id="m_coffee"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/livingroom/tv_unit.res" id="m_tv"]
@@ -48,19 +49,25 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/props/livingroom/pendant_lamp.res" id="m_pendant"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/bookshelf.res" id="m_bookshelf"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/floorlamp.res" id="m_floorlamp"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/hallway/plant.res" id="m_plant"]
 [ext_resource type="Texture2D" path="res://assets/textures/livingroom/night_window.png" id="tex_window"]
 [ext_resource type="Texture2D" path="res://assets/textures/livingroom/family_photo.png" id="tex_photo"]
 [ext_resource type="Texture2D" path="res://assets/textures/livingroom/calendar.png" id="tex_calendar"]
 [ext_resource type="Script" path="res://scripts/StoryTask.gd" id="s_task"]
 [ext_resource type="Script" path="res://scripts/TimedShout.gd" id="s_shout"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_a.png" id="dc_plant_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/breakfast_full.png" id="dc_breakfast_full"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/breakfast_done.png" id="dc_breakfast_done"]
+[ext_resource type="Script" path="res://scripts/FlagLighting.gd" id="s_flaglight"]
+
+[sub_resource type="QuadMesh" id="Quad_tv_screen"]
+size = Vector2(1.25, 0.6875)
 
 [sub_resource type="Environment" id="Environment_living"]
 background_mode = 1
 background_color = Color(0.015, 0.018, 0.035, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.38, 0.43, 0.7, 1)
-ambient_light_energy = 0.4
+ambient_light_color = Color(0.56, 0.62, 0.8, 1)
+ambient_light_energy = 0.85
 tonemap_mode = 3
 tonemap_white = 5.0
 glow_enabled = true
@@ -277,6 +284,27 @@ shape = SubResource("Shape_chairs_back")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.875, 0.47, 0)
 shape = SubResource("Shape_chair_left")
 
+[node name="Breakfast" type="Node3D" parent="Kitchen/DiningTable"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0.783, 0.16)
+
+[node name="Full" type="Sprite3D" parent="Kitchen/DiningTable/Breakfast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+offset = Vector2(0, 21)
+pixel_size = 0.0062
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("dc_breakfast_full")
+
+[node name="Done" type="Sprite3D" parent="Kitchen/DiningTable/Breakfast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+offset = Vector2(0, 20.5)
+pixel_size = 0.0062
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("dc_breakfast_done")
+
 [node name="PendantLamp" type="MeshInstance3D" parent="Kitchen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.0, 0.4)
 cast_shadow = 0
@@ -319,6 +347,21 @@ mesh = ExtResource("m_tv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0.25)
 shape = SubResource("Shape_tv")
 
+[node name="Screen" type="MeshInstance3D" parent="Living/TVUnit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.205)
+cast_shadow = 0
+mesh = SubResource("Quad_tv_screen")
+surface_material_override/0 = ExtResource("mat_screen")
+
+[node name="Plant" type="Sprite3D" parent="Living/TVUnit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.5, 0.22)
+offset = Vector2(0, 40)
+pixel_size = 0.0046
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("dc_plant_c")
+
 [node name="Bookshelf" type="StaticBody3D" parent="Living"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, -2.55)
 
@@ -332,12 +375,18 @@ shape = SubResource("Shape_bookshelf")
 [node name="Plant" type="StaticBody3D" parent="Living"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0, -2.42)
 
-[node name="Model" type="MeshInstance3D" parent="Living/Plant"]
-mesh = ExtResource("m_plant")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Living/Plant"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 shape = SubResource("Shape_plant")
+
+[node name="Art" type="Sprite3D" parent="Living/Plant"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+offset = Vector2(0, 58)
+pixel_size = 0.0098
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("dc_plant_a")
 
 [node name="Sofa" type="StaticBody3D" parent="Living"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.8, 0, 0.95)
@@ -392,7 +441,7 @@ omni_attenuation = 1.3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.55, -2.75)
 script = ExtResource("s_picture")
 texture = ExtResource("tex_photo")
-texel_size = 0.025
+texel_size = 0.0047
 frame_material = ExtResource("mat_wood_dark")
 
 [node name="WindowRight" type="Node3D" parent="Living"]
@@ -441,14 +490,14 @@ lines = PackedStringArray("(Hay un día marcado en rojo. No pone nada, solo el c
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, -2.2)
 item_id = "living_photo"
 speaker_name = "Evan"
-lines = PackedStringArray("(Papá y yo en la playa. Yo llevaba ese bañador ridículo.)", "(La hizo mamá, supongo. Ella no sale en ninguna foto de la casa.)")
+lines = PackedStringArray("(Papá y yo en la playa. Yo era tan canijo que tenía que estirar el brazo para darle la mano.)", "(Él iba descalzo, con los vaqueros remangados. Yo no quise quitarme mis zapatillas rojas.)", "(La hizo mamá, supongo. Ella no sale en ninguna foto de la casa.)")
 
 [node name="TV" parent="Inspectables" instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -1.75)
 item_id = "living_tv"
 speaker_name = "Evan"
-lines = PackedStringArray("(La tele sigue encendida y no hay nadie. Papá se ha ido a dormir y se la ha dejado puesta... otra vez.)", "(Las noticias de madrugada. Un señor muy serio habla de la lluvia de mañana.)")
-repeat_lines = PackedStringArray("(Ahora hablan de un perro que sabe contar. Esto ya es otro nivel.)")
+lines = PackedStringArray("(La tele sigue encendida y no hay nadie. Papá se ha ido a dormir y se la ha dejado puesta... otra vez.)", "(«Última hora: no está pasando nada. Una paloma local se niega a moverse».)", "(El presentador lo cuenta con la cara más seria del mundo. Y la paloma sale con corona.)")
+repeat_lines = PackedStringArray("(«Nuevo rey», pone. Mira, yo a esa paloma la respeto.)")
 
 [node name="CoffeeTable" parent="Inspectables" instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, -0.45)
@@ -625,6 +674,7 @@ script = ExtResource("s_pixel")
 target_lines = 240
 color_levels = 18
 dither_strength = 0.5
+mood_exposure = 1.15
 
 [node name="HallArrow" type="Node3D" parent="PizzaStory"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.95, 1.9, 0.6)
@@ -634,16 +684,19 @@ hide_when_flag = "teeth_brushed"
 
 [node name="MorningStory" type="Node3D" parent="."]
 
-[node name="BreakfastTask" type="Area3D" parent="MorningStory" node_paths=PackedStringArray("focus_target", "blocked")]
+[node name="BreakfastTask" type="Area3D" parent="MorningStory" node_paths=PackedStringArray("focus_target", "blocked", "swap_show", "swap_hide")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 1.15)
 script = ExtResource("s_task")
 prompt_text = "Desayunar"
 required_flag = "backpack_ready"
 done_flag = "breakfast_done"
+swap_at_line = 4
+swap_show = NodePath("../../Kitchen/DiningTable/Breakfast/Done")
+swap_hide = NodePath("../../Kitchen/DiningTable/Breakfast/Full")
 extra_flags = PackedStringArray("can_go_outside")
 focus_target = NodePath("../../Kitchen/DiningTable")
 blocked = [NodePath("../../Inspectables/DiningTable")]
-lines = PackedStringArray("Mamá::¡Buenos días, dormilón! Te he dejado el desayuno en la mesa.", "(Tostadas con tomate y un colacao. Lo mejor del día, sin duda.)", "Mamá::Come rápido, que como pierdas el autobús no te llevo, ¿eh?", "Que sí, que sí...", "(...)", "(Listo. Mochila a la espalda y a la calle.)")
+lines = PackedStringArray("Mamá::¡Buenos días, dormilón! Te he dejado el desayuno en la mesa.", "(Zumo, cereales y tostadas. Lo mejor del día, sin duda.)", "Mamá::Come rápido, que como pierdas el autobús no te llevo, ¿eh?", "Que sí, que sí...", "(...)", "(Listo. Mochila a la espalda y a la calle.)")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MorningStory/BreakfastTask"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -670,3 +723,15 @@ delay = 10.0
 lines = PackedStringArray("Mamá::¡Evan! ¿Qué haces todavía aquí? ¡El autobús no espera!")
 repeat_interval = 20.0
 repeat_lines = PackedStringArray("Mamá::¿¡Sigues ahí!? ¡A la calle!", "Mamá::¡Que me voy a enfadar, Evan! ¡Fuera!")
+
+[node name="BreakfastServed" type="Node" parent="MorningStory" node_paths=PackedStringArray("show_when_active")]
+script = ExtResource("s_flaglight")
+flag = "chapter1_started"
+show_when_active = [NodePath("../../Kitchen/DiningTable/Breakfast")]
+
+[node name="BreakfastEaten" type="Node" parent="MorningStory" node_paths=PackedStringArray("show_when_active", "hide_when_active")]
+script = ExtResource("s_flaglight")
+flag = "breakfast_done"
+show_when_active = [NodePath("../../Kitchen/DiningTable/Breakfast/Done")]
+hide_when_active = [NodePath("../../Kitchen/DiningTable/Breakfast/Full")]
+

@@ -259,10 +259,7 @@ func _shelf() -> VoxelBuilder:
 	b.box(Vector3i(-6, 8, 2), Vector3i(-5, 10, 3), CHROME, 0.0)
 	b.box(Vector3i(-3, 1, 1), Vector3i(0, 5, 4), Color("f4efe2"), 0.03)
 	b.box(Vector3i(-3, 5, 1), Vector3i(0, 6, 4), Color("e27a9a"), 0.0)
-	# Planta en maceta.
-	b.box(Vector3i(2, 1, 1), Vector3i(6, 5, 5), Color("c06a48"), 0.04)
-	for p: Vector3i in [Vector3i(3, 6, 2), Vector3i(5, 7, 3), Vector3i(4, 8, 2), Vector3i(2, 7, 3), Vector3i(6, 6, 2), Vector3i(4, 9, 3)]:
-		b.box(p, p + Vector3i(1, 2, 1), Color("4f9a5a"), 0.08)
+	# La planta es un sprite (assets/sprites/decor) puesto en la escena.
 	# Vela.
 	b.box(Vector3i(9, 1, 2), Vector3i(12, 5, 5), Color("f4e3c8"), 0.02)
 	b.set_voxel(Vector3i(10, 5, 3), Color("2b2d42"), 0.0)

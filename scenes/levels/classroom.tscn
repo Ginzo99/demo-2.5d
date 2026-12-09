@@ -365,3 +365,4 @@ script = ExtResource("s_pixelartrenderer")
 target_lines = 270
 color_levels = 24
 dither_strength = 0.4
+mood_exposure = 1.0

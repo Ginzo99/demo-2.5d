@@ -1,5 +1,5 @@
 extends SceneTree
-## Genera el mueble de la tele (tvstand.res): mueble bajo con consola, mando y maceta,
+## Genera el mueble de la tele (tvstand.res): mueble bajo con consola y mando,
 ## tele plana con pie y pantalla (superficie aparte con voxel_screen_tv, la tiñe DynamicLight).
 ## Uso: godot --headless --path . -s res://tools/build_tv.gd
 ## Vóxeles de 1/32 m. Huella: x [-15, 15), z [-8, 8) (igual que la colisión del mueble).
@@ -83,13 +83,7 @@ func _build_body() -> VoxelBuilder:
 	b.set_voxel(Vector3i(6, 14, 4), Color("e8645a"), 0.0)
 	b.set_voxel(Vector3i(9, 14, 4), Color("3f8fd8"), 0.0)
 	b.set_voxel(Vector3i(8, 14, 3), Color("6cc070"), 0.0)
-	# --- Maceta con cactus.
-	b.box(Vector3i(-15, 13, 2), Vector3i(-11, 16, 6), POT, 0.04)
-	b.box(Vector3i(-15, 16, 2), Vector3i(-11, 17, 6), POT.darkened(0.2), 0.03)
-	b.box(Vector3i(-14, 17, 3), Vector3i(-12, 23, 5), PLANT, 0.06)
-	b.box(Vector3i(-15, 19, 3), Vector3i(-14, 21, 4), PLANT_DARK, 0.05)
-	b.box(Vector3i(-12, 20, 3), Vector3i(-11, 22, 4), PLANT_DARK, 0.05)
-	b.set_voxel(Vector3i(-13, 23, 4), Color("ff9ac0"), 0.0) # Flor.
+	# La planta es un sprite (assets/sprites/decor) puesto en la escena.
 	return b
 
 

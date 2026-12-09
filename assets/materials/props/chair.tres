@@ -2,8 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://cj5oefxw4yalo" path="res://assets/textures/props/chair_fabric.png" id="1_albedo"]
 [ext_resource type="Material" uid="uid://dlrr7w4rbqosc" path="res://assets/materials/outline.tres" id="1_outline"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/chair_fabric_n.png" id="9_normal"]
 
 [resource]
+normal_enabled = true
+normal_scale = 1.0
+normal_texture = ExtResource("9_normal")
 resource_name = "chair"
 next_pass = ExtResource("1_outline")
 albedo_texture = ExtResource("1_albedo")

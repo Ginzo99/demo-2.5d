@@ -8,6 +8,11 @@ extends Control
 ## AudioManager la reproduce automáticamente al entrar en esta escena.
 @export var scene_music: AudioStream
 
+@export_group("Logo del estudio")
+## Sale solo al arrancar el juego, no al volver al menú. Vacío = sin logo.
+@export var studio_logo: Texture2D = preload("res://assets/ui/studio_logo.png")
+@export var studio_jingle: AudioStream
+
 @export_group("Intro")
 ## Espera antes de que aparezca el título (el flexo se enciende primero).
 @export var title_delay: float = 0.7
@@ -37,6 +42,8 @@ extends Control
 @onready var _title: Label = %Title
 @onready var _version: Label = %Version
 
+static var _splash_shown: bool = false
+
 var _t: float = 0.0
 
 
@@ -59,6 +66,17 @@ func _ready() -> void:
 	_space_buttons()
 	_play_intro()
 	_focus_first_button()
+	_show_studio_splash()
+
+
+func _show_studio_splash() -> void:
+	if _splash_shown or studio_logo == null:
+		return
+	_splash_shown = true
+	var splash: StudioSplash = StudioSplash.new()
+	splash.logo = studio_logo
+	splash.jingle = studio_jingle
+	add_child(splash)
 
 
 func _process(delta: float) -> void:

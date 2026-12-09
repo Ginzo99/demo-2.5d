@@ -16,6 +16,8 @@ signal inspected(item_id: String)
 @export var inspect_image: Texture2D
 ## Si se deja vacío se busca el DialogueBox de la escena (grupo "dialogue_box").
 @export var dialogue_box: DialogueBox
+## Distancia máxima al padre para que la cámara lo encuadre a él.
+@export var focus_parent_range: float = 2.0
 
 @export_group("Historia")
 ## Si esta flag es true se usan flag_lines (tienen prioridad sobre lines/repeat_lines).
@@ -64,9 +66,14 @@ func get_current_lines() -> PackedStringArray:
 	return repeat_lines if seen and not repeat_lines.is_empty() else lines
 
 
+## El objeto examinado: su padre (mueble, NPC). Si el padre es solo una carpeta lejana
+## (p. ej. «Inspectables» en el origen) se encuadra el propio área, o la cámara se iría hasta allí.
 func _get_focus_node() -> Node3D:
 	var parent_3d: Node3D = get_parent() as Node3D
-	return parent_3d if parent_3d != null else self
+	if parent_3d == null:
+		return self
+	var apart: Vector3 = parent_3d.global_position - global_position
+	return parent_3d if Vector2(apart.x, apart.z).length() <= focus_parent_range else self
 
 
 func _on_dialogue_finished() -> void:

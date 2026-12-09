@@ -18,6 +18,8 @@ const WALKERS_GROUP: StringName = &"sprite_walkers"
 ## Tiras vistas de espaldas (camina hacia el fondo), en el mismo orden que `looks_down`.
 @export var looks_up: Array[Texture2D] = []
 @export var walk_frames: int = 8
+## Estatura de cada tipo de aspecto respecto al sprite base (Evan): las chicas, algo más bajas.
+@export var look_heights: Dictionary[String, float] = {"chica": 0.93, "chico1": 0.96, "chico2": 1.02, "chico3": 1.04}
 ## Metros que avanza en un ciclo completo (dos pasos).
 @export var stride: float = 1.25
 ## Variación aleatoria de velocidad en cada pasada (0.1 = ±10 %).
@@ -32,11 +34,14 @@ var _state: StringName = &"wait"
 var _timer: float = 0.0
 var _distance: float = 0.0
 var _speed_now: float = 1.15
+var _base_pixel: float = 0.0068
+var _height: float = 1.0
 
 
 func _ready() -> void:
 	add_to_group(WALKERS_GROUP)
 	_base_y = position.y
+	_base_pixel = pixel_size
 	_hide()
 	_timer = start_delay
 
@@ -58,8 +63,9 @@ func _start() -> void:
 	_distance = 0.0
 	_speed_now = speed * randf_range(1.0 - speed_variation, 1.0 + speed_variation)
 	look_index = _pick_look()
+	_apply_height()
 	var from: Vector3 = route[0].global_position
-	global_position = Vector3(from.x, _base_y, from.z)
+	global_position = Vector3(from.x, _base_y * _height, from.z)
 	_apply_frame()
 	modulate.a = 0.0
 	visible = true
@@ -73,7 +79,7 @@ func _walk(delta: float) -> void:
 	var dist: float = flat.length()
 	var step: float = _speed_now * delta
 	if dist <= step:
-		global_position = Vector3(target.x, _base_y, target.z)
+		global_position = Vector3(target.x, _base_y * _height, target.z)
 		_index += 1
 		if _index >= route.size() - 1:
 			_finish()
@@ -82,6 +88,14 @@ func _walk(delta: float) -> void:
 		global_position += flat / dist * step
 	_distance += step
 	_apply_frame()
+
+
+## Estatura según el aspecto; el lienzo tiene los pies en la base, así que la altura escala con él.
+func _apply_height() -> void:
+	_height = 1.0
+	if look_index >= 0:
+		_height = look_heights.get(_look_name(looks_down[look_index]).get_slice("_", 0), 1.0)
+	pixel_size = _base_pixel * _height
 
 
 ## Elige la tira (frente/espaldas según hacia dónde va la ruta) y el fotograma del paso.

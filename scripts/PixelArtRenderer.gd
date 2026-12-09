@@ -7,6 +7,11 @@ extends CanvasLayer
 
 const POST_SHADER: Shader = preload("res://assets/shaders/pixel_post.gdshader")
 
+## Usa el estilo común del juego (ArtStyle) en vez de los valores de abajo.
+@export var use_game_style: bool = true
+## Exposición de esta escena: es lo único del revelado que cambia entre niveles (<1 = más noche).
+@export_range(0.2, 2.0) var mood_exposure: float = 1.0
+
 @export var enabled: bool = true:
 	set(value):
 		enabled = value
@@ -55,6 +60,12 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS # Sigue copiando la cámara con el juego en pausa.
 	process_priority = 1000 # Después de que la cámara de juego se haya movido.
 	_root_viewport = get_viewport()
+	if use_game_style:
+		target_lines = ArtStyle.TARGET_LINES
+		color_levels = ArtStyle.COLOR_LEVELS
+		dither_strength = ArtStyle.DITHER
+		saturation = ArtStyle.SATURATION
+		ArtStyle.apply_to(get_parent(), mood_exposure)
 
 	_material = ShaderMaterial.new()
 	_material.shader = POST_SHADER

@@ -13,16 +13,25 @@ extends Node
 @export var show_when_active: Array[Node3D] = []
 @export var hide_when_active: Array[Node3D] = []
 @export var blend_time: float = 0.0
+## Opcional: oscurece ambiente y exposición mientras la flag está inactiva (1.0 = sin cambio).
+@export var world_environment: WorldEnvironment
+@export var inactive_ambient_scale: float = 1.0
+@export var inactive_exposure_scale: float = 1.0
 
 var _base_colors: Array[Color] = []
 var _base_energy: PackedFloat32Array = PackedFloat32Array()
 var _active: bool = false
+var _base_ambient: float = 1.0
+var _base_exposure: float = 1.0
 
 
 func _ready() -> void:
 	for l: Light3D in lights:
 		_base_colors.append(l.light_color if l != null else Color.WHITE)
 		_base_energy.append(l.light_energy if l != null else 1.0)
+	if world_environment != null and world_environment.environment != null:
+		_base_ambient = world_environment.environment.ambient_light_energy
+		_base_exposure = world_environment.environment.tonemap_exposure
 	SaveManager.flag_changed.connect(_on_flag_changed)
 	SaveManager.game_loaded.connect(_on_game_loaded)
 	_apply(_is_on(), false)
@@ -47,6 +56,9 @@ func _apply(on: bool, animate: bool) -> void:
 		else:
 			l.light_color = color
 			l.light_energy = energy
+	if world_environment != null and world_environment.environment != null:
+		world_environment.environment.ambient_light_energy = _base_ambient * (1.0 if on else inactive_ambient_scale)
+		world_environment.environment.tonemap_exposure = _base_exposure * (1.0 if on else inactive_exposure_scale)
 	for n: Node3D in show_when_active:
 		if n != null:
 			n.visible = on

@@ -7,7 +7,6 @@ extends SceneTree
 
 const VOXEL_MAT: String = "res://assets/materials/voxel/voxel.tres"
 const SHADE_MAT: String = "res://assets/materials/voxel/lamp_shade_outlined.tres"
-const SCREEN_MAT: String = "res://assets/materials/voxel/screen_tv.tres"
 const MODEL_DIR: String = "res://assets/models/props/livingroom/"
 const TEX_DIR: String = "res://assets/textures/livingroom/"
 
@@ -40,13 +39,10 @@ func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute(TEX_DIR)
 	var voxel: Material = load(VOXEL_MAT)
 	var shade: Material = load(SHADE_MAT)
-	var screen: Material = load(SCREEN_MAT)
 
 	_save(_sofa().build(voxel), "sofa.res")
 	_save(_coffee_table().build(voxel), "coffee_table.res")
-	var tv: ArrayMesh = _tv_unit().build(voxel)
-	_tv_screen().build_into(tv, screen)
-	_save(tv, "tv_unit.res")
+	_save(_tv_unit().build(voxel), "tv_unit.res")
 	_save(_armchair().build(voxel), "armchair.res")
 	_save(_counter().build(voxel), "kitchen_counter.res")
 	var upper: ArrayMesh = _upper_cabinets().build(voxel)
@@ -60,7 +56,6 @@ func _initialize() -> void:
 
 	_save_png(_kitchen_tiles(), "kitchen_tiles.png")
 	_save_png(_night_window(), "night_window.png")
-	_save_png(_family_photo(), "family_photo.png")
 	_save_png(_calendar(), "calendar.png")
 	quit()
 
@@ -185,55 +180,10 @@ func _tv_unit() -> VoxelBuilder:
 	b.box(Vector3i(-2, 17, 4), Vector3i(2, 21, 6), PLASTIC_DARK, 0.0)
 	b.box(Vector3i(TV_X0 - 1, TV_Y0 - 1, 4), Vector3i(TV_X1 + 1, TV_Y1 + 1, 6), PLASTIC_DARK, 0.01)
 	b.set_voxel(Vector3i(TV_X1 - 2, TV_Y0 - 1, 6), Color("e8645a"), 0.0) # Piloto.
-	# Planta pequeña y foto enmarcada encima del mueble.
-	b.box(Vector3i(17, 16, 4), Vector3i(21, 20, 8), Color("c06a48"), 0.04)
-	for p: Vector3i in [Vector3i(18, 21, 5), Vector3i(20, 22, 6), Vector3i(19, 23, 5), Vector3i(17, 22, 6), Vector3i(19, 24, 6)]:
-		b.box(p, p + Vector3i(1, 2, 1), Color("4f9a5a"), 0.08)
+	# Foto enmarcada encima del mueble (la planta y la pantalla son sprites en la escena).
 	b.box(Vector3i(-25, 16, 5), Vector3i(-21, 21, 6), WOOD_DARK, 0.0)
 	b.box(Vector3i(-24, 17, 6), Vector3i(-22, 20, 7), Color("e8c9a0"), 0.0)
 	return b
-
-
-## Pantalla: telediario (presentador, logo y rótulo rojo inferior).
-func _tv_screen() -> VoxelBuilder:
-	var s: VoxelBuilder = VoxelBuilder.new()
-	s.seed_value = 223
-	for x: int in range(TV_X0, TV_X1):
-		for y: int in range(TV_Y0, TV_Y1):
-			var u: int = x - TV_X0 # 0..39
-			var v: int = TV_Y1 - 1 - y # 0..21 (arriba → abajo)
-			var col: Color = Color("1d3f7a").lerp(Color("2a5aa8"), float(u) / 39.0)
-			if (u + v) % 7 == 0 and v < 14:
-				col = col.lightened(0.08) # Fondo de estudio.
-			# Logo del canal arriba a la izquierda.
-			if v >= 1 and v <= 3 and u >= 1 and u <= 5:
-				col = Color("ffffff") if v == 2 else Color("e8645a")
-			# Recuadro con imagen a la derecha.
-			if u >= 25 and u <= 36 and v >= 3 and v <= 11:
-				col = Color("9fc4d6") if v < 8 else Color("4f9a5a")
-				if u >= 29 and u <= 32 and v >= 5 and v <= 8:
-					col = Color("f2f1ec") # Edificio.
-			# Presentador.
-			if u >= 9 and u <= 17 and v >= 10 and v <= 17:
-				col = Color("2b2d42") # Traje.
-				if u == 13 and v >= 10 and v <= 13:
-					col = Color("e8645a") # Corbata.
-			if u >= 11 and u <= 15 and v >= 4 and v <= 9:
-				col = Color("e8b58f") # Cara.
-				if v <= 5:
-					col = Color("4a3426") # Pelo.
-			# Mesa del plató.
-			if v >= 15 and v <= 17 and u >= 4 and u <= 22:
-				col = Color("cfd8ff")
-			# Rótulo inferior.
-			if v >= 18:
-				col = Color("c4302b") if v <= 19 else Color("f2f1ec")
-				if v >= 20 and u % 3 == 1 and u > 2 and u < 36:
-					col = Color("2b2d42")
-				if v <= 19 and u >= 2 and u <= 10:
-					col = Color("ffd166")
-			s.set_voxel(Vector3i(x, y, 6), col, 0.0)
-	return s
 
 
 ## Butaca vieja de orejas con tapete de ganchillo. Huella x [-14, 14), z [-13, 12).
@@ -394,14 +344,6 @@ func _dining_table() -> VoxelBuilder:
 		for z: int in range(-8, 8):
 			var check: bool = (x / 2 + z / 2) % 2 == 0
 			b.set_voxel(Vector3i(x, 24, z), Color("c4452f") if check else Color("f2ead8"), 0.02)
-	# Frutero con naranjas y servilletero.
-	_ellipse(b, 3.0, 0.0, 4.0, 4.0, 25, 27, WOOD_LIGHT)
-	for p: Vector3i in [Vector3i(2, 27, -1), Vector3i(4, 27, 1), Vector3i(3, 28, 0), Vector3i(1, 27, 1)]:
-		b.box(p, p + Vector3i(2, 2, 2), Color("ef8a3c"), 0.06)
-	b.box(Vector3i(-7, 25, -2), Vector3i(-4, 29, 2), WHITE, 0.02)
-	# Dos manteles individuales (solo se usan dos sitios).
-	for px: int in [-10, 8]:
-		b.box(Vector3i(px, 24, -11), Vector3i(px + 8, 25, -6), Color("6f9a7c"), 0.02)
 	# Sillas.
 	_chair(b, Vector3i(-9, 0, -22), 0) # Detrás, mirando a +z.
 	_chair(b, Vector3i(9, 0, -22), 0)
@@ -500,34 +442,6 @@ func _night_window() -> Image:
 		img.set_pixel(13, y, Color("e8e2d2"))
 	for x: int in 26:
 		img.set_pixel(x, 15, Color("e8e2d2"))
-	return img
-
-
-## Foto familiar: padre e hijo en la playa (20 x 15).
-func _family_photo() -> Image:
-	var img: Image = Image.create_empty(20, 15, false, Image.FORMAT_RGBA8)
-	for y: int in 15:
-		for x: int in 20:
-			var c: Color = Color("8fc6e8") if y < 7 else (Color("3f8fd8") if y < 9 else Color("e8d29a"))
-			if y == 0 or y == 14 or x == 0 or x == 19:
-				c = Color("f6f2e6") # Borde blanco de foto.
-			img.set_pixel(x, y, c)
-	img.set_pixel(15, 2, Color("ffe58a"))
-	img.set_pixel(16, 2, Color("ffe58a"))
-	img.set_pixel(15, 3, Color("ffe58a"))
-	img.set_pixel(16, 3, Color("ffe58a"))
-	# Padre (alto, camisa amarilla).
-	_fill(img, Rect2i(5, 4, 3, 2), Color("e8b58f"))
-	_fill(img, Rect2i(5, 3, 3, 1), Color("4a3426"))
-	_fill(img, Rect2i(4, 6, 5, 4), Color("f2c03c"))
-	_fill(img, Rect2i(5, 10, 3, 3), Color("3a4a6a"))
-	# Hijo (bajito, camiseta roja), cogido de la mano.
-	_fill(img, Rect2i(10, 7, 2, 2), Color("e8b58f"))
-	_fill(img, Rect2i(10, 6, 2, 1), Color("2b2d42"))
-	_fill(img, Rect2i(9, 9, 4, 2), Color("e8645a"))
-	_fill(img, Rect2i(10, 11, 2, 2), Color("3a4a6a"))
-	img.set_pixel(9, 9, Color("e8b58f"))
-	img.set_pixel(8, 9, Color("e8b58f"))
 	return img
 
 

@@ -258,8 +258,6 @@ func _school_gate() -> VoxelBuilder:
 			b.box(Vector3i(x, 58, -1), Vector3i(x + 1, 61, 1), Color("2f6f4a"), 0.0)
 	b.box(Vector3i(-48, 8, -1), Vector3i(48, 10, 1), Color("3f7f5a"), 0.0)
 	b.box(Vector3i(-48, 48, -1), Vector3i(48, 50, 1), Color("3f7f5a"), 0.0)
-	# Candado.
-	b.box(Vector3i(-2, 26, 1), Vector3i(3, 32, 2), Color("d8b34a"), 0.0)
 	return b
 
 

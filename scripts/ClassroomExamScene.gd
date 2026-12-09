@@ -2,7 +2,7 @@ class_name ClassroomExamScene
 extends Node
 ## Escena del examen: Evan y Daniel entran, se sientan, llega Mr. Harris, explica el examen,
 ## se juega el minijuego de ritmo y, según la nota, hay una conversación u otra con Daniel.
-## Mientras dura, el Player no se puede mover. Al terminar queda libre en el aula.
+## Mientras dura, el Player no se puede mover. Al terminar queda libre y Daniel le vuelve a seguir.
 
 signal exam_scene_finished(grade: int)
 
@@ -41,6 +41,9 @@ signal exam_scene_finished(grade: int)
 @export var teacher_spot: Marker3D
 @export var teacher_desk: Marker3D
 @export var walk_speed: float = 2.0
+## Pasillo entre filas (Z) por el que Daniel sale detrás de Evan.
+@export var aisle_z: float = -0.45
+@export var aisle_follow_distance: float = 1.9
 
 @export_group("Cámara")
 @export var camera: Camera25D
@@ -209,7 +212,7 @@ func _run() -> void:
 	exam_scene_finished.emit(grade)
 
 
-## Al volver al aula con el examen hecho: profesor en su mesa y Daniel de pie junto a su sitio.
+## Al volver al aula con el examen hecho: profesor en su mesa y Daniel junto a su sitio, listo para seguirte.
 func _setup_after_exam() -> void:
 	var player: PlayerController = _player()
 	if player == null:
@@ -218,7 +221,6 @@ func _setup_after_exam() -> void:
 		teacher.global_position = Vector3(teacher_desk.global_position.x, teacher.global_position.y, teacher_desk.global_position.z)
 	if daniel != null and daniel_stand != null:
 		daniel.global_position = daniel_stand.global_position
-		daniel.set_physics_process(false)
 		daniel.face(NPCWalker.FACING_DOWN)
 	_release(player, int(SaveManager.get_flag(grade_flag, 5)))
 
@@ -229,6 +231,7 @@ func _release(player: PlayerController, grade: int) -> void:
 	player.set_can_move(true)
 	if camera != null:
 		camera.target = player
+	_start_following()
 	var tier: int = grade_tier(grade)
 	if daniel_talk != null:
 		var daniel_after: PackedStringArray = [
@@ -252,6 +255,27 @@ func _release(player: PlayerController, grade: int) -> void:
 		teacher_talk.global_position = Vector3(teacher.global_position.x if teacher_desk == null else teacher_desk.global_position.x, 0.0,
 				teacher.global_position.z if teacher_desk == null else teacher_desk.global_position.z + 0.5)
 		teacher_talk.enabled = true
+
+
+func _start_following() -> void:
+	if daniel == null:
+		return
+	var follower: FollowerNPC = FollowerNPC.new()
+	follower.name = "DanielFollow"
+	follower.walker = daniel
+	follower.flag = done_flag
+	follower.talk = daniel_talk
+	follower.place_on_ready = false
+	# En clase deja más hueco: los pasillos entre pupitres son estrechos.
+	follower.follow_distance = aisle_follow_distance
+	follower.personal_space = 0.9
+	if daniel_stand != null and evan_stand != null:
+		# De su sitio al de Evan rodeando el pupitre que hay en medio.
+		follower.seed_trail([
+			Vector3(daniel_stand.global_position.x, 0.0, aisle_z),
+			Vector3(evan_stand.global_position.x, 0.0, aisle_z),
+		] as Array[Vector3])
+	add_child(follower)
 
 
 func _lines_for(grade: int) -> PackedStringArray:

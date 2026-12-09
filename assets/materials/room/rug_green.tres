@@ -1,8 +1,12 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
 [ext_resource type="Texture2D" path="res://assets/textures/environment/rug_woven_green.png" id="1_albedo"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/rug_woven_green_n.png" id="9_normal"]
 
 [resource]
+normal_enabled = true
+normal_scale = 1.0
+normal_texture = ExtResource("9_normal")
 resource_name = "rug_green"
 albedo_texture = ExtResource("1_albedo")
 uv1_triplanar = true

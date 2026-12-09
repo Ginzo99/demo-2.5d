@@ -52,10 +52,10 @@ func _process(delta: float) -> void:
 
 ## Cuerpo sólido que sigue al sprite (aparte, para que no le afecte la escala de la respiración).
 func _create_body() -> void:
-	var body: AnimatableBody3D = AnimatableBody3D.new()
+	# StaticBody y no AnimatableBody: al recolocarlo no debe arrastrar al Player encima.
+	var body: StaticBody3D = StaticBody3D.new()
 	body.name = "Body"
 	body.top_level = true
-	body.sync_to_physics = false
 	var capsule: CapsuleShape3D = CapsuleShape3D.new()
 	capsule.radius = collision_radius
 	capsule.height = collision_height

@@ -8,10 +8,10 @@
 script = ExtResource("1_data")
 id = "math_homework"
 display_name = "Deberes de mates"
-description = "Tema 5: ecuaciones. A medias, pero algo es algo. Y abajo, en rojo: EXAMEN EL VIERNES."
+description = "Mates, tema 5. Tres ejercicios hechos y tres en blanco. Arriba, en rojo: EXAMEN VIERNES, IMPORTANTE."
 category = 0
 icon = ExtResource("2_icon")
 pov_image = ExtResource("3_pov")
 can_drop = false
 pickup_lines = PackedStringArray("(Los deberes de mates. A medias, pero ahí están.)")
-view_lines = PackedStringArray("(«Tema 5: ecuaciones». Y en rojo: EXAMEN EL VIERNES, subrayado tres veces.)", "(Danny me los va a pedir. Seguro.)")
+view_lines = PackedStringArray("(«Mates, tema 5». Tres con su tic verde y tres en blanco.)", "(Danny me los va a pedir. Seguro.)")

@@ -70,17 +70,19 @@
 [ext_resource type="Texture2D" uid="uid://be2gc2kcep7te" path="res://assets/ui/computer/icon_trash.png" id="tex_pc_trash"]
 [ext_resource type="Texture2D" uid="uid://yunrfk0pa3sk" path="res://assets/ui/computer/icon_ttt.png" id="tex_pc_ttt"]
 [ext_resource type="Texture2D" uid="uid://d04k0dg715lbi" path="res://assets/ui/computer/wallpaper_selfie.png" id="tex_pc_wall"]
-[ext_resource type="Texture2D" uid="uid://tlcuu1nvpk5v" path="res://assets/textures/environment/poster_planet.png" id="tex_poster1"]
-[ext_resource type="Texture2D" uid="uid://c763kehco1ay5" path="res://assets/textures/environment/poster_sunset.png" id="tex_poster2"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/poster_sintes.png" id="tex_poster1"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/poster_captain.png" id="tex_poster2"]
 [ext_resource type="Script" path="res://scripts/StoryTask.gd" id="s_task"]
 [ext_resource type="Script" path="res://scripts/TimedShout.gd" id="s_shout"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_c.png" id="dc_plant_c"]
+[ext_resource type="Material" path="res://assets/materials/props/paper_homework.tres" id="mat_paper_homework"]
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
 background_color = Color(0.015, 0.018, 0.035, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.36, 0.4, 0.68, 1)
-ambient_light_energy = 0.38
+ambient_light_color = Color(0.56, 0.62, 0.8, 1)
+ambient_light_energy = 0.66
 tonemap_mode = 3
 tonemap_white = 5.0
 glow_enabled = true
@@ -127,20 +129,20 @@ size = Vector3(2.6, 0.02, 1.6)
 [sub_resource type="StandardMaterial3D" id="Mat_poster1"]
 albedo_texture = ExtResource("tex_poster1")
 roughness = 0.9
-texture_filter = 0
+texture_filter = 3
 
 [sub_resource type="QuadMesh" id="BoxMesh_9"]
 material = SubResource("Mat_poster1")
-size = Vector2(0.7, 0.9)
+size = Vector2(0.78, 1.04)
 
 [sub_resource type="StandardMaterial3D" id="Mat_poster2"]
 albedo_texture = ExtResource("tex_poster2")
 roughness = 0.9
-texture_filter = 0
+texture_filter = 3
 
 [sub_resource type="QuadMesh" id="BoxMesh_10"]
 material = SubResource("Mat_poster2")
-size = Vector2(0.55, 0.75)
+size = Vector2(0.6, 1.075)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_11"]
 size = Vector3(7.6, 0.5, 4.6)
@@ -411,6 +413,9 @@ size = Vector3(0.6, 0.95, 0.58)
 [sub_resource type="BoxShape3D" id="BoxShape3D_lamp"]
 size = Vector3(0.34, 1.62, 0.34)
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_homework"]
+size = Vector2(0.34, 0.446)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_paper"]
 size = Vector2(0.21, 0.297)
 
@@ -444,7 +449,7 @@ environment = SubResource("Environment_room")
 [node name="CeilingLight" type="OmniLight3D" parent="Lights" unique_id=1640853964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -0.5)
 light_color = Color(1, 0.72, 0.5, 1)
-light_energy = 0.16
+light_energy = 0.09
 omni_range = 6.0
 omni_attenuation = 0.6
 
@@ -468,7 +473,7 @@ speed = 0.4
 [node name="SkyGlow" type="OmniLight3D" parent="Lights" unique_id=1318644637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 1.8, -2.05)
 light_color = Color(0.35, 0.5, 1, 1)
-light_energy = 0.7
+light_energy = 0.55
 light_specular = 0.2
 omni_range = 3.6
 omni_attenuation = 1.3
@@ -476,7 +481,7 @@ omni_attenuation = 1.3
 [node name="FillLight" type="DirectionalLight3D" parent="Lights" unique_id=583885467]
 transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 5, 6)
 light_color = Color(0.5, 0.58, 0.9, 1)
-light_energy = 0.14
+light_energy = 0.07
 light_specular = 0.0
 
 [node name="Room" type="Node3D" parent="." unique_id=593345367]
@@ -948,6 +953,16 @@ placeholder = NodePath("Placeholder")
 [node name="Model" type="MeshInstance3D" parent="Props/Console" unique_id=132069990]
 mesh = ExtResource("m_tv")
 
+[node name="Plant" type="Sprite3D" parent="Props/Console/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4062, 0.4062, 0.125)
+offset = Vector2(0, 40)
+pixel_size = 0.0045
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("dc_plant_c")
+
 [node name="TVLight" type="OmniLight3D" parent="Props/Console" unique_id=1224294292]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.86, 0.42)
 light_color = Color(0.5, 0.75, 1, 1)
@@ -1163,19 +1178,13 @@ transform = Transform3D(0.970296, 0, -0.241922, 0, 1, 0, 0.241922, 0, 0.970296, 
 
 [node name="Sheet" type="MeshInstance3D" parent="Papers/Homework" unique_id=1660230497]
 cast_shadow = 0
-mesh = SubResource("PlaneMesh_paper")
-surface_material_override/0 = ExtResource("mat_paper_exam")
-
-[node name="Sheet2" type="MeshInstance3D" parent="Papers/Homework" unique_id=1815942084]
-transform = Transform3D(0.951057, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.951057, 0.07, 0.001, -0.05)
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_paper")
-surface_material_override/0 = ExtResource("mat_paper_math")
+mesh = SubResource("PlaneMesh_homework")
+surface_material_override/0 = ExtResource("mat_paper_homework")
 
 [node name="InspectableItem" parent="Papers/Homework" unique_id=900965071 instance=ExtResource("p_insp")]
 item_id = "homework"
 speaker_name = "Evan"
-lines = PackedStringArray("(Hojas por el suelo... Son mis deberes de mates.)", "(«Tema 5: ecuaciones». Y abajo, en rojo: EXAMEN EL VIERNES, subrayado tres veces.)", "(El viernes... Eso es dentro de nada.)", "(Y no he hecho ni la mitad de los ejercicios. Genial.)")
+lines = PackedStringArray("(Hojas por el suelo... Son mis deberes de mates.)", "(«Mates, tema 5». Y en rojo: ¡EXAMEN VIERNES! IMPORTANTE.)", "(Los tres primeros están hechos, y hasta bien. El 15 entre 3 y el 7 por 3 siguen en blanco.)", "(Y el de «4 más algo son 9» me mira fijamente. Genial.)")
 repeat_lines = PackedStringArray("(Ya lo sé. El examen. No hace falta que me lo recordéis.)")
 inspect_image = ExtResource("tex_homework")
 set_flag_on_finish = "saw_homework"
@@ -1251,6 +1260,7 @@ script = ExtResource("s_pixel")
 target_lines = 240
 color_levels = 18
 dither_strength = 0.5
+mood_exposure = 1.1
 
 [node name="ComputerOS" type="CanvasLayer" parent="." unique_id=1097780058]
 script = ExtResource("s_pc_os")
@@ -1304,11 +1314,14 @@ script = ExtResource("s_arrow")
 show_when_flag = "teeth_brushed"
 hide_when_flag = "chapter1_started"
 
-[node name="MorningLight" type="Node" parent="BedtimeStory" unique_id=127646807 node_paths=PackedStringArray("lights")]
+[node name="MorningLight" type="Node" parent="BedtimeStory" unique_id=127646807 node_paths=PackedStringArray("lights", "world_environment")]
 script = ExtResource("s_flaglight")
-lights = [NodePath("../../Lights/WindowLight"), NodePath("../../Lights/SkyGlow"), NodePath("../../Lights/FillLight")]
-colors = Array[Color]([Color(1, 0.86, 0.62, 1), Color(1, 0.84, 0.66, 1), Color(1, 0.93, 0.82, 1)])
-energy_scales = PackedFloat32Array(1, 1.4, 2.5)
+world_environment = NodePath("../../WorldEnvironment")
+inactive_ambient_scale = 0.5
+inactive_exposure_scale = 0.72
+lights = [NodePath("../../Lights/WindowLight"), NodePath("../../Lights/SkyGlow"), NodePath("../../Lights/FillLight"), NodePath("../../Lights/CeilingLight")]
+colors = Array[Color]([Color(1, 0.86, 0.62, 1), Color(1, 0.84, 0.66, 1), Color(1, 0.93, 0.82, 1), Color(1, 0.72, 0.5, 1)])
+energy_scales = PackedFloat32Array(1, 1.78, 5, 1.8)
 
 [node name="MorningStory" type="Node3D" parent="."]
 

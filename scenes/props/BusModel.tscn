@@ -217,8 +217,8 @@ omni_range = 4.2
 [node name="Passengers" type="Node3D" parent="Body"]
 
 [node name="Leo" type="Sprite3D" parent="Body/Passengers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 1.06, -0.65)
-pixel_size = 0.0083
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.9960, -0.65)
+pixel_size = 0.00747
 shaded = true
 alpha_cut = 1
 texture_filter = 2
@@ -227,8 +227,8 @@ script = ExtResource("s_idle")
 drowsy = true
 
 [node name="Marcos" type="Sprite3D" parent="Body/Passengers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.73, -0.65)
-pixel_size = 0.0083
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.6610, -0.65)
+pixel_size = 0.00747
 shaded = true
 alpha_cut = 1
 texture_filter = 2
@@ -236,8 +236,8 @@ texture = ExtResource("sit_phone")
 script = ExtResource("s_idle")
 
 [node name="Hugo" type="Sprite3D" parent="Body/Passengers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.27, 0.69, -0.64)
-pixel_size = 0.0083
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.27, 0.6260, -0.64)
+pixel_size = 0.00747
 shaded = true
 alpha_cut = 1
 texture_filter = 2
@@ -245,8 +245,8 @@ texture = ExtResource("sit_flowers")
 script = ExtResource("s_idle")
 
 [node name="Ivan" type="Sprite3D" parent="Body/Passengers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.67, 1.06, -0.65)
-pixel_size = 0.0083
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.67, 1.0070, -0.65)
+pixel_size = 0.00747
 shaded = true
 alpha_cut = 1
 texture_filter = 2
