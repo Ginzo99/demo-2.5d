@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b4u8tbb4xalm3"
+
+[deps]
+
+files=["res://docs/textos.es.translation", "res://docs/textos.en.translation"]
+
+source_file="res://docs/textos.csv"
+dest_files=["res://docs/textos.es.translation", "res://docs/textos.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

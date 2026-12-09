@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BattleCreature" format=3 uid="uid://bjodt2kecolkt"]
+
+[ext_resource type="Script" uid="uid://cxaw11gnt7fm2" path="res://scripts/battle/BattleCreature.gd" id="1_creature"]
+[ext_resource type="Script" uid="uid://ecvlbahn0caq" path="res://scripts/battle/BattleMove.gd" id="2_move"]
+[ext_resource type="Texture2D" uid="uid://grhpxr14gc4k" path="res://assets/sprites/battle/bocadillo.png" id="3_sprite"]
+
+[sub_resource type="Resource" id="Move_crumbs"]
+script = ExtResource("2_move")
+name_key = "BATTLE_MOVE_CRUMBS"
+power = 35
+pp = 25
+description_key = "BATTLE_MOVE_CRUMBS_DESC"
+fx = 4
+tag_key = "BATTLE_TAG_FOOD"
+tag_color = Color(0.86, 0.6, 0.25, 1)
+
+[sub_resource type="Resource" id="Move_bite"]
+script = ExtResource("2_move")
+name_key = "BATTLE_MOVE_BITE"
+power = 50
+accuracy = 95
+pp = 15
+description_key = "BATTLE_MOVE_BITE_DESC"
+fx = 5
+tag_key = "BATTLE_TAG_FOOD"
+tag_color = Color(0.86, 0.6, 0.25, 1)
+
+[sub_resource type="Resource" id="Move_sauce"]
+script = ExtResource("2_move")
+name_key = "BATTLE_MOVE_SAUCE"
+power = 15
+pp = 15
+description_key = "BATTLE_MOVE_SAUCE_DESC"
+fx = 6
+tag_key = "BATTLE_TAG_FOOD"
+tag_color = Color(0.86, 0.6, 0.25, 1)
+effect = 2
+
+[resource]
+script = ExtResource("1_creature")
+name_key = "BATTLE_SANDWICH_NAME"
+description_key = "BATTLE_SANDWICH_DESC"
+trainer = "Brock"
+attack = 11
+defense = 8
+speed = 9
+moves = Array[ExtResource("2_move")]([SubResource("Move_crumbs"), SubResource("Move_bite"), SubResource("Move_sauce")])
+sprite = ExtResource("3_sprite")

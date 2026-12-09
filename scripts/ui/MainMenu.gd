@@ -19,9 +19,6 @@ extends Control
 ## Primera hoja que cae y separación entre hojas.
 @export var papers_delay: float = 1.0
 @export var papers_stagger: float = 0.12
-## Balanceo suave del título (radianes) y su periodo.
-@export var title_sway: float = 0.018
-@export var title_sway_period: float = 6.0
 
 @export_group("Columna de botones")
 ## Tamaño de las hojas y hueco entre ellas (diseño a 720 de alto).
@@ -39,7 +36,7 @@ extends Control
 @onready var _credits_screen: CreditsScreen = %CreditsScreen
 @onready var _load_menu: SaveSlotsMenu = %LoadMenu
 @onready var _title_box: Control = %TitleBox
-@onready var _title: Label = %Title
+@onready var _title: TitleLogo = %Title
 @onready var _version: Label = %Version
 
 static var _splash_shown: bool = false
@@ -81,10 +78,7 @@ func _show_studio_splash() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	var w: float = _t * TAU / title_sway_period
-	_title.pivot_offset = _title.size * 0.5
-	_title.rotation = sin(w) * title_sway
-	_title.scale = Vector2.ONE * (1.0 + sin(w * 1.7) * 0.012)
+	pass # El título SAMEDAY se anima solo (TitleLogo).
 
 
 ## Hojas algo más pequeñas y separadas para que la columna respire.
@@ -103,7 +97,8 @@ func _play_intro() -> void:
 	_version.modulate.a = 0.0
 	var tween: Tween = create_tween()
 	tween.tween_interval(title_delay)
-	tween.tween_property(_title_box, "modulate:a", 1.0, 1.2).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(_title_box, "modulate:a", 1.0, 0.05)
+	tween.tween_callback(_title.play_intro)
 	tween.tween_property(_version, "modulate:a", 1.0, 0.8)
 	var i: int = 0
 	for c: Control in _buttons():

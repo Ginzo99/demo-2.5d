@@ -1,7 +1,7 @@
 class_name ChapterCard
 extends CanvasLayer
-## Rótulo de capítulo sobre negro (por encima de FadeOverlay): «CAPÍTULO 1» y luego la hora.
-## Se crea por código: `ChapterCard.show_card(get_tree(), "CAPÍTULO 1", "7:30 AM")` y se espera `finished`.
+## Rótulo de capítulo sobre negro (por encima de FadeOverlay): «CAPÍTULO 1» y debajo el título del capítulo.
+## Se crea por código: `ChapterCard.show_card(get_tree(), "CAPÍTULO 1", "Viernes otra vez")` y se espera `finished`.
 
 signal finished
 

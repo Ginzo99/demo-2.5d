@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattleCreature" format=3 uid="uid://cqoyriveplfcd"]
+
+[ext_resource type="Script" uid="uid://cxaw11gnt7fm2" path="res://scripts/battle/BattleCreature.gd" id="1_creature"]
+[ext_resource type="Script" uid="uid://ecvlbahn0caq" path="res://scripts/battle/BattleMove.gd" id="2_move"]
+[ext_resource type="Texture2D" uid="uid://dg51i8fse0fc0" path="res://assets/sprites/battle/calculadora.png" id="3_sprite"]
+
+[sub_resource type="Resource" id="Move_root"]
+script = ExtResource("2_move")
+name_key = "BATTLE_MOVE_ROOT"
+pp = 25
+description_key = "BATTLE_MOVE_ROOT_DESC"
+fx = 1
+tag_key = "BATTLE_TAG_MATH"
+tag_color = Color(0.42, 0.56, 0.72, 1)
+
+[sub_resource type="Resource" id="Move_mental"]
+script = ExtResource("2_move")
+name_key = "BATTLE_MOVE_MENTAL"
+power = 60
+accuracy = 90
+pp = 15
+description_key = "BATTLE_MOVE_MENTAL_DESC"
+fx = 2
+tag_key = "BATTLE_TAG_MATH"
+tag_color = Color(0.42, 0.56, 0.72, 1)
+
+[sub_resource type="Resource" id="Move_error"]
+script = ExtResource("2_move")
+name_key = "BATTLE_MOVE_ERROR"
+power = 20
+pp = 15
+description_key = "BATTLE_MOVE_ERROR_DESC"
+fx = 3
+tag_key = "BATTLE_TAG_TECH"
+tag_color = Color(0.78, 0.3, 0.3, 1)
+effect = 1
+
+[resource]
+script = ExtResource("1_creature")
+name_key = "BATTLE_CALCULATOR_NAME"
+description_key = "BATTLE_CALCULATOR_DESC"
+trainer = "Evan"
+level = 6
+max_hp = 45
+attack = 12
+defense = 9
+speed = 11
+moves = Array[ExtResource("2_move")]([SubResource("Move_root"), SubResource("Move_mental"), SubResource("Move_error")])
+sprite = ExtResource("3_sprite")

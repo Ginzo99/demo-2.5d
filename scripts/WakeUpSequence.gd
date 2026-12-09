@@ -4,7 +4,7 @@ extends Node
 ## · Noche (sin `woke_up_flag`): negro + pensamientos → [E] Levantarse → se despereza, aparta la manta,
 ##   se incorpora, se sienta en el borde balanceando los pies, salta al suelo → monólogo → guía WASD.
 ## · Ir a dormir (`sleep_action`, disponible con `sleep_ready_flag`): sube a la cama, se tumba, se tapa,
-##   cierra los ojos → `sleep_delay` s → fundido a negro → «CAPÍTULO 1» / «7:30 AM» (`slept_flag`).
+##   cierra los ojos → `sleep_delay` s → fundido a negro → «CAPÍTULO 1» / «Viernes otra vez» (`slept_flag`).
 ## · Mañana (`slept_flag` sin `morning_flag`): fundido → [E] Levantarse → misma animación → monólogo.
 
 signal wake_prompt_shown
@@ -132,7 +132,7 @@ const CINEMATIC_FACING: StringName = &"down"
 	"(Bueno. Cierro los ojos y ya está.)",
 ])
 @export var chapter_title: String = "CAPÍTULO 1"
-@export var chapter_time: String = "7:30 AM"
+@export var chapter_time: String = "Viernes otra vez"
 @export var morning_lines: PackedStringArray = PackedStringArray([
 	"(Mmm... ¿Ya es de día?)",
 	"(Las siete y media... Al final sí que me he dormido.)",

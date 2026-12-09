@@ -1,0 +1,171 @@
+keys,es,en
+PX_DANIEL_L1_01,"Daniel::Oye, ¿qué pusiste en la tres? Yo puse «B» y un poco de fe.","Daniel::Hey, what did you put for number three? I put «B» and a little faith."
+PX_DANIEL_L1_02,Evan::Yo puse «la x vale cinco». Con mucha seguridad.,Evan::I put «x is five». Very confidently.
+PX_DANIEL_L1_03,Daniel::Pues a mí me salió que la x no existe. Y que el profe tampoco.,"Daniel::Well, I got that x doesn't exist. And neither does the teacher."
+PX_DANIEL_L1_04,"Evan::Estamos suspendidos, ¿verdad?","Evan::We failed, didn't we?"
+PX_DANIEL_L1_05,Daniel::Qué va. Estamos «en revisión». Suena mejor.,Daniel::No way. We're «under review». Sounds better.
+PX_DANIEL_L2_01,Evan::Déjame adivinar: tú pusiste «B» y un poco de fe.,Evan::Let me guess: you put «B» and a little faith.
+PX_DANIEL_L2_02,Daniel::...¿Cómo lo sabes? ¿Me has copiado?,Daniel::...How do you know that? Did you copy me?
+PX_DANIEL_L2_03,Evan::Y ahora dirás que la x no existe. Y que el profe tampoco.,Evan::And now you'll say x doesn't exist. And neither does the teacher.
+PX_DANIEL_L2_04,Daniel::¡Tío! ¿Qué te pasa hoy? Me das miedo.,Daniel::Dude! What's up with you today? You're freaking me out.
+PX_DANIEL_L2_05,Evan::(Juraría que ya he hecho este examen.),Evan::(I could swear I've taken this exam before.)
+PX_DANIEL_L2_06,"Daniel::Tranquilo, no estamos suspendidos. Estamos «en revisión».","Daniel::Relax, we didn't fail. We're «under review»."
+PX_DANIEL_L2_07,Evan::Claro. «En revisión».,Evan::Of course. «Under review».
+PX_CHLOE_L1_01,Chloe::Llevo diez minutos buscando mi taquilla. Juraría que era esta.,Chloe::I've been looking for my locker for ten minutes. I could swear it was this one.
+PX_CHLOE_L1_02,Evan::¿Has probado a mirar el número?,Evan::Have you tried checking the number?
+PX_CHLOE_L1_03,Chloe::Sí. Y tampoco. Los números están para confundir.,Chloe::Yes. Still no luck. The numbers are there to confuse people.
+PX_CHLOE_L1_04,"Evan::Suerte. Si la ves, ya sabes dónde estoy.","Evan::Good luck. If you find it, you know where I am."
+PX_CHLOE_REPEAT_L1_01,"Chloe::Si ves una taquilla con una pegatina de gato, avísame.","Chloe::If you see a locker with a cat sticker, let me know."
+PX_CHLOE_L2_01,Chloe::Otra vez tú por aquí. ¿Me sigues?,Chloe::You again. Are you following me?
+PX_CHLOE_L2_02,Evan::Es un pasillo. Pasa todo el mundo.,Evan::It's a hallway. Everyone walks through.
+PX_CHLOE_L2_03,Chloe::Pues hoy te veo más raro de lo normal.,"Chloe::Well, you look weirder than usual today."
+PX_CHLOE_L2_04,Evan::Hoy me ha pasado algo muy raro. Mejor no preguntes.,Evan::Something really weird happened to me today. Better not ask.
+PX_CHLOE_REPEAT_L2_01,"Chloe::Me das mal rollo, Evan. Hoy más.","Chloe::You give me the creeps, Evan. More than usual today."
+PX_MARCUS_L1_01,"Marcus::¡Eh, Evan! Psst. Tengo las soluciones del examen. Diez euros.","Marcus::Hey, Evan! Psst. I've got the exam answers. Ten euros."
+PX_MARCUS_L1_02,"Evan::Marcus, el examen ya ha terminado.","Evan::Marcus, the exam is already over."
+PX_MARCUS_L1_03,Marcus::Para la recuperación. Es una inversión.,Marcus::For the resit. It's an investment.
+PX_MARCUS_L1_04,"Evan::(Saca un papel arrugado. Pone: «Leche, huevos, pan de molde, detergente».)","Evan::(He pulls out a crumpled paper. It reads: «Milk, eggs, sliced bread, detergent».)"
+PX_MARCUS_L1_05,Evan::Esto es la lista de la compra.,Evan::This is a shopping list.
+PX_MARCUS_L1_06,Marcus::Es una lista de la compra CON las soluciones en clave. Pan = 4. Huevos = 7.,Marcus::It's a shopping list WITH the answers in code. Bread = 4. Eggs = 7.
+PX_MARCUS_L1_07,Evan::No pienso pagar diez euros por detergente.,Evan::I'm not paying ten euros for detergent.
+PX_MARCUS_REPEAT_L1_01,Marcus::Cinco euros. Última oferta. Incluye suavizante.,Marcus::Five euros. Final offer. Fabric softener included.
+PX_MARCUS_L2_01,"Marcus::¡Eh, Evan! Psst. Tengo las soluciones del examen...","Marcus::Hey, Evan! Psst. I've got the exam answers..."
+PX_MARCUS_L2_02,"Evan::...en clave. Pan, huevos y detergente. Es la lista de la compra.","Evan::...in code. Bread, eggs and detergent. It's a shopping list."
+PX_MARCUS_L2_03,Marcus::¿Quién te ha chivado? ¿Ha sido Daniel?,Marcus::Who tipped you off? Was it Daniel?
+PX_MARCUS_L2_04,Evan::Nadie. Y no pienso pagar diez euros por suavizante.,Evan::Nobody. And I'm not paying ten euros for fabric softener.
+PX_MARCUS_L2_05,Marcus::¡Eso último aún no lo había dicho!,Marcus::I haven't even said that last bit yet!
+PX_MARCUS_REPEAT_L2_01,Marcus::Tienes un sexto sentido para los negocios. Y para arruinarlos.,Marcus::You've got a sixth sense for business. And for ruining it.
+PX_AMBUSH_L1_01,"Brock::Vaya, vaya. Mira a quién nos encontramos.","Brock::Well, well. Look who we ran into."
+PX_AMBUSH_L1_02,Toby::Sí. Mira. A quién. Lo que ha dicho Brock.,Toby::Yeah. Look. Who. What Brock said.
+PX_AMBUSH_L1_03,Daniel::Brock. Toby. Qué ilusión. Justo íbamos a irnos por otro lado.,Daniel::Brock. Toby. What a treat. We were just about to go the other way.
+PX_AMBUSH_L1_04,Brock::Ni hablar. Hoy toca pagar el peaje del pasillo.,Brock::No way. Today you pay the hallway toll.
+PX_AMBUSH_L1_05,Evan::No tenemos nada de valor.,Evan::We don't have anything valuable.
+PX_AMBUSH_L1_06,"Brock::Eso ya lo veremos. Toby, ¿dónde está mi bocadillo?","Brock::We'll see about that. Toby, where's my sandwich?"
+PX_AMBUSH_L1_07,Toby::¿El que le hemos... el que has cogido de la cantina?,Toby::The one we... the one you took from the canteen?
+PX_AMBUSH_L1_08,Brock::¡Toby! ¡Solo es «robado» si nos pillan!,Brock::Toby! It's only «stolen» if we get caught!
+PX_AMBUSH_L2_01,"Brock::Vaya, vaya. Mira a quién nos encontramos.","Brock::Well, well. Look who we ran into."
+PX_AMBUSH_L2_02,"Evan::Y ahora Toby dirá «mira, a quién, lo que ha dicho Brock».","Evan::And now Toby will say «look, who, what Brock said»."
+PX_AMBUSH_L2_03,Toby::Los listos. Del... ¿eh? ¡Lo iba a decir yo!,Toby::The smart kids. From the... huh? I was going to say that!
+PX_AMBUSH_L2_04,Brock::¿Cómo...? Da igual. Hoy toca pagar el peaje del pasillo.,Brock::How...? Whatever. Today you pay the hallway toll.
+PX_AMBUSH_L2_05,"Daniel::Evan, ¿otra vez con tus corazonadas?","Daniel::Evan, more of your hunches?"
+PX_AMBUSH_L2_06,"Evan::Ahora sacará su bocadillo robado. Y yo, la calculadora.",Evan::Now he'll pull out his stolen sandwich. And I'll pull out my calculator.
+PX_SUMMON_L1_01,"Brock::Vas a ver lo que es bueno. ¡Sal ya, {enemy}!","Brock::You're about to see something good. Come out, {enemy}!"
+PX_SUMMON_L1_02,Evan::¿En serio vamos a hacer esto?,Evan::Are we seriously doing this?
+PX_SUMMON_L1_03,"Daniel::Es el pasillo, Evan. Aquí las cosas se resuelven así. Saca la calculadora.","Daniel::It's the hallway, Evan. This is how things get settled here. Get your calculator out."
+PX_SUMMON_L1_04,"Evan::...Está bien. ¡{player}, yo te elijo!","Evan::...Fine. {player}, I choose you!"
+PX_SUMMON_L1_05,"Daniel::¡Y yo te apoyo desde la retaguardia! ¡Tú puedes, colega!","Daniel::And I've got your back from behind! You can do it, buddy!"
+PX_SUMMON_L2_01,"Evan::¡Sácalo ya, Brock! El {enemy}. Te estoy viendo.","Evan::Pull it out already, Brock! The {enemy}. I can see it."
+PX_SUMMON_L2_02,"Brock::¡¿Quién te ha dicho...?! ¡Sal ya, {enemy}!","Brock::Who told you...?! Come out, {enemy}!"
+PX_SUMMON_L2_03,Evan::(Lo sabía. Lo sabía antes de que lo dijera.),Evan::(I knew it. I knew before he said it.)
+PX_SUMMON_L2_04,"Evan::¡{player}, yo te elijo!","Evan::{player}, I choose you!"
+PX_SUMMON_L2_05,"Daniel::¡Y yo te apoyo desde atrás! ¡Machácalo, Evan!","Daniel::And I've got your back! Crush him, Evan!"
+PX_BATTLE_L1_01,¡{player} usa {player_move_a}!,{player} uses {player_move_a}!
+PX_BATTLE_L1_02,Aparece un número enorme en la pantalla. ¡Es muy eficaz!,A huge number shows up on the screen. It's super effective!
+PX_BATTLE_L1_03,"Brock::¡No te rindas, {enemy}! ¡Usa {enemy_move_a}!","Brock::Don't give up, {enemy}! Use {enemy_move_a}!"
+PX_BATTLE_L1_04,¡{enemy} se lanza con {enemy_move_a}! Deja migas por todo el pasillo.,{enemy} lunges with {enemy_move_a}! Crumbs everywhere in the hallway.
+PX_BATTLE_L1_05,"Daniel::¡Ánimo, Evan! ¡Que no te cuenten los decimales!","Daniel::Come on, Evan! Don't let the decimals count you out!"
+PX_BATTLE_L1_06,¡{player} usa {player_move_b}! ¡Resultado: «Error de bocadillo»!,{player} uses {player_move_b}! Result: «Sandwich error»!
+PX_BATTLE_L1_07,¡{enemy} no puede continuar! Se ha quedado seco.,{enemy} can't go on! It has gone stale.
+PX_BATTLE_L1_08,Brock::¡Mi bocadillo! ¡Era mío! ¡Más o menos!,Brock::My sandwich! It was mine! Sort of!
+PX_BATTLE_L2_01,"Evan::Ahora te lanzará migas. Calculadora, esquiva y usa {player_move_a}.","Evan::Now he'll throw crumbs. Calculator, dodge and use {player_move_a}."
+PX_BATTLE_L2_02,¡{enemy} usa {enemy_move_a}! ¡Pero {player} ya se había apartado!,{enemy} uses {enemy_move_a}! But {player} had already moved aside!
+PX_BATTLE_L2_03,Brock::¡Imposible! ¡Lo ha esquivado todo!,Brock::Impossible! He dodged everything!
+PX_BATTLE_L2_04,Evan::Y ahora el remate: {player_move_b}.,Evan::And now the finisher: {player_move_b}.
+PX_BATTLE_L2_05,¡{enemy} no puede continuar!,{enemy} can't go on!
+PX_BATTLE_L2_06,"Daniel::Evan, esto de las corazonadas ya es sospechoso.","Daniel::Evan, this hunch thing is getting suspicious."
+PX_HARRIS_ARRIVES_L1_01,Mr. Harris::¡¿Se puede saber qué es este alboroto?!,Mr. Harris::What is all this commotion?!
+PX_HARRIS_ARRIVES_L1_02,Mr. Harris::¿Brock? ¿Toby? ¿Eso es un bocadillo en pie de guerra?,Mr. Harris::Brock? Toby? Is that a sandwich in battle formation?
+PX_HARRIS_ARRIVES_L1_03,Toby::¡Es que... es que... Brock!,Toby::It's... it's just... Brock!
+PX_HARRIS_ARRIVES_L1_04,"Brock::¡Corre, Toby! ¡Sálvese quien pueda!","Brock::Run, Toby! Every man for himself!"
+PX_HARRIS_ARRIVES_L2_01,Mr. Harris::¡¿Se puede saber qué es este alboroto?!,Mr. Harris::What is all this commotion?!
+PX_HARRIS_ARRIVES_L2_02,"Evan::(Y ahora Brock dirá «¡Corre, Toby!».)","Evan::(And now Brock will say «Run, Toby!».)"
+PX_HARRIS_ARRIVES_L2_03,"Brock::¡Corre, Toby! ¡Sálvese quien pueda!","Brock::Run, Toby! Every man for himself!"
+PX_HARRIS_ARRIVES_L2_04,Evan::(Pues sí.),Evan::(Yep.)
+PX_HARRIS_AFTER_L1_01,Mr. Harris::Ya hablaré con esos dos. Y el bocadillo irá a objetos perdidos.,Mr. Harris::I'll deal with those two later. And the sandwich goes to lost property.
+PX_HARRIS_AFTER_L1_02,"Mr. Harris::En cuanto a ustedes: no sé qué hacían, pero me da igual.","Mr. Harris::As for you two: I don't know what you were doing, and I don't care."
+PX_HARRIS_AFTER_L1_03,Mr. Harris::El aula está hecha un desastre. Pupitres por recoger y pizarra por borrar. Ya.,Mr. Harris::The classroom is a mess. Desks to tidy and the board to wipe. Now.
+PX_HARRIS_AFTER_L1_04,Daniel::¿Nosotros? ¡Pero si somos las víctimas!,Daniel::Us? But we're the victims!
+PX_HARRIS_AFTER_L1_05,Mr. Harris::Las víctimas también tienen manos.,Mr. Harris::Victims have hands too.
+PX_HARRIS_AFTER_L1_06,Evan::(Hemos ganado el combate. Hemos perdido la tarde.),Evan::(We won the battle. We lost the afternoon.)
+PX_HARRIS_AFTER_L2_01,Mr. Harris::Ya hablaré con esos dos. Y el bocadillo irá a objetos perdidos.,Mr. Harris::I'll deal with those two later. And the sandwich goes to lost property.
+PX_HARRIS_AFTER_L2_02,Evan::Y ahora nos mandará recoger los pupitres y borrar la pizarra.,Evan::And now he'll make us tidy the desks and wipe the board.
+PX_HARRIS_AFTER_L2_03,Mr. Harris::...Exacto. Pupitres recogidos y pizarra limpia. Ahora.,Mr. Harris::...Exactly. Desks tidied and board clean. Now.
+PX_HARRIS_AFTER_L2_04,Daniel::¿Lee mentes o qué? ¡Evan lo ha dicho antes que usted!,Daniel::Is he a mind reader or what? Evan said it before you did!
+PX_HARRIS_AFTER_L2_05,Evan::(Esto no es normal. Algo está pasando.),Evan::(This isn't normal. Something is going on.)
+BATTLE_CALCULATOR_NAME,Calculadora Científica,Scientific Calculator
+BATTLE_CALCULATOR_DESC,Más de cien funciones y cero ganas de explicarlas.,Over a hundred functions and zero desire to explain them.
+BATTLE_SANDWICH_NAME,Bocadillo Robado,Stolen Sandwich
+BATTLE_SANDWICH_DESC,Todavía caliente. Todavía culpable.,Still warm. Still guilty.
+BATTLE_MOVE_ROOT,Raíz Cuadrada,Square Root
+BATTLE_MOVE_ROOT_DESC,Reduce al rival a su mínima expresión.,Reduces the rival to its simplest form.
+BATTLE_MOVE_MENTAL,Cálculo Mental,Mental Math
+BATTLE_MOVE_MENTAL_DESC,"Potente, pero a veces se equivoca.","Powerful, but sometimes wrong."
+BATTLE_MOVE_ERROR,Error de Sintaxis,Syntax Error
+BATTLE_MOVE_ERROR_DESC,Confunde al rival con un mensaje incomprensible.,Confuses the rival with an incomprehensible message.
+BATTLE_MOVE_CRUMBS,Lluvia de Migas,Crumb Shower
+BATTLE_MOVE_CRUMBS_DESC,Migas por todas partes.,Crumbs everywhere.
+BATTLE_MOVE_BITE,Mordisco,Bite
+BATTLE_MOVE_BITE_DESC,Un bocado con muy mala idea.,A bite with bad intentions.
+BATTLE_MOVE_SAUCE,Salsa Pegajosa,Sticky Sauce
+BATTLE_MOVE_SAUCE_DESC,Deja al rival pegado al suelo.,Leaves the rival stuck to the floor.
+BATTLE_UI_LEVEL,Nv,Lv
+BATTLE_UI_HP,PS,HP
+BATTLE_UI_FIGHT,Luchar,Fight
+BATTLE_UI_BAG,Mochila,Bag
+BATTLE_UI_SUPPORT,Apoyo,Support
+BATTLE_UI_RUN,Huir,Run
+BATTLE_UI_BACK,Atrás,Back
+BATTLE_UI_ASK,¿Qué hará {creature}?,What will {creature} do?
+BATTLE_UI_POWER,Potencia,Power
+BATTLE_UI_ACCURACY,Precisión,Accuracy
+BATTLE_UI_CHALLENGE,¡{trainer} quiere pelea!,{trainer} wants to fight!
+BATTLE_UI_ENEMY_SENDS,¡{trainer} saca a {creature}!,{trainer} sends out {creature}!
+BATTLE_UI_PLAYER_SENDS,"¡Adelante, {creature}!","Go, {creature}!"
+BATTLE_UI_USES,¡{creature} usa {move}!,{creature} uses {move}!
+BATTLE_UI_MISS,¡Pero ha fallado!,But it missed!
+BATTLE_UI_CRIT,¡Golpe crítico!,A critical hit!
+BATTLE_UI_ATK_DOWN,¡El ataque de {creature} baja!,{creature}'s attack fell!
+BATTLE_UI_DEF_DOWN,¡La defensa de {creature} baja!,{creature}'s defense fell!
+BATTLE_UI_ATK_UP,¡El ataque de {creature} sube!,{creature}'s attack rose!
+BATTLE_UI_STAT_ATK,ATQ,ATK
+BATTLE_UI_STAT_DEF,DEF,DEF
+BATTLE_UI_FAINT_ENEMY,¡{creature} no puede continuar! Se ha quedado seco.,{creature} can't go on! It has gone stale.
+BATTLE_UI_FAINT_PLAYER,¡{creature} se ha quedado sin pilas!,{creature} ran out of batteries!
+BATTLE_UI_WIN,¡{trainer} ha perdido el combate!,{trainer} lost the battle!
+BATTLE_UI_LOSE,¡{creature} no puede más! Has perdido el combate.,{creature} can't take more! You lost the battle.
+BATTLE_UI_ITEM_USE,¡{trainer} se toma un café de máquina! {creature} recupera {hp} PS.,{trainer} drinks a vending machine coffee! {creature} recovers {hp} HP.
+BATTLE_UI_ITEM_EMPTY,¡Ya no queda café!,No coffee left!
+BATTLE_UI_ITEM_FULL,¡{creature} ya tiene todos los PS!,{creature} already has full HP!
+BATTLE_UI_SUPPORT_USE,¡{support} grita ánimos desde atrás!,{support} cheers from behind!
+BATTLE_UI_SUPPORT_EMPTY,{support} se ha quedado sin voz.,{support} has lost their voice.
+BATTLE_UI_SUPPORT_MAX,¡Más ánimos no caben!,No more cheering fits!
+BATTLE_UI_RUN_FAIL,¡No puedes huir de un matón!,You can't run from a bully!
+BATTLE_UI_NO_PP,¡Ya no quedan usos de ese ataque!,No uses left for that move!
+BATTLE_TAG_MATH,MATES,MATH
+BATTLE_TAG_TECH,TECNO,TECH
+BATTLE_TAG_FOOD,COMIDA,FOOD
+BATTLE_UI_XP,¡{creature} gana {xp} puntos de experiencia!,{creature} gains {xp} experience points!
+BATTLE_UI_VS,VS,VS
+BATTLE_UI_SUPPORT_CHEER,¡VAMOS!,GO!
+BATTLE_UI_EFFECT_MISS,FALLO,MISS
+BATTLE_UI_CRIT_TAG,¡CRÍTICO!,CRITICAL!
+BATTLE_UI_CHOMP,¡ÑAM!,CHOMP!
+PX_DANIEL_T0_L1_01,"Daniel::Oye, que sigo flipando. ¿Un sobresaliente? ¿Tú? ¿En mates?","Daniel::Dude, I'm still freaking out. An A? You? In maths?"
+PX_DANIEL_T0_L1_02,Evan::Yo también flipo. Creo que fue la calculadora.,Evan::Me too. I think it was the calculator.
+PX_DANIEL_T0_L1_03,Daniel::La calculadora y un milagro. Yo me he quedado «en revisión».,Daniel::The calculator and a miracle. I'm «under review».
+PX_DANIEL_T0_L1_04,Evan::Te dejo copiarme en el próximo. Pero no se lo digas a nadie.,Evan::You can copy me on the next one. But don't tell anyone.
+PX_DANIEL_T0_L1_05,"Daniel::Trato. Así que la x sí existe, entonces.",Daniel::Deal. So x does exist after all.
+PX_DANIEL_T0_L2_01,Daniel::Sigo flipando con tu nota. ¿Un sobresaliente?,Daniel::I'm still stunned by your grade. An A?
+PX_DANIEL_T0_L2_02,"Evan::Me suena de algo, no sé por qué.",Evan::It feels familiar somehow. I don't know why.
+PX_DANIEL_T0_L2_03,Daniel::...Qué raro estás hoy. Pero con ese notón te lo perdono.,"Daniel::...You're so weird today. But with a grade like that, I'll let it slide."
+PX_DANIEL_T0_L2_04,Evan::(Ya he hecho este examen. Y esta vez ha salido bien.),Evan::(I've taken this exam before. And this time it went well.)
+PX_DANIEL_T0_L2_05,"Daniel::Venga, que a mí «en revisión» me pide consuelo.","Daniel::Come on, my «under review» needs some comfort."
+PX_DANIEL_T1_L1_01,"Daniel::Un notable, Evan. ¿Desde cuándo sabes mates?","Daniel::A B, Evan. Since when do you know maths?"
+PX_DANIEL_T1_L1_02,Evan::Desde hoy a las nueve. Todavía lo estoy asimilando.,Evan::Since nine this morning. I'm still processing it.
+PX_DANIEL_T1_L1_03,"Daniel::Yo puse «B» y un poco de fe, y me he quedado «en revisión».","Daniel::I put «B» and a little faith, and I'm «under review»."
+PX_DANIEL_T1_L1_04,Evan::Yo puse «la x vale cinco». Con mucha seguridad. Funciona.,Evan::I put «x is five». Very confidently. It works.
+PX_DANIEL_T1_L1_05,"Daniel::No funciona, pero a ti te ha funcionado. Qué injusto.","Daniel::It doesn't work, but it worked for you. So unfair."
+PX_DANIEL_T1_L2_01,"Daniel::Un notable... Oye, ¿tú no ibas a suspender?",Daniel::A B... Weren't you supposed to fail?
+PX_DANIEL_T1_L2_02,Evan::Eso creía. Hoy tengo una racha rara.,Evan::That's what I thought. I'm on a strange streak today.
+PX_DANIEL_T1_L2_03,"Daniel::Rara y buena. Yo sigo «en revisión», por si acaso.","Daniel::Strange and good. I'm still «under review», just in case."
+PX_DANIEL_T1_L2_04,Evan::Claro. «En revisión».,Evan::Of course. «Under review».

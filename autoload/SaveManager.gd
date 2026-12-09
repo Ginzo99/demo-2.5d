@@ -27,6 +27,8 @@ const SCENE_NAMES: Dictionary = {
 	"classroom": "Clase de mates",
 }
 const PLAYER_GROUP: StringName = &"player"
+## Flag con el número de vuelta del bucle (por defecto 1).
+const LOOP_FLAG: String = "loop_count"
 
 ## Estado de historia (flags libres: "puerta_abierta": true, "capitulo": 1...).
 var story_flags: Dictionary = {}
@@ -54,6 +56,15 @@ func set_flag(key: String, value: Variant) -> void:
 
 func get_flag(key: String, fallback: Variant = null) -> Variant:
 	return story_flags.get(key, fallback)
+
+
+## Vuelta del bucle temporal en la que está Evan (1 = el día original, 2 = primera repetición...).
+func get_loop_count() -> int:
+	return maxi(int(get_flag(LOOP_FLAG, 1)), 1)
+
+
+func set_loop_count(value: int) -> void:
+	set_flag(LOOP_FLAG, maxi(value, 1))
 
 
 func set_dialogue_state(dialogue_id: String, state: Dictionary) -> void:

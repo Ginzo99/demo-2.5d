@@ -41,12 +41,12 @@ func _ready() -> void:
 	_logo_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_logo_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_logo_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	# Caja centrada de 640x480: cualquier logo de reemplazo se ajusta dentro.
+	# Caja centrada de 720x400: cualquier logo de reemplazo se ajusta dentro.
 	_logo_rect.set_anchors_preset(Control.PRESET_CENTER)
-	_logo_rect.offset_left = -320.0
-	_logo_rect.offset_top = -240.0
-	_logo_rect.offset_right = 320.0
-	_logo_rect.offset_bottom = 240.0
+	_logo_rect.offset_left = -360.0
+	_logo_rect.offset_top = -200.0
+	_logo_rect.offset_right = 360.0
+	_logo_rect.offset_bottom = 200.0
 	_logo_rect.modulate.a = 0.0
 	_background.add_child(_logo_rect)
 
