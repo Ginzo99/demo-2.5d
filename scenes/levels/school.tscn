@@ -15,6 +15,7 @@
 [ext_resource type="Resource" path="res://assets/items/broken_phone.tres" id="r_broken_phone"]
 [ext_resource type="Script" uid="uid://b8ftdyencewr1" path="res://scripts/Camera25D.gd" id="s_camera25d"]
 [ext_resource type="Script" uid="uid://b76kpfup7wmej" path="res://scripts/CameraLimitZone.gd" id="s_cameralimitzone"]
+[ext_resource type="Script" uid="uid://d1wpte0axl4c0" path="res://scripts/DanielTidyReminder.gd" id="s_danieltidy"]
 [ext_resource type="Script" uid="uid://cr6tsgh13bwmb" path="res://scripts/DynamicLight.gd" id="s_dynamiclight"]
 [ext_resource type="Script" uid="uid://etc01bx7eh5c" path="res://scripts/FollowerNPC.gd" id="s_followernpc"]
 [ext_resource type="Script" uid="uid://4qloqcildrtl" path="res://scripts/LevelRoot.gd" id="s_levelroot"]
@@ -1014,181 +1015,221 @@ looks_up = Array[Texture2D]([ExtResource("wu_chica_0"), ExtResource("wu_chico2_0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -12.3)
 item_id = "school_hall_marcus"
 speaker_name = "Marcus"
-lines = PackedStringArray("Marcus::Chsss. Espera. Estoy en el jefe final.", "Evan::¿En serio? ¿Antes del examen?", "Marcus::Hay prioridades, tío. El examen no tiene barra de vida.", "Evan::(Un móvil con la pantalla entera. Qué envidia.)", "Marcus::...Me han matado. Gracias, ¿eh?")
-repeat_lines = PackedStringArray("Marcus::Voy por el nivel 47. En mates sigo en el tutorial.")
+lines = PackedStringArray("T_SCHOOL_MARCUS_L_01", "T_SCHOOL_MARCUS_L_02", "T_SCHOOL_MARCUS_L_03", "T_SCHOOL_MARCUS_L_04", "T_SCHOOL_MARCUS_L_05")
+repeat_lines = PackedStringArray("T_SCHOOL_MARCUS_R_01")
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_SCHOOL_MARCUS_L_LOOP_01", "T_SCHOOL_MARCUS_L_LOOP_02", "T_SCHOOL_MARCUS_L_LOOP_03")
+loop_repeat_lines = PackedStringArray()
 
 [node name="Lily" parent="Inspectables" unique_id=1179014298 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, -29.9)
 item_id = "school_hall_lily"
 speaker_name = "Lily"
-lines = PackedStringArray("Lily::Estirar antes de un examen oxigena el cerebro. Lo he leído.", "Evan::¿Dónde?", "Lily::En un sitio muy serio. Un vídeo de quince segundos.", "Lily::Deberías probarlo. Tienes cara de no haber oxigenado nada en semanas.")
-repeat_lines = PackedStringArray("Lily::Uno... dos... Si suspendo, por lo menos estaré flexible.")
+lines = PackedStringArray("T_SCHOOL_LILY_L_01", "T_SCHOOL_LILY_L_02", "T_SCHOOL_LILY_L_03", "T_SCHOOL_LILY_L_04")
+repeat_lines = PackedStringArray("T_SCHOOL_LILY_R_01")
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_SCHOOL_LILY_L_LOOP_01", "T_SCHOOL_LILY_L_LOOP_02", "T_SCHOOL_LILY_L_LOOP_03")
+loop_repeat_lines = PackedStringArray()
 
 [node name="Fountain" parent="Inspectables" unique_id=598462208 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -13.5)
 item_id = "school_fountain"
 speaker_name = "Evan"
-lines = PackedStringArray("(La fuente. Tiene un chicle pegado en el grifo.)", "(Y otro en el botón. Y otro encima del otro. Es una obra de arte asquerosa.)", "(...Y encima hay un charquito. Genial.)")
-repeat_lines = PackedStringArray("(No. Ni loco.)")
+lines = PackedStringArray("T_SCHOOL_FOUNTAIN_L_01", "T_SCHOOL_FOUNTAIN_L_02", "T_SCHOOL_FOUNTAIN_L_03")
+repeat_lines = PackedStringArray("T_SCHOOL_FOUNTAIN_R_01")
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="LostFound" parent="Inspectables" unique_id=1633103495 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -24.6)
 item_id = "school_lostfound"
 speaker_name = "Evan"
-lines = PackedStringArray("(Objetos perdidos. «Para siempre», dice el cartel. Qué optimista.)", "(Un bolígrafo, un gorro rosa y... un calcetín tieso.)", "(...Me suena. Mejor no pensar en de quién era.)")
-repeat_lines = PackedStringArray("(El calcetín sigue mirándome.)")
+lines = PackedStringArray("T_SCHOOL_LOSTFOUND_L_01", "T_SCHOOL_LOSTFOUND_L_02", "T_SCHOOL_LOSTFOUND_L_03")
+repeat_lines = PackedStringArray("T_SCHOOL_LOSTFOUND_R_01")
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="WetFloor" parent="Inspectables" unique_id=1596805513 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -4.6)
 item_id = "school_wetfloor"
 speaker_name = "Evan"
-lines = PackedStringArray("(Cartel de «suelo mojado». El suelo está perfectamente seco.)", "(Creo que lo pusieron una vez y se olvidaron de que el suelo se seca.)")
-repeat_lines = PackedStringArray("(Lo he pisado a propósito. Seco. Qué decepción.)")
+lines = PackedStringArray("T_SCHOOL_WETFLOOR_L_01", "T_SCHOOL_WETFLOOR_L_02")
+repeat_lines = PackedStringArray("T_SCHOOL_WETFLOOR_R_01")
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="Trophy" parent="Inspectables" unique_id=726510639 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -3)
 item_id = "school_trophy"
 speaker_name = "Evan"
-lines = PackedStringArray("(La vitrina de trofeos. Hay una copa de 1998, un trofeo de ajedrez de cartón...)", "(«Mejor asistencia: el conserje». Ni siquiera es una broma. Es un hecho.)")
+lines = PackedStringArray("T_SCHOOL_TROPHY_L_01", "T_SCHOOL_TROPHY_L_02")
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="PosterRun" parent="Inspectables" unique_id=475149442 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -5.4)
 item_id = "school_poster_run"
 speaker_name = "Evan"
-lines = PackedStringArray("(«PROHIBIDO CORRER». Y debajo: «salvo exámenes».)", "(Alguien con sentido común escribió eso.)")
+lines = PackedStringArray("T_SCHOOL_POSTERRUN_L_01", "T_SCHOOL_POSTERRUN_L_02")
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="BoardA" parent="Inspectables" unique_id=838685299 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -8.8)
 item_id = "school_board_a"
 speaker_name = "Evan"
-lines = PackedStringArray("(El tablón: «Vendo libro de mates (sin usar)». Qué mala señal.)", "(Otro: «Perdido: mi dignidad, 3ºA». Alguien la perdió. Qué misterio.)", "(Y «Delegado dimite otra vez». Seguimos.)")
+lines = PackedStringArray("T_SCHOOL_BOARDA_L_01", "T_SCHOOL_BOARDA_L_02", "T_SCHOOL_BOARDA_L_03")
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="BoardB" parent="Inspectables" unique_id=1904545183 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -23.8)
 item_id = "school_board_b"
 speaker_name = "Evan"
-lines = PackedStringArray("(Avisos: «Gato visto en el patio». «Clases particulares de siesta».)", "(Y «Taquilla 12 huele RARO». Todos sabemos qué taquilla es.)")
+lines = PackedStringArray("T_SCHOOL_BOARDB_L_01", "T_SCHOOL_BOARDB_L_02")
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="PosterPen" parent="Inspectables" unique_id=1082637605 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -23.9)
 item_id = "school_poster_pen"
 speaker_name = "Evan"
-lines = PackedStringArray("(Cartel de «SE BUSCA»: un bolígrafo azul. Recompensa: 2 € y gratitud eterna.)", "(Es el boli que me falta. Tiene que serlo. Siempre es el mío.)")
+lines = PackedStringArray("T_SCHOOL_POSTERPEN_L_01", "T_SCHOOL_POSTERPEN_L_02")
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="Clock" parent="Inspectables" unique_id=1224038725 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -23.6)
 item_id = "school_clock"
 speaker_name = "Evan"
-lines = PackedStringArray("(El reloj del pasillo marca las 8:15. Lleva marcando las 8:15 desde que entré en primero.)", "(Al menos acierta dos veces al día. Hoy no es una de ellas.)")
+lines = PackedStringArray("T_SCHOOL_CLOCK_L_01", "T_SCHOOL_CLOCK_L_02")
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_SCHOOL_CLOCK_L_LOOP_01", "T_SCHOOL_CLOCK_L_LOOP_02")
+loop_repeat_lines = PackedStringArray()
 
 [node name="Extinguisher" parent="Inspectables" unique_id=1747438811 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -18.9)
 item_id = "school_extinguisher"
 speaker_name = "Evan"
-lines = PackedStringArray("(Un extintor. «En caso de examen: romper el cristal y huir», dicen que dicen.)", "(Alguien ha dibujado una flecha hacia la puerta de salida. Muy considerado.)")
+lines = PackedStringArray("T_SCHOOL_EXTINGUISHER_L_01", "T_SCHOOL_EXTINGUISHER_L_02")
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="LockersA" parent="Inspectables" unique_id=1609911620 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -3.4)
 item_id = "school_lockers_a"
 speaker_name = "Evan"
-lines = PackedStringArray("(Taquillas. Una tiene pegada una nota: «Quien se haya llevado mi bocadillo, lo sé».)", "(Nadie confiesa. Qué tensión para ser solo un bocadillo.)")
+lines = PackedStringArray("T_SCHOOL_LOCKERSA_L_01", "T_SCHOOL_LOCKERSA_L_02", "T_SCHOOL_LOCKERSA_L_03")
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="LockersB" parent="Inspectables" unique_id=1589351041 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -15.6)
 item_id = "school_lockers_b"
 speaker_name = "Evan"
-lines = PackedStringArray("(Una de las taquillas está entreabierta. Dentro hay... oscuridad.)", "(Prefiero no mirar. Hay taquillas que no quieren ser abiertas.)")
+lines = PackedStringArray("T_SCHOOL_LOCKERSB_L_01", "T_SCHOOL_LOCKERSB_L_02")
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="Door1A" parent="Inspectables" unique_id=689950902 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -11.4)
 item_id = "school_door_1a"
 speaker_name = "Evan"
-lines = PackedStringArray("(1ºA. Oigo a un profesor decir: «¡Sacad un folio!» y a treinta personas suspirar a la vez.)")
-repeat_lines = PackedStringArray("(Mejor no entrar. Es la clase del suspiro.)")
+lines = PackedStringArray("T_SCHOOL_DOOR1A_L_01")
+repeat_lines = PackedStringArray("T_SCHOOL_DOOR1A_R_01")
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="DoorStaff" parent="Inspectables" unique_id=989727826 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -21.6)
 item_id = "school_door_staff"
 speaker_name = "Evan"
-lines = PackedStringArray("(Sala de profesores. «NO MOLESTAR. Hay café. Y rencor.»)", "(Se oye una cafetera y alguien susurrando «treinta y ocho exámenes... treinta y ocho exámenes...».)")
-repeat_lines = PackedStringArray("(Ni de coña.)")
+lines = PackedStringArray("T_SCHOOL_DOORSTAFF_L_01", "T_SCHOOL_DOORSTAFF_L_02")
+repeat_lines = PackedStringArray("T_SCHOOL_DOORSTAFF_R_01")
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="Door2B" parent="Inspectables" unique_id=1930698000 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -7.8)
 item_id = "school_door_2b"
 speaker_name = "Evan"
-lines = PackedStringArray("(2ºB. «Silencio: aquí se duerme». Se oye un ronquido colectivo.)")
-repeat_lines = PackedStringArray("(Le doy cinco minutos y se desmaya hasta el profe.)")
+lines = PackedStringArray("T_SCHOOL_DOOR2B_L_01")
+repeat_lines = PackedStringArray("T_SCHOOL_DOOR2B_R_01")
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="DoorLibrary" parent="Inspectables" unique_id=1399588445 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -14)
 item_id = "school_door_library"
 speaker_name = "Evan"
-lines = PackedStringArray("(Biblioteca. «Prohibido respirar fuerte».)", "(Contengo la respiración por si acaso. ...Vale, ya no puedo.)")
+lines = PackedStringArray("T_SCHOOL_DOORLIBRARY_L_01", "T_SCHOOL_DOORLIBRARY_L_02")
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="Door3A" parent="Inspectables" unique_id=1248475749 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -21.3)
 item_id = "school_door_3a"
 speaker_name = "Evan"
-lines = PackedStringArray("(3ºA. Se oye música de fondo... y un profe diciendo «¡apagad eso!». La música sigue.)")
+lines = PackedStringArray("T_SCHOOL_DOOR3A_L_01")
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="Windows" parent="Inspectables" unique_id=188530970 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -19)
 item_id = "school_window"
 speaker_name = "Evan"
-lines = PackedStringArray("(Por la ventana se ve el patio y un árbol enorme. Amanece.)", "(Qué bonito sería estar fuera... durmiendo bajo ese árbol.)")
+lines = PackedStringArray("T_SCHOOL_WINDOWS_L_01", "T_SCHOOL_WINDOWS_L_02")
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="ChloeTalk" parent="Inspectables" unique_id=1030072612 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -7.6)
@@ -1197,6 +1238,8 @@ lines = PackedStringArray()
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 enabled = false
 
 [node name="AlcoveCamera" type="Area3D" parent="." unique_id=1908939323]
@@ -1211,7 +1254,10 @@ shape = SubResource("Shape_alcovecam")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.2, -29.7)
 script = ExtResource("s_stairblocker")
 unlock_flag = "math_exam_done"
-lines = PackedStringArray("¡Eh, eh, eh! ¿Adónde vas?", "Arriba están las clases de los mayores, Evan. No se sube.", "Primero el examen de mates. Luego ya veremos lo que se puede.", "Evan::...Tenía que intentarlo.", "Daniel::Anda, vamos. Que tu examen no se hace solo.")
+lines = PackedStringArray("T_SCHOOL_STAIRBLOCKER_L_01", "T_SCHOOL_STAIRBLOCKER_L_02", "T_SCHOOL_STAIRBLOCKER_L_03", "T_SCHOOL_STAIRBLOCKER_L_04", "T_SCHOOL_STAIRBLOCKER_L_05")
+relock_flag = "post_exam_ambush_done"
+final_flag = "classroom_tidied"
+relock_lines = PackedStringArray("T_SCHOOL_STAIRBLOCKER_AFTER_L_01", "T_SCHOOL_STAIRBLOCKER_AFTER_L_02", "T_SCHOOL_STAIRBLOCKER_AFTER_L_03")
 push_back_x = 1.2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StairBlocker" unique_id=1196889608]
@@ -1222,7 +1268,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -27.3)
 script = ExtResource("s_pickupitem")
 item = ExtResource("r_broken_phone")
 hidden_in_world = true
-pre_lines = PackedStringArray("(Alguien ha pintado con rotulador: «Mr. Harris es un robot». Debajo: «Confirmado. Lo vi enchufarse».)", "(Esta es mi taquilla. Dentro, escondido al fondo...)")
+pre_lines = PackedStringArray("S_SCHOOL_PHONECOLLECTIBLE_PRE_LINES_01", "S_SCHOOL_PHONECOLLECTIBLE_PRE_LINES_02")
 prompt_text = "Examinar"
 prompt_offset = Vector3(0, 0.9, 0)
 
@@ -1239,8 +1285,11 @@ target_scene = "res://scenes/levels/school_street.tscn"
 target_door_id = "school_gate"
 spawn_point = NodePath("SpawnPoint")
 arrive_facing = &"up"
-locked_lines = PackedStringArray("(Ahora no tengo nada que hacer ahí fuera.)")
+locked_lines = PackedStringArray("T_SCHOOL_EXITDOOR_LK_01")
 locked_flag_lines = PackedStringArray()
+blocked_after_flag = "post_exam_ambush_done"
+blocked_until_flag = "classroom_tidied"
+blocked_lines = PackedStringArray("T_SCHOOL_EXITDOOR_BLOCK_L_01", "T_SCHOOL_EXITDOOR_BLOCK_L_02", "T_SCHOOL_EXITDOOR_BLOCK_L_03")
 enter_lines = PackedStringArray()
 enter_repeat_lines = PackedStringArray()
 prompt_text = "Salir a la calle"
@@ -1259,10 +1308,12 @@ door_id = "math_class"
 target_scene = "res://scenes/levels/classroom.tscn"
 target_door_id = "classroom_door"
 spawn_point = NodePath("SpawnPoint")
-locked_lines = PackedStringArray("(Ahora no tengo nada que hacer ahí fuera.)")
+locked_lines = PackedStringArray("T_SCHOOL_MATHDOOR_LK_01")
 locked_flag_lines = PackedStringArray()
-enter_lines = PackedStringArray("(3ºB. Matemáticas. Ahí dentro hay un examen con mi nombre.)", "(...Cojo aire. Vamos allá.)")
+blocked_lines = PackedStringArray()
+enter_lines = PackedStringArray("T_SCHOOL_MATHDOOR_EN_01", "T_SCHOOL_MATHDOOR_EN_02")
 enter_repeat_lines = PackedStringArray()
+enter_skip_flag = "math_exam_done"
 prompt_text = "Entrar a Matemáticas"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/MathDoor" unique_id=512062574]
@@ -1419,3 +1470,9 @@ toby_exit = NodePath("../PostExamMarkers/TobyExit")
 stairs_foot = NodePath("../PostExamMarkers/StairFoot")
 harris_from = NodePath("../PostExamMarkers/HarrisFrom")
 harris_spot = NodePath("../PostExamMarkers/HarrisSpot")
+
+[node name="DanielTidyReminder" type="Node" parent="." unique_id=1811606796 node_paths=PackedStringArray("talk")]
+script = ExtResource("s_danieltidy")
+talk = NodePath("../Daniel/Talk")
+lines = PackedStringArray("CHALK_DANIEL_HALL_01", "CHALK_DANIEL_HALL_02")
+done_lines = PackedStringArray("CHALK_DANIEL_DONE_HALL_01")

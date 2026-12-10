@@ -25,6 +25,10 @@ const CANCEL_ACTION: StringName = &"ui_cancel"
 
 var _anim: Tween
 var _closing: bool = false
+var _credits_page: CreditsPanel
+var _credits_button: Button
+var _settings_title: String = ""
+var _settings_nodes: Array[Control] = []
 
 
 func _ready() -> void:
@@ -37,9 +41,11 @@ func _ready() -> void:
 	_music_slider.value_changed.connect(_on_volume_changed.bind("Music", _music_value))
 	_sfx_slider.value_changed.connect(_on_volume_changed.bind("SFX", _sfx_value))
 	_fullscreen_check.toggled.connect(SettingsManager.set_fullscreen)
+	SettingsManager.setting_changed.connect(_on_setting_changed)
 	_subtitle_slider.value_changed.connect(_on_subtitle_size_changed)
 	_reset_button.pressed.connect(_on_reset_pressed)
-	_back_button.pressed.connect(close)
+	_back_button.pressed.connect(_on_back_pressed)
+	_build_credits()
 	var chain: Array[Control] = [_master_slider, _music_slider, _sfx_slider, _fullscreen_check,
 		_subtitle_slider, _back_button]
 	UIFocus.link_vertical(chain)
@@ -53,6 +59,7 @@ func open() -> void:
 	_sync_from_settings()
 	_closing = false
 	_kill_anim()
+	_show_credits(false)
 	show()
 	_anim = PaperSheet.animate_in(_center, _dim)
 	_master_slider.grab_focus()
@@ -91,7 +98,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed(CANCEL_ACTION):
 		get_viewport().set_input_as_handled()
-		close()
+		_on_back_pressed()
 		return
 	UIFocus.ensure_focus(event, get_viewport(), _master_slider)
 
@@ -132,3 +139,47 @@ func _on_reset_pressed() -> void:
 
 func _percent(value: float) -> String:
 	return "%d%%" % roundi(value * 100.0)
+
+
+## Créditos dentro de Ajustes: un botón junto a «Restablecer» cambia el contenido de la hoja.
+func _build_credits() -> void:
+	var box: VBoxContainer = $Center/Panel/VBox
+	_settings_title = _title.text
+	_credits_page = CreditsPanel.new()
+	_credits_page.visible = false
+	box.add_child(_credits_page)
+	box.move_child(_credits_page, _title.get_index() + 1)
+	_credits_button = Button.new()
+	_credits_button.text = tr("UI_CREDITS_BUTTON")
+	_credits_button.pressed.connect(_show_credits.bind(true))
+	_reset_button.get_parent().add_child(_credits_button)
+	_reset_button.get_parent().move_child(_credits_button, 0)
+	_settings_nodes = [$Center/Panel/VBox/Grid, _subtitle_preview, _reset_button, _credits_button]
+
+
+func _show_credits(value: bool) -> void:
+	if _credits_page == null:
+		return
+	for node: Control in _settings_nodes:
+		node.visible = not value
+	_credits_page.visible = value
+	_title.text = tr("UI_CREDITS_BUTTON") if value else _settings_title
+	if not visible:
+		return
+	if value:
+		_back_button.grab_focus()
+	else:
+		_credits_button.grab_focus()
+
+
+func _on_back_pressed() -> void:
+	if _credits_page != null and _credits_page.visible:
+		_show_credits(false)
+		return
+	close()
+
+
+## El botón sigue al ajuste real (F11, Alt+Intro o cambios del sistema).
+func _on_setting_changed(section: String, key: String, value: Variant) -> void:
+	if section == "graphics" and key == "fullscreen":
+		_fullscreen_check.set_pressed_no_signal(bool(value))

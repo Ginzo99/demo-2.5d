@@ -153,10 +153,19 @@ func end_dialogue() -> void:
 
 
 ## Muestra un primer plano pixel art sobre el diálogo hasta que este se cierre.
+const IMAGE_MAX_SIZE: Vector2 = Vector2(620.0, 410.0)
+
+
 func show_image(texture: Texture2D) -> void:
 	if image_view == null or image_rect == null or texture == null:
 		return
 	image_rect.texture = texture
+	# La caja se adapta a la proporción de la imagen (apaisada o vertical) sin pasar de este tamaño.
+	var fit: float = minf(IMAGE_MAX_SIZE.x / float(texture.get_width()), IMAGE_MAX_SIZE.y / float(texture.get_height()))
+	var shown: Vector2 = Vector2(texture.get_width(), texture.get_height()) * fit
+	image_rect.offset_left = -shown.x * 0.5
+	image_rect.offset_right = shown.x * 0.5
+	image_rect.offset_bottom = image_rect.offset_top + shown.y
 	image_view.show()
 	image_view.modulate.a = 0.0
 	image_rect.pivot_offset = image_rect.size * 0.5
@@ -328,9 +337,10 @@ func _on_setting_changed(section: String, key: String, value: Variant) -> void:
 ## Convierte ["Texto", "Hablante::Texto"] en líneas para start_dialogue().
 static func build_lines(source: PackedStringArray, default_speaker: String) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	for raw: String in source:
-		if raw.strip_edges().is_empty():
+	for key: String in source:
+		if key.strip_edges().is_empty():
 			continue
+		var raw: String = TranslationServer.translate(key)
 		var speaker: String = default_speaker
 		var text: String = raw
 		var sep: int = raw.find(SPEAKER_SEPARATOR)

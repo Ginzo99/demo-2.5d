@@ -123,48 +123,70 @@ surface_material_override/0 = SubResource("Mat_road")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, -0.3)
 item_id = "bus_leo"
 speaker_name = "Evan"
-lines = PackedStringArray("Jade::Zzz...", "(Jade duerme con la boca abierta y la cabeza contra el cristal.)", "(Cada mañana igual. Respeto.)")
-repeat_lines = PackedStringArray("Jade::Zzz... cinco minutitos más, mamá...")
+lines = PackedStringArray("T_BUS_LEO_L_01", "T_BUS_LEO_L_02", "T_BUS_LEO_L_03")
+repeat_lines = PackedStringArray("T_BUS_LEO_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_BUS_LEO_L_LOOP_01", "T_BUS_LEO_L_LOOP_02", "T_BUS_LEO_L_LOOP_03")
+loop_repeat_lines = PackedStringArray()
 
 [node name="Marcos" parent="Talk" unique_id=1397421355 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0, -0.3)
 item_id = "bus_marcos"
-lines = PackedStringArray("Mike::Tío, ¿has visto el vídeo que subí ayer? ¡Ya tiene doce visitas!", "Evan::Doce... Enhorabuena.", "Mike::Seis son mías, pero cuentan igual.")
-repeat_lines = PackedStringArray("Mike::Dale like, ¿eh? Que te veo.")
-prompt_text = "Hablar"
+lines = PackedStringArray("T_BUS_MARCOS_L_01", "T_BUS_MARCOS_L_02", "T_BUS_MARCOS_L_03")
+repeat_lines = PackedStringArray("T_BUS_MARCOS_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_BUS_MARCOS_L_LOOP_01", "T_BUS_MARCOS_L_LOOP_02", "T_BUS_MARCOS_L_LOOP_03")
+loop_repeat_lines = PackedStringArray()
 
 [node name="Hugo" parent="Talk" unique_id=150320629 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.27, 0, -0.3)
 item_id = "bus_hugo"
-lines = PackedStringArray("Riley::Oye, Evan... ¿no te parece que en este autobús nos parecemos todos un montón?", "Evan::...", "Evan::(Mejor no pensarlo mucho.)")
-repeat_lines = PackedStringArray("Riley::Es que es muy raro, tío.")
-prompt_text = "Hablar"
+lines = PackedStringArray("T_BUS_HUGO_L_01", "T_BUS_HUGO_L_02", "T_BUS_HUGO_L_03")
+repeat_lines = PackedStringArray("T_BUS_HUGO_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_BUS_HUGO_L_LOOP_01", "T_BUS_HUGO_L_LOOP_02", "T_BUS_HUGO_L_LOOP_03")
+loop_repeat_lines = PackedStringArray()
 
 [node name="Ivan" parent="Talk" unique_id=839689398 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.67, 0, -0.3)
 item_id = "bus_ivan"
-lines = PackedStringArray("Emma::Shhh. Tengo los cascos puestos.", "Evan::Pero si no te he dicho nada.", "Emma::Shhh.")
-prompt_text = "Hablar"
+lines = PackedStringArray("T_BUS_IVAN_L_01", "T_BUS_IVAN_L_02", "T_BUS_IVAN_L_03")
+repeat_lines = PackedStringArray()
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_BUS_IVAN_L_LOOP_01", "T_BUS_IVAN_L_LOOP_02", "T_BUS_IVAN_L_LOOP_03")
+loop_repeat_lines = PackedStringArray()
 
 [node name="Ruben" parent="Talk" unique_id=297957835 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05, 0, 0.5)
 item_id = "bus_ruben"
-lines = PackedStringArray("Brandon::Hoy toca educación física. Llevo el chándal debajo, por si acaso.", "Evan::¿Por si acaso qué?", "Brandon::Por si acaso, Evan. Por si acaso.")
-prompt_text = "Hablar"
+lines = PackedStringArray("T_BUS_RUBEN_L_01", "T_BUS_RUBEN_L_02", "T_BUS_RUBEN_L_03")
+repeat_lines = PackedStringArray()
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_BUS_RUBEN_L_LOOP_01", "T_BUS_RUBEN_L_LOOP_02", "T_BUS_RUBEN_L_LOOP_03")
+loop_repeat_lines = PackedStringArray()
 
 [node name="Driver" parent="Talk" unique_id=530402637 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0, 0)
 item_id = "bus_driver"
-lines = PackedStringArray("Conductor::Siéntate, chaval, que como frene te comes la barra.", "Evan::Vale, vale...")
-repeat_lines = PackedStringArray("Conductor::Que te sientes, hombre.")
-prompt_text = "Hablar"
+lines = PackedStringArray("T_BUS_DRIVER_L_01", "T_BUS_DRIVER_L_02")
+repeat_lines = PackedStringArray("T_BUS_DRIVER_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_BUS_DRIVER_L_LOOP_01", "T_BUS_DRIVER_L_LOOP_02", "T_BUS_DRIVER_L_LOOP_03")
+loop_repeat_lines = PackedStringArray()
 
 [node name="Seat" type="Area3D" parent="." unique_id=1317085537 node_paths=PackedStringArray("seat_point")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0, -0.3)
 script = ExtResource("s_seat")
 seat_point = NodePath("SeatPoint")
-sit_lines = PackedStringArray("(Un sitio libre. Milagro.)", "(Las farolas siguen encendidas. Qué sueño, por favor...)", "(Ya queda poco para llegar.)")
+sit_lines = PackedStringArray("S_BUS_SEAT_SIT_LINES_01", "S_BUS_SEAT_SIT_LINES_02", "S_BUS_SEAT_SIT_LINES_03")
 set_flag_on_sit = "bus_seated"
+prompt_text = "Sentarse"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Seat" unique_id=1989810479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -222,6 +244,6 @@ bus = NodePath("../BusModel")
 parallax_materials = Array[ShaderMaterial]([SubResource("Mat_road")])
 parallax_factors = PackedFloat32Array(16)
 passing_lights = [NodePath("../Lights/StreetLampA"), NodePath("../Lights/StreetLampB")]
-intro_lines = PackedStringArray("(Uf, lleno hasta arriba, como siempre.)", "(Hay un sitio libre por el medio. O puedo darme una vuelta y saludar.)")
-arrive_lines = PackedStringArray("Conductor::¡Instituto Los Álamos! ¡Venga, chavales, abajo!", "(Mi parada. Allá vamos.)")
+intro_lines = PackedStringArray("S_BUS_BUSRIDE_INTRO_LINES_01", "S_BUS_BUSRIDE_INTRO_LINES_02")
+arrive_lines = PackedStringArray("S_BUS_BUSRIDE_ARRIVE_LINES_01", "S_BUS_BUSRIDE_ARRIVE_LINES_02")
 target_scene = "res://scenes/levels/school_street.tscn"

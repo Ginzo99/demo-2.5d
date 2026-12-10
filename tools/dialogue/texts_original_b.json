@@ -1,0 +1,91 @@
+{
+ "levels/bedroom|Props/DeskPC/ComputerTerminal|first_close_lines": [
+  "(Mamá preocupada, Daniel con el examen, la profe con el examen...)",
+  "(Vale, lo pillo. Mañana a clase.)"
+ ],
+ "levels/bedroom|WakeUpSequence|black_thoughts": [
+  "...",
+  "Mmm... ¿Qué hora es?",
+  "Todo está en silencio...",
+  "¿Cuánto tiempo llevo durmiendo?"
+ ],
+ "levels/bedroom|WakeUpSequence|monologue_lines": [
+  "(Por la rendija de las cortinas no entra nada de luz...)",
+  "(Un momento... ¿Ya es de noche?)",
+  "(Me eché un rato después de comer... y he dormido todo el día.)",
+  "(Genial. Y mañana tengo clase a primera hora.)",
+  "(Bueno... Primero, a ver qué me he perdido.)"
+ ],
+ "levels/bedroom|WakeUpSequence|sleep_lines": [
+  "(A la cama... aunque después de dormir todo el día no tengo ni pizca de sueño.)",
+  "(Bueno. Cierro los ojos y ya está.)"
+ ],
+ "levels/bedroom|WakeUpSequence|morning_lines": [
+  "(Mmm... ¿Ya es de día?)",
+  "(Las siete y media... Al final sí que me he dormido.)",
+  "(Hoy hay clase. Venga, Evan... arriba.)"
+ ],
+ "levels/bathroom|Toilet|intro_lines": [
+  "(Bueno... ya que estoy aquí.)"
+ ],
+ "levels/bathroom|Toilet|perfect_lines": [
+  "(Me siento diez kilos más ligero.)"
+ ],
+ "levels/bathroom|Toilet|fail_lines": [
+  "(Bueno... ya lo intentaré luego.)"
+ ],
+ "levels/bathroom|TeethStory|before_lines": [
+  "(Cepillo, pasta... allá vamos.)"
+ ],
+ "levels/bathroom|TeethStory|after_lines": [
+  "(Arriba, abajo, las muelas de atrás... y la lengua, que dice mamá.)",
+  "(Aliento a menta. Ahora sí: a la cama.)"
+ ],
+ "levels/livingroom|PizzaStory|fridge_lines": [
+  "(A ver, el congelador... guisantes, hielo, más guisantes...)",
+  "(¡Aquí está! Pizza de pepperoni.)"
+ ],
+ "levels/livingroom|PizzaStory|microwave_lines": [
+  "(Al microondas.)",
+  "(Ya sé que mucha gente dice que así sabe fatal, que se queda blanda...)",
+  "(...pero a mí me gusta más así. Y punto.)"
+ ],
+ "levels/livingroom|PizzaStory|ding_lines": [
+  "(¡Lista!)",
+  "(Cuidado, cuidado... que quema.)"
+ ],
+ "levels/livingroom|PizzaStory|eat_lines": [
+  "(Blandita, calentita... perfecta.)",
+  "(Que digan lo que quieran. Esto es alta cocina.)"
+ ],
+ "levels/livingroom|PizzaStory|mom_lines": [
+  "Mamá::¿Ya está? Madre mía, si no has dejado ni las migas.",
+  "Evan::Estaba buenísima.",
+  "Mamá::Pues ahora, a lavarte los dientes y a la cama.",
+  "Evan::Pero si no tengo sueño... He dormido todo el día.",
+  "Mamá::Ya, ya. Precisamente por eso. Mañana hay clase y no quiero que te acuestes tarde.",
+  "Mamá::Venga: dientes y a dormir. Buenas noches, cariño.",
+  "Evan::...Buenas noches, mamá."
+ ],
+ "levels/street|MorningStory/BusArrival|arrive_lines": [
+  "(¡Ahí viene! Con los faros encendidos todavía, qué pronto es...)",
+  "(Lleno de gente del insti, como siempre.)"
+ ],
+ "levels/bus|Seat|sit_lines": [
+  "(Un sitio libre. Milagro.)",
+  "(Las farolas siguen encendidas. Qué sueño, por favor...)",
+  "(Ya queda poco para llegar.)"
+ ],
+ "levels/bus|BusRide|intro_lines": [
+  "(Uf, lleno hasta arriba, como siempre.)",
+  "(Hay un sitio libre por el medio. O puedo darme una vuelta y saludar.)"
+ ],
+ "levels/bus|BusRide|arrive_lines": [
+  "Conductor::¡Instituto Los Álamos! ¡Venga, chavales, abajo!",
+  "(Mi parada. Allá vamos.)"
+ ],
+ "levels/school|PhoneCollectible|pre_lines": [
+  "(Alguien ha pintado con rotulador: «Mr. Harris es un robot». Debajo: «Confirmado. Lo vi enchufarse».)",
+  "(Esta es mi taquilla. Dentro, escondido al fondo...)"
+ ]
+}

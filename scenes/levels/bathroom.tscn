@@ -1,10 +1,16 @@
-[gd_scene format=3 uid="uid://dqob4gwecqgfi"]
+[gd_scene format=3]
 
-[ext_resource type="Material" uid="uid://bsjq7m2fuc4sg" path="res://assets/materials/props/brass.tres" id="mat_brass"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/rubber_duck.png" id="14_at2yy"]
+[ext_resource type="Script" path="res://scripts/InspectableItem.gd" id="23_oblq3"]
+[ext_resource type="Script" path="res://scripts/PlayerController.gd" id="26_at2yy"]
+[ext_resource type="Script" path="res://scripts/DialogueBox.gd" id="30_hd8pd"]
+[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="32_r6gxg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_c.png" id="dc_plant_c"]
+[ext_resource type="Material" path="res://assets/materials/props/brass.tres" id="mat_brass"]
 [ext_resource type="Material" path="res://assets/materials/room/bath_floor.tres" id="mat_floor"]
 [ext_resource type="Material" path="res://assets/materials/room/bath_wall.tres" id="mat_wall"]
-[ext_resource type="Material" uid="uid://b4t4bu8vfbdk6" path="res://assets/materials/props/white.tres" id="mat_white"]
-[ext_resource type="Material" uid="uid://bdqnuho58diev" path="res://assets/materials/props/wood_dark.tres" id="mat_wood_dark"]
+[ext_resource type="Material" path="res://assets/materials/props/white.tres" id="mat_white"]
+[ext_resource type="Material" path="res://assets/materials/props/wood_dark.tres" id="mat_wood_dark"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/bathroom/bathtub.res" id="m_bathtub"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/bathroom/bath_mat.res" id="m_mat"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/bathroom/mirror.res" id="m_mirror"]
@@ -18,20 +24,19 @@
 [ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="p_insp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="p_pause"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="p_player"]
-[ext_resource type="Script" uid="uid://vcyr6jq2s17o" path="res://scripts/GuideArrow.gd" id="s_arrow"]
-[ext_resource type="Script" uid="uid://b8ftdyencewr1" path="res://scripts/Camera25D.gd" id="s_cam"]
-[ext_resource type="Script" uid="uid://cr6tsgh13bwmb" path="res://scripts/DynamicLight.gd" id="s_dynlight"]
-[ext_resource type="Script" uid="uid://bbmgotvuasuhm" path="res://scripts/Interactable.gd" id="s_interact"]
-[ext_resource type="Script" uid="uid://4qloqcildrtl" path="res://scripts/LevelRoot.gd" id="s_level"]
-[ext_resource type="Script" uid="uid://bhepxspjjf0lp" path="res://scripts/ui/PushBarMinigame.gd" id="s_minigame"]
-[ext_resource type="Script" uid="uid://cyccsauy5xwwa" path="res://scripts/WallPicture.gd" id="s_picture"]
-[ext_resource type="Script" uid="uid://cvdei4jgv0b1f" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
-[ext_resource type="Script" uid="uid://cfmnctww62qsc" path="res://scripts/HallwayBuilder.gd" id="s_room"]
-[ext_resource type="Script" uid="uid://byrfjlmyh8adl" path="res://scripts/SceneDoor.gd" id="s_scene_door"]
-[ext_resource type="Script" uid="uid://cfc8utyxnw6h5" path="res://scripts/BrushTeethSequence.gd" id="s_teeth"]
-[ext_resource type="Script" uid="uid://cq82wjbbaxbrf" path="res://scripts/ToiletSeat.gd" id="s_toilet"]
-[ext_resource type="Texture2D" uid="uid://cmb8ppqhtqnrq" path="res://assets/textures/bathroom/frosted_window.png" id="tex_window"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_c.png" id="dc_plant_c"]
+[ext_resource type="Script" path="res://scripts/GuideArrow.gd" id="s_arrow"]
+[ext_resource type="Script" path="res://scripts/Camera25D.gd" id="s_cam"]
+[ext_resource type="Script" path="res://scripts/DynamicLight.gd" id="s_dynlight"]
+[ext_resource type="Script" path="res://scripts/Interactable.gd" id="s_interact"]
+[ext_resource type="Script" path="res://scripts/LevelRoot.gd" id="s_level"]
+[ext_resource type="Script" path="res://scripts/ui/PushBarMinigame.gd" id="s_minigame"]
+[ext_resource type="Script" path="res://scripts/WallPicture.gd" id="s_picture"]
+[ext_resource type="Script" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
+[ext_resource type="Script" path="res://scripts/HallwayBuilder.gd" id="s_room"]
+[ext_resource type="Script" path="res://scripts/SceneDoor.gd" id="s_scene_door"]
+[ext_resource type="Script" path="res://scripts/BrushTeethSequence.gd" id="s_teeth"]
+[ext_resource type="Script" path="res://scripts/ToiletSeat.gd" id="s_toilet"]
+[ext_resource type="Texture2D" path="res://assets/textures/bathroom/frosted_window.png" id="tex_window"]
 
 [sub_resource type="Environment" id="Environment_bath"]
 background_mode = 1
@@ -88,6 +93,7 @@ omni_attenuation = 1.1
 script = ExtResource("s_dynlight")
 amount = 0.04
 speed = 0.5
+tv_colors = PackedColorArray(0.45, 0.7, 1, 1, 0.55, 0.95, 0.6, 1, 1, 0.75, 0.5, 1, 0.8, 0.6, 1, 1, 0.6, 0.85, 1, 1)
 
 [node name="MirrorLight" type="OmniLight3D" parent="Lights" unique_id=13261741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.95, -1.25)
@@ -169,6 +175,15 @@ mesh = ExtResource("m_mat")
 transform = Transform3D(0.94, 0, 0.342, 0, 1, 0, -0.342, 0, 0.94, 1.15, 0.002, 0.95)
 mesh = ExtResource("m_scale")
 
+[node name="RubberDuck" type="Sprite3D" parent="Furniture" unique_id=508928498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.78, 0.5625, -0.22)
+offset = Vector2(0, 10.5)
+modulate = Color(0.74, 0.74, 0.7, 1)
+pixel_size = 0.009
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14_at2yy")
+
 [node name="Wall" type="Node3D" parent="." unique_id=1707267635]
 
 [node name="Mirror" type="MeshInstance3D" parent="Wall" unique_id=895248537]
@@ -184,7 +199,7 @@ mesh = ExtResource("m_paper")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1.5, -1.5)
 mesh = ExtResource("m_shelf")
 
-[node name="Plant" type="Sprite3D" parent="Wall/ShelfAboveToilet"]
+[node name="Plant" type="Sprite3D" parent="Wall/ShelfAboveToilet" unique_id=981130196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.03125, 0.125)
 offset = Vector2(0, 40)
 pixel_size = 0.004
@@ -202,7 +217,7 @@ mesh = ExtResource("m_towels")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.5, 1.55, 0.85)
 mesh = ExtResource("m_shelf")
 
-[node name="Plant" type="Sprite3D" parent="Wall/ShelfLeft"]
+[node name="Plant" type="Sprite3D" parent="Wall/ShelfLeft" unique_id=2065438082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.03125, 0.125)
 offset = Vector2(0, 40)
 pixel_size = 0.004
@@ -228,7 +243,9 @@ minigame = NodePath("../PushBarMinigame")
 stand_point = NodePath("../Furniture/Toilet/StandPoint")
 seat_point = NodePath("../Furniture/Toilet/SeatPoint")
 focus_target = NodePath("../Furniture/Toilet")
-intro_lines = PackedStringArray("(Bueno... ya que estoy aquí.)")
+intro_lines = PackedStringArray("S_BATHROOM_TOILET_INTRO_LINES_01")
+perfect_lines = PackedStringArray("S_BATHROOM_TOILET_PERFECT_LINES_01")
+fail_lines = PackedStringArray("S_BATHROOM_TOILET_FAIL_LINES_01")
 prompt_text = "Sentarse"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Toilet" unique_id=175131378]
@@ -237,38 +254,70 @@ shape = SubResource("Shape_toilet_area")
 
 [node name="Inspectables" type="Node3D" parent="." unique_id=698357841]
 
-[node name="Sink" parent="Inspectables" unique_id=723024053 instance=ExtResource("p_insp")]
+[node name="Sink" type="Area3D" parent="Inspectables" unique_id=723024053 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.55)
+script = ExtResource("23_oblq3")
 item_id = "bath_sink"
 speaker_name = "Evan"
-lines = PackedStringArray("(Me miro al espejo. Tengo la cara marcada de la almohada.)", "(Y el pelo... parezco un erizo enchufado a la corriente.)")
-repeat_lines = PackedStringArray("(Me echo agua en la cara. Algo mejor.)")
+lines = PackedStringArray("T_BATHROOM_SINK_L_01", "T_BATHROOM_SINK_L_02")
+repeat_lines = PackedStringArray("T_BATHROOM_SINK_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_BATHROOM_SINK_L_LOOP_01")
+loop_repeat_lines = PackedStringArray()
+prompt_text = "Examinar"
 
-[node name="Bathtub" parent="Inspectables" unique_id=1440954931 instance=ExtResource("p_insp")]
+[node name="Bathtub" type="Area3D" parent="Inspectables" unique_id=1440954931 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -0.2)
+script = ExtResource("23_oblq3")
 item_id = "bath_bathtub"
 speaker_name = "Evan"
-lines = PackedStringArray("(La bañera. El patito de goma lleva aquí desde que tengo memoria.)", "(Se llama Capitán. No hagas preguntas.)")
-repeat_lines = PackedStringArray("(Capitán vigila la bañera. Siempre alerta.)")
+lines = PackedStringArray("T_BATHROOM_BATHTUB_L_01", "T_BATHROOM_BATHTUB_L_02")
+repeat_lines = PackedStringArray("T_BATHROOM_BATHTUB_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_BATHROOM_BATHTUB_L_LOOP_01")
+loop_repeat_lines = PackedStringArray()
+prompt_text = "Examinar"
 
-[node name="Towels" parent="Inspectables" unique_id=314796173 instance=ExtResource("p_insp")]
+[node name="Towels" type="Area3D" parent="Inspectables" unique_id=314796173 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -0.1)
+script = ExtResource("23_oblq3")
 item_id = "bath_towels"
 speaker_name = "Evan"
-lines = PackedStringArray("(La toalla azul es la mía. La rosa también, cuando la azul está mojada.)")
+lines = PackedStringArray("T_BATHROOM_TOWELS_L_01", "T_BATHROOM_TOWELS_L_02")
+repeat_lines = PackedStringArray()
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
+prompt_text = "Examinar"
 
-[node name="Shelf" parent="Inspectables" unique_id=769108825 instance=ExtResource("p_insp")]
+[node name="Shelf" type="Area3D" parent="Inspectables" unique_id=769108825 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0.85)
+script = ExtResource("23_oblq3")
 item_id = "bath_shelf"
 speaker_name = "Evan"
-lines = PackedStringArray("(Champú, cremas, papel de reserva... y una vela que huele a «brisa marina».)", "(El mar no huele así.)")
+lines = PackedStringArray("T_BATHROOM_SHELF_L_01", "T_BATHROOM_SHELF_L_02")
+repeat_lines = PackedStringArray()
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
+prompt_text = "Examinar"
 
-[node name="Scale" parent="Inspectables" unique_id=2344350 instance=ExtResource("p_insp")]
+[node name="Scale" type="Area3D" parent="Inspectables" unique_id=2344350 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0, 0.95)
+script = ExtResource("23_oblq3")
 item_id = "bath_scale"
 speaker_name = "Evan"
-lines = PackedStringArray("(La báscula. Hoy no, gracias.)")
-repeat_lines = PackedStringArray("(He dicho que hoy no.)")
+lines = PackedStringArray("T_BATHROOM_SCALE_L_01")
+repeat_lines = PackedStringArray("T_BATHROOM_SCALE_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
+prompt_text = "Examinar"
 
 [node name="Doors" type="Node3D" parent="." unique_id=75811983]
 
@@ -279,6 +328,10 @@ door_id = "bathroom_hall"
 target_scene = "res://scenes/levels/hallway.tscn"
 target_door_id = "hallway_bathroom"
 spawn_point = NodePath("SpawnPoint")
+locked_lines = PackedStringArray("T_BATHROOM_HALLDOOR_LK_01")
+locked_flag_lines = PackedStringArray()
+enter_lines = PackedStringArray()
+enter_repeat_lines = PackedStringArray()
 prompt_text = "Salir al pasillo"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/HallDoor" unique_id=458601330]
@@ -288,8 +341,12 @@ shape = SubResource("Shape_door")
 [node name="SpawnPoint" type="Marker3D" parent="Doors/HallDoor" unique_id=1349342370]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.35)
 
-[node name="Player" parent="." unique_id=1732760398 instance=ExtResource("p_player")]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1732760398 node_paths=PackedStringArray("visual", "sprite") groups=["player"] instance=ExtResource("p_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 0, -0.55)
+floor_snap_length = 0.25
+script = ExtResource("26_at2yy")
+visual = NodePath("Visual")
+sprite = NodePath("Visual/Sprite")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=759646782 node_paths=PackedStringArray("target", "dialogue_box")]
 transform = Transform3D(1, 0, 0, 0, 0.932427, 0.361359, 0, -0.361359, 0.932427, -0.5, 2.9, 4.35)
@@ -312,18 +369,32 @@ limit_z = Vector2(-0.6, 0.1)
 
 [node name="PushBarMinigame" type="CanvasLayer" parent="." unique_id=1276040004]
 script = ExtResource("s_minigame")
+zone_sizes = PackedFloat32Array(0.3, 0.26, 0.22)
+speeds = PackedFloat32Array(0.5, 0.62, 0.75)
 
-[node name="DialogueBox" parent="." unique_id=401572291 instance=ExtResource("p_dlg")]
+[node name="DialogueBox" type="CanvasLayer" parent="." unique_id=401572291 node_paths=PackedStringArray("panel", "speaker_plate", "speaker_label", "text_label", "continue_indicator", "image_view", "image_rect") instance=ExtResource("p_dlg")]
+layer = 100
+script = ExtResource("30_hd8pd")
+panel = NodePath("Box")
+speaker_plate = NodePath("Box/NamePlate")
+speaker_label = NodePath("Box/NamePlate/SpeakerLabel")
+text_label = NodePath("Box/Panel/TextLabel")
+continue_indicator = NodePath("Box/Arrow")
+image_view = NodePath("ImageView")
+image_rect = NodePath("ImageView/Image")
 
-[node name="PauseMenu" parent="." unique_id=373616724 instance=ExtResource("p_pause")]
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=373616724 instance=ExtResource("p_pause")]
+process_mode = 3
+layer = 110
+script = ExtResource("32_r6gxg")
 
 [node name="PixelArtRenderer" type="CanvasLayer" parent="." unique_id=1778564887]
 layer = -1
 script = ExtResource("s_pixel")
+mood_exposure = 0.9
 target_lines = 240
 color_levels = 18
 dither_strength = 0.5
-mood_exposure = 0.9
 
 [node name="TeethStory" type="Node" parent="." unique_id=662035419 node_paths=PackedStringArray("player", "camera", "action", "blocked", "focus")]
 script = ExtResource("s_teeth")
@@ -332,6 +403,8 @@ camera = NodePath("../Camera3D")
 action = NodePath("BrushAction")
 blocked = [NodePath("../Inspectables/Sink")]
 focus = NodePath("../Wall/Mirror")
+before_lines = PackedStringArray("S_BATHROOM_TEETHSTORY_BEFORE_LINES_01")
+after_lines = PackedStringArray("S_BATHROOM_TEETHSTORY_AFTER_LINES_01", "S_BATHROOM_TEETHSTORY_AFTER_LINES_02")
 
 [node name="BrushAction" type="Area3D" parent="TeethStory" unique_id=668924139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.6)

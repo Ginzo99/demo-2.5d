@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/screen_image.gdshader" id="1_750ms"]
+[ext_resource type="Texture2D" path="res://assets/textures/bedroom/tv_gta.png" id="2_moy0r"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_750ms")
+shader_parameter/image = ExtResource("2_moy0r")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/emission_energy = 1.1
+shader_parameter/flicker_amount = 0.08
+shader_parameter/flicker_speed = 5.0

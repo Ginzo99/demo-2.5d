@@ -1,13 +1,25 @@
-[gd_scene format=3 uid="uid://dv68g0v23vym3"]
+[gd_scene format=3]
 
-[ext_resource type="Material" uid="uid://bsjq7m2fuc4sg" path="res://assets/materials/props/brass.tres" id="mat_brass"]
-[ext_resource type="Material" uid="uid://c8nawbprkqbm7" path="res://assets/materials/room/floor.tres" id="mat_floor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/table_lamp.png" id="13_h71vk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/laundry_basket.png" id="15_bwggm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/shoes_black.png" id="17_yuvlc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/shoes_white.png" id="18_38os8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/shoes_red.png" id="19_5gium"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/shoes_slipper.png" id="20_sdoqu"]
+[ext_resource type="Script" path="res://scripts/InspectableItem.gd" id="25_crh21"]
+[ext_resource type="Script" path="res://scripts/PlayerController.gd" id="28_h71vk"]
+[ext_resource type="Script" path="res://scripts/DialogueBox.gd" id="31_bwggm"]
+[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="33_ccnvq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/coat_rack.png" id="dc_coat_rack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_b.png" id="dc_plant_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_c.png" id="dc_plant_c"]
+[ext_resource type="Material" path="res://assets/materials/props/brass.tres" id="mat_brass"]
+[ext_resource type="Material" path="res://assets/materials/room/floor.tres" id="mat_floor"]
 [ext_resource type="Material" path="res://assets/materials/room/rug_green.tres" id="mat_rug"]
-[ext_resource type="Material" uid="uid://2c057emthrk2" path="res://assets/materials/room/trim.tres" id="mat_trim"]
-[ext_resource type="Material" uid="uid://jtbi1vx7dxst" path="res://assets/materials/room/wall.tres" id="mat_wall"]
-[ext_resource type="Material" uid="uid://bep3e5m2n5g6h" path="res://assets/materials/props/wood.tres" id="mat_wood"]
-[ext_resource type="Material" uid="uid://bdqnuho58diev" path="res://assets/materials/props/wood_dark.tres" id="mat_wood_dark"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/hallway/basket.res" id="m_basket"]
+[ext_resource type="Material" path="res://assets/materials/room/trim.tres" id="mat_trim"]
+[ext_resource type="Material" path="res://assets/materials/room/wall.tres" id="mat_wall"]
+[ext_resource type="Material" path="res://assets/materials/props/wood.tres" id="mat_wood"]
+[ext_resource type="Material" path="res://assets/materials/props/wood_dark.tres" id="mat_wood_dark"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/hallway/picture_lamp.res" id="m_picture_lamp"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/hallway/shoe_rack.res" id="m_shoe_rack"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/hallway/sideboard.res" id="m_sideboard"]
@@ -15,23 +27,20 @@
 [ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="p_insp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="p_pause"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="p_player"]
-[ext_resource type="Script" uid="uid://vcyr6jq2s17o" path="res://scripts/GuideArrow.gd" id="s_arrow"]
-[ext_resource type="Script" uid="uid://b8ftdyencewr1" path="res://scripts/Camera25D.gd" id="s_cam"]
-[ext_resource type="Script" uid="uid://cr6tsgh13bwmb" path="res://scripts/DynamicLight.gd" id="s_dynlight"]
-[ext_resource type="Script" uid="uid://cfmnctww62qsc" path="res://scripts/HallwayBuilder.gd" id="s_hall"]
-[ext_resource type="Script" uid="uid://4qloqcildrtl" path="res://scripts/LevelRoot.gd" id="s_level"]
-[ext_resource type="Script" uid="uid://cyccsauy5xwwa" path="res://scripts/WallPicture.gd" id="s_picture"]
-[ext_resource type="Script" uid="uid://cvdei4jgv0b1f" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
-[ext_resource type="Script" uid="uid://byrfjlmyh8adl" path="res://scripts/SceneDoor.gd" id="s_scene_door"]
-[ext_resource type="Script" uid="uid://ddyeogsss0or6" path="res://scripts/TimedShout.gd" id="s_shout"]
-[ext_resource type="Texture2D" uid="uid://bpq31rwbp80y7" path="res://assets/textures/hallway/painting_cat.png" id="tex_cat"]
-[ext_resource type="Texture2D" uid="uid://4ojwq1vrbnhv" path="res://assets/textures/hallway/kid_drawing.png" id="tex_kid"]
-[ext_resource type="Texture2D" uid="uid://dwlf86semyy3o" path="res://assets/textures/hallway/painting_mountains.png" id="tex_mountains"]
-[ext_resource type="Texture2D" uid="uid://cp4thw5rblchm" path="res://assets/textures/hallway/painting_sea.png" id="tex_sea"]
-[ext_resource type="Texture2D" uid="uid://delqbkg2g7d0j" path="res://assets/textures/hallway/sign_bathroom.png" id="tex_sign_wc"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_b.png" id="dc_plant_b"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/coat_rack.png" id="dc_coat_rack"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_c.png" id="dc_plant_c"]
+[ext_resource type="Script" path="res://scripts/GuideArrow.gd" id="s_arrow"]
+[ext_resource type="Script" path="res://scripts/Camera25D.gd" id="s_cam"]
+[ext_resource type="Script" path="res://scripts/DynamicLight.gd" id="s_dynlight"]
+[ext_resource type="Script" path="res://scripts/HallwayBuilder.gd" id="s_hall"]
+[ext_resource type="Script" path="res://scripts/LevelRoot.gd" id="s_level"]
+[ext_resource type="Script" path="res://scripts/WallPicture.gd" id="s_picture"]
+[ext_resource type="Script" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
+[ext_resource type="Script" path="res://scripts/SceneDoor.gd" id="s_scene_door"]
+[ext_resource type="Script" path="res://scripts/TimedShout.gd" id="s_shout"]
+[ext_resource type="Texture2D" path="res://assets/textures/hallway/painting_cat.png" id="tex_cat"]
+[ext_resource type="Texture2D" path="res://assets/textures/hallway/kid_drawing.png" id="tex_kid"]
+[ext_resource type="Texture2D" path="res://assets/textures/hallway/painting_mountains.png" id="tex_mountains"]
+[ext_resource type="Texture2D" path="res://assets/textures/hallway/painting_sea.png" id="tex_sea"]
+[ext_resource type="Texture2D" path="res://assets/textures/hallway/sign_bathroom.png" id="tex_sign_wc"]
 
 [sub_resource type="Environment" id="Environment_hall"]
 background_mode = 1
@@ -92,6 +101,7 @@ omni_attenuation = 1.2
 script = ExtResource("s_dynlight")
 amount = 0.06
 speed = 0.6
+tv_colors = PackedColorArray(0.45, 0.7, 1, 1, 0.55, 0.95, 0.6, 1, 1, 0.75, 0.5, 1, 0.8, 0.6, 1, 1, 0.6, 0.85, 1, 1)
 
 [node name="HallLampB" type="OmniLight3D" parent="Lights" unique_id=61888547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.8, -0.95)
@@ -105,6 +115,7 @@ omni_attenuation = 1.3
 script = ExtResource("s_dynlight")
 amount = 0.12
 speed = 0.9
+tv_colors = PackedColorArray(0.45, 0.7, 1, 1, 0.55, 0.95, 0.6, 1, 1, 0.75, 0.5, 1, 0.8, 0.6, 1, 1, 0.6, 0.85, 1, 1)
 
 [node name="LivingRoomTV" type="OmniLight3D" parent="Lights" unique_id=835348295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.9, 0.3)
@@ -117,6 +128,7 @@ omni_attenuation = 1.5
 script = ExtResource("s_dynlight")
 mode = 3
 amount = 0.25
+tv_colors = PackedColorArray(0.45, 0.7, 1, 1, 0.55, 0.95, 0.6, 1, 1, 0.75, 0.5, 1, 0.8, 0.6, 1, 1, 0.6, 0.85, 1, 1)
 
 [node name="FillLight" type="DirectionalLight3D" parent="Lights" unique_id=949858387]
 transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 5, 6)
@@ -149,13 +161,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, -0.02)
 shape = SubResource("Shape_sideboard")
 
 [node name="LampGlow" type="OmniLight3D" parent="Furniture/Sideboard" unique_id=1314484582]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 1.35, -0.03)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 1.12, 0.12)
 light_color = Color(1, 0.78, 0.5, 1)
-light_energy = 0.5
-omni_range = 1.6
+omni_range = 2.2
 omni_attenuation = 1.4
 
-[node name="Plant" type="Sprite3D" parent="Furniture/Sideboard"]
+[node name="Plant" type="Sprite3D" parent="Furniture/Sideboard" unique_id=194260411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4688, 0.8438, -0.0625)
 offset = Vector2(0, 40)
 pixel_size = 0.0042
@@ -164,6 +175,14 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("dc_plant_c")
 
+[node name="TableLamp" type="Sprite3D" parent="Furniture/Sideboard" unique_id=758893092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 0.845, -0.03)
+cast_shadow = 0
+offset = Vector2(0, 24.5)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("13_h71vk")
+
 [node name="Plant" type="StaticBody3D" parent="Furniture" unique_id=1806463980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45, 0, -0.8)
 
@@ -171,8 +190,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45, 0, -0.8)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 shape = SubResource("Shape_plant")
 
-[node name="Art" type="Sprite3D" parent="Furniture/Plant"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="Art" type="Sprite3D" parent="Furniture/Plant" unique_id=2043253135]
 offset = Vector2(0, 64)
 pixel_size = 0.0095
 shaded = true
@@ -183,12 +201,18 @@ texture = ExtResource("dc_plant_b")
 [node name="Basket" type="StaticBody3D" parent="Furniture" unique_id=402000070]
 transform = Transform3D(0.97, 0, 0.243, 0, 1, 0, -0.243, 0, 0.97, -1, 0, -1.06)
 
-[node name="Model" type="MeshInstance3D" parent="Furniture/Basket" unique_id=412385466]
-mesh = ExtResource("m_basket")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/Basket" unique_id=1321427865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 shape = SubResource("Shape_basket")
+
+[node name="Art" type="Sprite3D" parent="Furniture/Basket" unique_id=1929130656]
+transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, 0, 0, 0)
+offset = Vector2(0, 40.5)
+pixel_size = 0.0075
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_bwggm")
 
 [node name="ShoeRack" type="StaticBody3D" parent="Furniture" unique_id=192441900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1.08)
@@ -200,6 +224,42 @@ mesh = ExtResource("m_shoe_rack")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 shape = SubResource("Shape_shoe_rack")
 
+[node name="ShoesBlack" type="Sprite3D" parent="Furniture/ShoeRack" unique_id=1643806567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0.036, 0.05)
+cast_shadow = 0
+offset = Vector2(0, 29.5)
+pixel_size = 0.0026
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("17_yuvlc")
+
+[node name="ShoesWhite" type="Sprite3D" parent="Furniture/ShoeRack" unique_id=41730515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0.036, 0.05)
+cast_shadow = 0
+offset = Vector2(0, 29.5)
+pixel_size = 0.0026
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("18_38os8")
+
+[node name="ShoesRed" type="Sprite3D" parent="Furniture/ShoeRack" unique_id=178869912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0.254, 0.05)
+cast_shadow = 0
+offset = Vector2(0, 29.5)
+pixel_size = 0.0026
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("19_5gium")
+
+[node name="ShoesSlipper" type="Sprite3D" parent="Furniture/ShoeRack" unique_id=240239309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0.254, 0.05)
+cast_shadow = 0
+offset = Vector2(0, 29.5)
+pixel_size = 0.0026
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_sdoqu")
+
 [node name="CoatRack" type="StaticBody3D" parent="Furniture" unique_id=1538268875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.35, 0, -0.7)
 
@@ -207,8 +267,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.35, 0, -0.7)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.9, 0)
 shape = SubResource("Shape_coat_rack")
 
-[node name="Art" type="Sprite3D" parent="Furniture/CoatRack"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="Art" type="Sprite3D" parent="Furniture/CoatRack" unique_id=465901933]
 offset = Vector2(0, 39.5)
 pixel_size = 0.0222
 shaded = true
@@ -244,6 +303,7 @@ mesh = ExtResource("m_picture_lamp")
 transform = Transform3D(0.999, -0.035, 0, 0.035, 0.999, 0, 0, 0, 1, 2.47, 1.48, -1.3)
 script = ExtResource("s_picture")
 texture = ExtResource("tex_cat")
+texel_size = 0.0045
 frame_width = 0.03
 frame_material = ExtResource("mat_brass")
 
@@ -257,42 +317,75 @@ frame_width = 0.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -1.243)
 script = ExtResource("s_picture")
 texture = ExtResource("tex_sign_wc")
-texel_size = 0.012
+texel_size = 0.0038
 frame_width = 0.0
 
 [node name="Inspectables" type="Node3D" parent="." unique_id=1017813911]
 
-[node name="Sideboard" parent="Inspectables" unique_id=676205606 instance=ExtResource("p_insp")]
+[node name="Sideboard" type="Area3D" parent="Inspectables" unique_id=676205606 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -0.55)
+script = ExtResource("25_crh21")
 item_id = "hall_sideboard"
 speaker_name = "Evan"
-lines = PackedStringArray("(Una foto de la playa. Salgo con los ojos cerrados, como en todas.)", "(Las llaves están en el cuenco. Por una vez, todo en su sitio.)")
-repeat_lines = PackedStringArray("(La lámpara de la abuela. Da más ambiente que luz.)")
+lines = PackedStringArray("T_HALLWAY_SIDEBOARD_L_01", "T_HALLWAY_SIDEBOARD_L_02")
+repeat_lines = PackedStringArray("T_HALLWAY_SIDEBOARD_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_HALLWAY_SIDEBOARD_L_LOOP_01")
+loop_repeat_lines = PackedStringArray("T_HALLWAY_SIDEBOARD_L_LOOPR_01")
+prompt_text = "Examinar"
 
-[node name="Basket" parent="Inspectables" unique_id=83727008 instance=ExtResource("p_insp")]
+[node name="Basket" type="Area3D" parent="Inspectables" unique_id=83727008 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0, -0.6)
+script = ExtResource("25_crh21")
 item_id = "hall_basket"
 speaker_name = "Evan"
-lines = PackedStringArray("(El cesto de la ropa sucia. Desborda.)", "(Ese calcetín lleva colgando ahí desde el lunes.)")
+lines = PackedStringArray("T_HALLWAY_BASKET_L_01", "T_HALLWAY_BASKET_L_02")
+repeat_lines = PackedStringArray()
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
+prompt_text = "Examinar"
 
-[node name="ShoeRack" parent="Inspectables" unique_id=687059712 instance=ExtResource("p_insp")]
+[node name="ShoeRack" type="Area3D" parent="Inspectables" unique_id=687059712 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -0.55)
+script = ExtResource("25_crh21")
 item_id = "hall_shoes"
 speaker_name = "Evan"
-lines = PackedStringArray("(Mis zapatillas rojas... con barro del partido del martes.)", "(Si mamá las ve así, me mata.)")
-repeat_lines = PackedStringArray("(Michi nos mira desde el cuadro. Juzgando, como siempre.)")
+lines = PackedStringArray("T_HALLWAY_SHOERACK_L_01", "T_HALLWAY_SHOERACK_L_02")
+repeat_lines = PackedStringArray("T_HALLWAY_SHOERACK_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
+prompt_text = "Examinar"
 
-[node name="CoatRack" parent="Inspectables" unique_id=1655692971 instance=ExtResource("p_insp")]
+[node name="CoatRack" type="Area3D" parent="Inspectables" unique_id=1655692971 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -0.25)
+script = ExtResource("25_crh21")
 item_id = "hall_coat_rack"
 speaker_name = "Evan"
-lines = PackedStringArray("(El chubasquero amarillo de papá. Lo reconocerían desde un avión.)")
+lines = PackedStringArray("T_HALLWAY_COATRACK_L_01", "T_HALLWAY_COATRACK_L_02")
+repeat_lines = PackedStringArray()
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_HALLWAY_COATRACK_L_LOOP_01")
+loop_repeat_lines = PackedStringArray()
+prompt_text = "Examinar"
 
-[node name="KidDrawing" parent="Inspectables" unique_id=380445630 instance=ExtResource("p_insp")]
+[node name="KidDrawing" type="Area3D" parent="Inspectables" unique_id=380445630 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 0.1)
+script = ExtResource("25_crh21")
 item_id = "hall_kid_drawing"
 speaker_name = "Evan"
-lines = PackedStringArray("(Un dibujo mío de cuando era pequeño. La casa, papá, mamá, yo... y Michi.)", "(Le pinté la chimenea echando humo. Nuestra casa no tiene chimenea.)")
+lines = PackedStringArray("T_HALLWAY_KIDDRAWING_L_01", "T_HALLWAY_KIDDRAWING_L_02", "T_HALLWAY_KIDDRAWING_L_03")
+repeat_lines = PackedStringArray()
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
+prompt_text = "Examinar"
 
 [node name="Doors" type="Node3D" parent="." unique_id=886465842]
 
@@ -303,6 +396,10 @@ door_id = "hallway_bedroom"
 target_scene = "res://scenes/levels/bedroom.tscn"
 target_door_id = "bedroom_hall"
 spawn_point = NodePath("SpawnPoint")
+locked_lines = PackedStringArray("T_HALLWAY_BEDROOMDOOR_LK_01")
+locked_flag_lines = PackedStringArray()
+enter_lines = PackedStringArray()
+enter_repeat_lines = PackedStringArray()
 prompt_text = "Entrar en mi cuarto"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/BedroomDoor" unique_id=919296407]
@@ -319,7 +416,10 @@ door_id = "hallway_bathroom"
 target_scene = "res://scenes/levels/bathroom.tscn"
 target_door_id = "bathroom_hall"
 spawn_point = NodePath("SpawnPoint")
-enter_lines = PackedStringArray("(El baño. Ese cartel lo dibujé yo con siete años.)", "(Mamá dice que es «arte contemporáneo». Nadie se atreve a quitarlo.)", "(...Y ahora que lo pienso, llevo todo el día sin ir.)")
+locked_lines = PackedStringArray("T_HALLWAY_BATHROOMDOOR_LK_01")
+locked_flag_lines = PackedStringArray()
+enter_lines = PackedStringArray("T_HALLWAY_BATHROOMDOOR_EN_01", "T_HALLWAY_BATHROOMDOOR_EN_02", "T_HALLWAY_BATHROOMDOOR_EN_03")
+enter_repeat_lines = PackedStringArray()
 prompt_text = "Entrar al baño"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/BathroomDoor" unique_id=905735857]
@@ -334,7 +434,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -0.6)
 script = ExtResource("s_scene_door")
 door_id = "hallway_mom_room"
 required_flag = "mom_room_unlocked"
-locked_lines = PackedStringArray("(La habitación de mi madre...)", "(Nunca me dejaron entrar. No sé por qué.)")
+locked_lines = PackedStringArray("T_HALLWAY_MOMDOOR_LK_01", "T_HALLWAY_MOMDOOR_LK_02")
+locked_flag_lines = PackedStringArray()
+enter_lines = PackedStringArray()
+enter_repeat_lines = PackedStringArray()
 prompt_text = "Abrir puerta"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/MomDoor" unique_id=795628272]
@@ -351,7 +454,10 @@ walk_through = true
 spawn_point = NodePath("SpawnPoint")
 arrive_facing = &"side"
 arrive_flip_left = true
-enter_lines = PackedStringArray("(Se oye la tele del salón. Papá se ha vuelto a quedar dormido con las noticias...)", "(...o eso creía.)")
+locked_lines = PackedStringArray("T_HALLWAY_LIVINGROOMPASSAGE_LK_01")
+locked_flag_lines = PackedStringArray()
+enter_lines = PackedStringArray("T_HALLWAY_LIVINGROOMPASSAGE_EN_01", "T_HALLWAY_LIVINGROOMPASSAGE_EN_02")
+enter_repeat_lines = PackedStringArray()
 prompt_text = "Ir al salón"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/LivingRoomPassage" unique_id=722567835]
@@ -361,8 +467,12 @@ shape = SubResource("BoxShape3D_passage")
 [node name="SpawnPoint" type="Marker3D" parent="Doors/LivingRoomPassage" unique_id=638590584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, 0)
 
-[node name="Player" parent="." unique_id=120283622 instance=ExtResource("p_player")]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=120283622 node_paths=PackedStringArray("visual", "sprite") groups=["player"] instance=ExtResource("p_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -0.25)
+floor_snap_length = 0.25
+script = ExtResource("28_h71vk")
+visual = NodePath("Visual")
+sprite = NodePath("Visual/Sprite")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=492282348 node_paths=PackedStringArray("target", "dialogue_box")]
 transform = Transform3D(1, 0, 0, 0, 0.932427, 0.361359, 0, -0.361359, 0.932427, -4, 2.9, 4.65)
@@ -383,17 +493,29 @@ dialogue_transition_speed = 2.5
 limit_x = Vector2(-2.8, 3.2)
 limit_z = Vector2(-0.6, 0.4)
 
-[node name="DialogueBox" parent="." unique_id=956819265 instance=ExtResource("p_dlg")]
+[node name="DialogueBox" type="CanvasLayer" parent="." unique_id=956819265 node_paths=PackedStringArray("panel", "speaker_plate", "speaker_label", "text_label", "continue_indicator", "image_view", "image_rect") instance=ExtResource("p_dlg")]
+layer = 100
+script = ExtResource("31_bwggm")
+panel = NodePath("Box")
+speaker_plate = NodePath("Box/NamePlate")
+speaker_label = NodePath("Box/NamePlate/SpeakerLabel")
+text_label = NodePath("Box/Panel/TextLabel")
+continue_indicator = NodePath("Box/Arrow")
+image_view = NodePath("ImageView")
+image_rect = NodePath("ImageView/Image")
 
-[node name="PauseMenu" parent="." unique_id=260533274 instance=ExtResource("p_pause")]
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=260533274 instance=ExtResource("p_pause")]
+process_mode = 3
+layer = 110
+script = ExtResource("33_ccnvq")
 
 [node name="PixelArtRenderer" type="CanvasLayer" parent="." unique_id=598987566]
 layer = -1
 script = ExtResource("s_pixel")
+mood_exposure = 1.2
 target_lines = 240
 color_levels = 18
 dither_strength = 0.5
-mood_exposure = 1.2
 
 [node name="GuideArrows" type="Node3D" parent="." unique_id=1290409503]
 
@@ -423,4 +545,5 @@ shout_id = "mom_hall"
 required_flag = "backpack_ready"
 blocked_by_flag = "breakfast_done"
 delay = 1.5
-lines = PackedStringArray("Mamá::¡Te oigo arrastrar los pies! ¡Más rápido, que no llegas!")
+lines = PackedStringArray("T_HALLWAY_SHOUTHALL_L_01")
+repeat_lines = PackedStringArray()

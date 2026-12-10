@@ -1,36 +1,38 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c5jebc668a4mu"]
 
-[ext_resource type="Script" path="res://scripts/LevelRoot.gd" id="s_levelroot"]
-[ext_resource type="Script" path="res://scripts/ClassroomBuilder.gd" id="s_classroombuilder"]
-[ext_resource type="Script" path="res://scripts/DynamicLight.gd" id="s_dynamiclight"]
-[ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="p_player"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Daniel.tscn" id="p_daniel"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/sit_evan.png" id="t_sit_evan"]
-[ext_resource type="Script" path="res://scripts/SpriteIdle.gd" id="s_spriteidle"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/sit_daniel.png" id="t_sit_daniel"]
-[ext_resource type="Script" path="res://scripts/ClassroomTeacher.gd" id="s_classroomteacher"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/teacher_idle_down.png" id="t_teacher_idle_down"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/teacher_idle_side.png" id="t_teacher_idle_side"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/teacher_walk_down_0.png" id="t_teacher_walk_down_0"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/teacher_walk_down_1.png" id="t_teacher_walk_down_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/teacher_walk_down_2.png" id="t_teacher_walk_down_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/teacher_walk_down_3.png" id="t_teacher_walk_down_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/teacher_walk_side_0.png" id="t_teacher_walk_side_0"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/teacher_walk_side_1.png" id="t_teacher_walk_side_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/teacher_walk_side_2.png" id="t_teacher_walk_side_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/teacher_walk_side_3.png" id="t_teacher_walk_side_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/teacher_walk_side_4.png" id="t_teacher_side_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/teacher_walk_side_5.png" id="t_teacher_side_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/teacher_walk_side_6.png" id="t_teacher_side_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/classroom/teacher_walk_side_7.png" id="t_teacher_side_7"]
-[ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="p_insp"]
-[ext_resource type="Script" path="res://scripts/ui/RhythmExamMinigame.gd" id="s_rhythmexamminigame"]
-[ext_resource type="Script" path="res://scripts/ClassroomExamScene.gd" id="s_classroomexamscene"]
-[ext_resource type="Script" path="res://scripts/SceneDoor.gd" id="s_scenedoor"]
-[ext_resource type="Script" path="res://scripts/Camera25D.gd" id="s_camera25d"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="p_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="p_insp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="p_pause"]
-[ext_resource type="Script" path="res://scripts/PixelArtRenderer.gd" id="s_pixelartrenderer"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="p_player"]
+[ext_resource type="Script" uid="uid://b8ftdyencewr1" path="res://scripts/Camera25D.gd" id="s_camera25d"]
+[ext_resource type="Script" uid="uid://b38jy0h1kyh4j" path="res://scripts/ChalkboardTask.gd" id="s_chalktask"]
+[ext_resource type="Script" uid="uid://nblijytgcneu" path="res://scripts/ClassroomBuilder.gd" id="s_classroombuilder"]
+[ext_resource type="Script" uid="uid://dt15dpltrp308" path="res://scripts/ClassroomExamScene.gd" id="s_classroomexamscene"]
+[ext_resource type="Script" uid="uid://barh1jynt8ul0" path="res://scripts/ClassroomTeacher.gd" id="s_classroomteacher"]
+[ext_resource type="Script" uid="uid://d1wpte0axl4c0" path="res://scripts/DanielTidyReminder.gd" id="s_danieltidy"]
+[ext_resource type="Script" uid="uid://cr6tsgh13bwmb" path="res://scripts/DynamicLight.gd" id="s_dynamiclight"]
+[ext_resource type="Script" uid="uid://4qloqcildrtl" path="res://scripts/LevelRoot.gd" id="s_levelroot"]
+[ext_resource type="Script" uid="uid://cvdei4jgv0b1f" path="res://scripts/PixelArtRenderer.gd" id="s_pixelartrenderer"]
+[ext_resource type="Script" uid="uid://b4x57ngta50t8" path="res://scripts/ui/RhythmExamMinigame.gd" id="s_rhythmexamminigame"]
+[ext_resource type="Script" uid="uid://byrfjlmyh8adl" path="res://scripts/SceneDoor.gd" id="s_scenedoor"]
+[ext_resource type="Script" uid="uid://bfu1vm5mmvin7" path="res://scripts/SpriteIdle.gd" id="s_spriteidle"]
+[ext_resource type="Texture2D" uid="uid://bw0ketvpopg64" path="res://assets/sprites/classroom/sit_daniel.png" id="t_sit_daniel"]
+[ext_resource type="Texture2D" uid="uid://cnwltwc4mqiaf" path="res://assets/sprites/classroom/sit_evan.png" id="t_sit_evan"]
+[ext_resource type="Texture2D" uid="uid://3stpfv0ld25g" path="res://assets/sprites/classroom/teacher_idle_down.png" id="t_teacher_idle_down"]
+[ext_resource type="Texture2D" uid="uid://gmsrwvp8l8mf" path="res://assets/sprites/classroom/teacher_idle_side.png" id="t_teacher_idle_side"]
+[ext_resource type="Texture2D" uid="uid://daw0rwuwnkc3v" path="res://assets/sprites/classroom/teacher_walk_side_4.png" id="t_teacher_side_4"]
+[ext_resource type="Texture2D" uid="uid://cw6sx2r1tcffq" path="res://assets/sprites/classroom/teacher_walk_side_5.png" id="t_teacher_side_5"]
+[ext_resource type="Texture2D" uid="uid://b6ofewpwxq3pm" path="res://assets/sprites/classroom/teacher_walk_side_6.png" id="t_teacher_side_6"]
+[ext_resource type="Texture2D" uid="uid://b2gve4tunefy8" path="res://assets/sprites/classroom/teacher_walk_side_7.png" id="t_teacher_side_7"]
+[ext_resource type="Texture2D" uid="uid://cte8ea2k3e2n0" path="res://assets/sprites/classroom/teacher_walk_down_0.png" id="t_teacher_walk_down_0"]
+[ext_resource type="Texture2D" uid="uid://bcciw8508qcy0" path="res://assets/sprites/classroom/teacher_walk_down_1.png" id="t_teacher_walk_down_1"]
+[ext_resource type="Texture2D" uid="uid://cyiae85ryc6ee" path="res://assets/sprites/classroom/teacher_walk_down_2.png" id="t_teacher_walk_down_2"]
+[ext_resource type="Texture2D" uid="uid://coac6qxcrle53" path="res://assets/sprites/classroom/teacher_walk_down_3.png" id="t_teacher_walk_down_3"]
+[ext_resource type="Texture2D" uid="uid://qksnwgibdp31" path="res://assets/sprites/classroom/teacher_walk_side_0.png" id="t_teacher_walk_side_0"]
+[ext_resource type="Texture2D" uid="uid://dvbsv132g2n3u" path="res://assets/sprites/classroom/teacher_walk_side_1.png" id="t_teacher_walk_side_1"]
+[ext_resource type="Texture2D" uid="uid://bk0wpmnm1wyp8" path="res://assets/sprites/classroom/teacher_walk_side_2.png" id="t_teacher_walk_side_2"]
+[ext_resource type="Texture2D" uid="uid://ddbpi6acgnueo" path="res://assets/sprites/classroom/teacher_walk_side_3.png" id="t_teacher_walk_side_3"]
 
 [sub_resource type="Environment" id="Env_class"]
 background_mode = 1
@@ -42,39 +44,33 @@ tonemap_mode = 3
 tonemap_white = 5.0
 glow_enabled = true
 glow_intensity = 0.55
-glow_strength = 1.0
 glow_bloom = 0.06
 glow_hdr_threshold = 0.95
 adjustment_enabled = true
 adjustment_contrast = 1.07
 adjustment_saturation = 1.12
 
-[sub_resource type="BoxShape3D" id="Shape_talk"]
-size = Vector3(1.3, 1.8, 1.3)
-
 [sub_resource type="BoxShape3D" id="Shape_door"]
 size = Vector3(1.4, 2, 1.4)
 
-[sub_resource type="BoxShape3D" id="Shape_board"]
-size = Vector3(3.6, 2, 1.1)
-
-[sub_resource type="BoxShape3D" id="Shape_wide"]
-size = Vector3(1.3, 1.8, 2.4)
-
-[node name="Classroom" type="Node3D"]
+[node name="Classroom" type="Node3D" unique_id=2070628345]
 script = ExtResource("s_levelroot")
 level_id = "classroom"
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1804709451]
 environment = SubResource("Env_class")
 
-[node name="Room" type="Node3D" parent="."]
+[node name="Room" type="Node3D" parent="." unique_id=124324171]
 script = ExtResource("s_classroombuilder")
+column_x = PackedFloat32Array(-2.9, -1, 1, 2.9)
+row_z = PackedFloat32Array(-1.6, 0.2, 2)
+empty_seats = PackedInt32Array(1, 2, 5, 6, 9, 10)
+window_z = PackedFloat32Array(-3.2, -0.6, 2)
 
-[node name="Lights" type="Node3D" parent="."]
+[node name="Lights" type="Node3D" parent="." unique_id=1647077071]
 
-[node name="Sun" type="DirectionalLight3D" parent="Lights"]
-transform = Transform3D(-0.14834, 0.55603, -0.81782, 0.00000, 0.82697, 0.56225, 0.98894, 0.08340, -0.12267, 0.00000, 5.00000, 0.00000)
+[node name="Sun" type="DirectionalLight3D" parent="Lights" unique_id=1962535475]
+transform = Transform3D(-0.14834, 0.55603, -0.81782, 0, 0.82697, 0.56225, 0.98894, 0.0834, -0.12267, 0, 5, 0)
 light_color = Color(1, 0.76, 0.46, 1)
 light_energy = 2.3
 shadow_enabled = true
@@ -83,74 +79,74 @@ shadow_normal_bias = 1.0
 directional_shadow_mode = 0
 directional_shadow_max_distance = 22.0
 
-[node name="CeilingFront" type="OmniLight3D" parent="Lights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 3.0, -3.0)
+[node name="CeilingFront" type="OmniLight3D" parent="Lights" unique_id=1157986170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -3)
 light_color = Color(0.9, 0.93, 1, 1)
 light_energy = 0.9
 omni_range = 7.0
 omni_attenuation = 1.3
 
-[node name="CeilingBack" type="OmniLight3D" parent="Lights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3.0, 1.4)
+[node name="CeilingBack" type="OmniLight3D" parent="Lights" unique_id=166318236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3, 1.4)
 light_color = Color(0.9, 0.93, 1, 1)
 light_energy = 0.75
 omni_range = 6.5
 omni_attenuation = 1.3
 
-[node name="BoardGlow" type="OmniLight3D" parent="Lights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 2.9, -4.3)
+[node name="BoardGlow" type="OmniLight3D" parent="Lights" unique_id=1009022156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -4.3)
 light_color = Color(1, 0.9, 0.7, 1)
 light_energy = 0.7
 omni_range = 3.4
 omni_attenuation = 1.3
 
-[node name="WindowBounce" type="OmniLight3D" parent="Lights"]
+[node name="WindowBounce" type="OmniLight3D" parent="Lights" unique_id=1521779728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 1.5, -0.6)
 light_color = Color(1, 0.66, 0.4, 1)
 light_energy = 0.85
-omni_range = 5.0
 omni_attenuation = 1.3
 
-[node name="DeskLamp" type="OmniLight3D" parent="Lights"]
+[node name="DynamicLight" type="Node" parent="Lights/WindowBounce" unique_id=798767750]
+script = ExtResource("s_dynamiclight")
+mode = 2
+amount = 0.18
+speed = 0.5
+tv_colors = PackedColorArray(0.45, 0.7, 1, 1, 0.55, 0.95, 0.6, 1, 1, 0.75, 0.5, 1, 0.8, 0.6, 1, 1, 0.6, 0.85, 1, 1)
+
+[node name="DeskLamp" type="OmniLight3D" parent="Lights" unique_id=846532967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.15, -3.85)
 light_color = Color(1, 0.75, 0.4, 1)
 light_energy = 0.9
 omni_range = 1.8
 omni_attenuation = 1.3
 
-[node name="DoorSpill" type="OmniLight3D" parent="Lights"]
+[node name="DoorSpill" type="OmniLight3D" parent="Lights" unique_id=66458055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 1.8, -3.5)
 light_color = Color(1, 0.85, 0.55, 1)
 light_energy = 0.5
 omni_range = 2.6
 omni_attenuation = 1.3
 
-[node name="CoolFill" type="OmniLight3D" parent="Lights"]
+[node name="CoolFill" type="OmniLight3D" parent="Lights" unique_id=1899253044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 2.4, 1.8)
 light_color = Color(0.5, 0.58, 1, 1)
 light_energy = 0.55
 omni_range = 5.5
 omni_attenuation = 1.3
 
-[node name="DynamicLight" type="Node" parent="Lights/WindowBounce"]
-script = ExtResource("s_dynamiclight")
-mode = 2
-amount = 0.18
-speed = 0.5
-
-[node name="Player" parent="." instance=ExtResource("p_player")]
+[node name="Player" parent="." unique_id=33420121 instance=ExtResource("p_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -3.5)
 
-[node name="Daniel" parent="." instance=ExtResource("p_daniel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 0, -2.9)
+[node name="Daniel" parent="." unique_id=501093747 instance=ExtResource("p_daniel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -2.9)
 
-[node name="EvanSeated" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0, -1.1)
+[node name="EvanSeated" type="Node3D" parent="." unique_id=985175917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1.1)
 visible = false
 
-[node name="Sprite" type="Node3D" parent="EvanSeated"]
+[node name="Sprite" type="Node3D" parent="EvanSeated" unique_id=2101608366]
 
-[node name="Image" type="Sprite3D" parent="EvanSeated/Sprite"]
+[node name="Image" type="Sprite3D" parent="EvanSeated/Sprite" unique_id=1261635462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8908, 0)
 pixel_size = 0.0068
 shaded = true
@@ -159,13 +155,13 @@ texture_filter = 2
 texture = ExtResource("t_sit_evan")
 script = ExtResource("s_spriteidle")
 
-[node name="DanielSeated" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0, -1.1)
+[node name="DanielSeated" type="Node3D" parent="." unique_id=469683915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1.1)
 visible = false
 
-[node name="Sprite" type="Node3D" parent="DanielSeated"]
+[node name="Sprite" type="Node3D" parent="DanielSeated" unique_id=1451073426]
 
-[node name="Image" type="Sprite3D" parent="DanielSeated/Sprite"]
+[node name="Image" type="Sprite3D" parent="DanielSeated/Sprite" unique_id=396050339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8908, 0)
 pixel_size = 0.0068
 shaded = true
@@ -174,8 +170,8 @@ texture_filter = 2
 texture = ExtResource("t_sit_daniel")
 script = ExtResource("s_spriteidle")
 
-[node name="Teacher" type="AnimatedSprite3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 0.956, -3.5)
+[node name="Teacher" type="AnimatedSprite3D" parent="." unique_id=174997014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.956, -3.5)
 pixel_size = 0.0073
 shaded = true
 alpha_cut = 1
@@ -186,84 +182,85 @@ idle_side = ExtResource("t_teacher_idle_side")
 walk_down = Array[Texture2D]([ExtResource("t_teacher_walk_down_0"), ExtResource("t_teacher_walk_down_1"), ExtResource("t_teacher_walk_down_2"), ExtResource("t_teacher_walk_down_3")])
 walk_side = Array[Texture2D]([ExtResource("t_teacher_walk_side_0"), ExtResource("t_teacher_walk_side_1"), ExtResource("t_teacher_walk_side_2"), ExtResource("t_teacher_walk_side_3"), ExtResource("t_teacher_side_4"), ExtResource("t_teacher_side_5"), ExtResource("t_teacher_side_6"), ExtResource("t_teacher_side_7")])
 
-[node name="TeacherTalk" parent="." instance=ExtResource("p_insp")]
+[node name="TeacherTalk" parent="." unique_id=133678003 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, -2.9)
 item_id = "npc_harris"
 speaker_name = "Mr. Harris"
-lines = PackedStringArray("Mr. Harris::Ahora no.")
-prompt_text = "Hablar"
+lines = PackedStringArray("T_CLASSROOM_TEACHERTALK_L_01")
+repeat_lines = PackedStringArray()
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
-[node name="CollisionShape3D" parent="TeacherTalk" index="0"]
-shape = SubResource("Shape_talk")
+[node name="Markers" type="Node3D" parent="." unique_id=1581189182]
 
-[node name="Markers" type="Node3D" parent="."]
+[node name="EvanPath" type="Node3D" parent="Markers" unique_id=364506898]
 
-[node name="EvanPath" type="Node3D" parent="Markers"]
+[node name="P0" type="Marker3D" parent="Markers/EvanPath" unique_id=457220255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -3.4)
 
-[node name="P0" type="Marker3D" parent="Markers/EvanPath"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.0, -3.4)
+[node name="P1" type="Marker3D" parent="Markers/EvanPath" unique_id=360368264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2.7)
 
-[node name="P1" type="Marker3D" parent="Markers/EvanPath"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0.0, -2.7)
+[node name="P2" type="Marker3D" parent="Markers/EvanPath" unique_id=604068996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, -2.5)
 
-[node name="P2" type="Marker3D" parent="Markers/EvanPath"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0.0, -2.5)
+[node name="P3" type="Marker3D" parent="Markers/EvanPath" unique_id=1638390502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, -1.05)
 
-[node name="P3" type="Marker3D" parent="Markers/EvanPath"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0.0, -1.05)
+[node name="P4" type="Marker3D" parent="Markers/EvanPath" unique_id=677200440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1.1)
 
-[node name="P4" type="Marker3D" parent="Markers/EvanPath"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0.0, -1.1)
+[node name="DanielPath" type="Node3D" parent="Markers" unique_id=1444366029]
 
-[node name="DanielPath" type="Node3D" parent="Markers"]
+[node name="P0" type="Marker3D" parent="Markers/DanielPath" unique_id=595353428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, -2.9)
 
-[node name="P0" type="Marker3D" parent="Markers/DanielPath"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0.0, -2.9)
+[node name="P1" type="Marker3D" parent="Markers/DanielPath" unique_id=399013352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2.55)
 
-[node name="P1" type="Marker3D" parent="Markers/DanielPath"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0.0, -2.55)
+[node name="P2" type="Marker3D" parent="Markers/DanielPath" unique_id=601920314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.6)
 
-[node name="P2" type="Marker3D" parent="Markers/DanielPath"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0, -2.6)
+[node name="P3" type="Marker3D" parent="Markers/DanielPath" unique_id=913080847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.05)
 
-[node name="P3" type="Marker3D" parent="Markers/DanielPath"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0, -1.05)
+[node name="P4" type="Marker3D" parent="Markers/DanielPath" unique_id=1070469376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1.1)
 
-[node name="P4" type="Marker3D" parent="Markers/DanielPath"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0.0, -1.1)
+[node name="EvanStand" type="Marker3D" parent="Markers" unique_id=1111926052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, -0.9)
 
-[node name="EvanStand" type="Marker3D" parent="Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0.0, -0.9)
+[node name="DanielStand" type="Marker3D" parent="Markers" unique_id=1473575153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9)
 
-[node name="DanielStand" type="Marker3D" parent="Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0, -0.9)
+[node name="TeacherDoor" type="Marker3D" parent="Markers" unique_id=1001092204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -3.5)
 
-[node name="TeacherDoor" type="Marker3D" parent="Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 0.0, -3.5)
+[node name="TeacherSpot" type="Marker3D" parent="Markers" unique_id=59866786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.5)
 
-[node name="TeacherSpot" type="Marker3D" parent="Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0, -3.5)
+[node name="TeacherDesk" type="Marker3D" parent="Markers" unique_id=2061663187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, -3.5)
 
-[node name="TeacherDesk" type="Marker3D" parent="Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.0, -3.5)
+[node name="ShotEntrance" type="Marker3D" parent="Markers" unique_id=1833054804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, -0.8)
 
-[node name="ShotEntrance" type="Marker3D" parent="Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.0, -0.8)
+[node name="ShotSeats" type="Marker3D" parent="Markers" unique_id=1999001318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
 
-[node name="ShotSeats" type="Marker3D" parent="Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0, -0.4)
+[node name="ShotTeacher" type="Marker3D" parent="Markers" unique_id=1238609198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9)
 
-[node name="ShotTeacher" type="Marker3D" parent="Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0, -0.9)
+[node name="CameraFocus" type="Marker3D" parent="." unique_id=957013369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, -0.8)
 
-[node name="CameraFocus" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.0, -0.8)
-
-[node name="RhythmExam" type="CanvasLayer" parent="."]
+[node name="RhythmExam" type="CanvasLayer" parent="." unique_id=1082369027]
 layer = 95
 script = ExtResource("s_rhythmexamminigame")
 
-[node name="Exam" type="Node" parent="." node_paths=PackedStringArray("daniel", "daniel_talk", "teacher", "teacher_talk", "evan_seated", "daniel_seated", "evan_stand", "daniel_stand", "teacher_door", "teacher_spot", "teacher_desk", "camera", "camera_focus", "shot_entrance", "shot_seats", "shot_teacher", "minigame", "evan_path", "daniel_path")]
+[node name="Exam" type="Node" parent="." unique_id=565563796 node_paths=PackedStringArray("daniel", "daniel_talk", "teacher", "teacher_talk", "evan_seated", "daniel_seated", "evan_path", "daniel_path", "evan_stand", "daniel_stand", "teacher_door", "teacher_spot", "teacher_desk", "camera", "camera_focus", "shot_entrance", "shot_seats", "shot_teacher", "minigame")]
 script = ExtResource("s_classroomexamscene")
 daniel = NodePath("../Daniel")
 daniel_talk = NodePath("../Daniel/Talk")
@@ -271,6 +268,8 @@ teacher = NodePath("../Teacher")
 teacher_talk = NodePath("../TeacherTalk")
 evan_seated = NodePath("../EvanSeated")
 daniel_seated = NodePath("../DanielSeated")
+evan_path = [NodePath("../Markers/EvanPath/P0"), NodePath("../Markers/EvanPath/P1"), NodePath("../Markers/EvanPath/P2"), NodePath("../Markers/EvanPath/P3"), NodePath("../Markers/EvanPath/P4")]
+daniel_path = [NodePath("../Markers/DanielPath/P0"), NodePath("../Markers/DanielPath/P1"), NodePath("../Markers/DanielPath/P2"), NodePath("../Markers/DanielPath/P3"), NodePath("../Markers/DanielPath/P4")]
 evan_stand = NodePath("../Markers/EvanStand")
 daniel_stand = NodePath("../Markers/DanielStand")
 teacher_door = NodePath("../Markers/TeacherDoor")
@@ -282,45 +281,47 @@ shot_entrance = NodePath("../Markers/ShotEntrance")
 shot_seats = NodePath("../Markers/ShotSeats")
 shot_teacher = NodePath("../Markers/ShotTeacher")
 minigame = NodePath("../RhythmExam")
-evan_path = [NodePath("../Markers/EvanPath/P0"), NodePath("../Markers/EvanPath/P1"), NodePath("../Markers/EvanPath/P2"), NodePath("../Markers/EvanPath/P3"), NodePath("../Markers/EvanPath/P4")]
-daniel_path = [NodePath("../Markers/DanielPath/P0"), NodePath("../Markers/DanielPath/P1"), NodePath("../Markers/DanielPath/P2"), NodePath("../Markers/DanielPath/P3"), NodePath("../Markers/DanielPath/P4")]
 
-[node name="Inspectables" type="Node3D" parent="."]
+[node name="Inspectables" type="Node3D" parent="." unique_id=2108387954]
 
-[node name="Blackboard" parent="Inspectables" instance=ExtResource("p_insp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0, -4.7)
+[node name="Blackboard" parent="Inspectables" unique_id=212720314 instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.7)
 item_id = "class_board"
 speaker_name = "Evan"
-lines = PackedStringArray("(La pizarra. «FINAL EXAM». Por si alguien tenía dudas.)", "(Abajo hay una cara dibujada con una flecha: «robot». Se le parece bastante.)")
-repeat_lines = PackedStringArray("(Sigo sin saber cuánto vale la x. Y ya no pienso averiguarlo.)")
+lines = PackedStringArray("T_CLASSROOM_BLACKBOARD_L_01")
+repeat_lines = PackedStringArray("T_CLASSROOM_BLACKBOARD_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_CLASSROOM_BLACKBOARD_L_LOOP_01")
+loop_repeat_lines = PackedStringArray("T_CLASSROOM_BLACKBOARD_L_LOOPR_01")
 
-[node name="CollisionShape3D" parent="Inspectables/Blackboard" index="0"]
-shape = SubResource("Shape_board")
-
-[node name="Bookshelf" parent="Inspectables" instance=ExtResource("p_insp")]
+[node name="Bookshelf" parent="Inspectables" unique_id=896701865 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 0, -1.2)
 item_id = "class_books"
 speaker_name = "Evan"
-lines = PackedStringArray("(Libros de mates de todos los años. El más usado sirve para calzar la puerta.)")
+lines = PackedStringArray("T_CLASSROOM_BOOKSHELF_L_01")
+repeat_lines = PackedStringArray()
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
-[node name="CollisionShape3D" parent="Inspectables/Bookshelf" index="0"]
-shape = SubResource("Shape_wide")
-
-[node name="Windows" parent="Inspectables" instance=ExtResource("p_insp")]
+[node name="Windows" parent="Inspectables" unique_id=1098562777 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0, -0.6)
 item_id = "class_window"
 speaker_name = "Evan"
-lines = PackedStringArray("(Fuera hace un día perfecto. Qué falta de respeto, en día de examen.)")
+lines = PackedStringArray("T_CLASSROOM_WINDOWS_L_01")
+repeat_lines = PackedStringArray()
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
-[node name="CollisionShape3D" parent="Inspectables/Windows" index="0"]
-shape = SubResource("Shape_wide")
+[node name="Doors" type="Node3D" parent="." unique_id=1370959378]
 
-[node name="Doors" type="Node3D" parent="."]
-
-[node name="ExitDoor" type="Area3D" parent="Doors" node_paths=PackedStringArray("spawn_point")]
+[node name="ExitDoor" type="Area3D" parent="Doors" unique_id=1503891092 node_paths=PackedStringArray("spawn_point")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0, -3.5)
 script = ExtResource("s_scenedoor")
-prompt_text = "Salir al pasillo"
 door_id = "classroom_door"
 target_scene = "res://scenes/levels/school.tscn"
 target_door_id = "math_class"
@@ -328,16 +329,20 @@ spawn_point = NodePath("SpawnPoint")
 arrive_facing = &"side"
 arrive_flip_left = true
 required_flag = "math_exam_done"
-locked_lines = PackedStringArray("(No puedo irme en mitad del examen. Por desgracia.)")
+locked_lines = PackedStringArray("T_CLASSROOM_EXITDOOR_LK_01")
+locked_flag_lines = PackedStringArray()
+enter_lines = PackedStringArray()
+enter_repeat_lines = PackedStringArray()
+prompt_text = "Salir al pasillo"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/ExitDoor"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/ExitDoor" unique_id=1310594595]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("Shape_door")
 
-[node name="SpawnPoint" type="Marker3D" parent="Doors/ExitDoor"]
+[node name="SpawnPoint" type="Marker3D" parent="Doors/ExitDoor" unique_id=461936994]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 0)
 
-[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target", "dialogue_box")]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1356105238 node_paths=PackedStringArray("target", "dialogue_box")]
 transform = Transform3D(1, 0, 0, 0, 0.947, 0.321, 0, -0.321, 0.947, 0.8, 3.3, 6)
 current = true
 fov = 46.0
@@ -355,14 +360,27 @@ dialogue_transition_speed = 2.5
 limit_x = Vector2(-1.2, 1.2)
 limit_z = Vector2(-1.8, 1.2)
 
-[node name="DialogueBox" parent="." instance=ExtResource("p_dlg")]
+[node name="DialogueBox" parent="." unique_id=622441116 instance=ExtResource("p_dlg")]
 
-[node name="PauseMenu" parent="." instance=ExtResource("p_pause")]
+[node name="PauseMenu" parent="." unique_id=1008902848 instance=ExtResource("p_pause")]
 
-[node name="PixelArtRenderer" type="CanvasLayer" parent="."]
+[node name="PixelArtRenderer" type="CanvasLayer" parent="." unique_id=1156759349]
 layer = -1
 script = ExtResource("s_pixelartrenderer")
 target_lines = 270
 color_levels = 24
 dither_strength = 0.4
-mood_exposure = 1.0
+
+[node name="ChalkTask" type="Node" parent="." unique_id=1290972000 node_paths=PackedStringArray("blackboard", "room", "dialogue_box", "teacher", "teacher_talk")]
+script = ExtResource("s_chalktask")
+blackboard = NodePath("../Inspectables/Blackboard")
+room = NodePath("../Room")
+dialogue_box = NodePath("../DialogueBox")
+teacher = NodePath("../Teacher")
+teacher_talk = NodePath("../TeacherTalk")
+
+[node name="DanielTidyReminder" type="Node" parent="." unique_id=676918053 node_paths=PackedStringArray("talk")]
+script = ExtResource("s_danieltidy")
+talk = NodePath("../Daniel/Talk")
+lines = PackedStringArray("CHALK_DANIEL_SICK_01", "CHALK_DANIEL_SICK_02")
+done_lines = PackedStringArray("CHALK_DANIEL_DONE_ROOM_01")

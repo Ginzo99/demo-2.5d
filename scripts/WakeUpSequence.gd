@@ -131,8 +131,8 @@ const CINEMATIC_FACING: StringName = &"down"
 	"(A la cama... aunque después de dormir todo el día no tengo ni pizca de sueño.)",
 	"(Bueno. Cierro los ojos y ya está.)",
 ])
-@export var chapter_title: String = "CAPÍTULO 1"
-@export var chapter_time: String = "Viernes otra vez"
+@export var chapter_title: String = "CHAPTER_1_TITLE"
+@export var chapter_time: String = "CHAPTER_1_TIME"
 @export var morning_lines: PackedStringArray = PackedStringArray([
 	"(Mmm... ¿Ya es de día?)",
 	"(Las siete y media... Al final sí que me he dormido.)",
@@ -216,7 +216,24 @@ func _ensure_puppet() -> BedPuppet:
 		_puppet = BedPuppet.create(player.sprite)
 		# Hijo de este Node (no 3D): su transform es global y no depende del Player.
 		add_child(_puppet)
+	_puppet.blanket_top_y = _blanket_top_y()
 	return _puppet
+
+
+## Altura mundial de la cara superior de la manta (las piernas se recortan por encima de ella).
+func _blanket_top_y() -> float:
+	if blanket == null:
+		return 1.0e6
+	var top: float = -1.0e6
+	var nodes: Array[Node] = blanket.find_children("*", "MeshInstance3D", true, false)
+	nodes.append(blanket)
+	for node: Node in nodes:
+		if not node is MeshInstance3D:
+			continue
+		var mesh: MeshInstance3D = node as MeshInstance3D
+		var box: AABB = mesh.global_transform * mesh.get_aabb()
+		top = maxf(top, box.end.y)
+	return top if top > -1.0e5 else 1.0e6
 
 
 func _show_puppet(on: bool) -> void:
@@ -278,6 +295,7 @@ func _put_to_sleep() -> void:
 	_puppet.eyes_closed = true
 	_set_hip(_lie_hip())
 	_set_blanket_fold(0.0)
+	_puppet.legs_covered = true
 	_start_breathing()
 	if camera != null:
 		camera.set_dialogue_framing(true, null) # Encuadre cercano sobre la cama.
@@ -373,7 +391,9 @@ func _start_wake_up() -> void:
 	_tween.tween_callback(_set_eyes.bind(false))
 	_tween.tween_interval(pause_after_stir)
 	# 2. Aparta la manta hacia los pies.
+	# Las piernas siguen recortadas hasta que la manta se ha apartado del todo (así la rodilla no asoma).
 	_tween.tween_method(_set_blanket_fold, 0.0, 1.0, blanket_duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_tween.tween_callback(func() -> void: p.legs_covered = false)
 	_tween.tween_callback(_stop_breathing)
 	# 3. Se incorpora (la cadera es el eje: las piernas se quedan estiradas en la cama).
 	_tween.tween_property(p, "torso_angle", SIT_TORSO, sit_up_duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -565,6 +585,7 @@ func _on_sleep_action(_p: PlayerController) -> void:
 	_tween.parallel().tween_method(_set_hip, _bed_sit_hip(), _lie_hip(), lie_down_duration).set_trans(Tween.TRANS_SINE)
 	# 5. Se tapa con la manta, se acomoda y cierra los ojos.
 	_tween.tween_method(_set_blanket_fold, 1.0, 0.0, blanket_duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_tween.tween_callback(func() -> void: p.legs_covered = true)
 	_tween.tween_method(_stir, 0.0, 0.5, 0.8)
 	_tween.tween_callback(_set_eyes.bind(true))
 	_tween.tween_interval(0.5)
@@ -597,7 +618,7 @@ func _start_chapter() -> void:
 	_mode = Mode.MORNING
 	SaveManager.set_flag(slept_flag, true)
 	await get_tree().create_timer(0.8).timeout
-	var card: ChapterCard = ChapterCard.show_card(get_tree(), chapter_title, chapter_time)
+	var card: ChapterCard = ChapterCard.show_card(get_tree(), tr(chapter_title), tr(chapter_time))
 	chapter_started.emit()
 	await card.finished
 	if autosave_on_finish:

@@ -2,32 +2,29 @@
 
 [ext_resource type="Script" path="res://scripts/characters/NPCWalker.gd" id="1_walker"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/daniel/daniel_frames.tres" id="2_frames"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="3_insp"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_talk"]
-size = Vector3(1.6, 1.8, 1.6)
+[ext_resource type="Script" path="res://scripts/InspectableItem.gd" id="4_0lkca"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_daniel"]
 radius = 0.3
 height = 1.8
 
-[node name="Daniel" type="CharacterBody3D" node_paths=PackedStringArray("sprite", "talk_area")]
+[node name="Daniel" type="CharacterBody3D" unique_id=675024486 node_paths=PackedStringArray("sprite", "talk_area")]
 floor_snap_length = 0.25
 script = ExtResource("1_walker")
 move_speed = 2.2
 sprite = NodePath("Visual/Sprite")
 talk_area = NodePath("Talk")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2063880719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_daniel")
 
-[node name="Visual" type="Node3D" parent="."]
+[node name="Visual" type="Node3D" parent="." unique_id=787015212]
 
-[node name="Sprite" type="AnimatedSprite3D" parent="Visual"]
+[node name="Sprite" type="AnimatedSprite3D" parent="Visual" unique_id=1938805253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9166, 0)
-pixel_size = 0.00700
+pixel_size = 0.007
 shaded = true
 alpha_cut = 1
 texture_filter = 2
@@ -35,12 +32,14 @@ sprite_frames = ExtResource("2_frames")
 animation = &"idle_down"
 autoplay = "idle_down"
 
-[node name="Talk" parent="." instance=ExtResource("3_insp")]
-prompt_text = "Hablar"
+[node name="Talk" type="Area3D" parent="." unique_id=358926131 instance=ExtResource("3_insp")]
+script = ExtResource("4_0lkca")
 item_id = "npc_daniel"
 speaker_name = "Daniel"
-lines = PackedStringArray("Daniel::¿Vas a entrar o qué? Que se nos hace tarde.", "Evan::...Dame un momento.")
-repeat_lines = PackedStringArray("Daniel::Tú dirás, ¿eh? Yo ya estoy listo.")
-
-[node name="CollisionShape3D" parent="Talk" index="0"]
-shape = SubResource("BoxShape3D_talk")
+lines = PackedStringArray("T_DANIEL_TALK_L_01", "T_DANIEL_TALK_L_02", "T_DANIEL_TALK_L_03", "T_DANIEL_TALK_L_04")
+repeat_lines = PackedStringArray("T_DANIEL_TALK_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_DANIEL_TALK_L_LOOP_01", "T_DANIEL_TALK_L_LOOP_02", "T_DANIEL_TALK_L_LOOP_03", "T_DANIEL_TALK_L_LOOP_04")
+loop_repeat_lines = PackedStringArray("T_DANIEL_TALK_L_LOOPR_01")
+prompt_text = "Examinar"

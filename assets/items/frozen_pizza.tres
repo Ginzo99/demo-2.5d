@@ -7,11 +7,11 @@
 [resource]
 script = ExtResource("1_data")
 id = "frozen_pizza"
-display_name = "Pizza congelada"
+display_name = "ITEM_FROZEN_PIZZA_NAME"
 icon = ExtResource("2_icon")
 pov_image = ExtResource("3_pov")
 can_drop = false
-description = "Pepperoni. Del congelador, directa a la cena. Mamá dice que al horno; yo digo que al microondas."
+description = "ITEM_FROZEN_PIZZA_DESC"
 speaker = "Evan"
-pickup_lines = PackedStringArray("(Pizza de pepperoni. La cena de los campeones.)")
-view_lines = PackedStringArray("(Congelada como una piedra... pero en cuanto pase por el microondas, quedará así.)", "(Mi obra maestra.)")
+pickup_lines = PackedStringArray("ITEM_FROZEN_PIZZA_PICK_01")
+view_lines = PackedStringArray("ITEM_FROZEN_PIZZA_VIEW_01", "ITEM_FROZEN_PIZZA_VIEW_02")

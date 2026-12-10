@@ -7,12 +7,12 @@
 [resource]
 script = ExtResource("1_data")
 id = "holo_card"
-display_name = "Carta de Churrosaur"
-description = "Churrosaur, 50 PS, tipo planta. Es del juego de cartas más famoso del mundo. Dicen que dentro de unos años podría valer un dineral."
+display_name = "ITEM_HOLO_CARD_NAME"
+description = "ITEM_HOLO_CARD_DESC"
 category = 1
 number = 2
 icon = ExtResource("2_icon")
 pov_image = ExtResource("3_pov")
 speaker = "Evan"
-pickup_lines = PackedStringArray("(¡Mi carta de Churrosaur! ¿Qué hacía aquí, en la mesita, debajo del mando?)", "(Es del juego de cartas más famoso del mundo. Media clase mataría por tenerla.)", "(Dicen que estas cartas valen una fortuna con los años. A lo mejor algún día me paga la universidad.)", "(Mejor la guardo bien. Sin doblar las esquinas.)")
-view_lines = PackedStringArray("(Churrosaur. Mira qué cara de no haber hecho nada en su vida...)", "(Dentro de unos años, esto vale una fortuna. Seguro. Casi seguro.)")
+pickup_lines = PackedStringArray("ITEM_HOLO_CARD_PICK_01", "ITEM_HOLO_CARD_PICK_02", "ITEM_HOLO_CARD_PICK_03", "ITEM_HOLO_CARD_PICK_04")
+view_lines = PackedStringArray("ITEM_HOLO_CARD_VIEW_01", "ITEM_HOLO_CARD_VIEW_02")

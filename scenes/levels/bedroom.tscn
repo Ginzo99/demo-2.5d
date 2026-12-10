@@ -1,81 +1,86 @@
-[gd_scene format=3 uid="uid://b230g5facoeq2"]
+[gd_scene format=3]
 
-[ext_resource type="Material" uid="uid://cehjbj1o1wlq1" path="res://assets/materials/props/backpack.tres" id="mat_backpack"]
-[ext_resource type="Material" uid="uid://7680gg1do84e" path="res://assets/materials/props/black.tres" id="mat_black"]
-[ext_resource type="Material" uid="uid://bwqsy8t4i5k86" path="res://assets/materials/props/blanket.tres" id="mat_blanket"]
-[ext_resource type="Material" uid="uid://bd8h53uuqh3uc" path="res://assets/materials/props/book_blue.tres" id="mat_book_blue"]
-[ext_resource type="Material" uid="uid://dxxs8ticdlwax" path="res://assets/materials/props/book_green.tres" id="mat_book_green"]
-[ext_resource type="Material" uid="uid://d2goegxo5rydr" path="res://assets/materials/props/book_red.tres" id="mat_book_red"]
-[ext_resource type="Material" uid="uid://wvx2hj1a7lra" path="res://assets/materials/props/book_yellow.tres" id="mat_book_yellow"]
-[ext_resource type="Material" uid="uid://bsjq7m2fuc4sg" path="res://assets/materials/props/brass.tres" id="mat_brass"]
-[ext_resource type="Material" uid="uid://cpn51tx0cbko3" path="res://assets/materials/props/chair.tres" id="mat_chair"]
-[ext_resource type="Material" uid="uid://c7gksyqlnjfa8" path="res://assets/materials/props/clothes.tres" id="mat_clothes"]
-[ext_resource type="Material" uid="uid://d1o3miq831qdc" path="res://assets/materials/props/clothes2.tres" id="mat_clothes2"]
-[ext_resource type="Material" uid="uid://bgn38squ8ii3e" path="res://assets/materials/props/console.tres" id="mat_console"]
-[ext_resource type="Material" uid="uid://byingp5kqqcv7" path="res://assets/materials/props/curtain.tres" id="mat_curtain"]
-[ext_resource type="Material" uid="uid://c8nawbprkqbm7" path="res://assets/materials/room/floor.tres" id="mat_floor"]
-[ext_resource type="Material" uid="uid://coge2bma5lkr8" path="res://assets/materials/props/glass.tres" id="mat_glass"]
-[ext_resource type="Material" uid="uid://dnux0bdqoh2q1" path="res://assets/materials/props/grey.tres" id="mat_grey"]
-[ext_resource type="Material" uid="uid://u4ermwmjx7hs" path="res://assets/materials/props/lamp.tres" id="mat_lamp"]
-[ext_resource type="Material" uid="uid://dlbcclvphvqak" path="res://assets/materials/props/led.tres" id="mat_led"]
+[ext_resource type="Script" path="res://scripts/InspectableItem.gd" id="17_xcj88"]
+[ext_resource type="Material" path="res://assets/materials/props/screen_gta.tres" id="42_ev6wi"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/floor_lamp.png" id="51_xlppl"]
+[ext_resource type="Script" path="res://scripts/PlayerController.gd" id="57_ev6wi"]
+[ext_resource type="Script" path="res://scripts/DialogueBox.gd" id="60_xlppl"]
+[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="62_0wwsn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_c.png" id="dc_plant_c"]
+[ext_resource type="Material" path="res://assets/materials/props/backpack.tres" id="mat_backpack"]
+[ext_resource type="Material" path="res://assets/materials/props/black.tres" id="mat_black"]
+[ext_resource type="Material" path="res://assets/materials/props/blanket.tres" id="mat_blanket"]
+[ext_resource type="Material" path="res://assets/materials/props/book_blue.tres" id="mat_book_blue"]
+[ext_resource type="Material" path="res://assets/materials/props/book_green.tres" id="mat_book_green"]
+[ext_resource type="Material" path="res://assets/materials/props/book_red.tres" id="mat_book_red"]
+[ext_resource type="Material" path="res://assets/materials/props/book_yellow.tres" id="mat_book_yellow"]
+[ext_resource type="Material" path="res://assets/materials/props/brass.tres" id="mat_brass"]
+[ext_resource type="Material" path="res://assets/materials/props/chair.tres" id="mat_chair"]
+[ext_resource type="Material" path="res://assets/materials/props/clothes.tres" id="mat_clothes"]
+[ext_resource type="Material" path="res://assets/materials/props/clothes2.tres" id="mat_clothes2"]
+[ext_resource type="Material" path="res://assets/materials/props/console.tres" id="mat_console"]
+[ext_resource type="Material" path="res://assets/materials/props/curtain.tres" id="mat_curtain"]
+[ext_resource type="Material" path="res://assets/materials/room/floor.tres" id="mat_floor"]
+[ext_resource type="Material" path="res://assets/materials/props/glass.tres" id="mat_glass"]
+[ext_resource type="Material" path="res://assets/materials/props/grey.tres" id="mat_grey"]
+[ext_resource type="Material" path="res://assets/materials/props/lamp.tres" id="mat_lamp"]
+[ext_resource type="Material" path="res://assets/materials/props/led.tres" id="mat_led"]
 [ext_resource type="Material" path="res://assets/materials/props/paper_exam.tres" id="mat_paper_exam"]
+[ext_resource type="Material" path="res://assets/materials/props/paper_homework.tres" id="mat_paper_homework"]
 [ext_resource type="Material" path="res://assets/materials/props/paper_math.tres" id="mat_paper_math"]
 [ext_resource type="Material" path="res://assets/materials/props/paper_notes.tres" id="mat_paper_notes"]
-[ext_resource type="Material" uid="uid://esc7jflo1xtp" path="res://assets/materials/props/pillow.tres" id="mat_pillow"]
-[ext_resource type="Material" uid="uid://ceppxc0l37p8b" path="res://assets/materials/room/rug.tres" id="mat_rug"]
-[ext_resource type="Material" uid="uid://0ha4bu7p56jd" path="res://assets/materials/props/screen_pc.tres" id="mat_screen_pc"]
-[ext_resource type="Material" uid="uid://dvpmytau064qu" path="res://assets/materials/props/screen_tv.tres" id="mat_screen_tv"]
-[ext_resource type="Material" uid="uid://dapwysj7rsvtc" path="res://assets/materials/props/sheet.tres" id="mat_sheet"]
-[ext_resource type="Material" uid="uid://2c057emthrk2" path="res://assets/materials/room/trim.tres" id="mat_trim"]
-[ext_resource type="Material" uid="uid://jtbi1vx7dxst" path="res://assets/materials/room/wall.tres" id="mat_wall"]
-[ext_resource type="Material" uid="uid://b4t4bu8vfbdk6" path="res://assets/materials/props/white.tres" id="mat_white"]
-[ext_resource type="Material" uid="uid://bep3e5m2n5g6h" path="res://assets/materials/props/wood.tres" id="mat_wood"]
-[ext_resource type="Material" uid="uid://bdqnuho58diev" path="res://assets/materials/props/wood_dark.tres" id="mat_wood_dark"]
+[ext_resource type="Material" path="res://assets/materials/props/pillow.tres" id="mat_pillow"]
+[ext_resource type="Material" path="res://assets/materials/room/rug.tres" id="mat_rug"]
+[ext_resource type="Material" path="res://assets/materials/props/screen_pc.tres" id="mat_screen_pc"]
+[ext_resource type="Material" path="res://assets/materials/props/screen_tv.tres" id="mat_screen_tv"]
+[ext_resource type="Material" path="res://assets/materials/props/sheet.tres" id="mat_sheet"]
+[ext_resource type="Material" path="res://assets/materials/room/trim.tres" id="mat_trim"]
+[ext_resource type="Material" path="res://assets/materials/room/wall.tres" id="mat_wall"]
+[ext_resource type="Material" path="res://assets/materials/props/white.tres" id="mat_white"]
+[ext_resource type="Material" path="res://assets/materials/props/wood.tres" id="mat_wood"]
+[ext_resource type="Material" path="res://assets/materials/props/wood_dark.tres" id="mat_wood_dark"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/ball.res" id="m_ball"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/bed.res" id="m_bed"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/bed_blanket.res" id="m_blanket"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/chair.res" id="m_chair"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/chair_backpack.res" id="m_chair_bag"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/desk.res" id="m_desk"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/floorlamp.res" id="m_lamp"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/bookshelf.res" id="m_shelf"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/tvstand.res" id="m_tv"]
+[ext_resource type="Script" path="res://scripts/PickupItem.gd" id="pk_s"]
 [ext_resource type="Resource" path="res://assets/items/stiff_sock.tres" id="pk_sock"]
-[ext_resource type="Script" uid="uid://ckkvs40rxg675" path="res://scripts/PickupItem.gd" id="pk_s"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="p_dlg"]
 [ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="p_insp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="p_pause"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="p_player"]
-[ext_resource type="Script" uid="uid://vcyr6jq2s17o" path="res://scripts/GuideArrow.gd" id="s_arrow"]
-[ext_resource type="Script" uid="uid://beijkerhgo8fx" path="res://scripts/SoccerBall.gd" id="s_ball"]
-[ext_resource type="Script" uid="uid://b8ftdyencewr1" path="res://scripts/Camera25D.gd" id="s_cam"]
-[ext_resource type="Script" uid="uid://dfgfe6gpqauwx" path="res://scripts/Curtains.gd" id="s_curtains"]
-[ext_resource type="Script" uid="uid://cr6tsgh13bwmb" path="res://scripts/DynamicLight.gd" id="s_dynlight"]
-[ext_resource type="Script" uid="uid://da5mndnu2ebct" path="res://scripts/FlagLighting.gd" id="s_flaglight"]
-[ext_resource type="Script" uid="uid://bbmgotvuasuhm" path="res://scripts/Interactable.gd" id="s_interact"]
-[ext_resource type="Script" uid="uid://4qloqcildrtl" path="res://scripts/LevelRoot.gd" id="s_level"]
-[ext_resource type="Script" uid="uid://c2ucknu58gq26" path="res://scripts/computer/ComputerOS.gd" id="s_pc_os"]
-[ext_resource type="Script" uid="uid://da2lmpmdre0f6" path="res://scripts/computer/ComputerTerminal.gd" id="s_pc_term"]
-[ext_resource type="Script" uid="uid://cvdei4jgv0b1f" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
-[ext_resource type="Script" uid="uid://dyvq6hdb5tqfw" path="res://scripts/PropArt.gd" id="s_prop"]
-[ext_resource type="Script" uid="uid://byrfjlmyh8adl" path="res://scripts/SceneDoor.gd" id="s_scene_door"]
-[ext_resource type="Script" uid="uid://dtt6t6jsvf5x4" path="res://scripts/ui/BlackScreenThoughts.gd" id="s_thoughts"]
-[ext_resource type="Script" uid="uid://b4yoirlxyrgnl" path="res://scripts/ui/MovementTutorial.gd" id="s_tutorial"]
-[ext_resource type="Script" uid="uid://drw7mfh87ko30" path="res://scripts/WakeUpSequence.gd" id="s_wake"]
-[ext_resource type="Texture2D" uid="uid://ddeoii62vc32t" path="res://assets/ui/dialogue/dialog_frame.png" id="tex_frame"]
-[ext_resource type="Texture2D" uid="uid://cs3cwr5iqr2v3" path="res://assets/ui/inspect/homework_closeup.png" id="tex_homework"]
-[ext_resource type="Texture2D" uid="uid://kbgp2w7187rx" path="res://assets/ui/computer/icon_doc.png" id="tex_pc_doc"]
-[ext_resource type="Texture2D" uid="uid://dfcmj8d76ukpf" path="res://assets/ui/computer/icon_mail.png" id="tex_pc_mail"]
-[ext_resource type="Texture2D" uid="uid://d2ui0n3rrhtm" path="res://assets/ui/computer/icon_ventanales.png" id="tex_pc_os"]
-[ext_resource type="Texture2D" uid="uid://be2gc2kcep7te" path="res://assets/ui/computer/icon_trash.png" id="tex_pc_trash"]
-[ext_resource type="Texture2D" uid="uid://yunrfk0pa3sk" path="res://assets/ui/computer/icon_ttt.png" id="tex_pc_ttt"]
-[ext_resource type="Texture2D" uid="uid://d04k0dg715lbi" path="res://assets/ui/computer/wallpaper_selfie.png" id="tex_pc_wall"]
+[ext_resource type="Script" path="res://scripts/GuideArrow.gd" id="s_arrow"]
+[ext_resource type="Script" path="res://scripts/SoccerBall.gd" id="s_ball"]
+[ext_resource type="Script" path="res://scripts/Camera25D.gd" id="s_cam"]
+[ext_resource type="Script" path="res://scripts/Curtains.gd" id="s_curtains"]
+[ext_resource type="Script" path="res://scripts/DynamicLight.gd" id="s_dynlight"]
+[ext_resource type="Script" path="res://scripts/FlagLighting.gd" id="s_flaglight"]
+[ext_resource type="Script" path="res://scripts/Interactable.gd" id="s_interact"]
+[ext_resource type="Script" path="res://scripts/LevelRoot.gd" id="s_level"]
+[ext_resource type="Script" path="res://scripts/computer/ComputerOS.gd" id="s_pc_os"]
+[ext_resource type="Script" path="res://scripts/computer/ComputerTerminal.gd" id="s_pc_term"]
+[ext_resource type="Script" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
+[ext_resource type="Script" path="res://scripts/PropArt.gd" id="s_prop"]
+[ext_resource type="Script" path="res://scripts/SceneDoor.gd" id="s_scene_door"]
+[ext_resource type="Script" path="res://scripts/TimedShout.gd" id="s_shout"]
+[ext_resource type="Script" path="res://scripts/StoryTask.gd" id="s_task"]
+[ext_resource type="Script" path="res://scripts/ui/BlackScreenThoughts.gd" id="s_thoughts"]
+[ext_resource type="Script" path="res://scripts/ui/MovementTutorial.gd" id="s_tutorial"]
+[ext_resource type="Script" path="res://scripts/WakeUpSequence.gd" id="s_wake"]
+[ext_resource type="Texture2D" path="res://assets/ui/dialogue/dialog_frame.png" id="tex_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/inspect/homework_closeup.png" id="tex_homework"]
+[ext_resource type="Texture2D" path="res://assets/ui/computer/icon_doc.png" id="tex_pc_doc"]
+[ext_resource type="Texture2D" path="res://assets/ui/computer/icon_mail.png" id="tex_pc_mail"]
+[ext_resource type="Texture2D" path="res://assets/ui/computer/icon_ventanales.png" id="tex_pc_os"]
+[ext_resource type="Texture2D" path="res://assets/ui/computer/icon_trash.png" id="tex_pc_trash"]
+[ext_resource type="Texture2D" path="res://assets/ui/computer/icon_ttt.png" id="tex_pc_ttt"]
+[ext_resource type="Texture2D" path="res://assets/ui/computer/wallpaper_selfie.png" id="tex_pc_wall"]
 [ext_resource type="Texture2D" path="res://assets/textures/environment/poster_sintes.png" id="tex_poster1"]
 [ext_resource type="Texture2D" path="res://assets/textures/environment/poster_captain.png" id="tex_poster2"]
-[ext_resource type="Script" path="res://scripts/StoryTask.gd" id="s_task"]
-[ext_resource type="Script" path="res://scripts/TimedShout.gd" id="s_shout"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_c.png" id="dc_plant_c"]
-[ext_resource type="Material" path="res://assets/materials/props/paper_homework.tres" id="mat_paper_homework"]
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
@@ -129,7 +134,6 @@ size = Vector3(2.6, 0.02, 1.6)
 [sub_resource type="StandardMaterial3D" id="Mat_poster1"]
 albedo_texture = ExtResource("tex_poster1")
 roughness = 0.9
-texture_filter = 3
 
 [sub_resource type="QuadMesh" id="BoxMesh_9"]
 material = SubResource("Mat_poster1")
@@ -138,7 +142,6 @@ size = Vector2(0.78, 1.04)
 [sub_resource type="StandardMaterial3D" id="Mat_poster2"]
 albedo_texture = ExtResource("tex_poster2")
 roughness = 0.9
-texture_filter = 3
 
 [sub_resource type="QuadMesh" id="BoxMesh_10"]
 material = SubResource("Mat_poster2")
@@ -372,6 +375,9 @@ size = Vector3(0.16, 0.04, 0.1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_62"]
 size = Vector3(0.94, 1.09, 0.5)
 
+[sub_resource type="QuadMesh" id="QuadMesh_ev6wi"]
+size = Vector2(0.8125, 0.46875)
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ball"]
 friction = 0.55
 bounce = 0.62
@@ -413,11 +419,11 @@ size = Vector3(0.6, 0.95, 0.58)
 [sub_resource type="BoxShape3D" id="BoxShape3D_lamp"]
 size = Vector3(0.34, 1.62, 0.34)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_homework"]
-size = Vector2(0.34, 0.446)
-
 [sub_resource type="PlaneMesh" id="PlaneMesh_paper"]
 size = Vector2(0.21, 0.297)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_homework"]
+size = Vector2(0.34, 0.446)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxFlat_prompt"]
 content_margin_left = 33.0
@@ -430,12 +436,11 @@ texture_margin_top = 12.0
 texture_margin_right = 12.0
 texture_margin_bottom = 12.0
 
-
 [sub_resource type="BoxShape3D" id="Shape_sleep"]
 size = Vector3(1.6, 1.8, 1.2)
 
 [sub_resource type="BoxShape3D" id="Shape_task"]
-size = Vector3(1.0, 1.8, 1.0)
+size = Vector3(1, 1.8, 1)
 
 [node name="Bedroom" type="Node3D" unique_id=444483527]
 script = ExtResource("s_level")
@@ -469,6 +474,7 @@ script = ExtResource("s_dynlight")
 mode = 1
 amount = 0.04
 speed = 0.4
+tv_colors = PackedColorArray(0.45, 0.7, 1, 1, 0.55, 0.95, 0.6, 1, 1, 0.75, 0.5, 1, 0.8, 0.6, 1, 1, 0.6, 0.85, 1, 1)
 
 [node name="SkyGlow" type="OmniLight3D" parent="Lights" unique_id=1318644637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 1.8, -2.05)
@@ -613,12 +619,18 @@ shaded = true
 alpha_cut = 1
 texture_filter = 2
 
-[node name="InspectableItem" parent="Props/Bed" unique_id=452872099 instance=ExtResource("p_insp")]
+[node name="InspectableItem" type="Area3D" parent="Props/Bed" unique_id=452872099 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 1.2)
+script = ExtResource("17_xcj88")
 item_id = "bed"
 speaker_name = "Evan"
-lines = PackedStringArray("(Ni hablar. Si me tumbo otra vez, no me levanto hasta mañana.)", "(Además, ya no tengo nada de sueño.)")
-repeat_lines = PackedStringArray("(No. Nada de volver a la cama.)")
+lines = PackedStringArray("T_BEDROOM_BED_L_01", "T_BEDROOM_BED_L_02")
+repeat_lines = PackedStringArray("T_BEDROOM_BED_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_BEDROOM_BED_L_LOOP_01", "T_BEDROOM_BED_L_LOOP_02")
+loop_repeat_lines = PackedStringArray("T_BEDROOM_BED_L_LOOPR_01")
+prompt_text = "Examinar"
 
 [node name="Window" type="Node3D" parent="Props" unique_id=2054345168 node_paths=PackedStringArray("art_sprite", "placeholder")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0, -2.5)
@@ -692,12 +704,18 @@ shaded = true
 alpha_cut = 1
 texture_filter = 2
 
-[node name="InspectableItem" parent="Props/Window" unique_id=419706284 instance=ExtResource("p_insp")]
+[node name="InspectableItem" type="Area3D" parent="Props/Window" unique_id=419706284 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 0.9)
+script = ExtResource("17_xcj88")
 item_id = "window"
 speaker_name = "Evan"
-lines = PackedStringArray("(El cielo es de un azul oscurísimo, casi brillante. Ni una nube.)", "(Me acosté cuando todavía era de día... ¿Cuántas horas han pasado?)", "(Mañana a esta hora ya habré vuelto de clase. Qué pereza.)")
-repeat_lines = PackedStringArray("(La calle está en silencio. Todo el mundo duerme... menos yo.)")
+lines = PackedStringArray("T_BEDROOM_WINDOW_L_01", "T_BEDROOM_WINDOW_L_02", "T_BEDROOM_WINDOW_L_03")
+repeat_lines = PackedStringArray("T_BEDROOM_WINDOW_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_BEDROOM_WINDOW_L_LOOP_01", "T_BEDROOM_WINDOW_L_LOOP_02")
+loop_repeat_lines = PackedStringArray("T_BEDROOM_WINDOW_L_LOOPR_01")
+prompt_text = "Examinar"
 
 [node name="Bookshelf" type="StaticBody3D" parent="Props" unique_id=203176669 node_paths=PackedStringArray("art_sprite", "art_model", "placeholder")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.88, 0, -2.25)
@@ -784,12 +802,18 @@ texture_filter = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
 shape = SubResource("BoxShape3D_29")
 
-[node name="InspectableItem" parent="Props/Bookshelf" unique_id=1000319301 instance=ExtResource("p_insp")]
+[node name="InspectableItem" type="Area3D" parent="Props/Bookshelf" unique_id=1000319301 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.95)
+script = ExtResource("17_xcj88")
 item_id = "bookshelf"
 speaker_name = "Evan"
-lines = PackedStringArray("(Cómics, libros de clase y un par de novelas que juré que leería.)", "(Este tomo no es mío... Debería devolverlo algún día.)")
-repeat_lines = PackedStringArray("(Todo tiene polvo. Menos los cómics.)")
+lines = PackedStringArray("T_BEDROOM_BOOKSHELF_L_01", "T_BEDROOM_BOOKSHELF_L_02")
+repeat_lines = PackedStringArray("T_BEDROOM_BOOKSHELF_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
+prompt_text = "Examinar"
 
 [node name="DeskPC" type="StaticBody3D" parent="Props" unique_id=1777049025 node_paths=PackedStringArray("art_sprite", "art_model", "placeholder")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, -2.16)
@@ -813,6 +837,7 @@ spot_angle_attenuation = 0.8
 [node name="DynamicLight" type="Node" parent="Props/DeskPC/MonitorLight" unique_id=18752174]
 script = ExtResource("s_dynlight")
 amount = 0.04
+tv_colors = PackedColorArray(0.45, 0.7, 1, 1, 0.55, 0.95, 0.6, 1, 1, 0.75, 0.5, 1, 0.8, 0.6, 1, 1, 0.6, 0.85, 1, 1)
 
 [node name="MonitorGlow" type="OmniLight3D" parent="Props/DeskPC" unique_id=2055979878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 1.16, 0.12)
@@ -879,6 +904,8 @@ shape = SubResource("BoxShape3D_45")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.75)
 script = ExtResource("s_pc_term")
 computer = NodePath("../../../ComputerOS")
+first_close_lines = PackedStringArray("S_BEDROOM_COMPUTERTERMINAL_FIRST_CLOSE_LINES_01", "S_BEDROOM_COMPUTERTERMINAL_FIRST_CLOSE_LINES_02")
+prompt_text = "Usar ordenador"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Props/DeskPC/ComputerTerminal" unique_id=365180795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -937,6 +964,10 @@ target_door_id = "hallway_bedroom"
 spawn_point = NodePath("../InteractAnchor")
 arrive_facing = &"side"
 arrive_flip_left = true
+locked_lines = PackedStringArray("T_BEDROOM_BEDROOMEXIT_LK_01")
+locked_flag_lines = PackedStringArray()
+enter_lines = PackedStringArray()
+enter_repeat_lines = PackedStringArray()
 prompt_text = "Salir al pasillo"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Door/BedroomExit" unique_id=1395311336]
@@ -953,7 +984,7 @@ placeholder = NodePath("Placeholder")
 [node name="Model" type="MeshInstance3D" parent="Props/Console" unique_id=132069990]
 mesh = ExtResource("m_tv")
 
-[node name="Plant" type="Sprite3D" parent="Props/Console/Model"]
+[node name="Plant" type="Sprite3D" parent="Props/Console/Model" unique_id=1536886449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4062, 0.4062, 0.125)
 offset = Vector2(0, 40)
 pixel_size = 0.0045
@@ -974,6 +1005,7 @@ omni_attenuation = 1.4
 script = ExtResource("s_dynlight")
 mode = 3
 amount = 0.25
+tv_colors = PackedColorArray(0.45, 0.7, 1, 1, 0.55, 0.95, 0.6, 1, 1, 0.75, 0.5, 1, 0.8, 0.6, 1, 1, 0.6, 0.85, 1, 1)
 
 [node name="Placeholder" type="Node3D" parent="Props/Console" unique_id=821581532]
 visible = false
@@ -1018,12 +1050,24 @@ texture_filter = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.545, 0)
 shape = SubResource("BoxShape3D_62")
 
-[node name="InspectableItem" parent="Props/Console" unique_id=1733135420 instance=ExtResource("p_insp")]
+[node name="InspectableItem" type="Area3D" parent="Props/Console" unique_id=1733135420 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+script = ExtResource("17_xcj88")
 item_id = "console"
 speaker_name = "Evan"
-lines = PackedStringArray("(La tele sigue encendida con el menú del juego en bucle.)", "(Tengo tres partidas a medias... y una que ni siquiera he empezado.)")
-repeat_lines = PackedStringArray("(Luego. Seguro que luego.)")
+lines = PackedStringArray("T_BEDROOM_CONSOLE_L_01", "T_BEDROOM_CONSOLE_L_02")
+repeat_lines = PackedStringArray("T_BEDROOM_CONSOLE_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
+prompt_text = "Examinar"
+
+[node name="GameScreen" type="MeshInstance3D" parent="Props/Console" unique_id=1510837866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.797, 0.036)
+material_override = ExtResource("42_ev6wi")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_ev6wi")
 
 [node name="SoccerBall" type="RigidBody3D" parent="Props" unique_id=2079892625 node_paths=PackedStringArray("inspectable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.18, 0.45)
@@ -1042,11 +1086,17 @@ mesh = ExtResource("m_ball")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Props/SoccerBall" unique_id=1539451800]
 shape = SubResource("SphereShape3D_ball")
 
-[node name="InspectableItem" parent="Props/SoccerBall" unique_id=897511425 instance=ExtResource("p_insp")]
+[node name="InspectableItem" type="Area3D" parent="Props/SoccerBall" unique_id=897511425 instance=ExtResource("p_insp")]
+script = ExtResource("17_xcj88")
 item_id = "soccer_ball"
 speaker_name = "Evan"
-lines = PackedStringArray("(Mi balón. Está un poco desinflado.)", "(¿Cuándo fue la última vez que bajé a jugar al parque?)")
-repeat_lines = PackedStringArray("(Puedo darle unos toques si camino hacia él... sin romper nada, a ser posible.)")
+lines = PackedStringArray("T_BEDROOM_SOCCERBALL_L_01", "T_BEDROOM_SOCCERBALL_L_02")
+repeat_lines = PackedStringArray("T_BEDROOM_SOCCERBALL_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
+prompt_text = "Examinar"
 
 [node name="Backpack" type="StaticBody3D" parent="Props" unique_id=1332810172 node_paths=PackedStringArray("art_sprite", "art_model", "placeholder")]
 transform = Transform3D(0.978148, 0, 0.207912, 0, 1, 0, -0.207912, 0, 0.978148, 0.98, 0, -1.55)
@@ -1058,7 +1108,7 @@ placeholder = NodePath("Placeholder")
 [node name="Model" type="MeshInstance3D" parent="Props/Backpack" unique_id=2079125038]
 mesh = ExtResource("m_chair")
 
-[node name="BackpackModel" type="MeshInstance3D" parent="Props/Backpack"]
+[node name="BackpackModel" type="MeshInstance3D" parent="Props/Backpack" unique_id=1969406555]
 mesh = ExtResource("m_chair_bag")
 
 [node name="Placeholder" type="Node3D" parent="Props/Backpack" unique_id=682392667]
@@ -1104,26 +1154,28 @@ texture_filter = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0.06)
 shape = SubResource("BoxShape3D_71")
 
-[node name="InspectableItem" parent="Props/Backpack" unique_id=1820666411 instance=ExtResource("p_insp")]
+[node name="InspectableItem" type="Area3D" parent="Props/Backpack" unique_id=1820666411 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.65)
+script = ExtResource("17_xcj88")
 item_id = "backpack"
 speaker_name = "Evan"
-lines = PackedStringArray("(La mochila sigue colgada de la silla, como la dejé al llegar.)", "(Dentro están los apuntes para el examen... Mejor no abrirla todavía.)")
-repeat_lines = PackedStringArray("(Luego la ordeno. Seguro que luego.)")
+lines = PackedStringArray("T_BEDROOM_BACKPACK_L_01", "T_BEDROOM_BACKPACK_L_02")
+repeat_lines = PackedStringArray("T_BEDROOM_BACKPACK_R_01")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
+prompt_text = "Examinar"
 
 [node name="FloorLamp" type="StaticBody3D" parent="Props" unique_id=2068249062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -2.02)
-
-[node name="Model" type="MeshInstance3D" parent="Props/FloorLamp" unique_id=2132873511]
-cast_shadow = 0
-mesh = ExtResource("m_lamp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Props/FloorLamp" unique_id=1546303234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81, 0)
 shape = SubResource("BoxShape3D_lamp")
 
 [node name="LampLight" type="OmniLight3D" parent="Props/FloorLamp" unique_id=1610790296]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.12)
 light_color = Color(1, 0.7, 0.42, 1)
 light_energy = 1.35
 shadow_enabled = true
@@ -1134,6 +1186,15 @@ omni_attenuation = 1.2
 script = ExtResource("s_dynlight")
 amount = 0.035
 speed = 0.6
+tv_colors = PackedColorArray(0.45, 0.7, 1, 1, 0.55, 0.95, 0.6, 1, 1, 0.75, 0.5, 1, 0.8, 0.6, 1, 1, 0.6, 0.85, 1, 1)
+
+[node name="Art" type="Sprite3D" parent="Props/FloorLamp" unique_id=101658534]
+cast_shadow = 0
+offset = Vector2(0, 48.5)
+pixel_size = 0.016
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("51_xlppl")
 
 [node name="Papers" type="Node3D" parent="." unique_id=393128485]
 
@@ -1181,17 +1242,26 @@ cast_shadow = 0
 mesh = SubResource("PlaneMesh_homework")
 surface_material_override/0 = ExtResource("mat_paper_homework")
 
-[node name="InspectableItem" parent="Papers/Homework" unique_id=900965071 instance=ExtResource("p_insp")]
+[node name="InspectableItem" type="Area3D" parent="Papers/Homework" unique_id=900965071 instance=ExtResource("p_insp")]
+script = ExtResource("17_xcj88")
 item_id = "homework"
 speaker_name = "Evan"
-lines = PackedStringArray("(Hojas por el suelo... Son mis deberes de mates.)", "(«Mates, tema 5». Y en rojo: ¡EXAMEN VIERNES! IMPORTANTE.)", "(Los tres primeros están hechos, y hasta bien. El 15 entre 3 y el 7 por 3 siguen en blanco.)", "(Y el de «4 más algo son 9» me mira fijamente. Genial.)")
-repeat_lines = PackedStringArray("(Ya lo sé. El examen. No hace falta que me lo recordéis.)")
+lines = PackedStringArray("T_BEDROOM_HOMEWORK_L_01", "T_BEDROOM_HOMEWORK_L_02", "T_BEDROOM_HOMEWORK_L_03", "T_BEDROOM_HOMEWORK_L_04")
+repeat_lines = PackedStringArray("T_BEDROOM_HOMEWORK_R_01")
 inspect_image = ExtResource("tex_homework")
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
 set_flag_on_finish = "saw_homework"
+loop_lines = PackedStringArray("T_BEDROOM_HOMEWORK_L_LOOP_01", "T_BEDROOM_HOMEWORK_L_LOOP_02")
+loop_repeat_lines = PackedStringArray("T_BEDROOM_HOMEWORK_L_LOOPR_01")
 prompt_text = "Leer"
 
-[node name="Player" parent="." unique_id=813333093 instance=ExtResource("p_player")]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=813333093 node_paths=PackedStringArray("visual", "sprite") groups=["player"] instance=ExtResource("p_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, -0.7)
+floor_snap_length = 0.25
+script = ExtResource("57_ev6wi")
+visual = NodePath("Visual")
+sprite = NodePath("Visual/Sprite")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1149389803 node_paths=PackedStringArray("target", "dialogue_box")]
 transform = Transform3D(1, 0, 0, 0, 0.932427, 0.361359, 0, -0.361359, 0.932427, 0, 2.9, 4.9)
@@ -1212,9 +1282,21 @@ dialogue_transition_speed = 2.5
 limit_x = Vector2(-0.8, 0.8)
 limit_z = Vector2(-1.2, 0.6)
 
-[node name="DialogueBox" parent="." unique_id=1189431067 instance=ExtResource("p_dlg")]
+[node name="DialogueBox" type="CanvasLayer" parent="." unique_id=1189431067 node_paths=PackedStringArray("panel", "speaker_plate", "speaker_label", "text_label", "continue_indicator", "image_view", "image_rect") instance=ExtResource("p_dlg")]
+layer = 100
+script = ExtResource("60_xlppl")
+panel = NodePath("Box")
+speaker_plate = NodePath("Box/NamePlate")
+speaker_label = NodePath("Box/NamePlate/SpeakerLabel")
+text_label = NodePath("Box/Panel/TextLabel")
+continue_indicator = NodePath("Box/Arrow")
+image_view = NodePath("ImageView")
+image_rect = NodePath("ImageView/Image")
 
-[node name="PauseMenu" parent="." unique_id=1914510953 instance=ExtResource("p_pause")]
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1914510953 instance=ExtResource("p_pause")]
+process_mode = 3
+layer = 110
+script = ExtResource("62_0wwsn")
 
 [node name="WakePrompt" type="CanvasLayer" parent="." unique_id=728040948]
 layer = 90
@@ -1248,8 +1330,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
 
 [node name="Label" type="Label" parent="WakePrompt/Root/Panel" unique_id=933939673]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
 theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
 text = "[E]   Levantarse"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1257,10 +1339,10 @@ vertical_alignment = 1
 [node name="PixelArtRenderer" type="CanvasLayer" parent="." unique_id=549507697]
 layer = -1
 script = ExtResource("s_pixel")
+mood_exposure = 1.1
 target_lines = 240
 color_levels = 18
 dither_strength = 0.5
-mood_exposure = 1.1
 
 [node name="ComputerOS" type="CanvasLayer" parent="." unique_id=1097780058]
 script = ExtResource("s_pc_os")
@@ -1295,6 +1377,10 @@ tutorial = NodePath("../MovementTutorial")
 sleep_action = NodePath("../BedtimeStory/SleepAction")
 sleep_blocked = [NodePath("../Props/Bed/InspectableItem")]
 sleep_arrow = NodePath("../BedtimeStory/BedArrow")
+black_thoughts = PackedStringArray("S_BEDROOM_WAKEUPSEQUENCE_BLACK_THOUGHTS_01", "S_BEDROOM_WAKEUPSEQUENCE_BLACK_THOUGHTS_02", "S_BEDROOM_WAKEUPSEQUENCE_BLACK_THOUGHTS_03", "S_BEDROOM_WAKEUPSEQUENCE_BLACK_THOUGHTS_04")
+monologue_lines = PackedStringArray("S_BEDROOM_WAKEUPSEQUENCE_MONOLOGUE_LINES_01", "S_BEDROOM_WAKEUPSEQUENCE_MONOLOGUE_LINES_02", "S_BEDROOM_WAKEUPSEQUENCE_MONOLOGUE_LINES_03", "S_BEDROOM_WAKEUPSEQUENCE_MONOLOGUE_LINES_04", "S_BEDROOM_WAKEUPSEQUENCE_MONOLOGUE_LINES_05")
+sleep_lines = PackedStringArray("S_BEDROOM_WAKEUPSEQUENCE_SLEEP_LINES_01", "S_BEDROOM_WAKEUPSEQUENCE_SLEEP_LINES_02", "S_BEDROOM_WAKEUPSEQUENCE_SLEEP_LINES_03")
+morning_lines = PackedStringArray("S_BEDROOM_WAKEUPSEQUENCE_MORNING_LINES_01", "S_BEDROOM_WAKEUPSEQUENCE_MORNING_LINES_02", "S_BEDROOM_WAKEUPSEQUENCE_MORNING_LINES_03")
 
 [node name="BedtimeStory" type="Node3D" parent="." unique_id=1717693688]
 
@@ -1316,96 +1402,103 @@ hide_when_flag = "chapter1_started"
 
 [node name="MorningLight" type="Node" parent="BedtimeStory" unique_id=127646807 node_paths=PackedStringArray("lights", "world_environment")]
 script = ExtResource("s_flaglight")
-world_environment = NodePath("../../WorldEnvironment")
-inactive_ambient_scale = 0.5
-inactive_exposure_scale = 0.72
 lights = [NodePath("../../Lights/WindowLight"), NodePath("../../Lights/SkyGlow"), NodePath("../../Lights/FillLight"), NodePath("../../Lights/CeilingLight")]
 colors = Array[Color]([Color(1, 0.86, 0.62, 1), Color(1, 0.84, 0.66, 1), Color(1, 0.93, 0.82, 1), Color(1, 0.72, 0.5, 1)])
 energy_scales = PackedFloat32Array(1, 1.78, 5, 1.8)
+world_environment = NodePath("../../WorldEnvironment")
+inactive_ambient_scale = 0.5
+inactive_exposure_scale = 0.72
 
-[node name="MorningStory" type="Node3D" parent="."]
+[node name="MorningStory" type="Node3D" parent="." unique_id=1023173011]
 
-[node name="HomeworkTask" type="Area3D" parent="MorningStory" node_paths=PackedStringArray("focus_target", "blocked", "hide_on_done")]
+[node name="HomeworkTask" type="Area3D" parent="MorningStory" unique_id=1981569070 node_paths=PackedStringArray("focus_target", "blocked", "hide_on_done")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0, 0.62)
 script = ExtResource("s_task")
-prompt_text = "Recoger deberes"
 required_flag = "chapter1_woke_up"
 done_flag = "homework_packed"
+extra_flags = PackedStringArray()
 focus_target = NodePath("../../Papers/Homework")
 blocked = [NodePath("../../Papers/Homework/InspectableItem")]
 hide_on_done = [NodePath("../../Papers/Homework")]
-lines = PackedStringArray("(Los deberes de mates siguen tirados por el suelo...)", "(Los recojo y los meto en la carpeta. Están a medias, pero algo es algo.)")
+give_items = PackedStringArray()
+lines = PackedStringArray("T_BEDROOM_HOMEWORKTASK_L_01", "T_BEDROOM_HOMEWORKTASK_L_02")
+prompt_text = "Recoger deberes"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MorningStory/HomeworkTask"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MorningStory/HomeworkTask" unique_id=553285617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("Shape_task")
 
-[node name="HomeworkArrow" type="Node3D" parent="MorningStory"]
+[node name="HomeworkArrow" type="Node3D" parent="MorningStory" unique_id=611047948]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.75, 0.62)
 script = ExtResource("s_arrow")
 show_when_flag = "chapter1_woke_up"
 hide_when_flag = "homework_packed"
 
-[node name="BackpackTask" type="Area3D" parent="MorningStory" node_paths=PackedStringArray("focus_target", "blocked", "hide_on_done", "disable_on_done")]
+[node name="BackpackTask" type="Area3D" parent="MorningStory" unique_id=714459241 node_paths=PackedStringArray("focus_target", "blocked", "hide_on_done", "disable_on_done")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -0.9)
 script = ExtResource("s_task")
-prompt_text = "Preparar mochila"
 required_flag = "homework_packed"
 done_flag = "backpack_ready"
+extra_flags = PackedStringArray()
 focus_target = NodePath("../../Props/Backpack")
 blocked = [NodePath("../../Props/Backpack/InspectableItem")]
 hide_on_done = [NodePath("../../Props/Backpack/BackpackModel")]
 disable_on_done = [NodePath("../../Props/Backpack/InspectableItem")]
 give_items = PackedStringArray("school_backpack", "math_homework")
-lines = PackedStringArray("(La mochila. Meto la carpeta con los deberes, el estuche y el libro de mates...)", "(Me la cuelgo al hombro. Ahora, a desayunar algo antes de irme.)")
+lines = PackedStringArray("T_BEDROOM_BACKPACKTASK_L_01", "T_BEDROOM_BACKPACKTASK_L_02")
+prompt_text = "Preparar mochila"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MorningStory/BackpackTask"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MorningStory/BackpackTask" unique_id=1937769851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("Shape_task")
 
-[node name="BackpackArrow" type="Node3D" parent="MorningStory"]
+[node name="BackpackArrow" type="Node3D" parent="MorningStory" unique_id=1680811054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98, 1.35, -1.55)
 script = ExtResource("s_arrow")
 show_when_flag = "homework_packed"
 hide_when_flag = "backpack_ready"
 
-[node name="DoorArrow" type="Node3D" parent="MorningStory"]
+[node name="DoorArrow" type="Node3D" parent="MorningStory" unique_id=1122129578]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 2.3, -0.9)
 script = ExtResource("s_arrow")
 show_when_flag = "backpack_ready"
 hide_when_flag = "breakfast_done"
 
-[node name="ShoutWake" type="Node" parent="MorningStory"]
+[node name="ShoutWake" type="Node" parent="MorningStory" unique_id=233142227]
 script = ExtResource("s_shout")
 shout_id = "mom_wake"
 required_flag = "chapter1_woke_up"
 blocked_by_flag = "homework_packed"
 delay = 2.5
-lines = PackedStringArray("Mamá::¡EVAN! ¡Que son las ocho menos cuarto!", "Mamá::¡Como pierdas el autobús te vas andando, eh!", "Evan::¡Ya voy, ya voy...!")
+lines = PackedStringArray("T_BEDROOM_SHOUTWAKE_L_01", "T_BEDROOM_SHOUTWAKE_L_02", "T_BEDROOM_SHOUTWAKE_L_03")
 repeat_interval = 35.0
-repeat_lines = PackedStringArray("Mamá::¡Evan! ¿¡No te habrás vuelto a dormir!?", "Mamá::¡Los deberes y la mochila, que no llegas!")
+repeat_lines = PackedStringArray("T_BEDROOM_SHOUTWAKE_R_01", "T_BEDROOM_SHOUTWAKE_R_02")
 
-[node name="ShoutBackpack" type="Node" parent="MorningStory"]
+[node name="ShoutBackpack" type="Node" parent="MorningStory" unique_id=1340723200]
 script = ExtResource("s_shout")
 shout_id = "mom_backpack"
 required_flag = "homework_packed"
 blocked_by_flag = "backpack_ready"
 delay = 15.0
-lines = PackedStringArray("Mamá::¡Y no te dejes la mochila, que te conozco!")
+lines = PackedStringArray("T_BEDROOM_SHOUTBACKPACK_L_01")
+repeat_lines = PackedStringArray()
 
-[node name="ShoutComeDown" type="Node" parent="MorningStory"]
+[node name="ShoutComeDown" type="Node" parent="MorningStory" unique_id=1903042502]
 script = ExtResource("s_shout")
 shout_id = "mom_come_down"
 required_flag = "backpack_ready"
 blocked_by_flag = "breakfast_done"
 delay = 6.0
-lines = PackedStringArray("Mamá::¡Evan! ¡Baja ya, que se te enfría el desayuno!")
+lines = PackedStringArray("T_BEDROOM_SHOUTCOMEDOWN_L_01")
 repeat_interval = 30.0
-repeat_lines = PackedStringArray("Mamá::¡EVAN! ¿¡Bajas o qué!?", "Mamá::¡Que subo yo, eh! ¡Y no te va a gustar!")
+repeat_lines = PackedStringArray("T_BEDROOM_SHOUTCOMEDOWN_R_01", "T_BEDROOM_SHOUTCOMEDOWN_R_02")
 
-[node name="SockCollectible" type="Area3D" parent="."]
+[node name="SockCollectible" type="Area3D" parent="." unique_id=1977823846]
 transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -0.3, 0.01, -1.8)
 script = ExtResource("pk_s")
 item = ExtResource("pk_sock")
-world_width = 0.36
 lying_flat = false
+world_width = 0.36
+pre_lines = PackedStringArray()
+prompt_text = "Coger"
+prompt_offset = Vector3(0, 0.9, 0)

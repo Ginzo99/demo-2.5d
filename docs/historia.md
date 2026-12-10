@@ -40,7 +40,7 @@ Evan es un adolescente de instituto que vive con su madre. Su padre trabaja fuer
 ### Estructura por actos
 1. **Acto 1 — El día original (Jugable):**
    - **Mañana (Casa y llegada):** despertar en la habitación → pasillo y baño → salón/cocina (tele con la paloma, foto de la playa, charla con mamá) → desayuno y mochila → calle y autobús → entrada del *Instituto Los Álamos* (Daniel, alumnos) → pasillo (Lily, Marcus) → aula (examen de mates con minijuego de ritmo).
-   - **Después del examen (Pasillos del instituto):** salida comentando respuestas con Daniel y Chloe → timo de Marcus con las soluciones → emboscada del matón y su compinche junto a las taquillas (combate por turnos parodia de Pokémon interrumpido por Mr. Harris).
+   - **Después del examen (Pasillos del instituto):** salida comentando respuestas con Daniel y Chloe → timo de Marcus con las soluciones → emboscada del matón y su compinche junto a las taquillas (combate por turnos parodia de Pokémon que no es posible ganar interrumpido por Mr. Harris).
    - **Última hora en el aula y salida:** Mr. Harris manda a Evan y Daniel recoger los pupitres y borrar la pizarra con luz de tarde (pista visual en un pupitre) → salida por la fachada del instituto (Pablo y Sara en la puerta).
    - **Atardecer y noche (Vuelta a casa):** recado rápido en la tienda del barrio (pan y leche) → despedida de Daniel con un breve fallo visual/sonoro (*glitch* sutil) → cena con mamá (comenta que papá tiene el móvil roto y solo pudo avisar por correo desde el trabajo), vistazo al calendario de la cocina (viernes en rojo) y a dormir. Fundido a negro.
 

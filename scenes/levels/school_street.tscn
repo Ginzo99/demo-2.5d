@@ -1,19 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://4gwa2r5ecxj6"]
 
-[ext_resource type="Script" path="res://scripts/ParkedCar.gd" id="16_hcftj"]
-[ext_resource type="Script" path="res://scripts/InspectableItem.gd" id="24_w836s"]
-[ext_resource type="Script" path="res://scripts/BusVehicle.gd" id="27_ajdpo"]
-[ext_resource type="Script" path="res://scripts/characters/NPCWalker.gd" id="33_dkybo"]
-[ext_resource type="Script" path="res://scripts/PlayerController.gd" id="37_t0ikf"]
-[ext_resource type="Script" path="res://scripts/DialogueBox.gd" id="40_xrvd5"]
-[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="42_ns6wc"]
-[ext_resource type="Script" path="res://scripts/FlagPresence.gd" id="44_wcdxd"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/bin.png" id="dc_bin"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/padlock.png" id="dc_padlock"]
+[ext_resource type="PackedScene" path="res://scenes/props/StreetLamp.tscn" id="10_hcftj"]
+[ext_resource type="Script" uid="uid://cdd4lputv6r3v" path="res://scripts/FlagPresence.gd" id="44_wcdxd"]
+[ext_resource type="Texture2D" uid="uid://c7478savdp8ju" path="res://assets/sprites/decor/bin.png" id="dc_bin"]
+[ext_resource type="Texture2D" uid="uid://d3go8pjhl5tm8" path="res://assets/sprites/decor/padlock.png" id="dc_padlock"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/street/bench.res" id="m_bench"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/street/bus_stop.res" id="m_bus_stop"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/bus/school_gate.res" id="m_gate"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/street/lamp_post.res" id="m_lamp"]
 [ext_resource type="PackedScene" path="res://scenes/props/BusModel.tscn" id="p_bus"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Daniel.tscn" id="p_daniel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="p_dlg"]
@@ -23,27 +16,27 @@
 [ext_resource type="PackedScene" path="res://scenes/props/ParkedCar.tscn" id="p_pcar"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="p_player"]
 [ext_resource type="PackedScene" path="res://scenes/props/TreeSprite.tscn" id="p_tree"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kids/stand_chloe.png" id="st_chloe"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kids/stand_beanie.png" id="st_chris"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kids/stand_red.png" id="st_sarah"]
-[ext_resource type="Script" path="res://scripts/GuideArrow.gd" id="s_arrow"]
-[ext_resource type="Script" path="res://scripts/SchoolBenchScene.gd" id="s_bench_scene"]
-[ext_resource type="Script" path="res://scripts/BusDeparture.gd" id="s_bus_leave"]
-[ext_resource type="Script" path="res://scripts/Camera25D.gd" id="s_cam"]
-[ext_resource type="Script" path="res://scripts/FlagLighting.gd" id="s_flaglight"]
-[ext_resource type="Script" path="res://scripts/SpriteIdle.gd" id="s_idle"]
-[ext_resource type="Script" path="res://scripts/LevelRoot.gd" id="s_level"]
-[ext_resource type="Script" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
-[ext_resource type="Script" path="res://scripts/SceneDoor.gd" id="s_scene_door"]
-[ext_resource type="Script" path="res://scripts/SchoolStreetBuilder.gd" id="s_school_builder"]
-[ext_resource type="Script" path="res://scripts/BusSeat.gd" id="s_seat"]
-[ext_resource type="Script" path="res://scripts/StoryTrigger.gd" id="s_trigger"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/car_red.png" id="tex_car_red"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/v2/paving.png" id="tex_paving"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/v2/paving_n.png" id="tex_paving_n"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/v2/road.png" id="tex_road"]
-[ext_resource type="Texture2D" path="res://assets/textures/street/v2/road_n.png" id="tex_road_n"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/van_white.png" id="tex_van"]
+[ext_resource type="Texture2D" uid="uid://d1lptheo1pbkb" path="res://assets/sprites/kids/stand_chloe.png" id="st_chloe"]
+[ext_resource type="Texture2D" uid="uid://culxaeqo0psjk" path="res://assets/sprites/kids/stand_beanie.png" id="st_chris"]
+[ext_resource type="Texture2D" uid="uid://btuh4y0l4qqoj" path="res://assets/sprites/kids/stand_red.png" id="st_sarah"]
+[ext_resource type="Script" uid="uid://vcyr6jq2s17o" path="res://scripts/GuideArrow.gd" id="s_arrow"]
+[ext_resource type="Script" uid="uid://1bm7ha81xsbm" path="res://scripts/SchoolBenchScene.gd" id="s_bench_scene"]
+[ext_resource type="Script" uid="uid://cd2jafypvsljn" path="res://scripts/BusDeparture.gd" id="s_bus_leave"]
+[ext_resource type="Script" uid="uid://b8ftdyencewr1" path="res://scripts/Camera25D.gd" id="s_cam"]
+[ext_resource type="Script" uid="uid://da5mndnu2ebct" path="res://scripts/FlagLighting.gd" id="s_flaglight"]
+[ext_resource type="Script" uid="uid://bfu1vm5mmvin7" path="res://scripts/SpriteIdle.gd" id="s_idle"]
+[ext_resource type="Script" uid="uid://4qloqcildrtl" path="res://scripts/LevelRoot.gd" id="s_level"]
+[ext_resource type="Script" uid="uid://cvdei4jgv0b1f" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
+[ext_resource type="Script" uid="uid://byrfjlmyh8adl" path="res://scripts/SceneDoor.gd" id="s_scene_door"]
+[ext_resource type="Script" uid="uid://6lwjg1sr7fx6" path="res://scripts/SchoolStreetBuilder.gd" id="s_school_builder"]
+[ext_resource type="Script" uid="uid://yjmj3tiq6fh4" path="res://scripts/BusSeat.gd" id="s_seat"]
+[ext_resource type="Script" uid="uid://bn8wqw1o6fpyy" path="res://scripts/StoryTrigger.gd" id="s_trigger"]
+[ext_resource type="Texture2D" uid="uid://uctw0npkk2t6" path="res://assets/sprites/props/car_red.png" id="tex_car_red"]
+[ext_resource type="Texture2D" uid="uid://bco1fimhfsufw" path="res://assets/textures/street/v2/paving.png" id="tex_paving"]
+[ext_resource type="Texture2D" uid="uid://jo77llms0bs7" path="res://assets/textures/street/v2/paving_n.png" id="tex_paving_n"]
+[ext_resource type="Texture2D" uid="uid://bfotcvfbev24q" path="res://assets/textures/street/v2/road.png" id="tex_road"]
+[ext_resource type="Texture2D" uid="uid://kwmo631bi18t" path="res://assets/textures/street/v2/road_n.png" id="tex_road_n"]
+[ext_resource type="Texture2D" uid="uid://bomwpaabxiksi" path="res://assets/sprites/props/van_white.png" id="tex_van"]
 
 [sub_resource type="Environment" id="Environment_street"]
 background_mode = 1
@@ -128,9 +121,6 @@ size = Vector3(0.4, 3, 6)
 [sub_resource type="BoxShape3D" id="Shape_gate"]
 size = Vector3(3.4, 2.4, 0.3)
 
-[sub_resource type="BoxShape3D" id="Shape_lamp"]
-size = Vector3(0.3, 2, 0.3)
-
 [sub_resource type="BoxShape3D" id="Shape_bench"]
 size = Vector3(1.5, 0.9, 0.5)
 
@@ -176,7 +166,7 @@ light_energy = 0.25
 light_specular = 0.0
 
 [node name="LampLightA" type="OmniLight3D" parent="Lights" unique_id=2063949253]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 3.3, 0.86)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5299997, 3.62, 0.65)
 light_color = Color(1, 0.72, 0.42, 1)
 light_energy = 1.8
 light_volumetric_fog_energy = 2.5
@@ -184,7 +174,7 @@ shadow_enabled = true
 omni_attenuation = 1.4
 
 [node name="LampLightB" type="OmniLight3D" parent="Lights" unique_id=160471710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 3.3, 0.86)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.27, 3.62, 0.65)
 light_color = Color(1, 0.72, 0.42, 1)
 light_energy = 1.8
 light_volumetric_fog_energy = 2.5
@@ -214,7 +204,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 4.1)
 mesh = SubResource("Mesh_road")
 surface_material_override/0 = SubResource("Mat_asphalt")
 
-[node name="Grime" type="Node3D" parent="Ground" unique_id=1149779954 instance=ExtResource("p_grime")]
+[node name="Grime" parent="Ground" unique_id=1149779954 instance=ExtResource("p_grime")]
 
 [node name="Backing" type="MeshInstance3D" parent="Ground" unique_id=495692315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -3.75)
@@ -321,33 +311,19 @@ texture = ExtResource("dc_padlock")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 shape = SubResource("Shape_gate")
 
-[node name="LampA" type="StaticBody3D" parent="Props" unique_id=1621667114]
+[node name="LampA" parent="Props" unique_id=1154070597 instance=ExtResource("10_hcftj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 0.2)
 
-[node name="Model" type="MeshInstance3D" parent="Props/LampA" unique_id=1383769023]
-mesh = ExtResource("m_lamp")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/LampA" unique_id=1785875284]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("Shape_lamp")
-
-[node name="LampB" type="StaticBody3D" parent="Props" unique_id=6302337]
+[node name="LampB" parent="Props" unique_id=231947015 instance=ExtResource("10_hcftj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 0.2)
 
-[node name="Model" type="MeshInstance3D" parent="Props/LampB" unique_id=1908070203]
-mesh = ExtResource("m_lamp")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/LampB" unique_id=1986596659]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("Shape_lamp")
-
-[node name="TreeA" type="StaticBody3D" parent="Props" unique_id=1175624574 instance=ExtResource("p_tree")]
+[node name="TreeA" parent="Props" unique_id=1175624574 instance=ExtResource("p_tree")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 0)
 
-[node name="TreeB" type="StaticBody3D" parent="Props" unique_id=197893637 instance=ExtResource("p_tree")]
+[node name="TreeB" parent="Props" unique_id=197893637 instance=ExtResource("p_tree")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0, 0)
 
-[node name="TreeC" type="StaticBody3D" parent="Props" unique_id=17373010 instance=ExtResource("p_tree")]
+[node name="TreeC" parent="Props" unique_id=17373010 instance=ExtResource("p_tree")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 0)
 
 [node name="Bench" type="StaticBody3D" parent="Props" unique_id=1358905698]
@@ -387,17 +363,15 @@ shape = SubResource("Shape_bus_stop")
 
 [node name="ParkedCars" type="Node3D" parent="." unique_id=568165162]
 
-[node name="CarRed" type="Node3D" parent="ParkedCars" unique_id=1493381254 instance=ExtResource("p_pcar")]
+[node name="CarRed" parent="ParkedCars" unique_id=1493381254 instance=ExtResource("p_pcar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, -0.13, 2.25)
-script = ExtResource("16_hcftj")
 texture = ExtResource("tex_car_red")
 smoke = true
 exhaust_offset = Vector3(2.05, 0.3, 0.1)
 idle_vibration = 0.0018
 
-[node name="Van" type="Node3D" parent="ParkedCars" unique_id=2007145937 instance=ExtResource("p_pcar")]
+[node name="Van" parent="ParkedCars" unique_id=2007145937 instance=ExtResource("p_pcar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3, -0.13, 2.25)
-script = ExtResource("16_hcftj")
 texture = ExtResource("tex_van")
 pixel_size = 0.026
 
@@ -447,67 +421,69 @@ shape = SubResource("Shape_kid")
 
 [node name="Inspectables" type="Node3D" parent="." unique_id=1080038570]
 
-[node name="Pablo" type="Area3D" parent="Inspectables" unique_id=2073737948 instance=ExtResource("p_insp")]
+[node name="Pablo" parent="Inspectables" unique_id=2073737948 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -1.65)
-script = ExtResource("24_w836s")
 item_id = "school_pablo"
-lines = PackedStringArray("Chris::...y entonces le dije al profe que el perro se había comido el portátil.", "Sarah::¿Y se lo creyó?", "Chris::Me puso un cero. Y una nota para mis padres.", "Evan::(Clásico.)")
-repeat_lines = PackedStringArray("Sarah::No le hagas caso, Evan. Siempre se inventa cosas.")
+lines = PackedStringArray("T_SCHOOL_STREET_PABLO_L_01", "T_SCHOOL_STREET_PABLO_L_02", "T_SCHOOL_STREET_PABLO_L_03", "T_SCHOOL_STREET_PABLO_L_04")
+repeat_lines = PackedStringArray("T_SCHOOL_STREET_PABLO_R_01")
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_SCHOOL_STREET_PABLO_L_LOOP_01", "T_SCHOOL_STREET_PABLO_L_LOOP_02", "T_SCHOOL_STREET_PABLO_L_LOOP_03", "T_SCHOOL_STREET_PABLO_L_LOOP_04")
+loop_repeat_lines = PackedStringArray()
 
-[node name="CarRed" type="Area3D" parent="Inspectables" unique_id=645920034 instance=ExtResource("p_insp")]
+[node name="CarRed" parent="Inspectables" unique_id=645920034 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 0.75)
-script = ExtResource("24_w836s")
 item_id = "school_car_red"
 speaker_name = "Evan"
-lines = PackedStringArray("(El coche rojo del profesor Harris. Lo lava cada domingo. Con cariño.)", "(Dicen que hasta le ha puesto nombre. No quiero saberlo.)")
-repeat_lines = PackedStringArray("(Mejor no apoyarse. Ni respirar cerca.)")
+lines = PackedStringArray("T_SCHOOL_STREET_CARRED_L_01", "T_SCHOOL_STREET_CARRED_L_02")
+repeat_lines = PackedStringArray("T_SCHOOL_STREET_CARRED_R_01")
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
-prompt_text = "Examinar"
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
-[node name="Van" type="Area3D" parent="Inspectables" unique_id=518417249 instance=ExtResource("p_insp")]
+[node name="Van" parent="Inspectables" unique_id=518417249 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3, 0, 0.75)
-script = ExtResource("24_w836s")
 item_id = "school_van"
 speaker_name = "Evan"
-lines = PackedStringArray("(La furgoneta del catering del comedor. Hoy toca puré. Siempre toca puré.)")
-repeat_lines = PackedStringArray("(Huele a croquetas desde aquí.)")
+lines = PackedStringArray("T_SCHOOL_STREET_VAN_L_01")
+repeat_lines = PackedStringArray("T_SCHOOL_STREET_VAN_R_01")
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
-prompt_text = "Examinar"
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
-[node name="Chloe" type="Area3D" parent="Inspectables" unique_id=1141743061 instance=ExtResource("p_insp")]
+[node name="Chloe" parent="Inspectables" unique_id=1141743061 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -1.65)
-script = ExtResource("24_w836s")
 item_id = "school_chloe"
-lines = PackedStringArray("Chloe::¿Qué miras?", "Evan::Nada, nada. Buenos días.", "Chloe::Ya. Lo que tú digas.")
-repeat_lines = PackedStringArray("Chloe::Si vas a preguntar por el examen, no tengo ni idea. Ni quiero tenerla.")
+lines = PackedStringArray("T_SCHOOL_STREET_CHLOE_L_01", "T_SCHOOL_STREET_CHLOE_L_02", "T_SCHOOL_STREET_CHLOE_L_03")
+repeat_lines = PackedStringArray("T_SCHOOL_STREET_CHLOE_R_01")
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
+loop_lines = PackedStringArray("T_SCHOOL_STREET_CHLOE_L_LOOP_01", "T_SCHOOL_STREET_CHLOE_L_LOOP_02", "T_SCHOOL_STREET_CHLOE_L_LOOP_03")
+loop_repeat_lines = PackedStringArray()
 
-[node name="Kiosk" type="Area3D" parent="Inspectables" unique_id=55879181 instance=ExtResource("p_insp")]
+[node name="Kiosk" parent="Inspectables" unique_id=55879181 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 0, -2.3)
-script = ExtResource("24_w836s")
 item_id = "school_kiosk"
 speaker_name = "Evan"
-lines = PackedStringArray("(La papelería de enfrente del insti. Venden de todo: bolis, cromos, chuches...)", "(Y sobres de cartas de Churrosaur. Peligro.)")
+lines = PackedStringArray("T_SCHOOL_STREET_KIOSK_L_01", "T_SCHOOL_STREET_KIOSK_L_02")
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
-prompt_text = "Examinar"
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
-[node name="Sign" type="Area3D" parent="Inspectables" unique_id=2070600904 instance=ExtResource("p_insp")]
+[node name="Sign" parent="Inspectables" unique_id=2070600904 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -2.3)
-script = ExtResource("24_w836s")
 item_id = "school_building"
 speaker_name = "Evan"
-lines = PackedStringArray("(El instituto Los Álamos. Tres plantas de ladrillo y ni un solo álamo a la vista.)", "(Alguien debería decírselo al que le puso el nombre.)")
+lines = PackedStringArray("T_SCHOOL_STREET_SIGN_L_01", "T_SCHOOL_STREET_SIGN_L_02")
 repeat_lines = PackedStringArray()
 flag_lines = PackedStringArray()
 stage_flags = PackedStringArray()
-prompt_text = "Examinar"
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
 
 [node name="Doors" type="Node3D" parent="." unique_id=86092759]
 
@@ -519,7 +495,7 @@ target_scene = "res://scenes/levels/school.tscn"
 target_door_id = "school_entrance"
 spawn_point = NodePath("SpawnPoint")
 required_flag = "school_open"
-locked_lines = PackedStringArray("(Cerrada. La tiene que abrir el conserje... y siempre tarda una eternidad.)")
+locked_lines = PackedStringArray("T_SCHOOL_STREET_SCHOOLGATE_LK_01")
 locked_flag_lines = PackedStringArray()
 enter_lines = PackedStringArray()
 enter_repeat_lines = PackedStringArray()
@@ -534,19 +510,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4)
 
 [node name="SchoolStory" type="Node3D" parent="." unique_id=1394662609]
 
-[node name="Bus" type="Node3D" parent="SchoolStory" unique_id=54976951 node_paths=PackedStringArray("body", "cutaway_parts", "wheels", "door_leaves", "exhaust", "collision", "door_blockers", "board_zone", "lights") instance=ExtResource("p_bus")]
+[node name="Bus" parent="SchoolStory" unique_id=54976951 instance=ExtResource("p_bus")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, 1.95)
-script = ExtResource("27_ajdpo")
-body = NodePath("Body")
-cutaway_parts = [NodePath("Body/Near"), NodePath("Body/Roof"), NodePath("Body/GlassNear"), NodePath("Body/Ceiling")]
-wheels = [NodePath("WheelFL"), NodePath("WheelFR"), NodePath("WheelRL"), NodePath("WheelRR")]
-door_leaves = [NodePath("Body/Doors/FrontA"), NodePath("Body/Doors/FrontB"), NodePath("Body/Doors/MidA"), NodePath("Body/Doors/MidB")]
-door_open_offsets = PackedVector3Array(-0.36, 0, -0.09, 0.36, 0, -0.09, -0.46, 0, -0.09, 0.46, 0, -0.09)
-exhaust = NodePath("Exhaust")
-collision = NodePath("Collision")
-door_blockers = [NodePath("Collision/MidDoor")]
-board_zone = NodePath("BoardZone")
-lights = [NodePath("Body/Headlights/Left"), NodePath("Body/Headlights/Right"), NodePath("Body/CabinLights/Front"), NodePath("Body/CabinLights/Back")]
 start_cutaway = true
 start_doors_open = true
 
@@ -564,7 +529,7 @@ script = ExtResource("s_trigger")
 trigger_id = "school_street_arrive"
 delay = 5.0
 speaker_name = "Evan"
-lines = PackedStringArray("(Instituto Los Álamos. Mi segunda casa... por desgracia.)", "(La verja todavía está cerrada. Me sentaré en el banco a esperar.)")
+lines = PackedStringArray("T_SCHOOL_STREET_ARRIVETRIGGER_L_01", "T_SCHOOL_STREET_ARRIVETRIGGER_L_02", "T_SCHOOL_STREET_ARRIVETRIGGER_L_03")
 set_flag = "school_street_arrived"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SchoolStory/ArriveTrigger" unique_id=872984741]
@@ -601,13 +566,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.2)
 [node name="GateExit" type="Marker3D" parent="SchoolStory" unique_id=2141197283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.9)
 
-[node name="Daniel" type="CharacterBody3D" parent="SchoolStory" unique_id=1002733145 node_paths=PackedStringArray("sprite", "talk_area") instance=ExtResource("p_daniel")]
+[node name="Daniel" parent="SchoolStory" unique_id=1002733145 instance=ExtResource("p_daniel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.2)
-floor_snap_length = 0.25
-script = ExtResource("33_dkybo")
-move_speed = 2.2
-sprite = NodePath("Visual/Sprite")
-talk_area = NodePath("Talk")
 
 [node name="GateOpened" type="Node" parent="SchoolStory" unique_id=2080780604 node_paths=PackedStringArray("hide_when_active")]
 script = ExtResource("s_flaglight")
@@ -625,12 +585,8 @@ stand_point = NodePath("../StandPoint")
 exit_point = NodePath("../GateExit")
 joke_lines = PackedStringArray("Daniel::¡Evan! ¿Qué haces ahí sentado con cara de funeral? ¿Esperando a que te adopten?", "Evan::Muy gracioso. Llevo aquí un siglo.", "Daniel::Cinco minutos, como mucho. Aunque con esa cara parece que te haya atropellado el bus. Otra vez.", "Evan::...Gracias, Daniel. De verdad.", "Daniel::Anda, que no es para tanto. Mira, acaban de abrir la puerta. Vamos, antes de que se nos adelante todo el instituto.")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=625663048 node_paths=PackedStringArray("visual", "sprite") groups=["player"] instance=ExtResource("p_player")]
+[node name="Player" parent="." unique_id=625663048 instance=ExtResource("p_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.54, 0, -0.2)
-floor_snap_length = 0.25
-script = ExtResource("37_t0ikf")
-visual = NodePath("Visual")
-sprite = NodePath("Visual/Sprite")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=575616563 node_paths=PackedStringArray("target", "dialogue_box")]
 transform = Transform3D(1, 0, 0, 0, 0.932427, 0.361359, 0, -0.361359, 0.932427, -9, 2.9, 4.9)
@@ -652,21 +608,9 @@ dialogue_transition_speed = 2.5
 limit_x = Vector2(-9, 9)
 limit_z = Vector2(-1.2, -0.4)
 
-[node name="DialogueBox" type="CanvasLayer" parent="." unique_id=871915875 node_paths=PackedStringArray("panel", "speaker_plate", "speaker_label", "text_label", "continue_indicator", "image_view", "image_rect") instance=ExtResource("p_dlg")]
-layer = 100
-script = ExtResource("40_xrvd5")
-panel = NodePath("Box")
-speaker_plate = NodePath("Box/NamePlate")
-speaker_label = NodePath("Box/NamePlate/SpeakerLabel")
-text_label = NodePath("Box/Panel/TextLabel")
-continue_indicator = NodePath("Box/Arrow")
-image_view = NodePath("ImageView")
-image_rect = NodePath("ImageView/Image")
+[node name="DialogueBox" parent="." unique_id=871915875 instance=ExtResource("p_dlg")]
 
-[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1061852545 instance=ExtResource("p_pause")]
-process_mode = 3
-layer = 110
-script = ExtResource("42_ns6wc")
+[node name="PauseMenu" parent="." unique_id=1061852545 instance=ExtResource("p_pause")]
 
 [node name="PixelArtRenderer" type="CanvasLayer" parent="." unique_id=1256309613]
 layer = -1

@@ -347,7 +347,7 @@ func _facade_school(part: int) -> Image:
 		# Rótulo y entrada con marquesina.
 		_rect(img, Rect2i(16, 108, 130, 16), Color("2f5fa8"))
 		_rect(img, Rect2i(16, 108, 130, 2), Color("9cc3e6"))
-		_text(img, "LOS ALAMOS HIGH", Vector2i(23, 112), WHITE)
+		_text(img, "HARMONY HIGH", Vector2i(23, 112), WHITE)
 		_rect(img, Rect2i(46, 128, 70, 32), Color("5a6c80"))
 		_rect(img, Rect2i(48, 130, 32, 30), Color("9cc3e6"))
 		_rect(img, Rect2i(82, 130, 32, 30), Color("9cc3e6"))

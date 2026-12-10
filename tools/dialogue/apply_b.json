@@ -1,0 +1,194 @@
+[
+ {
+  "scene": "levels/bedroom",
+  "path": "Props/DeskPC/ComputerTerminal",
+  "prop": "first_close_lines",
+  "keys": [
+   "S_BEDROOM_COMPUTERTERMINAL_FIRST_CLOSE_LINES_01",
+   "S_BEDROOM_COMPUTERTERMINAL_FIRST_CLOSE_LINES_02"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "WakeUpSequence",
+  "prop": "black_thoughts",
+  "keys": [
+   "S_BEDROOM_WAKEUPSEQUENCE_BLACK_THOUGHTS_01",
+   "S_BEDROOM_WAKEUPSEQUENCE_BLACK_THOUGHTS_02",
+   "S_BEDROOM_WAKEUPSEQUENCE_BLACK_THOUGHTS_03",
+   "S_BEDROOM_WAKEUPSEQUENCE_BLACK_THOUGHTS_04"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "WakeUpSequence",
+  "prop": "monologue_lines",
+  "keys": [
+   "S_BEDROOM_WAKEUPSEQUENCE_MONOLOGUE_LINES_01",
+   "S_BEDROOM_WAKEUPSEQUENCE_MONOLOGUE_LINES_02",
+   "S_BEDROOM_WAKEUPSEQUENCE_MONOLOGUE_LINES_03",
+   "S_BEDROOM_WAKEUPSEQUENCE_MONOLOGUE_LINES_04",
+   "S_BEDROOM_WAKEUPSEQUENCE_MONOLOGUE_LINES_05"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "WakeUpSequence",
+  "prop": "sleep_lines",
+  "keys": [
+   "S_BEDROOM_WAKEUPSEQUENCE_SLEEP_LINES_01",
+   "S_BEDROOM_WAKEUPSEQUENCE_SLEEP_LINES_02",
+   "S_BEDROOM_WAKEUPSEQUENCE_SLEEP_LINES_03"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "WakeUpSequence",
+  "prop": "morning_lines",
+  "keys": [
+   "S_BEDROOM_WAKEUPSEQUENCE_MORNING_LINES_01",
+   "S_BEDROOM_WAKEUPSEQUENCE_MORNING_LINES_02",
+   "S_BEDROOM_WAKEUPSEQUENCE_MORNING_LINES_03"
+  ]
+ },
+ {
+  "scene": "levels/bathroom",
+  "path": "Toilet",
+  "prop": "intro_lines",
+  "keys": [
+   "S_BATHROOM_TOILET_INTRO_LINES_01"
+  ]
+ },
+ {
+  "scene": "levels/bathroom",
+  "path": "Toilet",
+  "prop": "perfect_lines",
+  "keys": [
+   "S_BATHROOM_TOILET_PERFECT_LINES_01"
+  ]
+ },
+ {
+  "scene": "levels/bathroom",
+  "path": "Toilet",
+  "prop": "fail_lines",
+  "keys": [
+   "S_BATHROOM_TOILET_FAIL_LINES_01"
+  ]
+ },
+ {
+  "scene": "levels/bathroom",
+  "path": "TeethStory",
+  "prop": "before_lines",
+  "keys": [
+   "S_BATHROOM_TEETHSTORY_BEFORE_LINES_01"
+  ]
+ },
+ {
+  "scene": "levels/bathroom",
+  "path": "TeethStory",
+  "prop": "after_lines",
+  "keys": [
+   "S_BATHROOM_TEETHSTORY_AFTER_LINES_01",
+   "S_BATHROOM_TEETHSTORY_AFTER_LINES_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "PizzaStory",
+  "prop": "fridge_lines",
+  "keys": [
+   "S_LIVINGROOM_PIZZASTORY_FRIDGE_LINES_01",
+   "S_LIVINGROOM_PIZZASTORY_FRIDGE_LINES_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "PizzaStory",
+  "prop": "microwave_lines",
+  "keys": [
+   "S_LIVINGROOM_PIZZASTORY_MICROWAVE_LINES_01",
+   "S_LIVINGROOM_PIZZASTORY_MICROWAVE_LINES_02",
+   "S_LIVINGROOM_PIZZASTORY_MICROWAVE_LINES_03"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "PizzaStory",
+  "prop": "ding_lines",
+  "keys": [
+   "S_LIVINGROOM_PIZZASTORY_DING_LINES_01",
+   "S_LIVINGROOM_PIZZASTORY_DING_LINES_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "PizzaStory",
+  "prop": "eat_lines",
+  "keys": [
+   "S_LIVINGROOM_PIZZASTORY_EAT_LINES_01",
+   "S_LIVINGROOM_PIZZASTORY_EAT_LINES_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "PizzaStory",
+  "prop": "mom_lines",
+  "keys": [
+   "S_LIVINGROOM_PIZZASTORY_MOM_LINES_01",
+   "S_LIVINGROOM_PIZZASTORY_MOM_LINES_02",
+   "S_LIVINGROOM_PIZZASTORY_MOM_LINES_03",
+   "S_LIVINGROOM_PIZZASTORY_MOM_LINES_04",
+   "S_LIVINGROOM_PIZZASTORY_MOM_LINES_05",
+   "S_LIVINGROOM_PIZZASTORY_MOM_LINES_06",
+   "S_LIVINGROOM_PIZZASTORY_MOM_LINES_07",
+   "S_LIVINGROOM_PIZZASTORY_MOM_LINES_08",
+   "S_LIVINGROOM_PIZZASTORY_MOM_LINES_09"
+  ]
+ },
+ {
+  "scene": "levels/street",
+  "path": "MorningStory/BusArrival",
+  "prop": "arrive_lines",
+  "keys": [
+   "S_STREET_BUSARRIVAL_ARRIVE_LINES_01",
+   "S_STREET_BUSARRIVAL_ARRIVE_LINES_02"
+  ]
+ },
+ {
+  "scene": "levels/bus",
+  "path": "Seat",
+  "prop": "sit_lines",
+  "keys": [
+   "S_BUS_SEAT_SIT_LINES_01",
+   "S_BUS_SEAT_SIT_LINES_02",
+   "S_BUS_SEAT_SIT_LINES_03"
+  ]
+ },
+ {
+  "scene": "levels/bus",
+  "path": "BusRide",
+  "prop": "intro_lines",
+  "keys": [
+   "S_BUS_BUSRIDE_INTRO_LINES_01",
+   "S_BUS_BUSRIDE_INTRO_LINES_02"
+  ]
+ },
+ {
+  "scene": "levels/bus",
+  "path": "BusRide",
+  "prop": "arrive_lines",
+  "keys": [
+   "S_BUS_BUSRIDE_ARRIVE_LINES_01",
+   "S_BUS_BUSRIDE_ARRIVE_LINES_02"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "PhoneCollectible",
+  "prop": "pre_lines",
+  "keys": [
+   "S_SCHOOL_PHONECOLLECTIBLE_PRE_LINES_01",
+   "S_SCHOOL_PHONECOLLECTIBLE_PRE_LINES_02"
+  ]
+ }
+]

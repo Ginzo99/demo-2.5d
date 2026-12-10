@@ -194,11 +194,7 @@ func _bathtub() -> VoxelBuilder:
 	b.box(Vector3i(-23, 22, -2), Vector3i(-19, 24, 0), CHROME, 0.02)
 	b.box(Vector3i(-25, 18, -6), Vector3i(-24, 52, -5), CHROME, 0.0) # Barra de la ducha.
 	b.box(Vector3i(-25, 48, -7), Vector3i(-22, 52, -3), CHROME_DARK, 0.0)
-	# Patito de goma en el borde.
-	b.box(Vector3i(14, 18, 9), Vector3i(19, 21, 12), DUCK, 0.03)
-	b.box(Vector3i(17, 21, 9), Vector3i(20, 24, 12), DUCK, 0.03)
-	b.box(Vector3i(20, 22, 10), Vector3i(22, 23, 11), BEAK, 0.0)
-	b.set_voxel(Vector3i(19, 23, 12), Color("2b2d42"), 0.0)
+	# El patito de goma es un sprite (assets/sprites/decor/rubber_duck.png) puesto en la escena.
 	# Botes de champú en el borde de atrás.
 	for i: int in 3:
 		var x: int = -18 + i * 4

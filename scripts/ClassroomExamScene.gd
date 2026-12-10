@@ -63,56 +63,6 @@ signal exam_scene_finished(grade: int)
 @export var bell_sfx: AudioStream
 
 @export_group("Textos")
-@export var entrance_lines: PackedStringArray = PackedStringArray([
-	"Daniel::Uf. Justo a tiempo. Mira qué caras: parece un velatorio.",
-	"Evan::Es un examen de mates. Es un velatorio.",
-	"Daniel::Venga, siéntate en nuestro sitio antes de que llegue Harris. Los del medio, como siempre.",
-])
-@export var seated_lines: PackedStringArray = PackedStringArray([
-	"Daniel::Oye. Si me quedo en blanco, tose dos veces.",
-	"Evan::¿Y eso de qué te sirve?",
-	"Daniel::De nada. Pero me sentiré acompañado.",
-])
-@export var teacher_lines: PackedStringArray = PackedStringArray([
-	"Mr. Harris::Buenos días. Silencio. Más silencio. Ese silencio me vale.",
-	"Mr. Harris::Hoy es el examen final. Y no, no se puede ir al baño. Ni «es una emergencia». Tampoco.",
-	"Mr. Harris::La dirección quiere «aprendizaje dinámico». Así que este año se contesta a ritmo.",
-	"Mr. Harris::Las respuestas bajan por la hoja. Cuando crucen la línea roja, pulsáis su flecha: ← ↓ ↑ → o A S W D.",
-	"Mr. Harris::Justo a tiempo, puntúa entero. Tarde o temprano, puntúa menos. Aporrear teclas resta.",
-	"Mr. Harris::Y las respuestas con cola se mantienen pulsadas hasta el final. Subrayen con ganas.",
-	"Evan::(...¿Esto es legal?)",
-	"Mr. Harris::Bolígrafos arriba. Móviles abajo. Podéis empezar.",
-])
-@export var grade_top_lines: PackedStringArray = PackedStringArray([
-	"Mr. Harris::Evan... un {nota}. He repasado el examen tres veces buscando la trampa.",
-	"Daniel::¡¿UN {nota}?! ¿Quién eres y qué has hecho con mi amigo?",
-	"Evan::No lo sé. Las flechas me hablaban.",
-	"Daniel::Vale, a partir de hoy toso yo y contestas tú.",
-	"Daniel::Esto hay que celebrarlo. Invitas tú, genio.",
-])
-@export var grade_good_lines: PackedStringArray = PackedStringArray([
-	"Mr. Harris::Un {nota}. Muy digno. No lo estropee celebrándolo.",
-	"Daniel::¡Un {nota}! Mírate, casi pareces una persona responsable.",
-	"Evan::No te acostumbres.",
-	"Daniel::Tu madre va a llorar. De la buena manera, por una vez.",
-])
-@export var grade_pass_lines: PackedStringArray = PackedStringArray([
-	"Mr. Harris::Un {nota}. Aprobado. La estadística le debe un favor.",
-	"Daniel::Un {nota}. El número de los supervivientes.",
-	"Evan::He sudado cada décima.",
-	"Daniel::Un aprobado es un aprobado. Lo que sobra es esfuerzo desperdiciado.",
-])
-@export var grade_fail_lines: PackedStringArray = PackedStringArray([
-	"Mr. Harris::Un {nota}, Evan. Venga a verme. Y traiga a alguien que sepa sumar.",
-	"Daniel::...Un {nota}.",
-	"Evan::No digas nada.",
-	"Daniel::Iba a decir que, mirándolo bien, tiene una forma muy bonita.",
-	"Evan::Mi madre me va a matar.",
-	"Daniel::Tranquilo. Hay recuperación en junio. Estudiamos juntos... o algo parecido a estudiar.",
-])
-@export var farewell_lines: PackedStringArray = PackedStringArray([
-	"Daniel::Anda, levanta. Que huele a examen y me agobio.",
-])
 
 var _running: bool = false
 var _walkers: int = 0
@@ -173,7 +123,7 @@ func _run() -> void:
 	await _wait(1.4)
 
 	daniel.face_towards(player.global_position)
-	await _say(entrance_lines, daniel)
+	await _say(_collect("EX_ENTRANCE"), daniel)
 
 	_shot(shot_seats)
 	_walkers = 2
@@ -183,10 +133,10 @@ func _run() -> void:
 		await get_tree().process_frame
 	await _sit(player)
 	await _wait(0.6)
-	await _say(seated_lines, daniel_seated)
+	await _say(_collect("EX_SEATED"), daniel_seated)
 
 	await _teacher_enters()
-	await _say(teacher_lines, teacher)
+	await _say(_collect("EX_TEACHER"), teacher)
 	AudioManager.play_sfx(bell_sfx)
 	_shot(shot_seats)
 	await _wait(0.4)
@@ -201,7 +151,7 @@ func _run() -> void:
 	await _say(lines.slice(0, 1), teacher)
 	_shot(shot_seats)
 	await _say(lines.slice(1), daniel_seated)
-	await _say(farewell_lines, daniel_seated)
+	await _say(_collect("EX_FAREWELL"), daniel_seated)
 
 	await _stand_up(player)
 	teacher.walk_to(teacher_desk.global_position)
@@ -234,24 +184,13 @@ func _release(player: PlayerController, grade: int) -> void:
 	_start_following()
 	var tier: int = grade_tier(grade)
 	if daniel_talk != null:
-		var daniel_after: PackedStringArray = [
-			"Daniel::Un {nota}. Te voy a pedir un autógrafo antes de que se te suba.",
-			"Daniel::Un {nota}, ¿eh? Hoy te dejo presumir cinco minutos.",
-			"Daniel::Aprobado. Salgamos antes de que lo recalcule.",
-			"Daniel::Eh. Es solo un número. Un número muy bajito, pero solo uno.",
-		]
-		daniel_talk.lines = PackedStringArray([daniel_after[tier].replace("{nota}", str(grade))])
-		daniel_talk.repeat_lines = PackedStringArray(["Daniel::¿Nos vamos? La puerta está justo ahí."])
+		var daniel_line: String = tr("EX_DANIEL_AFTER_T%d" % tier).replace("{nota}", str(grade))
+		daniel_talk.lines = PackedStringArray([daniel_line])
+		daniel_talk.repeat_lines = PackedStringArray(["EX_DANIEL_REPEAT"])
 		daniel_talk.item_id = "npc_daniel_class"
 		daniel_talk.enabled = true
 	if teacher_talk != null:
-		var teacher_after: PackedStringArray = [
-			"Mr. Harris::Sigo sin encontrar la trampa. La seguiré buscando.",
-			"Mr. Harris::Un trabajo correcto. En mi idioma, eso es un abrazo.",
-			"Mr. Harris::Un cinco es un cero con ambición. Piénselo.",
-			"Mr. Harris::La recuperación es el 14 de junio. Apúnteselo. No en la mano.",
-		]
-		teacher_talk.lines = PackedStringArray([teacher_after[tier]])
+		teacher_talk.lines = PackedStringArray(["EX_HARRIS_AFTER_T%d" % tier])
 		teacher_talk.global_position = Vector3(teacher.global_position.x if teacher_desk == null else teacher_desk.global_position.x, 0.0,
 				teacher.global_position.z if teacher_desk == null else teacher_desk.global_position.z + 0.5)
 		teacher_talk.enabled = true
@@ -279,10 +218,25 @@ func _start_following() -> void:
 
 
 func _lines_for(grade: int) -> PackedStringArray:
-	var source: PackedStringArray = [grade_top_lines, grade_good_lines, grade_pass_lines, grade_fail_lines][grade_tier(grade)]
 	var result: PackedStringArray = PackedStringArray()
-	for line: String in source:
-		result.append(line.replace("{nota}", str(grade)))
+	for key: String in _collect("EX_GRADE_T%d" % grade_tier(grade), false):
+		result.append(tr(key).replace("{nota}", str(grade)))
+	return result
+
+
+## Claves PREFIJO_L<vuelta>_01, _02... hasta que falta una (a partir de la 2ª vuelta se usan las _L2 si existen).
+func _collect(prefix: String, by_loop: bool = true) -> PackedStringArray:
+	var tag: String = "L2" if by_loop and SaveManager.get_loop_count() >= 2 else "L1"
+	var result: PackedStringArray = PackedStringArray()
+	var index: int = 1
+	while true:
+		var key: String = "%s_%s_%02d" % [prefix, tag, index]
+		if tr(key) == key:
+			break
+		result.append(key)
+		index += 1
+	if result.is_empty() and tag == "L2":
+		return _collect(prefix, false)
 	return result
 
 

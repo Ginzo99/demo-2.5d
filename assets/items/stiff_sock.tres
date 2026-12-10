@@ -7,11 +7,11 @@
 [resource]
 script = ExtResource("1_data")
 id = "stiff_sock"
-display_name = "Calcetín tieso"
-description = "Un calcetín que lleva toda la vida ahí , siempre lo uso para limpiarme y no me acuerdo de lavarlo."
+display_name = "ITEM_STIFF_SOCK_NAME"
+description = "ITEM_STIFF_SOCK_DESC"
 category = 1
 number = 1
 icon = ExtResource("2_icon")
 pov_image = ExtResource("3_pov")
-pickup_lines = PackedStringArray("(Ostias, mi calcetin.)", "(Siempre lo uso para limpiarme)", "(Debería meterlo en la lavadora de una vez... antes de que lo vea mi madre.)")
-view_lines = PackedStringArray("(El calcetín tieso. Cruje si lo doblas.)", "(Si mamá lo ve, me mata.)")
+pickup_lines = PackedStringArray("ITEM_STIFF_SOCK_PICK_01", "ITEM_STIFF_SOCK_PICK_02", "ITEM_STIFF_SOCK_PICK_03")
+view_lines = PackedStringArray("ITEM_STIFF_SOCK_VIEW_01", "ITEM_STIFF_SOCK_VIEW_02")

@@ -23,5 +23,7 @@
 
 ## NARRATIVA Y CONCORDANCIA
 - **Referencia obligatoria:** Antes de escribir diálogos, textos de objetos o eventos narrativos, lee siempre `@docs/historia.md` para respetar la historia, los personajes y la concordancia entre capítulos.
-- **Tono:** Español de España natural, juvenil y cotidiano (frases cortas, máximo 2-3 líneas por cuadro de diálogo). Evitar lenguaje formal o de doblaje neutro.
+- **Tono y registro:** Español de España natural, juvenil y cotidiano (frases cortas, máximo 2-3 líneas por cuadro de diálogo). Evitar lenguaje formal o de doblaje neutro.
+  - **Equilibrio adolescente / madurez:** Usa un rollo adolescente creíble, con coñas o vaciles puntuales y alguna palabra malsonante suelta cuando encaje con la situación o la confianza entre personajes, **pero sin abusar** (que no parezca una parodia ni todo el rato igual).
+  - **Dirección seria:** Combina ese desparpajo con un tono maduro, introspectivo o serio cuando la escena, el conflicto o el rumbo narrativo lo pidan. Que el juego tenga peso y dirección, no solo chistes.
 - **Estado del mundo:** Cualquier diálogo o texto de objeto interactuable debe consultar el estado actual en `SaveManager` (o variables de progreso) para que las reacciones cambien según lo que ya ha ocurrido.

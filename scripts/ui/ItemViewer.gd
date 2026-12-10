@@ -107,12 +107,12 @@ func _banner_text() -> String:
 	if item == null:
 		return ""
 	if not item.is_collectible():
-		return item.display_name
+		return tr(item.display_name)
 	var total: int = Inventory.get_total_collectibles()
 	var number: String = "Nº %02d" % item.number
 	if is_new:
 		return "¡NUEVO COLECCIONABLE!   %s   ·   %d / %d" % [number, Inventory.get_collectible_count(), total]
-	return "%s   ·   %s" % [number, item.display_name]
+	return "%s   ·   %s" % [number, tr(item.display_name)]
 
 
 func _run() -> void:

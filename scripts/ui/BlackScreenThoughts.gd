@@ -44,7 +44,9 @@ func is_playing() -> bool:
 
 
 func play(lines: PackedStringArray) -> void:
-	_lines = lines
+	_lines = PackedStringArray()
+	for key: String in lines:
+		_lines.append(tr(key))
 	if _lines.is_empty():
 		finished.emit.call_deferred()
 		return

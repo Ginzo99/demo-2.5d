@@ -1,0 +1,639 @@
+{
+	"levels/bedroom|Props/Bed/InspectableItem|lines": [
+		"(Ni hablar. Si me tumbo otra vez, no me levanto hasta mañana.)",
+		"(Además, ya no tengo nada de sueño.)"
+	],
+	"levels/bedroom|Props/Bed/InspectableItem|repeat_lines": [
+		"(No. Nada de volver a la cama.)"
+	],
+	"levels/bedroom|Props/Window/InspectableItem|lines": [
+		"(El cielo es de un azul oscurísimo, casi brillante. Ni una nube.)",
+		"(Me acosté cuando todavía era de día... ¿Cuántas horas han pasado?)",
+		"(Mañana a esta hora ya habré vuelto de clase. Qué pereza.)"
+	],
+	"levels/bedroom|Props/Window/InspectableItem|repeat_lines": [
+		"(La calle está en silencio. Todo el mundo duerme... menos yo.)"
+	],
+	"levels/bedroom|Props/Bookshelf/InspectableItem|lines": [
+		"(Cómics, libros de clase y un par de novelas que juré que leería.)",
+		"(Este tomo no es mío... Debería devolverlo algún día.)"
+	],
+	"levels/bedroom|Props/Bookshelf/InspectableItem|repeat_lines": [
+		"(Todo tiene polvo. Menos los cómics.)"
+	],
+	"levels/bedroom|Props/Door/BedroomExit|locked_lines": [
+		"(Ahora no tengo nada que hacer ahí fuera.)"
+	],
+	"levels/bedroom|Props/Console/InspectableItem|lines": [
+		"(La tele sigue encendida con el menú del juego en bucle.)",
+		"(Tengo tres partidas a medias... y una que ni siquiera he empezado.)"
+	],
+	"levels/bedroom|Props/Console/InspectableItem|repeat_lines": [
+		"(Luego. Seguro que luego.)"
+	],
+	"levels/bedroom|Props/SoccerBall/InspectableItem|lines": [
+		"(Mi balón. Está un poco desinflado.)",
+		"(¿Cuándo fue la última vez que bajé a jugar al parque?)"
+	],
+	"levels/bedroom|Props/SoccerBall/InspectableItem|repeat_lines": [
+		"(Puedo darle unos toques si camino hacia él... sin romper nada, a ser posible.)"
+	],
+	"levels/bedroom|Props/Backpack/InspectableItem|lines": [
+		"(La mochila sigue colgada de la silla, como la dejé al llegar.)",
+		"(Dentro están los apuntes para el examen... Mejor no abrirla todavía.)"
+	],
+	"levels/bedroom|Props/Backpack/InspectableItem|repeat_lines": [
+		"(Luego la ordeno. Seguro que luego.)"
+	],
+	"levels/bedroom|Papers/Homework/InspectableItem|lines": [
+		"(Hojas por el suelo... Son mis deberes de mates.)",
+		"(«Mates, tema 5». Y en rojo: ¡EXAMEN VIERNES! IMPORTANTE.)",
+		"(Los tres primeros están hechos, y hasta bien. El 15 entre 3 y el 7 por 3 siguen en blanco.)",
+		"(Y el de «4 más algo son 9» me mira fijamente. Genial.)"
+	],
+	"levels/bedroom|Papers/Homework/InspectableItem|repeat_lines": [
+		"(Ya lo sé. El examen. No hace falta que me lo recordéis.)"
+	],
+	"levels/bedroom|MorningStory/HomeworkTask|lines": [
+		"(Los deberes de mates siguen tirados por el suelo...)",
+		"(Los recojo y los meto en la carpeta. Están a medias, pero algo es algo.)"
+	],
+	"levels/bedroom|MorningStory/BackpackTask|lines": [
+		"(La mochila. Meto la carpeta con los deberes, el estuche y el libro de mates...)",
+		"(Me la cuelgo al hombro. Ahora, a desayunar algo antes de irme.)"
+	],
+	"levels/bedroom|MorningStory/ShoutWake|lines": [
+		"Mamá::¡EVAN! ¡Que son las ocho menos cuarto!",
+		"Mamá::¡Como pierdas el autobús te vas andando, eh!",
+		"Evan::¡Ya voy, ya voy...!"
+	],
+	"levels/bedroom|MorningStory/ShoutWake|repeat_lines": [
+		"Mamá::¡Evan! ¿¡No te habrás vuelto a dormir!?",
+		"Mamá::¡Los deberes y la mochila, que no llegas!"
+	],
+	"levels/bedroom|MorningStory/ShoutBackpack|lines": [
+		"Mamá::¡Y no te dejes la mochila, que te conozco!"
+	],
+	"levels/bedroom|MorningStory/ShoutComeDown|lines": [
+		"Mamá::¡Evan! ¡Baja ya, que se te enfría el desayuno!"
+	],
+	"levels/bedroom|MorningStory/ShoutComeDown|repeat_lines": [
+		"Mamá::¡EVAN! ¿¡Bajas o qué!?",
+		"Mamá::¡Que subo yo, eh! ¡Y no te va a gustar!"
+	],
+	"levels/bathroom|Inspectables/Sink|lines": [
+		"(Me miro al espejo. Tengo la cara marcada de la almohada.)",
+		"(Y el pelo... parezco un erizo enchufado a la corriente.)"
+	],
+	"levels/bathroom|Inspectables/Sink|repeat_lines": [
+		"(Me echo agua en la cara. Algo mejor.)"
+	],
+	"levels/bathroom|Inspectables/Bathtub|lines": [
+		"(La bañera. El patito de goma lleva aquí desde que tengo memoria.)",
+		"(Se llama Capitán. No hagas preguntas.)"
+	],
+	"levels/bathroom|Inspectables/Bathtub|repeat_lines": [
+		"(Capitán vigila la bañera. Siempre alerta.)"
+	],
+	"levels/bathroom|Inspectables/Towels|lines": [
+		"(La toalla azul es la mía. La rosa también, cuando la azul está mojada.)"
+	],
+	"levels/bathroom|Inspectables/Shelf|lines": [
+		"(Champú, cremas, papel de reserva... y una vela que huele a «brisa marina».)",
+		"(El mar no huele así.)"
+	],
+	"levels/bathroom|Inspectables/Scale|lines": [
+		"(La báscula. Hoy no, gracias.)"
+	],
+	"levels/bathroom|Inspectables/Scale|repeat_lines": [
+		"(He dicho que hoy no.)"
+	],
+	"levels/bathroom|Doors/HallDoor|locked_lines": [
+		"(Ahora no tengo nada que hacer ahí fuera.)"
+	],
+	"levels/hallway|Inspectables/Sideboard|lines": [
+		"(Una foto de la playa. Salgo con los ojos cerrados, como en todas.)",
+		"(Las llaves están en el cuenco. Por una vez, todo en su sitio.)"
+	],
+	"levels/hallway|Inspectables/Sideboard|repeat_lines": [
+		"(La lámpara de la abuela. Da más ambiente que luz.)"
+	],
+	"levels/hallway|Inspectables/Basket|lines": [
+		"(El cesto de la ropa sucia. Desborda.)",
+		"(Ese calcetín lleva colgando ahí desde el lunes.)"
+	],
+	"levels/hallway|Inspectables/ShoeRack|lines": [
+		"(Mis zapatillas rojas... con barro del partido del martes.)",
+		"(Si mamá las ve así, me mata.)"
+	],
+	"levels/hallway|Inspectables/ShoeRack|repeat_lines": [
+		"(Michi nos mira desde el cuadro. Juzgando, como siempre.)"
+	],
+	"levels/hallway|Inspectables/CoatRack|lines": [
+		"(El chubasquero amarillo de papá. Lo reconocerían desde un avión.)"
+	],
+	"levels/hallway|Inspectables/KidDrawing|lines": [
+		"(Un dibujo mío de cuando era pequeño. La casa, papá, mamá, yo... y Michi.)",
+		"(Le pinté la chimenea echando humo. Nuestra casa no tiene chimenea.)"
+	],
+	"levels/hallway|Doors/BedroomDoor|locked_lines": [
+		"(Ahora no tengo nada que hacer ahí fuera.)"
+	],
+	"levels/hallway|Doors/BathroomDoor|locked_lines": [
+		"(Ahora no tengo nada que hacer ahí fuera.)"
+	],
+	"levels/hallway|Doors/BathroomDoor|enter_lines": [
+		"(El baño. Ese cartel lo dibujé yo con siete años.)",
+		"(Mamá dice que es «arte contemporáneo». Nadie se atreve a quitarlo.)",
+		"(...Y ahora que lo pienso, llevo todo el día sin ir.)"
+	],
+	"levels/hallway|Doors/MomDoor|locked_lines": [
+		"(La habitación de mi madre...)",
+		"(Nunca me dejaron entrar. No sé por qué.)"
+	],
+	"levels/hallway|Doors/LivingRoomPassage|locked_lines": [
+		"(Ahora no tengo nada que hacer ahí fuera.)"
+	],
+	"levels/hallway|Doors/LivingRoomPassage|enter_lines": [
+		"(Se oye la tele del salón. Papá se ha vuelto a quedar dormido con las noticias...)",
+		"(...o eso creía.)"
+	],
+	"levels/hallway|MomShouts/ShoutHall|lines": [
+		"Mamá::¡Te oigo arrastrar los pies! ¡Más rápido, que no llegas!"
+	],
+	"levels/livingroom|Inspectables/Fridge|lines": [
+		"(Mi dibujo de cuando tenía seis años. Una casa, un sol y un señor que podría ser papá... o un árbol.)",
+		"(Papá dice que es su obra favorita. No lo ha quitado nunca.)"
+	],
+	"levels/livingroom|Inspectables/Fridge|repeat_lines": [
+		"(La lista de la compra pone «leche», «pan» y «¿?». Me da miedo preguntar.)"
+	],
+	"levels/livingroom|Inspectables/Sink|lines": [
+		"(Platos de la cena. Hoy me toca fregar a mí.)",
+		"(...Mañana. Hoy me toca mañana.)"
+	],
+	"levels/livingroom|Inspectables/Stove|lines": [
+		"(Lentejas de ayer. Y de anteayer.)",
+		"(Papá cocina como si viniera un regimiento a cenar.)"
+	],
+	"levels/livingroom|Inspectables/DiningTable|lines": [
+		"(Tres sillas. La de la cabecera es la de mamá.)",
+		"(Siempre está impecable... como si nadie se sentara nunca en ella.)"
+	],
+	"levels/livingroom|Inspectables/Calendar|lines": [
+		"(Hay un día marcado en rojo. No pone nada, solo el círculo.)"
+	],
+	"levels/livingroom|Inspectables/FamilyPhoto|lines": [
+		"(Papá y yo en la playa. Yo era tan canijo que tenía que estirar el brazo para darle la mano.)",
+		"(Él iba descalzo, con los vaqueros remangados. Yo no quise quitarme mis zapatillas rojas.)",
+		"(La hizo mamá, supongo. Ella no sale en ninguna foto de la casa.)"
+	],
+	"levels/livingroom|Inspectables/TV|lines": [
+		"(La tele sigue encendida y no hay nadie. Papá se ha ido a dormir y se la ha dejado puesta... otra vez.)",
+		"(«Última hora: no está pasando nada. Una paloma local se niega a moverse».)",
+		"(El presentador lo cuenta con la cara más seria del mundo. Y la paloma sale con corona.)"
+	],
+	"levels/livingroom|Inspectables/TV|repeat_lines": [
+		"(«Nuevo rey», pone. Mira, yo a esa paloma la respeto.)"
+	],
+	"levels/livingroom|Inspectables/CoffeeTable|lines": [
+		"(Palomitas a medio comer y una taza de café frío.)",
+		"(El mando está aquí. Podría apagar la tele... pero entonces la casa se queda muy callada.)"
+	],
+	"levels/livingroom|Inspectables/Sofa|lines": [
+		"(El sofá todavía está calentito. La manta, hecha un nudo, como siempre.)",
+		"(Aquí es donde papá «solo descansa los ojos un momento».)"
+	],
+	"levels/livingroom|Inspectables/Armchair|lines": [
+		"(La butaca del abuelo. Desde que no está, nadie se sienta en ella.)",
+		"(El tapete lo hizo la abuela. Pica muchísimo.)"
+	],
+	"levels/livingroom|Inspectables/Bookshelf|lines": [
+		"(Libros de cocina, guías de viajes que nunca hicimos...)",
+		"(...y un álbum de fotos cerrado con celo. Siempre ha estado así.)"
+	],
+	"levels/livingroom|Inspectables/Window|lines": [
+		"(Luna llena. Los vecinos de enfrente también tienen la luz encendida.)",
+		"(Me pregunto si alguien me estará mirando a mí ahora mismo.)"
+	],
+	"levels/livingroom|Doors/StreetDoor|locked_lines": [
+		"(La puerta de la calle.)",
+		"(Ahora mismo no me apetece salir.)"
+	],
+	"levels/livingroom|Doors/StreetDoor|locked_flag_lines": [
+		"(Todavía no puedo irme.)",
+		"(Antes tengo que prepararme para clase: la mochila y desayunar algo.)"
+	],
+	"levels/livingroom|Doors/StreetDoor|enter_lines": [
+		"(Bueno... allá vamos.)"
+	],
+	"levels/livingroom|Doors/HallPassage|locked_lines": [
+		"(Ahora no tengo nada que hacer ahí fuera.)"
+	],
+	"levels/livingroom|Mama/Talk|lines": [
+		"Mamá::¡Hombre! Mira quién se ha despertado.",
+		"Mamá::Había hecho la cena, ¿eh? Pero como tardabas tanto...",
+		"Mamá::...y como llevas todo el día durmiendo, pensé que ya no ibas a cenar.",
+		"Mamá::Así que me la he comido yo.",
+		"Evan::¿Toda?",
+		"Mamá::Toda. Estaba buenísima.",
+		"Evan::¿Y papá? ¿Tampoco ha cenado?",
+		"Mamá::Papá no viene esta semana. Le han vuelto a mandar a trabajar fuera del país.",
+		"Evan::...Otra vez.",
+		"Mamá::Ya lo sé, cariño. Se pasa el día trabajando para que no nos falte de nada.",
+		"Evan::Ya. Pero es que nunca le veo.",
+		"Mamá::...",
+		"Mamá::Bueno. Coge una pizza de la nevera y te la haces, anda."
+	],
+	"levels/livingroom|Mama/Talk|repeat_lines": [
+		"Mamá::La pizza está en la nevera, Evan. No tiene pérdida."
+	],
+	"levels/livingroom|Mama/Talk|flag_lines": [
+		"Mamá::¿Qué haces aún por aquí? Dientes y a la cama, que mañana hay clase.",
+		"Mamá::Y nada de quedarte con la consola, ¿eh? Que te conozco."
+	],
+	"levels/livingroom|Mama/Talk|stage_lines": {
+		"flags": [
+			"chapter1_woke_up",
+			"backpack_ready",
+			"breakfast_done",
+			"went_outside"
+		],
+		"stages": [
+			[
+				"Mamá::¡¿Todavía estás así?! ¡Evan, que son las ocho menos cuarto!",
+				"Mamá::Ve a por los deberes y la mochila, ¡corre!",
+				"Evan::Que síii..."
+			],
+			[
+				"Mamá::El desayuno está en la mesa. ¡Siéntate y come, que se te enfría!"
+			],
+			[
+				"Mamá::¿Qué haces aquí plantado? ¡El autobús, Evan! ¡Fuera, fuera!"
+			],
+			[
+				"Mamá::¿Otra vez aquí? ¡Que llegas tarde! ¡Vamos!"
+			]
+		]
+	},
+	"levels/livingroom|MorningStory/BreakfastTask|lines": [
+		"Mamá::¡Buenos días, dormilón! Te he dejado el desayuno en la mesa.",
+		"(Zumo, cereales y tostadas. Lo mejor del día, sin duda.)",
+		"Mamá::Come rápido, que como pierdas el autobús no te llevo, ¿eh?",
+		"Que sí, que sí...",
+		"(...)",
+		"(Listo. Mochila a la espalda y a la calle.)"
+	],
+	"levels/livingroom|MorningStory/ShoutLeave|lines": [
+		"Mamá::¡Evan! ¿Qué haces todavía aquí? ¡El autobús no espera!"
+	],
+	"levels/livingroom|MorningStory/ShoutLeave|repeat_lines": [
+		"Mamá::¿¡Sigues ahí!? ¡A la calle!",
+		"Mamá::¡Que me voy a enfadar, Evan! ¡Fuera!"
+	],
+	"levels/street|Inspectables/Bakery|lines": [
+		"(La panadería de la esquina. Huele a pan recién hecho desde aquí.)",
+		"(No hay tiempo... aunque una napolitana de chocolate...)",
+		"(No. Concéntrate, Evan.)"
+	],
+	"levels/street|Inspectables/Bakery|repeat_lines": [
+		"(Sigue oliendo de maravilla. Esto es una tortura.)"
+	],
+	"levels/street|Inspectables/Bench|lines": [
+		"(Un banco. Por las tardes siempre hay alguien dando de comer a las palomas.)"
+	],
+	"levels/street|Inspectables/Cat|lines": [
+		"(Un gato naranja me mira fijamente desde el portal de al lado.)",
+		"(Se parece un poco a Michi, el del cuadro del pasillo.)"
+	],
+	"levels/street|Inspectables/Cat|repeat_lines": [
+		"(Sigue mirándome. Juzgando, como Michi.)"
+	],
+	"levels/street|Inspectables/Home|lines": [
+		"(Mi casa. Desde fuera parece más pequeña.)",
+		"(La ropa tendida es de papá. Nadie le ha dicho que esa camiseta ya no se lleva.)"
+	],
+	"levels/street|Inspectables/CarGreen|lines": [
+		"(Un utilitario verde de los de toda la vida. Aún no entiendo cómo arranca.)",
+		"(Lleva ahí aparcado desde que tengo memoria. Casi forma parte de la casa.)"
+	],
+	"levels/street|Inspectables/CarGreen|repeat_lines": [
+		"(Tiene más años que yo. Y más kilómetros que mi bici.)"
+	],
+	"levels/street|Doors/HomeDoor|locked_lines": [
+		"(Ahora no tengo nada que hacer ahí fuera.)"
+	],
+	"levels/street|MorningStory/ArriveTrigger|lines": [
+		"(Uf... qué frío. Si todavía ni ha amanecido del todo.)",
+		"(El autobús para en la esquina de la derecha. Como lo pierda, mamá me mata.)"
+	],
+	"levels/street|MorningStory/BusTask|lines": [
+		"(La parada. Según el horario, el autobús pasa a las siete y diez.)",
+		"(Llego justo. Por una vez en la vida.)"
+	],
+	"levels/bus|Talk/Leo|lines": [
+		"Jade::Zzz...",
+		"(Jade duerme con la boca abierta y la cabeza contra el cristal.)",
+		"(Cada mañana igual. Respeto.)"
+	],
+	"levels/bus|Talk/Leo|repeat_lines": [
+		"Jade::Zzz... cinco minutitos más, mamá..."
+	],
+	"levels/bus|Talk/Marcos|lines": [
+		"Mike::Tío, ¿has visto el vídeo que subí ayer? ¡Ya tiene doce visitas!",
+		"Evan::Doce... Enhorabuena.",
+		"Mike::Seis son mías, pero cuentan igual."
+	],
+	"levels/bus|Talk/Marcos|repeat_lines": [
+		"Mike::Dale like, ¿eh? Que te veo."
+	],
+	"levels/bus|Talk/Hugo|lines": [
+		"Tommy::Oye, Evan... ¿no te parece que en este autobús nos parecemos todos un montón?",
+		"Evan::...",
+		"Evan::(Mejor no pensarlo mucho.)"
+	],
+	"levels/bus|Talk/Hugo|repeat_lines": [
+		"Tommy::Es que es muy raro, tío."
+	],
+	"levels/bus|Talk/Ivan|lines": [
+		"John::Shhh. Tengo los cascos puestos.",
+		"Evan::Pero si no te he dicho nada.",
+		"John::Shhh."
+	],
+	"levels/bus|Talk/Ruben|lines": [
+		"Brandon::Hoy toca educación física. Llevo el chándal debajo, por si acaso.",
+		"Evan::¿Por si acaso qué?",
+		"Brandon::Por si acaso, Evan. Por si acaso."
+	],
+	"levels/bus|Talk/Driver|lines": [
+		"Conductor::Siéntate, chaval, que como frene te comes la barra.",
+		"Evan::Vale, vale..."
+	],
+	"levels/bus|Talk/Driver|repeat_lines": [
+		"Conductor::Que te sientes, hombre."
+	],
+	"levels/school_street|Inspectables/Pablo|lines": [
+		"Chris::...y entonces le dije al profe que el perro se había comido el portátil.",
+		"Sarah::¿Y se lo creyó?",
+		"Chris::Me puso un cero. Y una nota para mis padres.",
+		"Evan::(Clásico.)"
+	],
+	"levels/school_street|Inspectables/Pablo|repeat_lines": [
+		"Sarah::No le hagas caso, Evan. Siempre se inventa cosas."
+	],
+	"levels/school_street|Inspectables/CarRed|lines": [
+		"(El coche rojo del profesor Harris. Lo lava cada domingo. Con cariño.)",
+		"(Dicen que hasta le ha puesto nombre. No quiero saberlo.)"
+	],
+	"levels/school_street|Inspectables/CarRed|repeat_lines": [
+		"(Mejor no apoyarse. Ni respirar cerca.)"
+	],
+	"levels/school_street|Inspectables/Van|lines": [
+		"(La furgoneta del catering del comedor. Hoy toca puré. Siempre toca puré.)"
+	],
+	"levels/school_street|Inspectables/Van|repeat_lines": [
+		"(Huele a croquetas desde aquí.)"
+	],
+	"levels/school_street|Inspectables/Chloe|lines": [
+		"Chloe::¿Qué miras?",
+		"Evan::Nada, nada. Buenos días.",
+		"Chloe::Ya. Lo que tú digas."
+	],
+	"levels/school_street|Inspectables/Chloe|repeat_lines": [
+		"Chloe::Si vas a preguntar por el examen, no tengo ni idea. Ni quiero tenerla."
+	],
+	"levels/school_street|Inspectables/Kiosk|lines": [
+		"(La papelería de enfrente del insti. Venden de todo: bolis, cromos, chuches...)",
+		"(Y sobres de cartas de Churrosaur. Peligro.)"
+	],
+	"levels/school_street|Inspectables/Sign|lines": [
+		"(El instituto Los Álamos. Tres plantas de ladrillo y ni un solo álamo a la vista.)",
+		"(Alguien debería decírselo al que le puso el nombre.)"
+	],
+	"levels/school_street|Doors/SchoolGate|locked_lines": [
+		"(Cerrada. La tiene que abrir el conserje... y siempre tarda una eternidad.)"
+	],
+	"levels/school_street|SchoolStory/ArriveTrigger|lines": [
+		"(Instituto Los Álamos. Mi segunda casa... por desgracia.)",
+		"(La verja todavía está cerrada. Me sentaré en el banco a esperar.)"
+	],
+	"levels/school_street|SchoolStory/Daniel/Talk|lines": [
+		"Daniel::¿Vas a entrar o qué? Que se nos hace tarde.",
+		"Evan::...Dame un momento."
+	],
+	"levels/school_street|SchoolStory/Daniel/Talk|repeat_lines": [
+		"Daniel::Tú dirás, ¿eh? Yo ya estoy listo."
+	],
+	"levels/school|Inspectables/Marcus|lines": [
+		"Marcus::Chsss. Espera. Estoy en el jefe final.",
+		"Evan::¿En serio? ¿Antes del examen?",
+		"Marcus::Hay prioridades, tío. El examen no tiene barra de vida.",
+		"Evan::(Un móvil con la pantalla entera. Qué envidia.)",
+		"Marcus::...Me han matado. Gracias, ¿eh?"
+	],
+	"levels/school|Inspectables/Marcus|repeat_lines": [
+		"Marcus::Voy por el nivel 47. En mates sigo en el tutorial."
+	],
+	"levels/school|Inspectables/Lily|lines": [
+		"Lily::Estirar antes de un examen oxigena el cerebro. Lo he leído.",
+		"Evan::¿Dónde?",
+		"Lily::En un sitio muy serio. Un vídeo de quince segundos.",
+		"Lily::Deberías probarlo. Tienes cara de no haber oxigenado nada en semanas."
+	],
+	"levels/school|Inspectables/Lily|repeat_lines": [
+		"Lily::Uno... dos... Si suspendo, por lo menos estaré flexible."
+	],
+	"levels/school|Inspectables/Fountain|lines": [
+		"(La fuente. Tiene un chicle pegado en el grifo.)",
+		"(Y otro en el botón. Y otro encima del otro. Es una obra de arte asquerosa.)",
+		"(...Y encima hay un charquito. Genial.)"
+	],
+	"levels/school|Inspectables/Fountain|repeat_lines": [
+		"(No. Ni loco.)"
+	],
+	"levels/school|Inspectables/LostFound|lines": [
+		"(Objetos perdidos. «Para siempre», dice el cartel. Qué optimista.)",
+		"(Un bolígrafo, un gorro rosa y... un calcetín tieso.)",
+		"(...Me suena. Mejor no pensar en de quién era.)"
+	],
+	"levels/school|Inspectables/LostFound|repeat_lines": [
+		"(El calcetín sigue mirándome.)"
+	],
+	"levels/school|Inspectables/WetFloor|lines": [
+		"(Cartel de «suelo mojado». El suelo está perfectamente seco.)",
+		"(Creo que lo pusieron una vez y se olvidaron de que el suelo se seca.)"
+	],
+	"levels/school|Inspectables/WetFloor|repeat_lines": [
+		"(Lo he pisado a propósito. Seco. Qué decepción.)"
+	],
+	"levels/school|Inspectables/Trophy|lines": [
+		"(La vitrina de trofeos. Hay una copa de 1998, un trofeo de ajedrez de cartón...)",
+		"(«Mejor asistencia: el conserje». Ni siquiera es una broma. Es un hecho.)"
+	],
+	"levels/school|Inspectables/PosterRun|lines": [
+		"(«PROHIBIDO CORRER». Y debajo: «salvo exámenes».)",
+		"(Alguien con sentido común escribió eso.)"
+	],
+	"levels/school|Inspectables/BoardA|lines": [
+		"(El tablón: «Vendo libro de mates (sin usar)». Qué mala señal.)",
+		"(Otro: «Perdido: mi dignidad, 3ºA». Alguien la perdió. Qué misterio.)",
+		"(Y «Delegado dimite otra vez». Seguimos.)"
+	],
+	"levels/school|Inspectables/BoardB|lines": [
+		"(Avisos: «Gato visto en el patio». «Clases particulares de siesta».)",
+		"(Y «Taquilla 12 huele RARO». Todos sabemos qué taquilla es.)"
+	],
+	"levels/school|Inspectables/PosterPen|lines": [
+		"(Cartel de «SE BUSCA»: un bolígrafo azul. Recompensa: 2 € y gratitud eterna.)",
+		"(Es el boli que me falta. Tiene que serlo. Siempre es el mío.)"
+	],
+	"levels/school|Inspectables/Clock|lines": [
+		"(El reloj del pasillo marca las 8:15. Lleva marcando las 8:15 desde que entré en primero.)",
+		"(Al menos acierta dos veces al día. Hoy no es una de ellas.)"
+	],
+	"levels/school|Inspectables/Extinguisher|lines": [
+		"(Un extintor. «En caso de examen: romper el cristal y huir», dicen que dicen.)",
+		"(Alguien ha dibujado una flecha hacia la puerta de salida. Muy considerado.)"
+	],
+	"levels/school|Inspectables/LockersA|lines": [
+		"(Taquillas. Una tiene pegada una nota: «Quien se haya llevado mi bocadillo, lo sé».)",
+		"(Nadie confiesa. Qué tensión para ser solo un bocadillo.)"
+	],
+	"levels/school|Inspectables/LockersB|lines": [
+		"(Una de las taquillas está entreabierta. Dentro hay... oscuridad.)",
+		"(Prefiero no mirar. Hay taquillas que no quieren ser abiertas.)"
+	],
+	"levels/school|Inspectables/Door1A|lines": [
+		"(1ºA. Oigo a un profesor decir: «¡Sacad un folio!» y a treinta personas suspirar a la vez.)"
+	],
+	"levels/school|Inspectables/Door1A|repeat_lines": [
+		"(Mejor no entrar. Es la clase del suspiro.)"
+	],
+	"levels/school|Inspectables/DoorStaff|lines": [
+		"(Sala de profesores. «NO MOLESTAR. Hay café. Y rencor.»)",
+		"(Se oye una cafetera y alguien susurrando «treinta y ocho exámenes... treinta y ocho exámenes...».)"
+	],
+	"levels/school|Inspectables/DoorStaff|repeat_lines": [
+		"(Ni de coña.)"
+	],
+	"levels/school|Inspectables/Door2B|lines": [
+		"(2ºB. «Silencio: aquí se duerme». Se oye un ronquido colectivo.)"
+	],
+	"levels/school|Inspectables/Door2B|repeat_lines": [
+		"(Le doy cinco minutos y se desmaya hasta el profe.)"
+	],
+	"levels/school|Inspectables/DoorLibrary|lines": [
+		"(Biblioteca. «Prohibido respirar fuerte».)",
+		"(Contengo la respiración por si acaso. ...Vale, ya no puedo.)"
+	],
+	"levels/school|Inspectables/Door3A|lines": [
+		"(3ºA. Se oye música de fondo... y un profe diciendo «¡apagad eso!». La música sigue.)"
+	],
+	"levels/school|Inspectables/Windows|lines": [
+		"(Por la ventana se ve el patio y un árbol enorme. Amanece.)",
+		"(Qué bonito sería estar fuera... durmiendo bajo ese árbol.)"
+	],
+	"levels/school|StairBlocker|lines": [
+		"¡Eh, eh, eh! ¿Adónde vas?",
+		"Arriba están las clases de los mayores, Evan. No se sube.",
+		"Primero el examen de mates. Luego ya veremos lo que se puede.",
+		"Evan::...Tenía que intentarlo.",
+		"Daniel::Anda, vamos. Que tu examen no se hace solo."
+	],
+	"levels/school|Doors/ExitDoor|locked_lines": [
+		"(Ahora no tengo nada que hacer ahí fuera.)"
+	],
+	"levels/school|Doors/MathDoor|locked_lines": [
+		"(Ahora no tengo nada que hacer ahí fuera.)"
+	],
+	"levels/school|Doors/MathDoor|enter_lines": [
+		"(3ºB. Matemáticas. Ahí dentro hay un examen con mi nombre.)",
+		"(...Cojo aire. Vamos allá.)"
+	],
+	"levels/school|Daniel/Talk|lines": [
+		"Daniel::¿Vas a entrar o qué? Que se nos hace tarde.",
+		"Evan::...Dame un momento."
+	],
+	"levels/school|Daniel/Talk|repeat_lines": [
+		"Daniel::Tú dirás, ¿eh? Yo ya estoy listo."
+	],
+	"levels/classroom|Daniel/Talk|lines": [
+		"Daniel::¿Vas a entrar o qué? Que se nos hace tarde.",
+		"Evan::...Dame un momento."
+	],
+	"levels/classroom|Daniel/Talk|repeat_lines": [
+		"Daniel::Tú dirás, ¿eh? Yo ya estoy listo."
+	],
+	"levels/classroom|TeacherTalk|lines": [
+		"Mr. Harris::Ahora no."
+	],
+	"levels/classroom|Inspectables/Blackboard|lines": [
+		"(La pizarra. «FINAL EXAM». Por si alguien tenía dudas.)",
+		"(Abajo hay una cara dibujada con una flecha: «robot». Se le parece bastante.)"
+	],
+	"levels/classroom|Inspectables/Blackboard|repeat_lines": [
+		"(Sigo sin saber cuánto vale la x. Y ya no pienso averiguarlo.)"
+	],
+	"levels/classroom|Inspectables/Bookshelf|lines": [
+		"(Libros de mates de todos los años. El más usado sirve para calzar la puerta.)"
+	],
+	"levels/classroom|Inspectables/Windows|lines": [
+		"(Fuera hace un día perfecto. Qué falta de respeto, en día de examen.)"
+	],
+	"levels/classroom|Doors/ExitDoor|locked_lines": [
+		"(No puedo irme en mitad del examen. Por desgracia.)"
+	],
+	"characters/Daniel|Talk|lines": [
+		"Daniel::¿Vas a entrar o qué? Que se nos hace tarde.",
+		"Evan::...Dame un momento."
+	],
+	"characters/Daniel|Talk|repeat_lines": [
+		"Daniel::Tú dirás, ¿eh? Yo ya estoy listo."
+	],
+	"characters/Mama|Talk|lines": [
+		"Mamá::¡Hombre! Mira quién se ha despertado.",
+		"Mamá::Había hecho la cena, ¿eh? Pero como tardabas tanto...",
+		"Mamá::...y como llevas todo el día durmiendo, pensé que ya no ibas a cenar.",
+		"Mamá::Así que me la he comido yo.",
+		"Evan::¿Toda?",
+		"Mamá::Toda. Estaba buenísima.",
+		"Evan::¿Y papá? ¿Tampoco ha cenado?",
+		"Mamá::Papá no viene esta semana. Le han vuelto a mandar a trabajar fuera del país.",
+		"Evan::...Otra vez.",
+		"Mamá::Ya lo sé, cariño. Se pasa el día trabajando para que no nos falte de nada.",
+		"Evan::Ya. Pero es que nunca le veo.",
+		"Mamá::...",
+		"Mamá::Bueno. Coge una pizza de la nevera y te la haces, anda."
+	],
+	"characters/Mama|Talk|repeat_lines": [
+		"Mamá::La pizza está en la nevera, Evan. No tiene pérdida."
+	],
+	"characters/Mama|Talk|flag_lines": [
+		"Mamá::¿Qué haces aún por aquí? Dientes y a la cama, que mañana hay clase.",
+		"Mamá::Y nada de quedarte con la consola, ¿eh? Que te conozco."
+	],
+	"characters/Mama|Talk|stage_lines": {
+		"flags": [
+			"chapter1_woke_up",
+			"backpack_ready",
+			"breakfast_done",
+			"went_outside"
+		],
+		"stages": [
+			[
+				"Mamá::¡¿Todavía estás así?! ¡Evan, que son las ocho menos cuarto!",
+				"Mamá::Ve a por los deberes y la mochila, ¡corre!",
+				"Evan::Que síii..."
+			],
+			[
+				"Mamá::El desayuno está en la mesa. ¡Siéntate y come, que se te enfría!"
+			],
+			[
+				"Mamá::¿Qué haces aquí plantado? ¡El autobús, Evan! ¡Fuera, fuera!"
+			],
+			[
+				"Mamá::¿Otra vez aquí? ¡Que llegas tarde! ¡Vamos!"
+			]
+		]
+	}
+}

@@ -13,6 +13,8 @@ signal departed
 @export var done_flag: String = "school_bus_left"
 @export var engine_sfx: AudioStream
 @export_group("Cámara")
+## Plano general (la cámara se aleja) mientras el bus se va. Desactivado: la cámara no se mueve.
+@export var use_camera_shot: bool = false
 @export var camera: Camera25D
 @export var shot_offset: Vector3 = Vector3(0.0, 5.0, 13.0)
 @export var shot_blend_time: float = 1.5
@@ -33,7 +35,7 @@ func _ready() -> void:
 
 func _leave() -> void:
 	await get_tree().create_timer(delay).timeout
-	if camera != null:
+	if camera != null and use_camera_shot:
 		_normal_offset = camera.offset
 		create_tween().tween_property(camera, "offset", shot_offset, shot_blend_time) \
 				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -48,7 +50,7 @@ func _leave() -> void:
 	await bus.drive_to(end_x, drive_time, Tween.TRANS_QUAD, Tween.EASE_IN).finished
 	bus.visible = false
 	bus.set_collision_enabled(false)
-	if camera != null:
+	if camera != null and use_camera_shot:
 		create_tween().tween_property(camera, "offset", _normal_offset, shot_blend_time) \
 				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	SaveManager.set_flag(done_flag, true)

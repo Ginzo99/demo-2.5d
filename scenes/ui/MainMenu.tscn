@@ -1,23 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dncd7v52wiap8"]
 
-[ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1_menu"]
-[ext_resource type="Theme" path="res://assets/ui/main_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://dc0tbudujqv2h" path="res://scripts/ui/MainMenu.gd" id="1_menu"]
+[ext_resource type="Theme" uid="uid://cw573a0p16uk4" path="res://assets/ui/main_theme.tres" id="2_theme"]
 [ext_resource type="PackedScene" path="res://scenes/ui/SettingsMenu.tscn" id="3_settings"]
-[ext_resource type="PackedScene" path="res://scenes/ui/CreditsScreen.tscn" id="4_credits"]
-[ext_resource type="Script" path="res://scripts/ui/TitleLogo.gd" id="5_0oadh"]
-[ext_resource type="Script" path="res://scripts/ui/SettingsMenu.gd" id="15_ayd4e"]
-[ext_resource type="Script" path="res://scripts/ui/CreditsScreen.gd" id="17_3da5a"]
-[ext_resource type="Script" path="res://scripts/ui/MenuBackground.gd" id="s_bg"]
-[ext_resource type="Script" path="res://scripts/ui/PaperButton.gd" id="s_paper"]
-[ext_resource type="Script" path="res://scripts/ui/SaveSlotsMenu.gd" id="s_slots"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/background.png" id="tex_bg"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/crumpled_1.png" id="tex_crumpled_1"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/crumpled_2.png" id="tex_crumpled_2"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/paper_1.png" id="tex_paper_1"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/paper_2.png" id="tex_paper_2"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/paper_3.png" id="tex_paper_3"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/paper_4.png" id="tex_paper_4"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/paper_5.png" id="tex_paper_5"]
+[ext_resource type="Script" uid="uid://26sk2vrwahoe" path="res://scripts/ui/TitleLogo.gd" id="5_0oadh"]
+[ext_resource type="Script" uid="uid://csggxecdwgoq8" path="res://scripts/ui/MenuBackground.gd" id="s_bg"]
+[ext_resource type="Script" uid="uid://8p6aosnmuhi" path="res://scripts/ui/PaperButton.gd" id="s_paper"]
+[ext_resource type="Script" uid="uid://gl6dbn0ye7ei" path="res://scripts/ui/SaveSlotsMenu.gd" id="s_slots"]
+[ext_resource type="Texture2D" uid="uid://bh4e1hguu50xs" path="res://assets/ui/menu/background.png" id="tex_bg"]
+[ext_resource type="Texture2D" uid="uid://dky1lsy84pw62" path="res://assets/ui/menu/crumpled_1.png" id="tex_crumpled_1"]
+[ext_resource type="Texture2D" uid="uid://j12araio1ejx" path="res://assets/ui/menu/crumpled_2.png" id="tex_crumpled_2"]
+[ext_resource type="Texture2D" uid="uid://eo8nrympyuyj" path="res://assets/ui/menu/paper_1.png" id="tex_paper_1"]
+[ext_resource type="Texture2D" uid="uid://bkpm2lhmkh6v1" path="res://assets/ui/menu/paper_2.png" id="tex_paper_2"]
+[ext_resource type="Texture2D" uid="uid://cbjimwj7hnsa" path="res://assets/ui/menu/paper_3.png" id="tex_paper_3"]
+[ext_resource type="Texture2D" uid="uid://craqdv01ddeqd" path="res://assets/ui/menu/paper_5.png" id="tex_paper_5"]
 
 [node name="MainMenu" type="Control" unique_id=1946372104]
 layout_mode = 3
@@ -67,7 +63,6 @@ theme_override_constants/separation = 2
 
 [node name="Title" type="Control" parent="Menu/HBox/TitleBox" unique_id=977299231]
 unique_name_in_owner = true
-modulate = Color(1, 0.95, 0.86, 1)
 layout_mode = 2
 size_flags_horizontal = 0
 script = ExtResource("5_0oadh")
@@ -109,17 +104,6 @@ crumpled_texture = ExtResource("tex_crumpled_1")
 tilt_degrees = -1.5
 paper_offset = Vector2(-8, 0)
 
-[node name="CreditsButton" type="Button" parent="Menu/HBox/VBox" unique_id=580488412]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(300, 128)
-layout_mode = 2
-text = "Créditos"
-script = ExtResource("s_paper")
-paper_texture = ExtResource("tex_paper_4")
-crumpled_texture = ExtResource("tex_crumpled_2")
-tilt_degrees = 3.0
-paper_offset = Vector2(20, 0)
-
 [node name="QuitButton" type="Button" parent="Menu/HBox/VBox" unique_id=2041898729]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 128)
@@ -146,38 +130,17 @@ offset_bottom = -20.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_type_variation = &"HintLabel"
-theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(1, 0.93, 0.8, 0.8)
 theme_override_colors/font_outline_color = Color(0.165, 0.094, 0.063, 0.9)
 theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
 text = "demo v0.1"
 horizontal_alignment = 2
 
-[node name="SettingsMenu" type="Control" parent="." unique_id=910235777 instance=ExtResource("3_settings")]
+[node name="SettingsMenu" parent="." unique_id=910235777 instance=ExtResource("3_settings")]
 unique_name_in_owner = true
-process_mode = 3
 visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_theme")
-script = ExtResource("15_ayd4e")
-
-[node name="CreditsScreen" type="Control" parent="." unique_id=145167620 instance=ExtResource("4_credits")]
-unique_name_in_owner = true
-process_mode = 3
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_theme")
-script = ExtResource("17_3da5a")
 
 [node name="LoadMenu" type="Control" parent="." unique_id=1003877079]
 unique_name_in_owner = true

@@ -15,6 +15,8 @@ const MAX_FONT_SIZE: int = 64
 
 # --- Gráficos ---
 var fullscreen: bool = false
+var _windowed_size: Vector2i = Vector2i.ZERO
+var _windowed_position: Vector2i = Vector2i.ZERO
 var vsync: bool = true
 var resolution_scale: float = 1.0
 
@@ -32,8 +34,10 @@ var subtitle_font_size: int = 28
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	load_settings()
 	apply_all()
+	get_window().size_changed.connect(_on_window_size_changed)
 
 
 # ---------------------------------------------------------------- Persistencia
@@ -158,8 +162,43 @@ func set_subtitle_font_size(value: int) -> void:
 # ------------------------------------------------------------------ Internos
 
 func _apply_fullscreen() -> void:
-	var mode: DisplayServer.WindowMode = DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
-	DisplayServer.window_set_mode(mode)
+	var window: Window = get_window()
+	var is_full: bool = window.mode == Window.MODE_FULLSCREEN or window.mode == Window.MODE_EXCLUSIVE_FULLSCREEN
+	if fullscreen == is_full:
+		return
+	if fullscreen:
+		_windowed_size = window.size
+		_windowed_position = window.position
+		window.mode = Window.MODE_FULLSCREEN
+	else:
+		window.mode = Window.MODE_WINDOWED
+		# Al salir se recupera el tamaño y la posición de antes (o 1280x720 centrado si no hay).
+		var screen: int = window.current_screen
+		var size_back: Vector2i = _windowed_size if _windowed_size != Vector2i.ZERO else Vector2i(1280, 720)
+		var usable: Rect2i = DisplayServer.screen_get_usable_rect(screen)
+		size_back = Vector2i(mini(size_back.x, usable.size.x), mini(size_back.y, usable.size.y))
+		window.size = size_back
+		window.position = _windowed_position if _windowed_size != Vector2i.ZERO else usable.position + (usable.size - size_back) / 2
+
+
+## F11 / Alt+Intro alternan pantalla completa en cualquier pantalla y lo dejan guardado.
+func _input(event: InputEvent) -> void:
+	var key: InputEventKey = event as InputEventKey
+	if key == null or not key.pressed or key.echo:
+		return
+	if key.keycode == KEY_F11 or (key.keycode == KEY_ENTER and key.alt_pressed):
+		get_viewport().set_input_as_handled()
+		set_fullscreen(not fullscreen)
+		save_settings()
+
+
+## Si el sistema cambia el modo de ventana por su cuenta, el ajuste se pone al día.
+func _on_window_size_changed() -> void:
+	var window: Window = get_window()
+	var is_full: bool = window.mode == Window.MODE_FULLSCREEN or window.mode == Window.MODE_EXCLUSIVE_FULLSCREEN
+	if is_full != fullscreen:
+		fullscreen = is_full
+		setting_changed.emit("graphics", "fullscreen", fullscreen)
 
 
 func _apply_vsync() -> void:

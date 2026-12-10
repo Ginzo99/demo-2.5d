@@ -1,6 +1,6 @@
 class_name MainMenu
 extends Control
-## Menú principal: Continuar (si hay partida), Jugar/Nueva partida, Ajustes, Créditos y Salir.
+## Menú principal: Continuar (si hay partida), Jugar/Nueva partida, Ajustes (los créditos están dentro) y Salir.
 ## Continuar: con una sola partida guardada la carga directamente; con varias abre la lista
 ## (SaveSlotsMenu) para elegir o borrar.
 
@@ -30,10 +30,8 @@ extends Control
 @onready var _continue_button: Button = %ContinueButton
 @onready var _new_game_button: Button = %NewGameButton
 @onready var _settings_button: Button = %SettingsButton
-@onready var _credits_button: Button = %CreditsButton
 @onready var _quit_button: Button = %QuitButton
 @onready var _settings_menu: SettingsMenu = %SettingsMenu
-@onready var _credits_screen: CreditsScreen = %CreditsScreen
 @onready var _load_menu: SaveSlotsMenu = %LoadMenu
 @onready var _title_box: Control = %TitleBox
 @onready var _title: TitleLogo = %Title
@@ -51,10 +49,8 @@ func _ready() -> void:
 	_bind_action(_continue_button, _on_continue_pressed)
 	_bind_action(_new_game_button, _on_new_game_pressed)
 	_bind_action(_settings_button, _open_submenu.bind(_settings_menu))
-	_bind_action(_credits_button, _open_submenu.bind(_credits_screen))
 	_bind_action(_quit_button, _on_quit_pressed)
 	_settings_menu.closed.connect(_on_submenu_closed.bind(_settings_button))
-	_credits_screen.closed.connect(_on_submenu_closed.bind(_credits_button))
 	_load_menu.slot_selected.connect(_on_load_slot_selected)
 	_load_menu.closed.connect(_on_load_menu_closed)
 	SaveManager.load_failed.connect(_on_load_failed)
@@ -200,7 +196,7 @@ func _on_load_failed(_slot: String, message: String) -> void:
 
 
 func _buttons() -> Array[Control]:
-	return [_continue_button, _new_game_button, _settings_button, _credits_button, _quit_button]
+	return [_continue_button, _new_game_button, _settings_button, _quit_button]
 
 
 func _first_button() -> Button:

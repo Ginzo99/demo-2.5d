@@ -56,7 +56,7 @@ func _initialize() -> void:
 
 	_save_png(_kitchen_tiles(), "kitchen_tiles.png")
 	_save_png(_night_window(), "night_window.png")
-	_save_png(_calendar(), "calendar.png")
+	# calendar.png sale de tools/build_new_art.py
 	quit()
 
 
@@ -136,19 +136,7 @@ func _coffee_table() -> VoxelBuilder:
 	b.box(Vector3i(-10, 4, -4), Vector3i(-2, 6, 3), Color("c4452f"), 0.04) # Revistas.
 	b.box(Vector3i(-9, 6, -4), Vector3i(-1, 7, 3), Color("3f6fc4"), 0.04)
 	b.wood_box(Vector3i(-16, 11, -8), Vector3i(16, 13, 8), WOOD, 0)
-	# Mando a distancia.
-	b.box(Vector3i(-12, 13, 0), Vector3i(-10, 14, 6), PLASTIC_DARK, 0.0)
-	b.set_voxel(Vector3i(-11, 14, 4), Color("e8645a"), 0.0)
-	# Taza con asa.
-	b.box(Vector3i(5, 13, -4), Vector3i(8, 17, -1), WHITE, 0.02)
-	b.set_voxel(Vector3i(6, 16, -3), Color("6b4a32"), 0.0)
-	b.box(Vector3i(8, 14, -3), Vector3i(9, 16, -2), WHITE, 0.0)
-	# Bol de palomitas.
-	_ellipse(b, 0.0, 1.0, 4.5, 4.0, 13, 16, Color("e8645a"))
-	_erase_ellipse(b, 0.0, 1.0, 3.5, 3.0, 15, 16)
-	for p: Vector3i in [Vector3i(-2, 16, 0), Vector3i(0, 16, 2), Vector3i(1, 16, -1), Vector3i(-1, 17, 1), Vector3i(2, 16, 1), Vector3i(0, 17, 0), Vector3i(-3, 16, 2)]:
-		b.set_voxel(p, Color("fff3c4"), 0.08)
-	b.set_voxel(Vector3i(9, 13, 4), Color("fff3c4"), 0.0) # Palomita caída.
+	# Mando, taza y bol de palomitas: sprites (assets/sprites/decor) puestos en la escena.
 	return b
 
 
@@ -257,10 +245,7 @@ func _counter() -> VoxelBuilder:
 	_ellipse(b, 22.0, 9.0, 4.0, 4.0, 30, 37, METAL)
 	b.box(Vector3i(21, 37, 8), Vector3i(23, 38, 10), PLASTIC_DARK, 0.0)
 	b.box(Vector3i(26, 33, 8), Vector3i(29, 34, 10), METAL, 0.0) # Pitorro.
-	# Botes, tabla de cortar y paño.
-	for i: int in 3:
-		b.box(Vector3i(33 + i * 5, 29, 2), Vector3i(37 + i * 5, 36 - i, 6), [Color("f2f1ec"), Color("d9a441"), Color("c4452f")][i], 0.03)
-		b.box(Vector3i(33 + i * 5, 36 - i, 2), Vector3i(37 + i * 5, 37 - i, 6), WOOD_DARK, 0.0)
+	# Tabla de cortar y paño (los botes son sprites: tools/apply_new_art.gd).
 	b.wood_box(Vector3i(34, 29, 9), Vector3i(48, 30, 16), WOOD_LIGHT, 0, 0.05)
 	b.box(Vector3i(-14, 20, 19), Vector3i(-9, 27, 20), Color("e8645a"), 0.03) # Paño colgado.
 	return b
@@ -337,33 +322,70 @@ func _fridge() -> VoxelBuilder:
 func _dining_table() -> VoxelBuilder:
 	var b: VoxelBuilder = VoxelBuilder.new()
 	b.seed_value = 271
-	_legs(b, -18, 18, -12, 12, 22, WOOD_DARK)
-	b.wood_box(Vector3i(-19, 22, -13), Vector3i(19, 24, 13), WOOD, 0)
-	# Mantel de cuadros en el centro.
-	for x: int in range(-12, 12):
-		for z: int in range(-8, 8):
-			var check: bool = (x / 2 + z / 2) % 2 == 0
-			b.set_voxel(Vector3i(x, 24, z), Color("c4452f") if check else Color("f2ead8"), 0.02)
-	# Sillas.
-	_chair(b, Vector3i(-9, 0, -22), 0) # Detrás, mirando a +z.
-	_chair(b, Vector3i(9, 0, -22), 0)
-	_chair(b, Vector3i(-28, 0, 0), 1) # Cabecera izquierda, mirando a +x.
+	# Patas torneadas: pie oscuro, caña y capitel, con travesaños bajos a juego.
+	for p: Vector2i in [Vector2i(-18, -12), Vector2i(15, -12), Vector2i(-18, 9), Vector2i(15, 9)]:
+		b.box(Vector3i(p.x, 0, p.y), Vector3i(p.x + 3, 2, p.y + 3), WOOD_DARK.darkened(0.15), 0.02)
+		b.wood_box(Vector3i(p.x, 2, p.y), Vector3i(p.x + 3, 6, p.y + 3), WOOD_DARK, 1)
+		b.wood_box(Vector3i(p.x + 1, 6, p.y + 1), Vector3i(p.x + 2, 18, p.y + 2), WOOD_DARK, 1)
+		b.wood_box(Vector3i(p.x, 18, p.y), Vector3i(p.x + 3, 22, p.y + 3), WOOD_DARK, 1)
+	b.wood_box(Vector3i(-17, 7, -11), Vector3i(17, 8, -10), WOOD_DARK, 0)
+	b.wood_box(Vector3i(-17, 7, 10), Vector3i(17, 8, 11), WOOD_DARK, 0)
+	b.wood_box(Vector3i(-17, 7, -10), Vector3i(-16, 8, 10), WOOD_DARK, 2)
+	b.wood_box(Vector3i(16, 7, -10), Vector3i(17, 8, 10), WOOD_DARK, 2)
+	# Faldón bajo el tablero y cajón en el lado largo.
+	b.wood_box(Vector3i(-17, 19, -11), Vector3i(17, 22, -10), WOOD, 0)
+	b.wood_box(Vector3i(-17, 19, 10), Vector3i(17, 22, 11), WOOD, 0)
+	b.wood_box(Vector3i(-17, 19, -10), Vector3i(-16, 22, 10), WOOD, 2)
+	b.wood_box(Vector3i(16, 19, -10), Vector3i(17, 22, 10), WOOD, 2)
+	b.box(Vector3i(-6, 20, 11), Vector3i(6, 21, 12), WOOD_LIGHT, 0.02)
+	b.box(Vector3i(-1, 19, 12), Vector3i(1, 20, 13), METAL_DARK, 0.0) # Tirador.
+	# Tablero: canto biselado y tablones con juntas.
+	b.wood_box(Vector3i(-19, 22, -13), Vector3i(19, 23, 13), WOOD_DARK, 0)
+	b.wood_box(Vector3i(-19, 23, -13), Vector3i(19, 24, 13), WOOD_LIGHT, 0, 0.05)
+	for z: int in [-8, -3, 2, 7]:
+		b.box(Vector3i(-18, 23, z), Vector3i(18, 24, z + 1), WOOD, 0.03)
+	for x: int in [-18, 17]:
+		b.box(Vector3i(x, 23, -12), Vector3i(x + 1, 24, 12), WOOD, 0.03)
+	# Sillas algo separadas y torcidas, como si se hubieran levantado hace un rato.
+	_chair(b, Vector3i(-10, 0, -20), 0)
+	_chair(b, Vector3i(9, 0, -23), 0)
+	_chair(b, Vector3i(-27, 0, 2), 1)
 	return b
 
 
-## Silla simple; `dir` 0 = mira a +z (respaldo en -z), 1 = mira a +x (respaldo en -x).
+## Silla de comedor; `dir` 0 = mira a +z (respaldo en -z), 1 = mira a +x (respaldo en -x).
 func _chair(b: VoxelBuilder, c: Vector3i, dir: int) -> void:
 	var r: int = 6
-	_legs_at(b, c.x - r, c.x + r, c.z - r, c.z + r, 14)
+	# Patas con pie, travesaños y cojín.
+	var corners: Array[Vector2i] = [Vector2i(c.x - r, c.z - r), Vector2i(c.x + r - 2, c.z - r),
+			Vector2i(c.x - r, c.z + r - 2), Vector2i(c.x + r - 2, c.z + r - 2)]
+	for p: Vector2i in corners:
+		b.box(Vector3i(p.x, 0, p.y), Vector3i(p.x + 2, 1, p.y + 2), WOOD_DARK.darkened(0.2), 0.02)
+		b.wood_box(Vector3i(p.x, 1, p.y), Vector3i(p.x + 2, 14, p.y + 2), WOOD_DARK, 1)
+	b.wood_box(Vector3i(c.x - r + 2, 5, c.z - r), Vector3i(c.x + r - 2, 6, c.z - r + 1), WOOD_DARK, 0)
+	b.wood_box(Vector3i(c.x - r + 2, 5, c.z + r - 1), Vector3i(c.x + r - 2, 6, c.z + r), WOOD_DARK, 0)
+	b.wood_box(Vector3i(c.x - r, 5, c.z - r + 2), Vector3i(c.x - r + 1, 6, c.z + r - 2), WOOD_DARK, 2)
+	b.wood_box(Vector3i(c.x + r - 1, 5, c.z - r + 2), Vector3i(c.x + r, 6, c.z + r - 2), WOOD_DARK, 2)
 	b.wood_box(Vector3i(c.x - r, 14, c.z - r), Vector3i(c.x + r, 16, c.z + r), WOOD_LIGHT, 0, 0.05)
+	b.box(Vector3i(c.x - r + 1, 16, c.z - r + 1), Vector3i(c.x + r - 1, 17, c.z + r - 1), Color("b9503c"), 0.04) # Cojín.
+	b.box(Vector3i(c.x - r + 2, 17, c.z - r + 2), Vector3i(c.x + r - 2, 18, c.z + r - 2), Color("c9604a"), 0.04)
+	# Respaldo: montantes, tres listones y travesaño superior.
 	if dir == 0:
-		b.box(Vector3i(c.x - r, 16, c.z - r), Vector3i(c.x - r + 2, 30, c.z - r + 2), WOOD_DARK, 0.02)
-		b.box(Vector3i(c.x + r - 2, 16, c.z - r), Vector3i(c.x + r, 30, c.z - r + 2), WOOD_DARK, 0.02)
-		b.box(Vector3i(c.x - r, 24, c.z - r), Vector3i(c.x + r, 30, c.z - r + 2), WOOD_LIGHT, 0.03)
+		var z0: int = c.z - r
+		b.wood_box(Vector3i(c.x - r, 16, z0), Vector3i(c.x - r + 2, 31, z0 + 2), WOOD_DARK, 1)
+		b.wood_box(Vector3i(c.x + r - 2, 16, z0), Vector3i(c.x + r, 31, z0 + 2), WOOD_DARK, 1)
+		for k: int in 3:
+			b.wood_box(Vector3i(c.x - 3 + k * 2, 17, z0), Vector3i(c.x - 2 + k * 2, 28, z0 + 1), WOOD_LIGHT, 1)
+		b.wood_box(Vector3i(c.x - r, 28, z0), Vector3i(c.x + r, 31, z0 + 2), WOOD_LIGHT, 0, 0.05)
+		b.wood_box(Vector3i(c.x - r + 2, 31, z0), Vector3i(c.x + r - 2, 32, z0 + 2), WOOD_LIGHT, 0, 0.05)
 	else:
-		b.box(Vector3i(c.x - r, 16, c.z - r), Vector3i(c.x - r + 2, 30, c.z - r + 2), WOOD_DARK, 0.02)
-		b.box(Vector3i(c.x - r, 16, c.z + r - 2), Vector3i(c.x - r + 2, 30, c.z + r), WOOD_DARK, 0.02)
-		b.box(Vector3i(c.x - r, 24, c.z - r), Vector3i(c.x - r + 2, 30, c.z + r), WOOD_LIGHT, 0.03)
+		var x0: int = c.x - r
+		b.wood_box(Vector3i(x0, 16, c.z - r), Vector3i(x0 + 2, 31, c.z - r + 2), WOOD_DARK, 1)
+		b.wood_box(Vector3i(x0, 16, c.z + r - 2), Vector3i(x0 + 2, 31, c.z + r), WOOD_DARK, 1)
+		for k: int in 3:
+			b.wood_box(Vector3i(x0, 17, c.z - 3 + k * 2), Vector3i(x0 + 1, 28, c.z - 2 + k * 2), WOOD_LIGHT, 1)
+		b.wood_box(Vector3i(x0, 28, c.z - r), Vector3i(x0 + 2, 31, c.z + r), WOOD_LIGHT, 2, 0.05)
+		b.wood_box(Vector3i(x0, 31, c.z - r + 2), Vector3i(x0 + 2, 32, c.z + r - 2), WOOD_LIGHT, 2, 0.05)
 
 
 func _legs_at(b: VoxelBuilder, x0: int, x1: int, z0: int, z1: int, h: int) -> void:

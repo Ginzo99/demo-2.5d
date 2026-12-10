@@ -58,6 +58,20 @@ func _process(delta: float) -> void:
 			_walk(delta)
 
 
+## Detiene al caminante y lo oculta (p. ej. durante una escena); `resume_walking` lo reinicia desde cero.
+func stop_walking() -> void:
+	set_process(false)
+	_hide()
+	_state = &"wait"
+
+
+func resume_walking() -> void:
+	_hide()
+	_state = &"wait"
+	_timer = start_delay
+	set_process(true)
+
+
 func _start() -> void:
 	_index = 0
 	_distance = 0.0

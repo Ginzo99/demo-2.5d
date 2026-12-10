@@ -3,28 +3,26 @@
 [ext_resource type="Script" path="res://scripts/characters/NPCWalker.gd" id="1_walker"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/mama/mama_frames.tres" id="2_frames"]
 [ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="3_insp"]
+[ext_resource type="Script" path="res://scripts/InspectableItem.gd" id="4_ub2h1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mama"]
 radius = 0.3
 height = 1.8
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_talk"]
-size = Vector3(1.6, 1.8, 1.6)
-
-[node name="Mama" type="CharacterBody3D" node_paths=PackedStringArray("sprite", "talk_area")]
+[node name="Mama" type="CharacterBody3D" unique_id=1629985790 node_paths=PackedStringArray("sprite", "talk_area")]
 floor_snap_length = 0.25
 script = ExtResource("1_walker")
 sprite = NodePath("Visual/Sprite")
-talk_area = NodePath("Talk")
 persist_id = "mama"
+talk_area = NodePath("Talk")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=796905389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_mama")
 
-[node name="Visual" type="Node3D" parent="."]
+[node name="Visual" type="Node3D" parent="." unique_id=902065786]
 
-[node name="Sprite" type="AnimatedSprite3D" parent="Visual"]
+[node name="Sprite" type="AnimatedSprite3D" parent="Visual" unique_id=1123717363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8736, 0)
 pixel_size = 0.00666
 shaded = true
@@ -34,16 +32,16 @@ sprite_frames = ExtResource("2_frames")
 animation = &"idle_down"
 autoplay = "idle_down"
 
-[node name="Talk" parent="." instance=ExtResource("3_insp")]
-prompt_text = "Hablar"
+[node name="Talk" type="Area3D" parent="." unique_id=63269638 instance=ExtResource("3_insp")]
+script = ExtResource("4_ub2h1")
 item_id = "npc_mama"
-lines = PackedStringArray("Mamá::¡Hombre! Mira quién se ha despertado.", "Mamá::Había hecho la cena, ¿eh? Pero como tardabas tanto...", "Mamá::...y como llevas todo el día durmiendo, pensé que ya no ibas a cenar.", "Mamá::Así que me la he comido yo.", "Evan::¿Toda?", "Mamá::Toda. Estaba buenísima.", "Evan::¿Y papá? ¿Tampoco ha cenado?", "Mamá::Papá no viene esta semana. Le han vuelto a mandar a trabajar fuera del país.", "Evan::...Otra vez.", "Mamá::Ya lo sé, cariño. Se pasa el día trabajando para que no nos falte de nada.", "Evan::Ya. Pero es que nunca le veo.", "Mamá::...", "Mamá::Bueno. Coge una pizza de la nevera y te la haces, anda.")
-repeat_lines = PackedStringArray("Mamá::La pizza está en la nevera, Evan. No tiene pérdida.")
-set_flag_on_finish = "pizza_task"
+lines = PackedStringArray("T_MAMA_TALK_L_01", "T_MAMA_TALK_L_02", "T_MAMA_TALK_L_03", "T_MAMA_TALK_L_04", "T_MAMA_TALK_L_05", "T_MAMA_TALK_L_06", "T_MAMA_TALK_L_07", "T_MAMA_TALK_L_08", "T_MAMA_TALK_L_09", "T_MAMA_TALK_L_10", "T_MAMA_TALK_L_11", "T_MAMA_TALK_L_12", "T_MAMA_TALK_L_13")
+repeat_lines = PackedStringArray("T_MAMA_TALK_R_01", "T_MAMA_TALK_R_02")
 flag_condition = "pizza_eaten"
-flag_lines = PackedStringArray("Mamá::¿Qué haces aún por aquí? Dientes y a la cama, que mañana hay clase.", "Mamá::Y nada de quedarte con la consola, ¿eh? Que te conozco.")
+flag_lines = PackedStringArray("T_MAMA_TALK_F_01", "T_MAMA_TALK_F_02")
 stage_flags = PackedStringArray("chapter1_woke_up", "backpack_ready", "breakfast_done", "went_outside")
-stage_lines = Array[PackedStringArray]([PackedStringArray("Mamá::¡¿Todavía estás así?! ¡Evan, que son las ocho menos cuarto!", "Mamá::Ve a por los deberes y la mochila, ¡corre!", "Evan::Que síii..."), PackedStringArray("Mamá::El desayuno está en la mesa. ¡Siéntate y come, que se te enfría!"), PackedStringArray("Mamá::¿Qué haces aquí plantado? ¡El autobús, Evan! ¡Fuera, fuera!"), PackedStringArray("Mamá::¿Otra vez aquí? ¡Que llegas tarde! ¡Vamos!")])
-
-[node name="CollisionShape3D" parent="Talk" index="0"]
-shape = SubResource("BoxShape3D_talk")
+stage_lines = Array[PackedStringArray]([PackedStringArray("T_MAMA_TALK_S1_01", "T_MAMA_TALK_S1_02", "T_MAMA_TALK_S1_03"), PackedStringArray("T_MAMA_TALK_S2_01"), PackedStringArray("T_MAMA_TALK_S3_01"), PackedStringArray("T_MAMA_TALK_S4_01")])
+set_flag_on_finish = "pizza_task"
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
+prompt_text = "Examinar"

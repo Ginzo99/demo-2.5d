@@ -13,6 +13,13 @@ const PLAYER_GROUP: StringName = &"player"
 ## "Hablante::Texto" (el hablante por defecto es `speaker_name`).
 @export var lines: PackedStringArray = PackedStringArray()
 @export var speaker_name: String = "Daniel"
+@export_group("Segundo bloqueo")
+## Con `unlock_flag` ya a true: si esta flag también está a true y `final_flag` no, vuelve a bloquear con `relock_lines`
+## (p. ej. tras la pelea del pasillo: hay que recoger la clase). Vacío = no hay segundo bloqueo.
+@export var relock_flag: String = ""
+@export var final_flag: String = ""
+@export var relock_lines: PackedStringArray = PackedStringArray()
+@export_group("")
 ## Hasta dónde se aparta andando el Player (X en mundo; conserva su Z).
 @export var push_back_x: float = 0.0
 ## Velocidad (m/s) a la que camina al apartarse.
@@ -33,19 +40,29 @@ func _ready() -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if _busy or not enabled or not body.is_in_group(PLAYER_GROUP):
 		return
-	if not unlock_flag.is_empty() and SaveManager.get_flag(unlock_flag, false) == true:
+	var active: PackedStringArray = _active_lines()
+	if active.is_empty():
 		return
-	_run(body as PlayerController)
+	_run(body as PlayerController, active)
 
 
-func _run(player: PlayerController) -> void:
+## Textos del bloqueo vigente (vacío = el paso está libre).
+func _active_lines() -> PackedStringArray:
+	if not unlock_flag.is_empty() and SaveManager.get_flag(unlock_flag, false) == true:
+		if not relock_flag.is_empty() and SaveManager.get_flag(relock_flag, false) == true 				and (final_flag.is_empty() or SaveManager.get_flag(final_flag, false) != true):
+			return relock_lines
+		return PackedStringArray()
+	return lines
+
+
+func _run(player: PlayerController, active_lines: PackedStringArray) -> void:
 	_busy = true
 	blocked.emit()
 	if player != null:
 		player.set_can_move(false)
 	var box: DialogueBox = get_tree().get_first_node_in_group(DialogueBox.GROUP) as DialogueBox
-	if box != null and not lines.is_empty():
-		if box.start_dialogue(DialogueBox.build_lines(lines, speaker_name), null):
+	if box != null and not active_lines.is_empty():
+		if box.start_dialogue(DialogueBox.build_lines(active_lines, speaker_name), null):
 			await box.dialogue_finished
 	if player != null:
 		await _walk_away(player)

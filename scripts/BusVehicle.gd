@@ -44,6 +44,21 @@ signal arrived
 @export_range(0.0, 1.0) var shadow_strength: float = 0.55
 @export var shadow_height: float = -0.125
 
+@export_group("Tubos del techo")
+## Posición x (m) de cada tubo fluorescente del lateral de la acera (coincide con build_bus_vehicle.gd).
+const TUBE_X: Array[float] = [-3.125, -2.125, -1.125, 1.1875, 2.1875, 3.1875, 4.1875]
+## Comportamiento de cada tubo: 0 fijo, 1 parpadeo nervioso a ráfagas, 2 fundido, 3 intermitente lento,
+## 4 fundido con chispazos ocasionales.
+const TUBE_MODE: Array[int] = [0, 1, 2, 3, 0, 4, 1]
+const TUBE_Y: float = 2.69
+const TUBE_Z: float = -1.047
+const TUBE_LIGHTS_MAT: String = "res://assets/materials/bus/lights.tres"
+## Brillo emisivo y energía de la luz local de un tubo encendido.
+@export var tube_emission: float = 2.4
+## Factor de las luces generales del habitáculo (más bajo = interior más oscuro).
+@export_range(0.1, 1.5) var cabin_light_scale: float = 0.6
+@export var tube_light_energy: float = 0.7
+
 @export_group("Audio")
 @export var door_sfx: AudioStream
 
@@ -62,6 +77,11 @@ var _collision_on: bool = true
 var virtual_speed: float = 0.0
 var _shadow: MeshInstance3D
 var _wheels_shown: bool = true
+var _tubes: Array[MeshInstance3D] = []
+var _tube_lamps: Array[OmniLight3D] = []
+var _tube_levels: Array[float] = []
+var _cabin_base: Array[float] = []
+var _lights_on: bool = true
 
 
 func _ready() -> void:
@@ -69,11 +89,18 @@ func _ready() -> void:
 		_closed_positions.append(leaf.position)
 	_last_x = global_position.x
 	_build_shadow()
+	_build_tubes()
+	for l: Light3D in lights:
+		_cabin_base.append(l.light_energy * cabin_light_scale)
 	set_wheels_visible(not start_wheels_hidden)
 	set_cutaway(start_cutaway, 0.0)
 	set_collision_enabled(start_collision)
 	if start_doors_open:
 		open_doors(0.0)
+
+
+func _process(_delta: float) -> void:
+	_update_tubes()
 
 
 func _physics_process(delta: float) -> void:
@@ -196,8 +223,101 @@ func _apply_collision() -> void:
 
 
 func set_lights_on(on: bool) -> void:
+	_lights_on = on
 	for l: Light3D in lights:
 		l.visible = on
+	_update_tubes()
+
+
+## Tubos fluorescentes del techo: emisivos + una luz local pequeña. Algunos están fundidos y otros parpadean.
+func _build_tubes() -> void:
+	var host: Node3D = body if body != null else self
+	var base: ShaderMaterial = load(TUBE_LIGHTS_MAT) as ShaderMaterial
+	for i: int in TUBE_X.size():
+		var box: BoxMesh = BoxMesh.new()
+		box.size = Vector3(0.84, 0.09, 0.025)
+		var tube: MeshInstance3D = MeshInstance3D.new()
+		tube.name = "Tube%d" % i
+		tube.mesh = box
+		tube.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var mat: ShaderMaterial = base.duplicate() as ShaderMaterial
+		mat.set_shader_parameter("tint", Color("fff1d6"))
+		tube.material_override = mat
+		tube.position = Vector3(TUBE_X[i], TUBE_Y, TUBE_Z)
+		host.add_child(tube)
+		_tubes.append(tube)
+		var lamp: OmniLight3D = OmniLight3D.new()
+		lamp.name = "TubeLight%d" % i
+		lamp.light_color = Color(1.0, 0.92, 0.82)
+		lamp.omni_range = 3.4
+		lamp.light_energy = tube_light_energy
+		lamp.light_volumetric_fog_energy = 0.0
+		lamp.shadow_enabled = false
+		lamp.position = Vector3(TUBE_X[i], TUBE_Y - 0.25, TUBE_Z + 0.5)
+		host.add_child(lamp)
+		_tube_lamps.append(lamp)
+		_tube_levels.append(1.0)
+
+
+func _hash_slot(slot: float, seed_value: float) -> float:
+	return fposmod(sin(slot * 12.9898 + seed_value * 78.233) * 43758.5453, 1.0)
+
+
+## Brillo (0..1) del tubo `i` en el instante `t` según su modo.
+func _tube_level(i: int, t: float) -> float:
+	var seed_value: float = float(i) * 3.7 + 1.0
+	match TUBE_MODE[i]:
+		1:
+			# Ráfagas de parpadeo rápido cada pocos segundos; entre ráfagas, luz algo débil.
+			var burst: bool = fposmod(t * 0.23 + seed_value, 1.0) < 0.42
+			if not burst:
+				return 0.85
+			return 1.0 if _hash_slot(floorf(t * 16.0), seed_value) > 0.45 else 0.06
+		2:
+			return 0.0
+		3:
+			var cycle: float = fposmod(t + seed_value, 3.6)
+			if cycle < 0.12 or (cycle > 0.3 and cycle < 0.4):
+				return 0.05
+			return 1.0
+		4:
+			# Casi siempre muerto, con algún chispazo.
+			var spark: bool = fposmod(t * 0.17 + seed_value, 1.0) > 0.9
+			if spark and _hash_slot(floorf(t * 22.0), seed_value) > 0.5:
+				return 1.0
+			return 0.0
+	return 1.0
+
+
+func _update_tubes() -> void:
+	if _tubes.is_empty():
+		return
+	var t: float = float(Time.get_ticks_msec()) / 1000.0
+	var front_sum: float = 0.0
+	var back_sum: float = 0.0
+	var front_n: int = 0
+	var back_n: int = 0
+	for i: int in _tubes.size():
+		var level: float = _tube_level(i, t) if _lights_on else 0.0
+		_tube_levels[i] = level
+		var mat: ShaderMaterial = _tubes[i].material_override as ShaderMaterial
+		mat.set_shader_parameter("emission_energy", tube_emission * level)
+		mat.set_shader_parameter("tint", Color("fff1d6").lerp(Color("5a5666"), 1.0 - level))
+		_tube_lamps[i].light_energy = tube_light_energy * level
+		_tube_lamps[i].visible = level > 0.01
+		if TUBE_X[i] < 0.0:
+			front_sum += level
+			front_n += 1
+		else:
+			back_sum += level
+			back_n += 1
+	# Las luces generales del habitáculo bajan cuando los tubos cercanos se apagan.
+	for k: int in mini(lights.size(), _cabin_base.size()):
+		var l: Light3D = lights[k]
+		if l.name != &"Front" and l.name != &"Back":
+			continue
+		var avg: float = (front_sum / maxf(float(front_n), 1.0)) if l.name == &"Front" else (back_sum / maxf(float(back_n), 1.0))
+		l.light_energy = _cabin_base[k] * (0.5 + 0.5 * avg)
 
 
 ## Muestra/oculta ruedas y sombra de contacto (se ocultan al viajar dentro del bus).

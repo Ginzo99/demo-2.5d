@@ -191,42 +191,37 @@ func _on_microwave_interacted(_p: PlayerController) -> void:
 	_finish()
 
 
-## Mamá deja su ruta, se acerca a Evan y le manda a la cama.
+## Mamá deja su ruta y llega por detrás de Evan (del lado de la cámara, de espaldas).
+## Evan no se mueve mientras ella camina: se gira hacia ella cuando llega.
 func _mom_scene() -> void:
 	if mom == null or mom_lines.is_empty():
 		return
 	await get_tree().create_timer(pause_time).timeout
 	mom.set_active(false)
-	mom.approach(player, mom_stop_distance)
+	mom.walk_to(_mom_spot(), 0.05)
 	var timeout: SceneTreeTimer = get_tree().create_timer(mom_timeout)
 	while mom.is_walking_to_goal() and timeout.time_left > 0.0:
-		_face_mom()
 		await get_tree().process_frame
 	mom.cancel_walk()
-	mom.face_towards(player.global_position)
-	_face_mom()
-	await get_tree().create_timer(0.3).timeout
+	mom.face(NPCWalker.FACING_UP)
+	await get_tree().create_timer(0.45).timeout
+	_lock(&"down")
+	await get_tree().create_timer(0.35).timeout
 	var focus: Node3D = mom.talk_area if mom.talk_area != null else mom
 	await _say(mom_lines, focus)
 	mom.set_active(true)
 	mom_talk_finished.emit()
 
 
-## Evan se gira hacia mamá mientras se acerca.
-func _face_mom() -> void:
-	if player == null or mom == null:
-		return
+## Punto donde se para Mamá: pegada a Evan, hacia la cámara.
+func _mom_spot() -> Vector3:
+	var toward_cam: Vector3 = Vector3(0.0, 0.0, 1.0)
 	var cam: Camera3D = get_viewport().get_camera_3d()
-	var d: Vector3 = mom.global_position - player.global_position
 	if cam != null:
-		d = d.rotated(Vector3.UP, -cam.global_rotation.y)
-	if absf(d.x) >= absf(d.z):
-		if player.facing != PlayerController.FACING_SIDE or player.sprite.flip_h != (d.x < 0.0):
-			player.face(PlayerController.FACING_SIDE, d.x < 0.0)
-	else:
-		var f: StringName = PlayerController.FACING_DOWN if d.z > 0.0 else PlayerController.FACING_UP
-		if player.facing != f:
-			player.face(f)
+		toward_cam = cam.global_transform.basis.z
+		toward_cam.y = 0.0
+		toward_cam = toward_cam.normalized()
+	return player.global_position + toward_cam * mom_stop_distance
 
 
 ## El DialogueBox puede estar más abajo en el árbol (aún sin grupo en _ready): se busca al usarlo.

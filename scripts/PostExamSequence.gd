@@ -20,6 +20,17 @@ const PLAYER_GROUP: StringName = &"player"
 const FLAG_EXAM_DONE: String = "math_exam_done"
 const GRADE_FLAG: String = "math_exam_grade"
 const FLAG_FRIEND_MET: String = "school_friend_met"
+## Separación de Daniel respecto al punto de Brock (lateral y hacia la cámara), en metros.
+## Huida de Brock y Toby: separación lateral respecto al profesor y distancia que recorren hacia la cámara (m).
+## Metros antes de su punto (hacia la cámara) donde se para Mr. Harris.
+const HARRIS_STOP_SHORT: float = 1.0
+## Evan se acerca a Daniel hasta quedar a esta distancia (m) y a esta velocidad (m/s).
+const EVAN_GAP_TO_DANIEL: float = 0.65
+const EVAN_STEP_SPEED: float = 2.0
+const FLEE_SIDE_OFFSET: float = 1.0
+const FLEE_DEPTH: float = 9.0
+const DANIEL_SIDE_OFFSET: float = 0.0
+const DANIEL_FRONT_OFFSET: float = 1.2
 const FLAG_DANIEL_TALKED: String = "post_exam_daniel_done"
 const FLAG_AMBUSH_DONE: String = "post_exam_ambush_done"
 const FLAG_BULLY_DEFEATED: String = "bully_defeated"
@@ -95,9 +106,9 @@ func _ready() -> void:
 	bully_battle_ended.connect(_on_battle_ended)
 	if battle_source != null and battle_source.has_signal(&"bully_battle_ended"):
 		battle_source.connect(&"bully_battle_ended", _on_battle_ended)
-	_prepare_actor(brock, "brock", false)
-	_prepare_actor(toby, "toby", false)
-	_prepare_actor(harris, "harris", true)
+	_prepare_actor(brock, "brock")
+	_prepare_actor(toby, "toby")
+	_prepare_actor(harris, "harris")
 	for actor: Node3D in [brock, toby, harris]:
 		_set_present(actor, false)
 	# Chloe solo está en el pasillo después del examen.
@@ -113,7 +124,17 @@ func _ready() -> void:
 	_apply_talk_lines()
 	if not _flag(FLAG_BULLY_DEFEATED) and not _flag(FLAG_AMBUSH_DONE):
 		_busy = true
+		# Quieto desde el primer fotograma y sin alumnos que salgan de las aulas durante toda la escena.
+		process_physics_priority = -100
+		_freeze()
+		_set_walkers_active(false)
 		_start.call_deferred()
+
+
+## Mientras dura la secuencia Evan no se puede mover, pase lo que pase (cierre de diálogo, combate...).
+func _physics_process(_delta: float) -> void:
+	if _busy:
+		_freeze()
 
 
 ## Nada más salir del aula: Daniel habla (solo la primera vez) y salen los matones.
@@ -121,6 +142,15 @@ func _start() -> void:
 	_freeze()
 	_frame(daniel)
 	await _wait(intro_delay)
+	# Antes de hablar con Evan, Daniel se pone en su sitio (delante de donde saldrá Brock).
+	_place_daniel_facing_brock()
+	while not _daniel_arrived:
+		await get_tree().process_frame
+	# Evan se gira hacia la derecha (hacia Daniel) justo antes de que le hable.
+	var evan: PlayerController = get_tree().get_first_node_in_group(PLAYER_GROUP) as PlayerController
+	if evan != null:
+		evan.face(&"side")
+	await _wait(0.2)
 	if not _flag(FLAG_DANIEL_TALKED):
 		await _say(_collect_daniel(), daniel)
 		SaveManager.set_flag(FLAG_DANIEL_TALKED, true)
@@ -141,6 +171,8 @@ func _set_talk(item: InspectableItem, prefix: String, loop: int) -> void:
 	item.repeat_lines = _collect(prefix + "_REPEAT")
 	# Id nuevo para que no arrastre lo ya visto antes del examen o en otra vuelta.
 	item.item_id = "%s_post_exam_%d" % [item.item_id.trim_suffix("_post_exam_%d" % loop), loop]
+	# Las líneas se asignan aquí (después del _ready del objeto): hay que recalcular «Hablar» / «Examinar».
+	item.refresh_prompt()
 
 
 func _run_ambush() -> void:
@@ -152,12 +184,20 @@ func _run_ambush() -> void:
 	_place(brock, brock_from)
 	_place(toby, toby_from)
 	# Los matones bajan por la escalera, uno tras otro, y Evan y Daniel se giran hacia ellos.
-	_turn_heroes_side()
+	var player_node: PlayerController = get_tree().get_first_node_in_group(PLAYER_GROUP) as PlayerController
+	if player_node != null:
+		player_node.face(&"side")
 	_frame(daniel)
 	_walk(brock, [stairs_foot, brock_spot], walk_speed)
 	await _wait(toby_delay)
 	_walk(toby, [stairs_foot, toby_spot], walk_speed)
 	await _walk_done()
+	while not _daniel_arrived:
+		await get_tree().process_frame
+	# Brock ya está detrás de Daniel: Daniel se da la vuelta y le mira.
+	(daniel as NPCWalker).face(NPCWalker.FACING_UP)
+	# Brock se gira de frente para hablarle a Daniel; Toby se queda mirando a la izquierda.
+	_face_actor(brock, &"down")
 	await _wait(0.4)
 	await _say(_collect("AMBUSH"), brock)
 	await _say(_format(_collect("SUMMON")), brock)
@@ -170,15 +210,24 @@ func _run_ambush() -> void:
 	_set_present(harris, true)
 	AudioManager.play_sfx(harris_sfx)
 	_frame(harris)
-	await _walk(harris, [harris_spot], harris_speed)
+	# Se para un poco antes de su punto para no pegarse a Daniel.
+	await _walk(harris, [harris_spot.global_position + Vector3(0.0, 0.0, HARRIS_STOP_SHORT)], harris_speed)
 	await _say(_collect("HARRIS_ARRIVES"), harris)
 	AudioManager.play_sfx(flee_sfx)
-	_walk(brock, [stairs_foot, brock_exit], run_speed)
+	# Salen corriendo hacia abajo (hacia la cámara), uno a cada lado del profesor.
+	var run_y: float = brock.global_position.y
+	var run_z: float = harris_spot.global_position.z + FLEE_DEPTH
+	var left_x: float = harris_spot.global_position.x - FLEE_SIDE_OFFSET
+	var right_x: float = harris_spot.global_position.x + FLEE_SIDE_OFFSET
+	var brock_z: float = brock.global_position.z
+	_walk(brock, [Vector3(left_x, run_y, brock_z), Vector3(left_x - 0.3, run_y, run_z)], run_speed)
 	await _wait(0.35)
-	_walk(toby, [stairs_foot, toby_exit], run_speed)
+	_walk(toby, [Vector3(right_x, run_y, toby.global_position.z), Vector3(right_x + 0.3, run_y, run_z)], run_speed)
 	await _walk_done()
 	_set_present(brock, false)
 	_set_present(toby, false)
+	# Con los matones fuera, Evan se gira a la derecha, se pega a Daniel y luego mira de frente al profesor.
+	await _evan_closes_in_on_daniel()
 	_frame(harris)
 	await _say(_collect("HARRIS_AFTER"), harris)
 	await _walk(harris, [_below(harris_spot)], harris_speed)
@@ -186,6 +235,9 @@ func _run_ambush() -> void:
 
 	SaveManager.set_flag(FLAG_AMBUSH_DONE, true)
 	SaveManager.set_flag(FLAG_BULLY_DEFEATED, true)
+	SaveManager.set_flag("classroom_tidy_pending", true) # Daniel avisa de que hay que recoger la clase.
+	(daniel as NPCWalker).set_physics_process(false)
+	_set_daniel_following(true)
 	SaveManager.autosave()
 	_unframe()
 	_release()
@@ -206,7 +258,7 @@ func _run_battle() -> void:
 			"player_texture": load(PLAYER_BACK_ART) as Texture2D,
 			"player_front_texture": load("res://assets/sprites/player/idle_down.png") as Texture2D,
 			"support_portrait": load("res://assets/sprites/classroom/portrait_daniel.png") as Texture2D,
-			"enemy_texture": load("res://assets/sprites/battle/rival_full.png") as Texture2D,
+			"enemy_texture": load("res://assets/sprites/battle/rival_full_native.png") as Texture2D,
 			"player_name": "Evan",
 			"enemy_name": "Brock",
 			"support_name": support_name,
@@ -225,8 +277,8 @@ func _run_battle() -> void:
 # --------------------------------------------------------------- Movimiento y animación
 
 ## Sustituye el Sprite3D del actor por un AnimatedSprite3D con ciclo de andar (hay que cargarlo
-## una vez). Los sprites generados están en assets/sprites/post_exam (tools/build_post_exam_sprites.py).
-func _prepare_actor(actor: Node3D, key: String, teacher: bool) -> void:
+## una vez). Los sprites están en assets/sprites/post_exam (tools/build_post_exam_walkers.py, a partir de vídeos).
+func _prepare_actor(actor: Node3D, key: String) -> void:
 	if actor == null:
 		return
 	var old: Sprite3D = actor.get_node_or_null("Sprite") as Sprite3D
@@ -234,11 +286,12 @@ func _prepare_actor(actor: Node3D, key: String, teacher: bool) -> void:
 	anim.name = "Anim"
 	var frames: SpriteFrames = SpriteFrames.new()
 	frames.remove_animation(&"default")
-	_add_clip(frames, &"idle_down", [ART + key + "_idle_down.png"], 1.0)
-	_add_clip(frames, &"walk_down", _numbered(ART + key + "_walk_down_%d.png", 4), WALK_FPS)
-	if teacher:
-		_add_clip(frames, &"idle_up", [ART + "harris_idle_up.png"], 1.0)
-		_add_clip(frames, &"walk_up", _numbered(ART + "harris_walk_up_%d.png", 4), WALK_FPS)
+	# Hay un ciclo por cada dirección que tenga sprites (los laterales miran a la derecha y se voltean).
+	for direction: String in ["down", "side", "up"]:
+		if not ResourceLoader.exists(ART + key + "_idle_" + direction + ".png"):
+			continue
+		_add_clip(frames, StringName("idle_" + direction), [ART + key + "_idle_" + direction + ".png"], 1.0)
+		_add_clip(frames, StringName("walk_" + direction), _numbered(ART + key + "_walk_" + direction + "_%d.png", 4), WALK_FPS)
 	anim.sprite_frames = frames
 	anim.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	anim.shaded = true
@@ -284,12 +337,20 @@ func _walk(actor: Node3D, points: Array, speed: float) -> void:
 		var distance: float = here.distance_to(target)
 		if distance < 0.01:
 			continue
-		var direction: StringName = &"up" if target.z < here.z - 0.01 else &"down"
-		tween.tween_callback(_play.bind(anim, &"walk_" + direction, speed))
+		var delta: Vector3 = target - here
+		var direction: StringName = &"side"
+		if absf(delta.x) < absf(delta.z):
+			direction = &"up" if delta.z < 0.0 else &"down"
+		if anim != null and not anim.sprite_frames.has_animation(&"walk_" + direction):
+			direction = &"side"
+		# El lateral mira a la derecha: hacia la izquierda se voltea.
+		var flip: bool = delta.x < 0.0 if direction == &"side" else false
+		tween.tween_callback(_play.bind(anim, &"walk_" + direction, speed, flip))
 		tween.tween_property(actor, "global_position", target, distance / speed)
 		here = target
 		_last_direction[actor] = direction
-	tween.tween_callback(_play.bind(anim, &"idle_" + String(_last_direction.get(actor, &"down")), 1.0))
+		_last_flip[actor] = flip
+	tween.tween_callback(_play.bind(anim, &"idle_" + String(_last_direction.get(actor, &"down")), 1.0, _last_flip.get(actor, false)))
 	await tween.finished
 	_walking -= 1
 
@@ -301,20 +362,54 @@ func _walk_done() -> void:
 
 
 var _last_direction: Dictionary = {}
+var _last_flip: Dictionary = {}
 var _walking: int = 0
 
 
-func _play(anim: AnimatedSprite3D, clip: StringName, speed: float) -> void:
+func _play(anim: AnimatedSprite3D, clip: StringName, speed: float, flip: bool = false) -> void:
 	if anim == null or not anim.sprite_frames.has_animation(clip):
 		return
+	anim.flip_h = flip
 	anim.speed_scale = maxf(speed / REFERENCE_SPEED, 0.5) if clip.begins_with("walk") else 1.0
 	anim.play(clip)
+
+
+## Deja al actor quieto mirando hacia `direction` (down / up / side).
+## Evan mira a la derecha, da unos pasos hacia Daniel y los dos se giran de frente (hacia el profesor).
+func _evan_closes_in_on_daniel() -> void:
+	var evan: PlayerController = get_tree().get_first_node_in_group(PLAYER_GROUP) as PlayerController
+	var friend: NPCWalker = daniel as NPCWalker
+	if evan != null and friend != null:
+		evan.face(&"side")
+		await _wait(0.3)
+		var target: Vector3 = Vector3(friend.global_position.x - EVAN_GAP_TO_DANIEL, evan.global_position.y, evan.global_position.z)
+		var distance: float = absf(target.x - evan.global_position.x)
+		if distance > 0.05:
+			evan.scripted_velocity = Vector3(EVAN_STEP_SPEED, 0.0, 0.0)
+			var tween: Tween = create_tween()
+			tween.tween_property(evan, "global_position", target, distance / EVAN_STEP_SPEED)
+			await tween.finished
+			evan.scripted_velocity = Vector3.ZERO
+		evan.face(&"side")
+		await _wait(0.25)
+		evan.face(&"down")
+	if friend != null:
+		friend.face(NPCWalker.FACING_DOWN)
+	await _wait(0.3)
+
+
+func _face_actor(actor: Node3D, direction: StringName, flip: bool = false) -> void:
+	var anim: AnimatedSprite3D = _anims.get(actor) as AnimatedSprite3D
+	_last_direction[actor] = direction
+	_last_flip[actor] = flip
+	_play(anim, &"idle_" + direction, 1.0, flip)
 
 
 func _place(actor: Node3D, marker: Marker3D) -> void:
 	if actor != null and marker != null:
 		actor.global_position = Vector3(marker.global_position.x, marker.global_position.y, marker.global_position.z)
 		_last_direction.erase(actor)
+		_last_flip.erase(actor)
 
 
 ## Punto hacia el pasillo (más cerca de la cámara) para salir de plano andando.
@@ -329,6 +424,43 @@ func _turn_heroes_side() -> void:
 	var friend: NPCWalker = daniel as NPCWalker
 	if friend != null:
 		friend.face(NPCWalker.FACING_SIDE)
+
+
+## Daniel se coloca justo delante del sitio de Brock, a la altura de Evan y mirándole; se gira hacia Brock cuando llega.
+func _place_daniel_facing_brock() -> void:
+	var friend: NPCWalker = daniel as NPCWalker
+	if friend == null or brock_spot == null:
+		return
+	_set_daniel_following(false)
+	# Misma altura (z) que Evan y justo delante del sitio de Brock: va andando hasta allí.
+	var player: Node3D = get_tree().get_first_node_in_group(PLAYER_GROUP) as Node3D
+	var z: float = player.global_position.z if player != null else brock_spot.global_position.z + DANIEL_FRONT_OFFSET
+	_daniel_target = Vector3(brock_spot.global_position.x - DANIEL_SIDE_OFFSET, friend.global_position.y, z)
+	_daniel_arrived = false
+	friend.set_physics_process(true)
+	if not friend.arrived.is_connected(_on_daniel_arrived):
+		friend.arrived.connect(_on_daniel_arrived, CONNECT_ONE_SHOT)
+	friend.walk_to(_daniel_target, 0.05)
+
+
+var _daniel_target: Vector3 = Vector3.ZERO
+var _daniel_arrived: bool = true
+
+
+## Daniel ya está en su sitio: se queda quieto mirando hacia Evan.
+func _on_daniel_arrived() -> void:
+	_daniel_arrived = true
+	var friend: NPCWalker = daniel as NPCWalker
+	var player: Node3D = get_tree().get_first_node_in_group(PLAYER_GROUP) as Node3D
+	if friend != null:
+		friend.face(NPCWalker.FACING_SIDE, player != null and player.global_position.x < friend.global_position.x)
+
+
+## Daniel suele seguir a Evan; durante la emboscada solo lo mueve esta secuencia.
+func _set_daniel_following(active: bool) -> void:
+	var follow: Node = get_parent().get_node_or_null("DanielFollow")
+	if follow != null:
+		follow.set_physics_process(active)
 
 
 func _turn_heroes_up() -> void:
@@ -443,9 +575,20 @@ func _freeze() -> void:
 
 func _release() -> void:
 	_busy = false
+	_set_walkers_active(true)
 	var player: PlayerController = get_tree().get_first_node_in_group(PLAYER_GROUP) as PlayerController
 	if player != null:
 		player.set_can_move(true)
+
+
+## Pausa o reanuda a los alumnos que van y vienen por el pasillo (SpriteWalker).
+func _set_walkers_active(active: bool) -> void:
+	for walker: Node in get_tree().get_nodes_in_group(SpriteWalker.WALKERS_GROUP):
+		if walker is SpriteWalker:
+			if active:
+				(walker as SpriteWalker).resume_walking()
+			else:
+				(walker as SpriteWalker).stop_walking()
 
 
 func _wait(seconds: float) -> void:

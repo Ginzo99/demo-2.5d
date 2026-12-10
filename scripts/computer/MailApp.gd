@@ -15,29 +15,24 @@ const UNREAD_DOT: Color = Color("e85d5d")
 ## Cada correo: { id, from, address, subject, time, body }.
 const DEFAULT_MAILS: Array[Dictionary] = [
 	{
-		"id": "mama", "character": "mama", "from": "Mamá", "address": "mama.lopez@correo.es",
-		"subject": "¿Estás vivo?", "time": "21:14",
-		"body": "Evan, cariño, te he llamado tres veces y no lo coges.\n\nTe he dejado la cena en la nevera, solo tienes que calentarla un par de minutos.\n\nNo te acuestes tarde, que mañana tienes clase a primera hora.\n\nUn beso,\nMamá\n\nP.D.: Y recoge esa habitación, por favor. Que hay hojas hasta en el suelo.",
+		"id": "mama", "character": "mama", "from": "MAIL_MAMA_FROM", "address": "mama.lopez@correo.es",
+		"subject": "MAIL_MAMA_SUBJECT", "time": "21:14", "body": "MAIL_MAMA_BODY",
 	},
 	{
-		"id": "dani", "character": "daniel", "from": "Daniel", "address": "daniel.gamer04@correo.es",
-		"subject": "mañana qué", "time": "19:52",
-		"body": "tío, ¿mañana vienes o qué? te guardo sitio al fondo como siempre\n\nPOR CIERTO: la profe dijo que en el examen del viernes entra TODO el tema 5. todo. hasta lo de los sistemas de ecuaciones\n\nánimo jajaja\n\npd: me debes la revancha al tres en raya. el bot ese no cuenta",
+		"id": "dani", "character": "daniel", "from": "MAIL_DANI_FROM", "address": "daniel.gamer04@correo.es",
+		"subject": "MAIL_DANI_SUBJECT", "time": "19:52", "body": "MAIL_DANI_BODY",
 	},
 	{
-		"id": "profe", "character": "profe", "from": "Prof. Martínez", "address": "c.martinez@instituto.edu",
-		"subject": "Recordatorio: examen del viernes", "time": "12:30",
-		"body": "Buenos días a todos:\n\nOs recuerdo que el examen del Tema 5 (ecuaciones de primer y segundo grado, y sistemas) será este viernes a segunda hora.\n\nTraed calculadora y bolígrafo azul o negro. No se podrá usar el móvil.\n\nMañana dedicaremos la clase a resolver dudas. Aprovechadla.\n\nUn saludo,\nCarmen Martínez\nDepartamento de Matemáticas",
+		"id": "profe", "character": "profe", "from": "MAIL_PROFE_FROM", "address": "harris@instituto.edu",
+		"subject": "MAIL_PROFE_SUBJECT", "time": "12:30", "body": "MAIL_PROFE_BODY",
 	},
 	{
-		"id": "secretaria", "from": "Secretaría", "address": "secretaria@instituto.edu",
-		"subject": "Horario de mañana", "time": "10:05",
-		"body": "Estimadas familias y alumnado:\n\nOs recordamos que mañana las clases comienzan a las 8:15 con normalidad.\n\nLa biblioteca permanecerá abierta durante el recreo para quien quiera estudiar.\n\nAtentamente,\nSecretaría del centro",
+		"id": "secretaria", "from": "MAIL_SECRETARIA_FROM", "address": "secretaria@instituto.edu",
+		"subject": "MAIL_SECRETARIA_SUBJECT", "time": "10:05", "body": "MAIL_SECRETARIA_BODY",
 	},
 	{
-		"id": "spam", "from": "PixelPlay Store", "address": "ofertas@pixelplay.shop",
-		"subject": "¡OFERTAS DE OTOÑO! Hasta -80 %", "time": "08:00",
-		"body": "¡Tu lista de deseados está de rebajas!\n\n> «Cozy Farm Days» ...... -60 %\n> «Neon Drift 2» .......... -75 %\n> «Dungeon of Doom IV» ... -80 %\n\nPorque te mereces un descanso. (Aunque tengas un examen el viernes.)\n\nPara darte de baja, pulsa aquí. O no.",
+		"id": "spam", "from": "MAIL_SPAM_FROM", "address": "ofertas@pixelplay.shop",
+		"subject": "MAIL_SPAM_SUBJECT", "time": "08:00", "body": "MAIL_SPAM_BODY",
 	},
 ]
 
@@ -179,7 +174,7 @@ func _make_row(mail: Dictionary) -> Button:
 	top.add_child(dot)
 	_dots.append(dot)
 	var from: Label = Label.new()
-	from.text = str(mail["from"])
+	from.text = tr(str(mail["from"]))
 	from.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	from.add_theme_font_size_override(&"font_size", 26)
 	from.add_theme_color_override(&"font_color", INK)
@@ -192,7 +187,7 @@ func _make_row(mail: Dictionary) -> Button:
 	time.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_child(time)
 	var subj: Label = Label.new()
-	subj.text = str(mail["subject"])
+	subj.text = tr(str(mail["subject"]))
 	subj.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	subj.add_theme_font_size_override(&"font_size", 22)
 	subj.add_theme_color_override(&"font_color", INK_SOFT)
@@ -209,9 +204,9 @@ func _select(i: int) -> void:
 	SaveManager.set_dialogue_state(STATE_ID, {"read": _read})
 	_empty.hide()
 	_reader.show()
-	_subject.text = str(mail["subject"])
-	_meta.text = "De: %s  <%s>     Hoy, %s" % [mail["from"], mail["address"], mail["time"]]
-	_body.text = str(mail["body"])
+	_subject.text = tr(str(mail["subject"]))
+	_meta.text = "De: %s  <%s>     Hoy, %s" % [tr(str(mail["from"])), mail["address"], mail["time"]]
+	_body.text = tr(str(mail["body"]))
 	_body.scroll_to_line(0)
 	_reader.modulate.a = 0.0
 	create_tween().tween_property(_reader, "modulate:a", 1.0, 0.18)

@@ -40,6 +40,11 @@ const WINDOW_WIDTH: float = 1.8
 @export_group("Física")
 @export var bin_mass: float = 0.8
 
+var board_material: StandardMaterial3D
+var students: Array[Node3D] = []
+## Sillas por índice de asiento (fila * columnas + columna) y su sitio original.
+var chairs: Dictionary = {}
+var chair_homes: Dictionary = {}
 var _mats: Dictionary[String, StandardMaterial3D] = {}
 var _root: Node3D
 var _fan: GeometryInstance3D
@@ -66,6 +71,9 @@ func rebuild() -> void:
 		remove_child(old)
 		old.queue_free()
 	_mats.clear()
+	students.clear()
+	chairs.clear()
+	chair_homes.clear()
 	_rng.seed = 20
 	_root = Node3D.new()
 	_root.name = GENERATED_NAME
@@ -152,9 +160,44 @@ func _windows() -> void:
 
 # ------------------------------------------------------------- Pared frontal
 
+## Pizarra según la historia: la del examen y, cuando ya está limpia, la lisa.
+func board_texture_path() -> String:
+	var save: Node = null if Engine.is_editor_hint() else get_node_or_null("/root/SaveManager")
+	if save != null:
+		if save.get_flag("classroom_tidied", false) == true:
+			return TEX + "blackboard_clean.png"
+	return TEX + "blackboard.png"
+
+
+## Descoloca una silla: desplazamiento (m) y giro (rad) respecto a su sitio.
+func scatter_chair(index: int, offset: Vector3, yaw: float) -> void:
+	var chair: MeshInstance3D = chairs.get(index) as MeshInstance3D
+	if chair == null:
+		return
+	var home: Transform3D = chair_homes[index]
+	chair.position = home.origin + offset
+	chair.rotation.y = yaw
+
+
+## Deja el aula sin alumnos (los pupitres y mochilas se quedan).
+func hide_students() -> void:
+	for student: Node3D in students:
+		student.hide()
+
+
+## Cambia la textura de la pizarra a la limpia (al terminar el minijuego).
+func show_clean_board() -> void:
+	if board_material == null:
+		return
+	var clean: Texture2D = load(TEX + "blackboard_clean.png")
+	board_material.albedo_texture = clean
+	board_material.emission_texture = clean
+
+
 func _front_wall() -> void:
 	var z: float = z_front + 0.05
-	var board: StandardMaterial3D = _flat(TEX + "blackboard.png", 0.8)
+	var board: StandardMaterial3D = _flat(board_texture_path(), 0.8)
+	board_material = board
 	board.emission_enabled = true
 	board.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
 	board.emission = Color.WHITE
@@ -219,7 +262,9 @@ func _students() -> void:
 			var index: int = row * columns + column
 			var desk: Vector3 = Vector3(column_x[column], 0.0, row_z[row])
 			_model("desk_%d" % (index % 3), desk)
-			_model("chair", seat_position(column, row))
+			var chair: MeshInstance3D = _model("chair", seat_position(column, row))
+			chairs[index] = chair
+			chair_homes[index] = Transform3D(chair.basis, chair.position)
 			_collider(Vector3(0.95, 1.0, 0.92), desk + Vector3(0.0, 0.5, 0.22))
 			_desk_items(desk)
 			# Sin nadie sentado (incluidos Evan y Daniel) no hay mochila.
@@ -241,6 +286,7 @@ func _student(path: String, pos: Vector3) -> void:
 	sprite.position = Vector3(pos.x, SPRITE_Y, pos.z)
 	sprite.sway_degrees = 0.7
 	_root.add_child(sprite)
+	students.append(sprite)
 
 
 ## Sobre la mesa: examen, cuaderno, lápiz, goma y a veces una botella.

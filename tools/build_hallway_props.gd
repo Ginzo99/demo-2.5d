@@ -44,7 +44,6 @@ func _initialize() -> void:
 
 	var side: VoxelBuilder = _sideboard()
 	var side_mesh: ArrayMesh = side.build(voxel)
-	_lamp_shade(Vector3i(-12, 40, -1), 5, 8).build_into(side_mesh, shade)
 	_save(side_mesh, "sideboard.res")
 
 	_save(_coat_rack().build(voxel), "coat_rack.res")
@@ -121,11 +120,7 @@ func _sideboard() -> VoxelBuilder:
 	# Tapa con vuelo.
 	b.wood_box(Vector3i(-19, 25, -8), Vector3i(19, 27, 7), WOOD_DARK, 0, 0.06)
 
-	# Lámpara de mesa (base de cerámica + vástago; la pantalla es otra superficie).
-	_cylinder(b, -12, -1, 27, 29, 3.5, CERAMIC_DARK)
-	_cylinder(b, -12, -1, 29, 34, 3.0, CERAMIC)
-	_cylinder(b, -12, -1, 34, 35, 2.0, CERAMIC_DARK)
-	b.box(Vector3i(-13, 35, -2), Vector3i(-11, 41, 0), BRASS, 0.02)
+	# La lámpara de mesa es un sprite (assets/sprites/decor/table_lamp.png) puesto en la escena.
 
 	# Foto enmarcada de pie (playa).
 	b.box(Vector3i(-3, 27, -4), Vector3i(5, 37, -3), WOOD_DARK, 0.02)
@@ -220,19 +215,7 @@ func _shoe_rack() -> VoxelBuilder:
 	b.wood_box(Vector3i(-15, 14, -7), Vector3i(15, 15, 7), WOOD_LIGHT, 0, 0.06)
 	b.wood_box(Vector3i(-12, 1, -6), Vector3i(12, 7, -5), WOOD_DARK, 0) # Trasera baja.
 
-	# Balda baja: botas negras + zapatillas blancas.
-	_shoe(b, Vector3i(-11, 1, -4), BOOT, BOOT.lightened(0.2), 5)
-	_shoe(b, Vector3i(-7, 1, -4), BOOT, BOOT.lightened(0.2), 5)
-	_shoe(b, Vector3i(2, 1, -4), Color("e4e2dc"), Color("9aa0b0"), 2)
-	_shoe(b, Vector3i(6, 1, -4), Color("e4e2dc"), Color("9aa0b0"), 2)
-	# Balda alta: zapatillas rojas (las del Player) y zapatillas de estar por casa.
-	_shoe(b, Vector3i(-10, 8, -4), SNEAKER_RED, SOLE, 2)
-	_shoe(b, Vector3i(-6, 8, -3), SNEAKER_RED, SOLE, 2)
-	_shoe(b, Vector3i(3, 8, -4), SLIPPER, SLIPPER.darkened(0.3), 1)
-	_shoe(b, Vector3i(7, 8, -4), SLIPPER, SLIPPER.darkened(0.3), 1)
-	# Una zapatilla tirada encima, de lado.
-	b.box(Vector3i(-4, 15, -2), Vector3i(4, 17, 1), SNEAKER_RED, 0.04)
-	b.box(Vector3i(-4, 15, 1), Vector3i(4, 17, 2), SOLE, 0.02)
+	# Los zapatos son sprites planos (tools/apply_new_art.gd).
 	return b
 
 

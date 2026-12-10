@@ -180,30 +180,11 @@ func _bus_stop() -> VoxelBuilder:
 				c = Color("e8f6fc")
 			b.set_voxel(Vector3i(x, y, -13), c, 0.01)
 	b.box(Vector3i(-37, 6, -13), Vector3i(36, 8, -12), METAL, 0.0)
-	# Panel de horarios.
-	b.box(Vector3i(-34, 30, -12), Vector3i(-16, 62, -11), WHITE, 0.0)
-	for y: int in range(34, 58, 3):
-		b.box(Vector3i(-32, y, -11), Vector3i(-18, y + 1, -10), Color("8a8a96"), 0.0)
-	b.box(Vector3i(-34, 58, -11), Vector3i(-16, 62, -10), BUS_BLUE, 0.0)
 	# Banco interior.
 	b.box(Vector3i(-10, 0, -11), Vector3i(-8, 14, -6), METAL, 0.0)
 	b.box(Vector3i(24, 0, -11), Vector3i(26, 14, -6), METAL, 0.0)
 	b.box(Vector3i(-14, 14, -12), Vector3i(30, 16, -4), METAL_LIGHT, 0.02)
-	# Poste con señal circular (bus).
-	b.box(Vector3i(44, 0, 8), Vector3i(46, 92, 10), METAL, 0.0)
-	for x: int in range(37, 54):
-		for y: int in range(84, 101):
-			var d: float = Vector2(float(x) - 45.0, float(y) - 92.0).length()
-			if d <= 8.2:
-				var col: Color = BUS_BLUE if d > 6.5 else WHITE
-				# Pictograma de autobús.
-				if d <= 6.5 and x >= 41 and x <= 49 and y >= 89 and y <= 95:
-					col = BUS_BLUE
-					if y == 93 and x >= 42 and x <= 48 and x % 2 == 0:
-						col = WHITE
-				if d <= 6.5 and y == 88 and (x == 42 or x == 48):
-					col = INK
-				b.set_voxel(Vector3i(x, y, 10), col, 0.0)
+	# El poste con la señal y el mapa son sprites (tools/apply_new_art.gd).
 	return b
 
 

@@ -180,10 +180,10 @@ func notify_item(item: ItemData) -> void:
 	if item == null:
 		return
 	if item.is_collectible():
-		_queue_toast(item.icon, "¡%s!" % item.display_name, "Coleccionables %d/%d  ·  [I] Inventario" % [
+		_queue_toast(item.icon, "¡%s!" % tr(item.display_name), "Coleccionables %d/%d  ·  [I] Inventario" % [
 			Inventory.get_collectible_count(), Inventory.get_total_collectibles()])
 	else:
-		_queue_toast(item.icon, "+ %s" % item.display_name, "Guardado en la mochila  ·  [I] Inventario")
+		_queue_toast(item.icon, "+ %s" % tr(item.display_name), "Guardado en la mochila  ·  [I] Inventario")
 
 
 func _queue_toast(icon: Texture2D, title: String, sub: String) -> void:
@@ -596,10 +596,10 @@ func _show_detail(slot: Button) -> void:
 		return
 	_detail_icon.texture = data.icon
 	_detail_unknown.hide()
-	_detail_name.text = data.display_name
+	_detail_name.text = tr(data.display_name)
 	_fit_name()
 	_detail_tag.text = ("Coleccionable Nº %02d" % data.number) if data.is_collectible() else "Objeto"
-	_detail_desc.text = data.description
+	_detail_desc.text = tr(data.description)
 	_view_button.visible = data.pov_image != null or not data.get_view_lines().is_empty()
 	_drop_button.visible = data.is_droppable()
 	_lock_label.visible = not data.is_droppable()
@@ -672,7 +672,7 @@ func _on_drop_pressed() -> void:
 	_drop_confirm_until = 0
 	_reset_drop_button()
 	if Inventory.remove_item(data.id):
-		_feedback.text = "Has tirado: %s." % data.display_name
+		_feedback.text = "Has tirado: %s." % tr(data.display_name)
 
 
 func _reset_drop_button() -> void:

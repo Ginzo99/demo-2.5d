@@ -39,6 +39,13 @@ static var _pending_door_id: String = ""
 @export var locked_flag_condition: String = ""
 @export var locked_flag_lines: PackedStringArray = PackedStringArray()
 
+## Segundo bloqueo: la puerta se cierra cuando `blocked_after_flag` es true y hasta que `blocked_until_flag` lo sea
+## (p. ej. tras la pelea del pasillo, Daniel no deja salir hasta recoger la clase).
+@export var blocked_after_flag: String = ""
+@export var blocked_until_flag: String = ""
+@export var blocked_speaker: String = "Daniel"
+@export var blocked_lines: PackedStringArray = PackedStringArray()
+
 @export_group("Texto al entrar")
 ## Se muestran antes de cruzar la puerta; al terminar el diálogo se cambia de escena.
 ## Formato "Texto" o "Hablante::Texto". Vacío = se cruza directamente.
@@ -46,6 +53,8 @@ static var _pending_door_id: String = ""
 @export var enter_lines: PackedStringArray = PackedStringArray()
 ## Se usan a partir de la segunda vez (si no está vacío). Vacío = solo la primera vez hay texto.
 @export var enter_repeat_lines: PackedStringArray = PackedStringArray()
+## Si esta flag es true la puerta se cruza sin texto de entrada (p. ej. el examen ya está hecho).
+@export var enter_skip_flag: String = ""
 
 @export_group("Audio")
 @export var open_sfx: AudioStream
@@ -84,7 +93,11 @@ func _on_player_walked_in(player: PlayerController) -> void:
 
 
 func is_locked() -> bool:
-	return not required_flag.is_empty() and SaveManager.get_flag(required_flag, false) != true
+	return (not required_flag.is_empty() and SaveManager.get_flag(required_flag, false) != true) or _is_blocked()
+
+
+func _is_blocked() -> bool:
+	return not blocked_after_flag.is_empty() and SaveManager.get_flag(blocked_after_flag, false) == true 			and (blocked_until_flag.is_empty() or SaveManager.get_flag(blocked_until_flag, false) != true)
 
 
 func _on_interacted(player: PlayerController) -> void:
@@ -105,6 +118,8 @@ func _on_interacted(player: PlayerController) -> void:
 
 
 func _get_enter_lines() -> PackedStringArray:
+	if not enter_skip_flag.is_empty() and SaveManager.get_flag(enter_skip_flag, false) == true:
+		return PackedStringArray()
 	if SaveManager.get_dialogue_state(door_id).get("seen", false) == true:
 		return enter_repeat_lines
 	return enter_lines
@@ -127,6 +142,11 @@ func _show_locked() -> void:
 	door_locked.emit()
 	if locked_sfx != null:
 		AudioManager.play_sfx(locked_sfx)
+	if _is_blocked() and not blocked_lines.is_empty():
+		var talk: DialogueBox = get_tree().get_first_node_in_group(DialogueBox.GROUP) as DialogueBox
+		if talk != null:
+			talk.start_dialogue(DialogueBox.build_lines(blocked_lines, blocked_speaker), self)
+		return
 	var lines: PackedStringArray = locked_lines
 	if not locked_flag_condition.is_empty() and not locked_flag_lines.is_empty() \
 			and SaveManager.get_flag(locked_flag_condition, false) == true:

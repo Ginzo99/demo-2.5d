@@ -95,9 +95,7 @@ func _initialize() -> void:
 	_save(_glass_far().build(glass), "bus_glass_far.res")
 	_save(_glass_near().build(glass), "bus_glass_near.res")
 	_save(_lights().build(lights), "bus_lights.res")
-	var ceiling: ArrayMesh = _ceiling().build(voxel)
-	_ceiling_lights().build_into(ceiling, lights)
-	_save(ceiling, "bus_ceiling.res")
+	_save(_ceiling().build(voxel), "bus_ceiling.res")
 	for w: int in [13, 16]:
 		var leaf: ArrayMesh = _door_frame(w).build(voxel)
 		_door_glass(w).build_into(leaf, glass)
@@ -183,7 +181,10 @@ func _shell() -> VoxelBuilder:
 				continue
 			var framed: bool = _near_opening(x, y, WINDOWS_FAR) or _near_door(x, y)
 			b.set_voxel(Vector3i(x, y, ZF), FRAME if framed else _livery(y), 0.015)
-			b.set_voxel(Vector3i(x, y, ZF + 1), _inner_panel(x, y), 0.02)
+			var pc: Color = _inner_panel(x, y)
+			if y < 14 and _hash2(x * 3, y) > 0.84 - float(14 - y) * 0.02:
+				pc = pc.darkened(0.2) # Mugre de los zapatos en el zócalo.
+			b.set_voxel(Vector3i(x, y, ZF + 1), pc, 0.02)
 	# Frontal (-x): parabrisas enorme, rejilla, parachoques. Esquinas achaflanadas.
 	for z: int in range(ZF, ZN + 1):
 		for y: int in range(SKIRT, TOP):
@@ -240,6 +241,51 @@ func _shell() -> VoxelBuilder:
 	# Bajos oscuros entre ruedas (se ven por debajo del faldón).
 	b.box(Vector3i(X0 + 4, -6, ZF + 4), Vector3i(X1 - 4, -3, ZN - 3), Color("2a2c33"), 0.02)
 	return b
+
+
+func _hash2(x: int, y: int) -> float:
+	var h: int = (x * 73856093) ^ (y * 19349663)
+	h = (h ^ (h >> 13)) * 1274126177
+	return float((h ^ (h >> 16)) & 0xFF) / 255.0
+
+
+## Manchas de suciedad en el suelo: (x, z, radio, intensidad). Más barro junto a las puertas.
+const STAINS: Array[Vector4] = [
+	Vector4(-133, -30, 10, 0.75), Vector4(-130, -20, 7, 0.55), Vector4(2, -30, 11, 0.75), Vector4(5, -20, 8, 0.55),
+	Vector4(-128, 10, 8, 0.45), Vector4(60, -4, 9, 0.5), Vector4(-70, 6, 6, 0.35), Vector4(110, 10, 8, 0.5),
+	Vector4(30, 20, 10, 0.4), Vector4(-20, -8, 5, 0.4), Vector4(140, -20, 7, 0.5), Vector4(80, 24, 6, 0.4),
+	Vector4(-45, 22, 7, 0.4), Vector4(-100, -6, 6, 0.35), Vector4(14, 8, 6, 0.45),
+]
+
+
+func _floor_dirt(c: Color, x: int, z: int) -> Color:
+	var k: float = 0.0
+	for s: Vector4 in STAINS:
+		var d: float = Vector2(float(x) - s.x, (float(z) - s.y) * 1.4).length()
+		if d < s.z:
+			k = maxf(k, (1.0 - d / s.z) * s.w * (0.55 + 0.45 * _hash2(x, z)))
+	var out: Color = c.lerp(Color("5f5270"), k * 0.8)
+	var h: float = _hash2(x + 400, z)
+	if h > 0.996:
+		out = Color("5a4f6c") # Chicle pegado.
+	elif h < 0.02:
+		out = out.darkened(0.07) # Rozaduras.
+	if z < ZF + 7 or z > ZN - 6:
+		out = out.darkened(0.1) # Suciedad acumulada junto a las paredes.
+	return out
+
+
+## Huellas de barro que entran por las puertas.
+func _footprints(b: VoxelBuilder) -> void:
+	for door: Vector2i in [DOOR_FRONT, DOOR_MID]:
+		var cx: int = (door.x + door.y) / 2
+		for k: int in 7:
+			var side: int = -1 if k % 2 == 0 else 1
+			var fx: int = cx + side * 4 + int(_hash2(cx, k) * 4.0) - 2
+			var fz: int = ZF + 9 + k * 5
+			var mud: Color = Color("6a5c78").lerp(FLOOR, float(k) * 0.09)
+			b.box(Vector3i(fx, -1, fz), Vector3i(fx + 3, 0, fz + 5), mud, 0.05)
+			b.box(Vector3i(fx, -1, fz + 5), Vector3i(fx + 3, 0, fz + 6), mud.lightened(0.05), 0.05)
 
 
 func _chamfer(x_end: int, z: int, y: int) -> bool:
@@ -335,10 +381,7 @@ func _interior() -> VoxelBuilder:
 	for x0: int in [-86, -65, -44, 20, 41, 62, 118, 139]:
 		_seat(b, x0, 0, SEAT if (x0 / 21) % 3 != 0 else SEAT_RED)
 	# (Sin asiento elevado sobre la rueda trasera: el pasajero parecía flotar.)
-	# Banco trasero corrido a lo ancho (mira hacia delante, -x).
-	b.box(Vector3i(X1 - 14, 0, ZF + 26), Vector3i(X1 - 4, 14, ZN - 8), SEAT_DARK, 0.03)
-	b.box(Vector3i(X1 - 14, 14, ZF + 26), Vector3i(X1 - 4, 17, ZN - 8), SEAT, 0.03)
-	b.box(Vector3i(X1 - 6, 17, ZF + 26), Vector3i(X1 - 3, 40, ZN - 8), SEAT, 0.03)
+	# (Sin banco trasero: el hueco queda libre.)
 	# Barras junto a las puertas.
 	for d: Vector2i in [DOOR_FRONT, DOOR_MID]:
 		for px: int in [d.x - 4, d.y + 2]:
@@ -348,7 +391,12 @@ func _interior() -> VoxelBuilder:
 	b.box(Vector3i(-118, 34, ZF + 14), Vector3i(-110, 44, ZF + 22), Color("3a3d48"), 0.02)
 	b.box(Vector3i(-119, 38, ZF + 16), Vector3i(-118, 41, ZF + 20), Color("6fe08a"), 0.0)
 	# Cabina del conductor (delante, lado +z): mampara, salpicadero, mandos, volante y asiento.
-	b.box(Vector3i(-118, 0, 6), Vector3i(-116, 48, ZN - 1), PANEL_DARK, 0.02)
+	b.box(Vector3i(-118, 0, 6), Vector3i(-116, 30, ZN - 1), PANEL_DARK, 0.02)
+	b.box(Vector3i(-118, 30, 6), Vector3i(-115, 32, ZN - 1), SILVER, 0.0) # Repisa de la ventanilla.
+	b.box(Vector3i(-118, 32, 6), Vector3i(-116, 70, 8), SILVER, 0.0) # Montantes del cristal.
+	b.box(Vector3i(-118, 32, ZN - 3), Vector3i(-116, 70, ZN - 1), SILVER, 0.0)
+	b.box(Vector3i(-118, 68, 6), Vector3i(-116, 70, ZN - 1), SILVER, 0.0)
+	b.box(Vector3i(-119, 31, 18), Vector3i(-117, 33, 28), Color("3a3d48"), 0.0) # Bandeja de monedas.
 	_cab(b)
 	# Pantalla «PRÓXIMA PARADA» colgada del techo, delante de la mampara.
 	b.box(Vector3i(-112, 84, -4), Vector3i(-110, TOP - 1, 4), METAL_DARK, 0.0)
@@ -374,6 +422,9 @@ func _glass_far() -> VoxelBuilder:
 	for z: int in range(ZF + 7, ZN - 6): # Luna trasera.
 		for y: int in range(50, 82):
 			b.set_voxel(Vector3i(X1 - 1, y, z), GLASS_TINT, 0.0)
+	for z: int in range(8, ZN - 3): # Mampara de cristal de la cabina.
+		for y: int in range(32, 68):
+			b.set_voxel(Vector3i(-117, y, z), GLASS_TINT, 0.0)
 	return b
 
 
@@ -398,8 +449,8 @@ func _lights() -> VoxelBuilder:
 	for zc: int in [-30, 24]:
 		b.box(Vector3i(X0 - 1, 12, zc), Vector3i(X0, 20, zc + 7), head, 0.0)
 		b.box(Vector3i(X0 - 1, 22, zc + 1), Vector3i(X0, 24, zc + 6), amber, 0.0)
-	# Letrero LED frontal: «7 ALAMOS HIGH».
-	_text(b, "7 ALAMOS HIGH", Vector3i(X0 - 1, 85, ZN - 7), Vector3i(0, 0, -1), Vector3i(0, 1, 0), 1, amber)
+	# Letrero LED frontal: «7 HARMONY HIGH».
+	_text(b, "7 HARMONY HIGH", Vector3i(X0 - 1, 85, ZN - 7), Vector3i(0, 0, -1), Vector3i(0, 1, 0), 1, amber)
 	# Letrero lateral pequeño (lado acera) sobre la puerta delantera.
 	_text(b, "7 HIGH", Vector3i(-112, 86, ZF - 1), Vector3i(1, 0, 0), Vector3i(0, 1, 0), 1, amber)
 	# Pilotos traseros y luz de freno alta.
@@ -412,7 +463,17 @@ func _lights() -> VoxelBuilder:
 		b.set_voxel(Vector3i(x, 6, ZN + 1), amber, 0.0)
 		b.set_voxel(Vector3i(x, 6, ZF - 1), amber, 0.0)
 	# Tiras de luz interior: en lo alto del lateral de la acera y en la pantalla de parada.
-	b.box(Vector3i(X0 + 6, 86, ZF + 2), Vector3i(X1 - 6, 88, ZF + 3), Color("ffc68a"), 0.0)
+	# Chivatos del salpicadero y pantallas de la cabina (los tubos del techo son nodos con parpadeo).
+	var green: Color = Color("6fe08a")
+	var red: Color = Color("ff4a3a")
+	b.box(Vector3i(-158, 31, 18), Vector3i(-157, 32, 20), green, 0.0)
+	b.box(Vector3i(-158, 31, 22), Vector3i(-157, 32, 24), Color("ffb030"), 0.0)
+	b.box(Vector3i(-158, 31, 26), Vector3i(-157, 32, 28), red, 0.0)
+	b.box(Vector3i(-153, 31, 14), Vector3i(-152, 32, 15), green, 0.0)
+	b.box(Vector3i(-152, 31, -25), Vector3i(-151, 37, -15), Color("55d0c0"), 0.0) # Pantalla de la expendedora.
+	b.box(Vector3i(-151, 32, 34), Vector3i(-150, 33, 35), red, 0.0) # LED de la consola.
+	b.box(Vector3i(-153, 33, ZN - 3), Vector3i(-152, 34, ZN - 2), green, 0.0)
+	b.box(Vector3i(-154, 32, 34), Vector3i(-153, 34, 36), Color("6fe08a"), 0.0) # Móvil con GPS.
 	b.box(Vector3i(-114, 78, -16), Vector3i(-113, 82, 16), Color("2a1a08"), 0.0)
 	_text(b, "NEXT STOP", Vector3i(-114, 78, -14), Vector3i(0, 0, 1), Vector3i(0, 1, 0), 1, Color("ff7a30"))
 	# Indicadores de puerta (verdes) encima de cada puerta, por dentro y por fuera.
@@ -467,13 +528,6 @@ func _ceiling() -> VoxelBuilder:
 	return b
 
 
-func _ceiling_lights() -> VoxelBuilder:
-	var b: VoxelBuilder = VoxelBuilder.new()
-	b.seed_value = 810
-	b.box(Vector3i(X0 + 6, 86, ZN - 2), Vector3i(X1 - 6, 88, ZN - 1), Color("ffc68a"), 0.0)
-	return b
-
-
 # ------------------------------------------------------------------ Interior pastel (estilo referencia)
 
 ## Panel interior: zócalo morado, panel bajo lila con brillo, repisa plateada bajo las ventanas,
@@ -498,57 +552,191 @@ func _inner_panel(x: int, y: int) -> Color:
 	return PANEL
 
 
-## Asiento de concha rosa con cojín azul, reposabrazos y pie plateado (mira al pasillo / cámara).
-## 21 vóxeles de ancho contra el lateral de la acera, a la altura `lift`.
+## Asiento de concha rosa con cojín azul acolchado, reposacabezas, reposabrazos y pie plateado
+## (mira al pasillo / cámara). 21 vóxeles de ancho contra el lateral de la acera, a la altura `lift`.
+## Cada asiento tiene su desgaste: parche de cinta, rajita con relleno o solo mugre.
 func _seat(b: VoxelBuilder, x0: int, lift: int, _c: Color) -> void:
+	var wear: float = _hash2(x0, 31)
+	var blue_dark: Color = Color("2f58bc")
 	if lift == 0:
-		b.box(Vector3i(x0 + 4, 0, ZF + 5), Vector3i(x0 + 17, 2, ZF + 15), SILVER_DARK, 0.02) # Base.
-		b.box(Vector3i(x0 + 7, 2, ZF + 7), Vector3i(x0 + 14, 10, ZF + 13), SILVER, 0.02) # Pie.
-		b.box(Vector3i(x0 + 8, 2, ZF + 12), Vector3i(x0 + 10, 10, ZF + 13), Color("f2eef8"), 0.0) # Brillo.
-	# Concha del asiento y cojín.
+		b.box(Vector3i(x0 + 3, 0, ZF + 4), Vector3i(x0 + 18, 2, ZF + 16), SILVER_DARK, 0.02) # Placa al suelo.
+		b.box(Vector3i(x0 + 8, 2, ZF + 7), Vector3i(x0 + 14, 9, ZF + 12), SILVER, 0.02) # Columna.
+		b.box(Vector3i(x0 + 8, 2, ZF + 11), Vector3i(x0 + 10, 9, ZF + 12), Color("f2eef8"), 0.0) # Brillo.
+		b.box(Vector3i(x0 + 4, 8, ZF + 5), Vector3i(x0 + 17, 10, ZF + 14), SILVER_DARK, 0.02) # Travesaño.
+		for sx: int in [x0 + 4, x0 + 15]: # Tornillos.
+			b.set_voxel(Vector3i(sx, 2, ZF + 14), METAL_DARK, 0.0)
+	# Concha del asiento (con el borde delantero más oscuro) y cojín con costuras.
 	b.box(Vector3i(x0 + 1, lift + 10, ZF + 3), Vector3i(x0 + 20, lift + 13, ZF + 18), PINK, 0.02)
-	b.box(Vector3i(x0 + 1, lift + 10, ZF + 17), Vector3i(x0 + 20, lift + 11, ZF + 18), PINK_DARK, 0.0)
+	b.box(Vector3i(x0 + 1, lift + 10, ZF + 17), Vector3i(x0 + 20, lift + 12, ZF + 18), PINK_DARK, 0.0)
+	b.box(Vector3i(x0 + 1, lift + 12, ZF + 17), Vector3i(x0 + 20, lift + 13, ZF + 18), PINK_LIGHT, 0.0)
 	b.box(Vector3i(x0 + 2, lift + 13, ZF + 4), Vector3i(x0 + 19, lift + 15, ZF + 17), SEAT, 0.02)
+	b.box(Vector3i(x0 + 2, lift + 15, ZF + 14), Vector3i(x0 + 19, lift + 16, ZF + 17), SEAT, 0.02) # Borde delantero levantado.
 	b.box(Vector3i(x0 + 2, lift + 14, ZF + 16), Vector3i(x0 + 19, lift + 15, ZF + 17), SEAT_LIGHT, 0.0)
-	# Respaldo: concha rosa que envuelve un cojín azul con costuras.
-	b.box(Vector3i(x0 + 1, lift + 15, ZF + 2), Vector3i(x0 + 20, lift + 46, ZF + 4), PINK, 0.02)
-	b.box(Vector3i(x0 + 1, lift + 44, ZF + 2), Vector3i(x0 + 20, lift + 46, ZF + 5), PINK_LIGHT, 0.0)
-	for side: int in [x0 + 1, x0 + 18]: # Alas laterales del respaldo.
-		b.box(Vector3i(side, lift + 15, ZF + 4), Vector3i(side + 2, lift + 44, ZF + 7), PINK_DARK if side > x0 + 5 else PINK, 0.02)
+	for sx: int in [x0 + 8, x0 + 13]: # Costuras del cojín.
+		for sz: int in range(ZF + 5, ZF + 16):
+			b.set_voxel(Vector3i(sx, lift + 14, sz), blue_dark, 0.0)
+	# Hundimiento por el uso en el centro del cojín.
+	b.box(Vector3i(x0 + 5, lift + 14, ZF + 8), Vector3i(x0 + 16, lift + 15, ZF + 13), blue_dark.lerp(SEAT, 0.4), 0.03)
+	# Respaldo: concha rosa que envuelve el cojín azul acolchado.
+	b.box(Vector3i(x0 + 1, lift + 15, ZF + 2), Vector3i(x0 + 20, lift + 34, ZF + 4), PINK, 0.02)
+	b.box(Vector3i(x0 + 1, lift + 32, ZF + 2), Vector3i(x0 + 20, lift + 34, ZF + 5), PINK_LIGHT, 0.0)
+	for side: int in [x0 + 1, x0 + 18]: # Alas laterales.
+		b.box(Vector3i(side, lift + 15, ZF + 4), Vector3i(side + 2, lift + 32, ZF + 7), PINK_DARK if side > x0 + 5 else PINK, 0.02)
 	for x: int in range(x0 + 3, x0 + 18):
-		for y: int in range(lift + 16, lift + 43):
-			var seam: bool = (x - x0) % 5 == 0
-			b.set_voxel(Vector3i(x, y, ZF + 4), SEAT_LIGHT if seam else SEAT, 0.02)
-	# Reposabrazos (por detrás del plano del sprite del pasajero, z < ZF + 14).
+		for y: int in range(lift + 16, lift + 31):
+			var seam_v: bool = (x - x0) % 5 == 3
+			var seam_h: bool = y == lift + 23
+			var shade: Color = SEAT.lerp(SEAT_LIGHT, float(y - lift - 16) / 40.0)
+			var col: Color = shade
+			if seam_v or seam_h:
+				col = blue_dark
+			b.set_voxel(Vector3i(x, y, ZF + 4), col, 0.02)
+			if not seam_v and not seam_h and x > x0 + 4 and x < x0 + 17 and y > lift + 17 and y < lift + 30:
+				b.set_voxel(Vector3i(x, y, ZF + 5), shade.lightened(0.04), 0.02) # Relieve de los gajos.
+	# Reposacabezas: pieza rosa con almohadilla azul y esquinas redondeadas.
+	b.box(Vector3i(x0 + 5, lift + 34, ZF + 2), Vector3i(x0 + 16, lift + 40, ZF + 5), PINK, 0.02)
+	b.box(Vector3i(x0 + 6, lift + 35, ZF + 5), Vector3i(x0 + 15, lift + 39, ZF + 6), SEAT, 0.02)
+	b.box(Vector3i(x0 + 6, lift + 38, ZF + 5), Vector3i(x0 + 15, lift + 39, ZF + 6), SEAT_LIGHT, 0.0)
+	for corner: Vector3i in [Vector3i(x0 + 5, lift + 39, ZF + 2), Vector3i(x0 + 15, lift + 39, ZF + 2)]:
+		b.voxels.erase(corner)
+		b.voxels.erase(corner + Vector3i(0, 0, 1))
+		b.voxels.erase(corner + Vector3i(0, 0, 2))
+	# Reposabrazos acolchados.
 	for ax: int in [x0 + 1, x0 + 18]:
 		b.box(Vector3i(ax, lift + 22, ZF + 4), Vector3i(ax + 2, lift + 25, ZF + 13), PINK, 0.02)
 		b.box(Vector3i(ax, lift + 25, ZF + 4), Vector3i(ax + 2, lift + 26, ZF + 13), SEAT_LIGHT, 0.0)
+		b.box(Vector3i(ax, lift + 22, ZF + 12), Vector3i(ax + 2, lift + 26, ZF + 13), PINK_DARK, 0.0)
+	# Desgaste.
+	if wear > 0.55:
+		# Parche de cinta americana sobre un rasgón.
+		b.box(Vector3i(x0 + 9, lift + 24, ZF + 5), Vector3i(x0 + 15, lift + 28, ZF + 6), Color("3a3d4a"), 0.05)
+		b.box(Vector3i(x0 + 8, lift + 25, ZF + 5), Vector3i(x0 + 16, lift + 27, ZF + 6), Color("464a58"), 0.05)
+	elif wear < 0.3:
+		# Rajita con relleno de gomaespuma asomando.
+		for t: int in 6:
+			b.set_voxel(Vector3i(x0 + 6 + t, lift + 20 + t / 2, ZF + 5), Color("1c3a7a"), 0.0)
+		b.box(Vector3i(x0 + 8, lift + 21, ZF + 5), Vector3i(x0 + 11, lift + 22, ZF + 6), Color("e8dcb0"), 0.04)
+	else:
+		b.box(Vector3i(x0 + 10, lift + 27, ZF + 5), Vector3i(x0 + 12, lift + 29, ZF + 6), Color("1f3c80"), 0.0) # Quemadura.
+	for i: int in 9: # Manchas de mugre en el tapizado.
+		var px: int = x0 + 3 + int(_hash2(x0 + i, 5) * 14.0)
+		var py: int = lift + 16 + int(_hash2(x0, i + 9) * 14.0)
+		b.set_voxel(Vector3i(px, py, ZF + 4), blue_dark.darkened(0.2), 0.0)
+	b.box(Vector3i(x0 + 6, lift + 14, ZF + 15), Vector3i(x0 + 9, lift + 15, ZF + 17), blue_dark.darkened(0.15), 0.03) # Roce.
 
 
-## Pilares plateados junto a las puertas, repisa bajo las ventanas, barra naranja con soportes en lo
-## alto de la pared y caja de la pantalla encima de las puertas.
-## Puesto del conductor: salpicadero con cuadro de instrumentos, consola de botones, volante inclinado,
-## pedales, asiento de bus, máquina expendedora de billetes y detalles (espejo, ambientador, mascota).
+## Garabatos con rotulador y pegatinas en los pasos de rueda (sin texto: solo dibujos).
+func _graffiti(b: VoxelBuilder) -> void:
+	var ink: Color = Color("2b2d42")
+	var pink: Color = Color("e0558a")
+	var zf: int = ZF + 14
+	# Corazón en el paso de rueda delantero.
+	var heart: Array[String] = ["01100110", "11111111", "11111111", "01111110", "00111100", "00011000"]
+	for gy: int in heart.size():
+		for gx: int in 8:
+			if heart[gy][gx] == "1":
+				b.set_voxel(Vector3i(-112 + gx, 14 + (5 - gy), zf), pink, 0.0)
+	# Remolino y rayas de recuento en el trasero.
+	for t: int in 40:
+		var a: float = float(t) * 0.45
+		var rr: float = 1.0 + float(t) * 0.13
+		b.set_voxel(Vector3i(94 + int(round(cos(a) * rr)), 14 + int(round(sin(a) * rr)), zf), ink, 0.0)
+	for k: int in 5:
+		b.box(Vector3i(104 + k * 2, 8, zf), Vector3i(105 + k * 2, 13, zf + 1), ink, 0.0)
+	for t: int in 10:
+		b.set_voxel(Vector3i(104 + t, 12 - t / 4, zf), ink, 0.0)
+	# Pegatinas: una amarilla con cara y otra verde.
+	b.box(Vector3i(-100, 17, zf), Vector3i(-95, 22, zf + 1), Color("f2c53a"), 0.0)
+	b.set_voxel(Vector3i(-99, 20, zf), ink, 0.0)
+	b.set_voxel(Vector3i(-97, 20, zf), ink, 0.0)
+	for sx: int in range(-99, -96):
+		b.set_voxel(Vector3i(sx, 18, zf), ink, 0.0)
+	b.box(Vector3i(106, 17, zf), Vector3i(111, 21, zf + 1), Color("4fb06a"), 0.0)
+	b.box(Vector3i(107, 18, zf), Vector3i(110, 20, zf + 1), WHITE, 0.0)
+
+
+## Basura del suelo: lata, papeles, billetes, cáscara, botella, vaso volcado con su mancha.
+func _litter(b: VoxelBuilder) -> void:
+	# Lata de refresco tumbada.
+	b.box(Vector3i(-58, 0, -6), Vector3i(-52, 2, -3), Color("d9483b"), 0.03)
+	b.box(Vector3i(-52, 0, -6), Vector3i(-51, 2, -3), SILVER, 0.0)
+	b.box(Vector3i(-57, 1, -6), Vector3i(-55, 2, -5), WHITE, 0.0)
+	# Bolas de papel y billetes.
+	b.box(Vector3i(-30, 0, 12), Vector3i(-27, 2, 15), WHITE, 0.06)
+	b.set_voxel(Vector3i(-29, 2, 13), PANEL, 0.0)
+	b.box(Vector3i(46, 0, 14), Vector3i(48, 2, 16), PANEL, 0.06)
+	b.box(Vector3i(-8, 0, 20), Vector3i(-4, 1, 22), Color("f2e6b0"), 0.05)
+	b.box(Vector3i(70, 0, -2), Vector3i(74, 1, 0), Color("f2e6b0"), 0.05)
+	b.box(Vector3i(26, 0, 6), Vector3i(29, 1, 9), Color("f2e6b0"), 0.05)
+	# Folleto arrugado.
+	b.box(Vector3i(-72, 0, 8), Vector3i(-66, 1, 15), Color("f6e9b8"), 0.04)
+	b.box(Vector3i(-71, 0, 9), Vector3i(-67, 1, 11), Color("e0558a"), 0.0)
+	# Cáscara de plátano.
+	b.box(Vector3i(104, 0, 4), Vector3i(110, 1, 6), Color("e8c93a"), 0.04)
+	b.box(Vector3i(106, 0, 6), Vector3i(109, 1, 8), Color("c9a82a"), 0.04)
+	b.set_voxel(Vector3i(110, 0, 4), Color("5a4a2a"), 0.0)
+	# Botella de plástico y envoltorio de caramelo.
+	b.box(Vector3i(-98, 0, 14), Vector3i(-90, 3, 17), Color("bfe3f0"), 0.03)
+	b.box(Vector3i(-90, 0, 14), Vector3i(-88, 3, 17), Color("2f6fc4"), 0.0)
+	b.box(Vector3i(56, 0, 24), Vector3i(59, 1, 26), Color("3a8fd0"), 0.03)
+	b.box(Vector3i(33, 0, -12), Vector3i(36, 1, -10), Color("e27a9a"), 0.03)
+	# Vaso de café volcado con su charco.
+	b.box(Vector3i(124, 0, 12), Vector3i(129, 3, 16), WHITE, 0.03)
+	b.box(Vector3i(124, 1, 13), Vector3i(125, 2, 15), Color("5a3a2a"), 0.0)
+	b.box(Vector3i(116, -1, 10), Vector3i(124, 0, 18), Color("6b4a38"), 0.04)
+	b.box(Vector3i(118, -1, 8), Vector3i(122, 0, 10), Color("6b4a38"), 0.04)
+
+
+## Puesto del conductor: salpicadero con cuadro de instrumentos, consola lateral con palanca,
+## volante inclinado, pedales, asiento de bus con reposacabezas, expendedora de billetes en el
+## salpicadero y detalles (espejo, ambientador, vaso, papeles, móvil en soporte).
 ## El conductor (sprite) se sienta en z = 22 vóxeles: lo que quede delante (z > 22) lo tapa, así que
-## el asiento y el respaldo se quedan por detrás y los mandos laterales por delante de las rodillas.
+## el asiento y el respaldo se quedan por detrás y los mandos laterales bajos por delante de las rodillas.
 func _cab(b: VoxelBuilder) -> void:
-	var dash: Color = Color("464b5a")
-	var plastic: Color = Color("383c4a")
-	var green: Color = Color("6fe08a")
+	var dash: Color = Color("525869")
+	var plastic: Color = Color("3d4252")
+	var plastic_light: Color = Color("6a7188")
 	var amber: Color = Color("f2b13a")
-	# Salpicadero minimalista: un bloque con tapa y un labio claro.
+	# Salpicadero: cuerpo, tapa superior, labio claro y base del parabrisas.
 	b.box(Vector3i(-160, 0, ZF + 2), Vector3i(-151, 22, ZN - 1), dash, 0.02)
 	b.box(Vector3i(-160, 22, ZF + 2), Vector3i(-148, 25, ZN - 1), plastic, 0.01)
-	b.box(Vector3i(-148, 22, ZF + 2), Vector3i(-147, 25, ZN - 1), Color("6a7080"), 0.0)
-	b.box(Vector3i(-160, 25, ZF + 2), Vector3i(-157, 27, ZN - 1), plastic, 0.0) # Base del parabrisas.
-	# Panel único en la cara lateral: una pantalla y tres botones.
-	b.box(Vector3i(-158, 12, ZN - 1), Vector3i(-153, 18, ZN), Color("1d3a2a"), 0.0)
-	b.box(Vector3i(-157, 15, ZN), Vector3i(-154, 16, ZN + 1), green, 0.0)
-	for col: int in 3:
-		b.box(Vector3i(-158 + col * 2, 8, ZN - 1), Vector3i(-157 + col * 2, 10, ZN), amber if col == 0 else Color("c8ccd6"), 0.0)
+	b.box(Vector3i(-148, 22, ZF + 2), Vector3i(-147, 25, ZN - 1), plastic_light, 0.0)
+	b.box(Vector3i(-160, 25, ZF + 2), Vector3i(-157, 27, ZN - 1), plastic, 0.0)
+	# Rejillas de ventilación en el frente del salpicadero y ranuras de la tapa.
+	for vz: Vector2i in [Vector2i(-34, -22), Vector2i(-8, 2)]:
+		for k: int in 4:
+			b.box(Vector3i(-150, 14 + k * 2, vz.x), Vector3i(-149, 15 + k * 2, vz.y), Color("2a2d38"), 0.0)
+	for vz: int in range(-36, 36, 4):
+		b.set_voxel(Vector3i(-154, 25, vz), Color("2a2d38"), 0.0)
+	# Cuadro de instrumentos: rampa inclinada hacia el conductor con esferas.
+	for step: int in 5:
+		b.box(Vector3i(-158 + step, 25 + (4 - step), 14), Vector3i(-157 + step, 26 + (4 - step), 31), Color("23252e"), 0.0)
+	for dial: int in [18, 22, 26]:
+		b.box(Vector3i(-157, 28, dial), Vector3i(-155, 30, dial + 2), Color("c9d6e0"), 0.0)
+		b.set_voxel(Vector3i(-156, 29, dial), Color("d9483b"), 0.0)
+	b.box(Vector3i(-160, 25, 12), Vector3i(-152, 33, 14), plastic, 0.0) # Visera del cuadro.
+	b.box(Vector3i(-160, 25, 31), Vector3i(-152, 33, 33), plastic, 0.0)
+	b.box(Vector3i(-160, 32, 12), Vector3i(-152, 33, 33), plastic_light, 0.0)
+	# Expendedora de billetes sobre el salpicadero, junto a la puerta delantera.
+	b.box(Vector3i(-159, 25, -28), Vector3i(-151, 28, -12), Color("2f3340"), 0.02) # Peana.
+	b.box(Vector3i(-158, 28, -27), Vector3i(-152, 40, -13), Color("d8d3e0"), 0.02) # Cuerpo.
+	b.box(Vector3i(-152, 30, -26), Vector3i(-151, 38, -14), Color("1c1f29"), 0.0) # Marco de la pantalla.
+	b.box(Vector3i(-158, 39, -27), Vector3i(-152, 40, -13), Color("a99fc0"), 0.0)
+	b.box(Vector3i(-152, 29, -20), Vector3i(-150, 30, -16), amber, 0.0) # Ranura del billete.
+	b.box(Vector3i(-150, 28, -19), Vector3i(-146, 29, -17), Color("f6f2e6"), 0.0) # Billete asomando.
+	b.box(Vector3i(-152, 32, -13), Vector3i(-151, 36, -11), Color("c8ccd6"), 0.0) # Lector de tarjetas.
+	# Consola lateral baja (lado cámara) con interruptores y palanca de cambios.
+	b.box(Vector3i(-152, 8, 31), Vector3i(-140, 14, ZN), Color("3d4252"), 0.02)
+	b.box(Vector3i(-152, 14, 31), Vector3i(-140, 15, ZN), plastic_light, 0.0)
+	for col: int in 6:
+		var sw: Color = amber if col == 0 else (Color("d9483b") if col == 5 else Color("c8ccd6"))
+		b.box(Vector3i(-151 + col * 2, 12, ZN - 1), Vector3i(-150 + col * 2, 14, ZN), sw, 0.0)
+	b.box(Vector3i(-146, 15, 34), Vector3i(-144, 24, 36), Color("2b2d42"), 0.0) # Palanca.
+	b.box(Vector3i(-147, 24, 33), Vector3i(-143, 27, 37), Color("d9483b"), 0.0) # Pomo.
+	b.box(Vector3i(-142, 15, 32), Vector3i(-140, 21, 38), Color("c8ccd6"), 0.0) # Freno de mano.
 	# Volante: aro fino inclinado hacia el conductor, cubo y columna.
 	var centre: Vector3 = Vector3(-149.0, 27.0, 22.0)
-	var ang_t: float = deg_to_rad(21.6)
+	var ang_t: float = deg_to_rad(-21.6)
 	var dir: Vector2 = Vector2(cos(ang_t), sin(ang_t))
 	for step: int in 72:
 		var t: float = TAU * float(step) / 72.0
@@ -560,21 +748,67 @@ func _cab(b: VoxelBuilder) -> void:
 	b.box(Vector3i(-151, 25, 20), Vector3i(-148, 28, 24), Color("2b2d42"), 0.0)
 	for k: int in 6:
 		b.box(Vector3i(-152 - k / 2, 25 - k, 21), Vector3i(-150 - k / 2, 26 - k, 23), INK, 0.0)
-	# Pedales: freno y acelerador.
+	# Pedales: freno y acelerador con goma antideslizante.
 	b.box(Vector3i(-149, 0, 14), Vector3i(-145, 5, 18), Color("5d6470"), 0.0)
+	b.box(Vector3i(-149, 4, 14), Vector3i(-145, 5, 18), Color("2a2d38"), 0.0)
 	b.box(Vector3i(-146, 0, 25), Vector3i(-143, 5, 29), Color("3a3d48"), 0.0)
-	# Asiento de bus (detrás del plano del conductor, z < 22): base, cojín y respaldo.
+	b.box(Vector3i(-146, 4, 25), Vector3i(-143, 5, 29), Color("2a2d38"), 0.0)
+	# Alfombrilla de goma de la cabina con borde amarillo.
+	b.box(Vector3i(-158, 0, 6), Vector3i(-118, 1, 36), Color("30333d"), 0.03)
+	b.box(Vector3i(-118, 0, 6), Vector3i(-116, 1, 36), YELLOW, 0.0)
+	# Asiento de bus: pedestal con muelle, cojín, respaldo con reposacabezas y reposabrazos.
 	var fabric: Color = Color("55607a")
-	b.box(Vector3i(-132, 0, 15), Vector3i(-126, 12, 21), METAL_DARK, 0.0)
+	var fabric_dark: Color = Color("454e66")
+	b.box(Vector3i(-134, 0, 15), Vector3i(-124, 2, 21), METAL_DARK, 0.0)
+	b.box(Vector3i(-131, 2, 16), Vector3i(-127, 10, 20), METAL, 0.0)
+	b.box(Vector3i(-132, 10, 14), Vector3i(-126, 12, 22), METAL_DARK, 0.0)
 	b.box(Vector3i(-138, 12, 12), Vector3i(-122, 16, 24), fabric, 0.02)
+	b.box(Vector3i(-138, 15, 12), Vector3i(-137, 16, 24), fabric_dark, 0.0)
+	b.box(Vector3i(-138, 12, 12), Vector3i(-122, 13, 24), fabric_dark, 0.0)
 	b.box(Vector3i(-124, 16, 13), Vector3i(-120, 50, 22), fabric, 0.02)
 	b.box(Vector3i(-123, 18, 13), Vector3i(-122, 48, 22), Color("4a4e5c"), 0.02)
-	# Espejo interior.
+	for sy: int in range(22, 46, 8): # Costuras del respaldo.
+		b.box(Vector3i(-125, sy, 14), Vector3i(-124, sy + 1, 21), fabric_dark, 0.0)
+	b.box(Vector3i(-125, 50, 15), Vector3i(-121, 58, 20), fabric, 0.02) # Reposacabezas.
+	b.box(Vector3i(-126, 51, 16), Vector3i(-125, 57, 19), fabric_dark, 0.0)
+	b.box(Vector3i(-130, 16, 22), Vector3i(-122, 20, 24), METAL_DARK, 0.0) # Reposabrazos.
+	b.box(Vector3i(-130, 20, 22), Vector3i(-122, 21, 24), fabric_dark, 0.0)
+	# Espejo interior, ambientador colgado y plush en el retrovisor.
 	b.box(Vector3i(-159, 64, 28), Vector3i(-157, 70, 38), Color("22242b"), 0.0)
 	b.box(Vector3i(-158, 66, 30), Vector3i(-157, 69, 37), Color("a9d3e6"), 0.0)
+	b.box(Vector3i(-158, 58, 33), Vector3i(-157, 64, 34), Color("d8d3e0"), 0.0) # Cordón.
+	b.box(Vector3i(-158, 52, 31), Vector3i(-156, 58, 36), Color("4fa05a"), 0.0) # Arbolito.
+	b.box(Vector3i(-158, 50, 33), Vector3i(-156, 52, 34), Color("6b4a32"), 0.0)
+	b.box(Vector3i(-158, 55, 26), Vector3i(-156, 61, 29), Color("f0c23a"), 0.0) # Muñeco.
+	b.set_voxel(Vector3i(-157, 59, 26), INK, 0.0)
+	b.box(Vector3i(-158, 61, 27), Vector3i(-157, 64, 28), Color("d8d3e0"), 0.0)
+	# Cosas sobre el salpicadero: vaso, papeles con pinza, móvil en soporte y pegatina de línea.
+	b.box(Vector3i(-156, 25, 3), Vector3i(-152, 29, 7), WHITE, 0.02)
+	b.box(Vector3i(-156, 28, 3), Vector3i(-152, 29, 7), Color("5a3a2a"), 0.0)
+	b.box(Vector3i(-156, 25, -9), Vector3i(-150, 26, 0), Color("f6f2e6"), 0.04)
+	b.box(Vector3i(-155, 25, -7), Vector3i(-152, 26, -6), Color("2f6fc4"), 0.0)
+	b.box(Vector3i(-155, 25, 34), Vector3i(-153, 31, 36), Color("2a2d38"), 0.0)
+	b.box(Vector3i(-155, 31, 33), Vector3i(-153, 35, 37), Color("2b2d42"), 0.0)
+	b.box(Vector3i(-155, 22, 34), Vector3i(-154, 25, 38), amber, 0.0) # Pegatina.
+
+
+## Centros (en vóxeles) de los tubos fluorescentes del lateral de la acera. BusVehicle.gd crea los
+## tubos emisivos (con parpadeo y algunos fundidos) en las mismas posiciones: TUBE_X.
+const TUBE_CENTERS: Array[int] = [-100, -68, -36, 38, 70, 102, 134]
 
 
 func _interior_extras(b: VoxelBuilder) -> void:
+	# Plafones de los tubos fluorescentes: carcasa lila con hueco para el tubo, polvo y una tapa agrietada.
+	for cx: int in TUBE_CENTERS:
+		b.box(Vector3i(cx - 16, 85, ZF + 2), Vector3i(cx + 16, 91, ZF + 8), Color("cbbfdc"), 0.02)
+		b.box(Vector3i(cx - 16, 85, ZF + 7), Vector3i(cx + 16, 86, ZF + 8), SILVER_DARK, 0.0)
+		b.box(Vector3i(cx - 16, 90, ZF + 7), Vector3i(cx + 16, 91, ZF + 8), SILVER, 0.0)
+		b.erase_box(Vector3i(cx - 14, 86, ZF + 7), Vector3i(cx + 14, 90, ZF + 8))
+		b.box(Vector3i(cx - 14, 86, ZF + 6), Vector3i(cx + 14, 90, ZF + 7), Color("f4eef8"), 0.0) # Fondo reflector.
+		for t: int in 3:
+			b.set_voxel(Vector3i(cx - 12 + int(_hash2(cx, t) * 24.0), 91, ZF + 7), Color("9a90ae"), 0.0) # Mugre.
+		b.box(Vector3i(cx - 16, 85, ZF + 2), Vector3i(cx - 14, 91, ZF + 8), SILVER_DARK, 0.0) # Soportes.
+		b.box(Vector3i(cx + 14, 85, ZF + 2), Vector3i(cx + 16, 91, ZF + 8), SILVER_DARK, 0.0)
 	for d: Vector2i in [DOOR_FRONT, DOOR_MID]:
 		for px: Vector2i in [Vector2i(d.x - 7, d.x - 1), Vector2i(d.y + 1, d.y + 7)]:
 			b.box(Vector3i(px.x, 0, ZF + 1), Vector3i(px.y, TOP - 1, ZF + 6), Color("efe8f3"), 0.02)

@@ -30,6 +30,11 @@ signal inspected(item_id: String)
 ## Flag que se pone a true al terminar de examinar (vacío = ninguna).
 @export var set_flag_on_finish: String = ""
 
+@export_group("Bucle temporal")
+## Textos de Evan a partir de la 2ª vuelta del día (SaveManager.loop_count >= 2). Vacío = los normales.
+@export var loop_lines: PackedStringArray = PackedStringArray()
+@export var loop_repeat_lines: PackedStringArray = PackedStringArray()
+
 
 func _init() -> void:
 	prompt_text = "Examinar"
@@ -40,6 +45,28 @@ func _ready() -> void:
 	if lines.is_empty():
 		lines = PackedStringArray(["No ves nada fuera de lo normal."])
 	interacted.connect(_on_interacted)
+	refresh_prompt()
+
+
+## Con personas se «habla»; con todo lo demás se «examina». Llamar de nuevo si cambian las líneas en juego.
+func refresh_prompt() -> void:
+	if prompt_text == "Examinar" and _is_person():
+		set_prompt_text("Hablar")
+
+
+## True si el hablante del objeto (o de alguna de sus líneas) no es Evan: es un PNJ.
+func _is_person() -> bool:
+	if not speaker_name.is_empty() and speaker_name != "Evan":
+		return true
+	var all_keys: PackedStringArray = lines + repeat_lines + loop_lines + loop_repeat_lines + flag_lines
+	for stage: PackedStringArray in stage_lines:
+		all_keys += stage
+	for key: String in all_keys:
+		var raw: String = TranslationServer.translate(key)
+		var sep: int = raw.find(DialogueBox.SPEAKER_SEPARATOR)
+		if sep != -1 and raw.substr(0, sep).strip_edges() != "Evan":
+			return true
+	return false
 
 
 func _on_interacted(_player: PlayerController) -> void:
@@ -63,6 +90,11 @@ func get_current_lines() -> PackedStringArray:
 	if flag_active and not flag_lines.is_empty():
 		return flag_lines
 	var seen: bool = SaveManager.get_dialogue_state(item_id).get("seen", false) == true
+	if SaveManager.get_loop_count() >= 2 and not loop_lines.is_empty():
+		if seen and not loop_repeat_lines.is_empty():
+			return loop_repeat_lines
+		if not seen:
+			return loop_lines
 	return repeat_lines if seen and not repeat_lines.is_empty() else lines
 
 

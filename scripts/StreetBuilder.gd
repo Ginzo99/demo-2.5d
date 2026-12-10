@@ -126,6 +126,7 @@ func _home(x0: float, x1: float) -> void:
 	_box(Vector3(0.36, 0.26, 0.12), Vector3(1.0, 1.3, wall_z + 0.06), _flat(Color("c4473f")))
 	_box(Vector3(0.4, 0.05, 0.15), Vector3(1.0, 1.45, wall_z + 0.07), _flat(Color("8f2f2c")))
 	_box(Vector3(0.22, 0.025, 0.01), Vector3(1.0, 1.34, wall_z + 0.125), _flat(INK))
+	_doorbell(-0.86, 1.2, 0.22)
 	_laundry(-0.75, 0.75, 3.3)
 
 
@@ -424,24 +425,27 @@ func _lantern(x: float, y: float) -> void:
 	_root.add_child(light)
 
 
+## Timbre electrónico con cámara y anillo azul (sprite). `height` en metros.
+func _doorbell(x: float, y: float, height: float = 0.3) -> void:
+	var sprite: Sprite3D = _sprite("res://assets/sprites/decor/doorbell.png", Vector3(x, y - height * 0.5, wall_z + 0.03), height / 66.0)
+	sprite.shaded = false
+
+
 func _intercom(x: float, y: float) -> void:
-	_box(Vector3(0.24, 0.42, 0.05), Vector3(x, y, wall_z + 0.025), _metal(Color("a9afbd")))
-	for k: int in 4:
-		_box(Vector3(0.14, 0.015, 0.01), Vector3(x, y + 0.14 - float(k) * 0.035, wall_z + 0.055), _flat(INK))
-	for k: int in 6:
-		_box(Vector3(0.05, 0.04, 0.02), Vector3(x - 0.045 + float(k % 2) * 0.09, y - 0.04 - float(k / 2) * 0.055, wall_z + 0.055), _flat(WHITE))
+	_doorbell(x, y, 0.42)
 
 
+## Tendedero con camisetas colgadas de la cuerda (sprites teñidos de rojo, azul y amarillo).
 func _laundry(x0: float, x1: float, y: float) -> void:
 	_box(Vector3(x1 - x0, 0.012, 0.012), Vector3((x0 + x1) * 0.5, y, wall_z + 0.34), _flat(INK))
 	for x: float in [x0, x1]:
 		_box(Vector3(0.04, 0.04, 0.36), Vector3(x, y, wall_z + 0.17), _flat(IRON))
-	var colors: Array[Color] = [Color("e8645a"), Color("4a7fd0"), Color("ffcf3d")]
+	var shirts: Array[String] = ["shirt_red", "shirt_blue", "shirt_yellow"]
 	for i: int in 3:
 		var x: float = x0 + 0.28 + float(i) * 0.46
-		_box(Vector3(0.26, 0.3, 0.02), Vector3(x, y - 0.17, wall_z + 0.34), _flat(colors[i]))
-		for side: float in [-1.0, 1.0]:
-			_box(Vector3(0.09, 0.11, 0.02), Vector3(x + side * 0.16, y - 0.07, wall_z + 0.34), _flat(colors[i]))
+		var shirt: Sprite3D = _sprite("res://assets/sprites/decor/%s.png" % shirts[i], Vector3(x, y - 0.015, wall_z + 0.34), 0.0072)
+		shirt.offset = Vector2(0.0, -float(shirt.texture.get_height()) * 0.5)
+		shirt.rotation_degrees.z = [3.0, -2.0, 2.5][i]
 
 
 func _ivy(base: Vector3, clumps: int) -> void:

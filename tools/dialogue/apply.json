@@ -1,0 +1,1559 @@
+[
+ {
+  "scene": "levels/bedroom",
+  "path": "Props/Bed/InspectableItem",
+  "prop": "lines",
+  "keys": [
+   "T_BEDROOM_BED_L_01",
+   "T_BEDROOM_BED_L_02"
+  ],
+  "loop_lines": [
+   "T_BEDROOM_BED_L_LOOP_01",
+   "T_BEDROOM_BED_L_LOOP_02"
+  ],
+  "loop_repeat_lines": [
+   "T_BEDROOM_BED_L_LOOPR_01"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "Props/Bed/InspectableItem",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BEDROOM_BED_R_01"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "Props/Window/InspectableItem",
+  "prop": "lines",
+  "keys": [
+   "T_BEDROOM_WINDOW_L_01",
+   "T_BEDROOM_WINDOW_L_02",
+   "T_BEDROOM_WINDOW_L_03"
+  ],
+  "loop_lines": [
+   "T_BEDROOM_WINDOW_L_LOOP_01",
+   "T_BEDROOM_WINDOW_L_LOOP_02"
+  ],
+  "loop_repeat_lines": [
+   "T_BEDROOM_WINDOW_L_LOOPR_01"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "Props/Window/InspectableItem",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BEDROOM_WINDOW_R_01"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "Props/Bookshelf/InspectableItem",
+  "prop": "lines",
+  "keys": [
+   "T_BEDROOM_BOOKSHELF_L_01",
+   "T_BEDROOM_BOOKSHELF_L_02"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "Props/Bookshelf/InspectableItem",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BEDROOM_BOOKSHELF_R_01"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "Props/Door/BedroomExit",
+  "prop": "locked_lines",
+  "keys": [
+   "T_BEDROOM_BEDROOMEXIT_LK_01"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "Props/Console/InspectableItem",
+  "prop": "lines",
+  "keys": [
+   "T_BEDROOM_CONSOLE_L_01",
+   "T_BEDROOM_CONSOLE_L_02"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "Props/Console/InspectableItem",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BEDROOM_CONSOLE_R_01"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "Props/SoccerBall/InspectableItem",
+  "prop": "lines",
+  "keys": [
+   "T_BEDROOM_SOCCERBALL_L_01",
+   "T_BEDROOM_SOCCERBALL_L_02"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "Props/SoccerBall/InspectableItem",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BEDROOM_SOCCERBALL_R_01"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "Props/Backpack/InspectableItem",
+  "prop": "lines",
+  "keys": [
+   "T_BEDROOM_BACKPACK_L_01",
+   "T_BEDROOM_BACKPACK_L_02"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "Props/Backpack/InspectableItem",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BEDROOM_BACKPACK_R_01"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "Papers/Homework/InspectableItem",
+  "prop": "lines",
+  "keys": [
+   "T_BEDROOM_HOMEWORK_L_01",
+   "T_BEDROOM_HOMEWORK_L_02",
+   "T_BEDROOM_HOMEWORK_L_03",
+   "T_BEDROOM_HOMEWORK_L_04"
+  ],
+  "loop_lines": [
+   "T_BEDROOM_HOMEWORK_L_LOOP_01",
+   "T_BEDROOM_HOMEWORK_L_LOOP_02"
+  ],
+  "loop_repeat_lines": [
+   "T_BEDROOM_HOMEWORK_L_LOOPR_01"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "Papers/Homework/InspectableItem",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BEDROOM_HOMEWORK_R_01"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "MorningStory/HomeworkTask",
+  "prop": "lines",
+  "keys": [
+   "T_BEDROOM_HOMEWORKTASK_L_01",
+   "T_BEDROOM_HOMEWORKTASK_L_02"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "MorningStory/BackpackTask",
+  "prop": "lines",
+  "keys": [
+   "T_BEDROOM_BACKPACKTASK_L_01",
+   "T_BEDROOM_BACKPACKTASK_L_02"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "MorningStory/ShoutWake",
+  "prop": "lines",
+  "keys": [
+   "T_BEDROOM_SHOUTWAKE_L_01",
+   "T_BEDROOM_SHOUTWAKE_L_02",
+   "T_BEDROOM_SHOUTWAKE_L_03"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "MorningStory/ShoutWake",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BEDROOM_SHOUTWAKE_R_01",
+   "T_BEDROOM_SHOUTWAKE_R_02"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "MorningStory/ShoutBackpack",
+  "prop": "lines",
+  "keys": [
+   "T_BEDROOM_SHOUTBACKPACK_L_01"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "MorningStory/ShoutComeDown",
+  "prop": "lines",
+  "keys": [
+   "T_BEDROOM_SHOUTCOMEDOWN_L_01"
+  ]
+ },
+ {
+  "scene": "levels/bedroom",
+  "path": "MorningStory/ShoutComeDown",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BEDROOM_SHOUTCOMEDOWN_R_01",
+   "T_BEDROOM_SHOUTCOMEDOWN_R_02"
+  ]
+ },
+ {
+  "scene": "levels/bathroom",
+  "path": "Inspectables/Sink",
+  "prop": "lines",
+  "keys": [
+   "T_BATHROOM_SINK_L_01",
+   "T_BATHROOM_SINK_L_02"
+  ],
+  "loop_lines": [
+   "T_BATHROOM_SINK_L_LOOP_01"
+  ]
+ },
+ {
+  "scene": "levels/bathroom",
+  "path": "Inspectables/Sink",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BATHROOM_SINK_R_01"
+  ]
+ },
+ {
+  "scene": "levels/bathroom",
+  "path": "Inspectables/Bathtub",
+  "prop": "lines",
+  "keys": [
+   "T_BATHROOM_BATHTUB_L_01",
+   "T_BATHROOM_BATHTUB_L_02"
+  ],
+  "loop_lines": [
+   "T_BATHROOM_BATHTUB_L_LOOP_01"
+  ]
+ },
+ {
+  "scene": "levels/bathroom",
+  "path": "Inspectables/Bathtub",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BATHROOM_BATHTUB_R_01"
+  ]
+ },
+ {
+  "scene": "levels/bathroom",
+  "path": "Inspectables/Towels",
+  "prop": "lines",
+  "keys": [
+   "T_BATHROOM_TOWELS_L_01",
+   "T_BATHROOM_TOWELS_L_02"
+  ]
+ },
+ {
+  "scene": "levels/bathroom",
+  "path": "Inspectables/Shelf",
+  "prop": "lines",
+  "keys": [
+   "T_BATHROOM_SHELF_L_01",
+   "T_BATHROOM_SHELF_L_02"
+  ]
+ },
+ {
+  "scene": "levels/bathroom",
+  "path": "Inspectables/Scale",
+  "prop": "lines",
+  "keys": [
+   "T_BATHROOM_SCALE_L_01"
+  ]
+ },
+ {
+  "scene": "levels/bathroom",
+  "path": "Inspectables/Scale",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BATHROOM_SCALE_R_01"
+  ]
+ },
+ {
+  "scene": "levels/bathroom",
+  "path": "Doors/HallDoor",
+  "prop": "locked_lines",
+  "keys": [
+   "T_BATHROOM_HALLDOOR_LK_01"
+  ]
+ },
+ {
+  "scene": "levels/hallway",
+  "path": "Inspectables/Sideboard",
+  "prop": "lines",
+  "keys": [
+   "T_HALLWAY_SIDEBOARD_L_01",
+   "T_HALLWAY_SIDEBOARD_L_02"
+  ],
+  "loop_lines": [
+   "T_HALLWAY_SIDEBOARD_L_LOOP_01"
+  ],
+  "loop_repeat_lines": [
+   "T_HALLWAY_SIDEBOARD_L_LOOPR_01"
+  ]
+ },
+ {
+  "scene": "levels/hallway",
+  "path": "Inspectables/Sideboard",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_HALLWAY_SIDEBOARD_R_01"
+  ]
+ },
+ {
+  "scene": "levels/hallway",
+  "path": "Inspectables/Basket",
+  "prop": "lines",
+  "keys": [
+   "T_HALLWAY_BASKET_L_01",
+   "T_HALLWAY_BASKET_L_02"
+  ]
+ },
+ {
+  "scene": "levels/hallway",
+  "path": "Inspectables/ShoeRack",
+  "prop": "lines",
+  "keys": [
+   "T_HALLWAY_SHOERACK_L_01",
+   "T_HALLWAY_SHOERACK_L_02"
+  ]
+ },
+ {
+  "scene": "levels/hallway",
+  "path": "Inspectables/ShoeRack",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_HALLWAY_SHOERACK_R_01"
+  ]
+ },
+ {
+  "scene": "levels/hallway",
+  "path": "Inspectables/CoatRack",
+  "prop": "lines",
+  "keys": [
+   "T_HALLWAY_COATRACK_L_01",
+   "T_HALLWAY_COATRACK_L_02"
+  ],
+  "loop_lines": [
+   "T_HALLWAY_COATRACK_L_LOOP_01"
+  ]
+ },
+ {
+  "scene": "levels/hallway",
+  "path": "Inspectables/KidDrawing",
+  "prop": "lines",
+  "keys": [
+   "T_HALLWAY_KIDDRAWING_L_01",
+   "T_HALLWAY_KIDDRAWING_L_02",
+   "T_HALLWAY_KIDDRAWING_L_03"
+  ]
+ },
+ {
+  "scene": "levels/hallway",
+  "path": "Doors/BedroomDoor",
+  "prop": "locked_lines",
+  "keys": [
+   "T_HALLWAY_BEDROOMDOOR_LK_01"
+  ]
+ },
+ {
+  "scene": "levels/hallway",
+  "path": "Doors/BathroomDoor",
+  "prop": "locked_lines",
+  "keys": [
+   "T_HALLWAY_BATHROOMDOOR_LK_01"
+  ]
+ },
+ {
+  "scene": "levels/hallway",
+  "path": "Doors/BathroomDoor",
+  "prop": "enter_lines",
+  "keys": [
+   "T_HALLWAY_BATHROOMDOOR_EN_01",
+   "T_HALLWAY_BATHROOMDOOR_EN_02",
+   "T_HALLWAY_BATHROOMDOOR_EN_03"
+  ]
+ },
+ {
+  "scene": "levels/hallway",
+  "path": "Doors/MomDoor",
+  "prop": "locked_lines",
+  "keys": [
+   "T_HALLWAY_MOMDOOR_LK_01",
+   "T_HALLWAY_MOMDOOR_LK_02"
+  ]
+ },
+ {
+  "scene": "levels/hallway",
+  "path": "Doors/LivingRoomPassage",
+  "prop": "locked_lines",
+  "keys": [
+   "T_HALLWAY_LIVINGROOMPASSAGE_LK_01"
+  ]
+ },
+ {
+  "scene": "levels/hallway",
+  "path": "Doors/LivingRoomPassage",
+  "prop": "enter_lines",
+  "keys": [
+   "T_HALLWAY_LIVINGROOMPASSAGE_EN_01",
+   "T_HALLWAY_LIVINGROOMPASSAGE_EN_02"
+  ]
+ },
+ {
+  "scene": "levels/hallway",
+  "path": "MomShouts/ShoutHall",
+  "prop": "lines",
+  "keys": [
+   "T_HALLWAY_SHOUTHALL_L_01"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Inspectables/Fridge",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_FRIDGE_L_01",
+   "T_LIVINGROOM_FRIDGE_L_02"
+  ],
+  "loop_lines": [
+   "T_LIVINGROOM_FRIDGE_L_LOOP_01"
+  ],
+  "loop_repeat_lines": [
+   "T_LIVINGROOM_FRIDGE_L_LOOPR_01"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Inspectables/Fridge",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_LIVINGROOM_FRIDGE_R_01"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Inspectables/Sink",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_SINK_L_01",
+   "T_LIVINGROOM_SINK_L_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Inspectables/Stove",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_STOVE_L_01",
+   "T_LIVINGROOM_STOVE_L_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Inspectables/DiningTable",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_DININGTABLE_L_01",
+   "T_LIVINGROOM_DININGTABLE_L_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Inspectables/Calendar",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_CALENDAR_L_01",
+   "T_LIVINGROOM_CALENDAR_L_02"
+  ],
+  "loop_lines": [
+   "T_LIVINGROOM_CALENDAR_L_LOOP_01",
+   "T_LIVINGROOM_CALENDAR_L_LOOP_02"
+  ],
+  "loop_repeat_lines": [
+   "T_LIVINGROOM_CALENDAR_L_LOOPR_01"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Inspectables/FamilyPhoto",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_FAMILYPHOTO_L_01",
+   "T_LIVINGROOM_FAMILYPHOTO_L_02",
+   "T_LIVINGROOM_FAMILYPHOTO_L_03",
+   "T_LIVINGROOM_FAMILYPHOTO_L_04"
+  ],
+  "loop_lines": [
+   "T_LIVINGROOM_FAMILYPHOTO_L_LOOP_01",
+   "T_LIVINGROOM_FAMILYPHOTO_L_LOOP_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Inspectables/TV",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_TV_L_01",
+   "T_LIVINGROOM_TV_L_02",
+   "T_LIVINGROOM_TV_L_03"
+  ],
+  "loop_lines": [
+   "T_LIVINGROOM_TV_L_LOOP_01",
+   "T_LIVINGROOM_TV_L_LOOP_02"
+  ],
+  "loop_repeat_lines": [
+   "T_LIVINGROOM_TV_L_LOOPR_01"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Inspectables/TV",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_LIVINGROOM_TV_R_01"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Inspectables/CoffeeTable",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_COFFEETABLE_L_01",
+   "T_LIVINGROOM_COFFEETABLE_L_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Inspectables/Sofa",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_SOFA_L_01",
+   "T_LIVINGROOM_SOFA_L_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Inspectables/Armchair",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_ARMCHAIR_L_01",
+   "T_LIVINGROOM_ARMCHAIR_L_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Inspectables/Bookshelf",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_BOOKSHELF_L_01",
+   "T_LIVINGROOM_BOOKSHELF_L_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Inspectables/Window",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_WINDOW_L_01",
+   "T_LIVINGROOM_WINDOW_L_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Doors/StreetDoor",
+  "prop": "locked_lines",
+  "keys": [
+   "T_LIVINGROOM_STREETDOOR_LK_01",
+   "T_LIVINGROOM_STREETDOOR_LK_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Doors/StreetDoor",
+  "prop": "locked_flag_lines",
+  "keys": [
+   "T_LIVINGROOM_STREETDOOR_LF_01",
+   "T_LIVINGROOM_STREETDOOR_LF_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Doors/StreetDoor",
+  "prop": "enter_lines",
+  "keys": [
+   "T_LIVINGROOM_STREETDOOR_EN_01"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Doors/HallPassage",
+  "prop": "locked_lines",
+  "keys": [
+   "T_LIVINGROOM_HALLPASSAGE_LK_01"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Mama/Talk",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_MAMA_TALK_L_01",
+   "T_LIVINGROOM_MAMA_TALK_L_02",
+   "T_LIVINGROOM_MAMA_TALK_L_03",
+   "T_LIVINGROOM_MAMA_TALK_L_04",
+   "T_LIVINGROOM_MAMA_TALK_L_05",
+   "T_LIVINGROOM_MAMA_TALK_L_06",
+   "T_LIVINGROOM_MAMA_TALK_L_07",
+   "T_LIVINGROOM_MAMA_TALK_L_08",
+   "T_LIVINGROOM_MAMA_TALK_L_09",
+   "T_LIVINGROOM_MAMA_TALK_L_10",
+   "T_LIVINGROOM_MAMA_TALK_L_11",
+   "T_LIVINGROOM_MAMA_TALK_L_12",
+   "T_LIVINGROOM_MAMA_TALK_L_13"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Mama/Talk",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_LIVINGROOM_MAMA_TALK_R_01",
+   "T_LIVINGROOM_MAMA_TALK_R_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Mama/Talk",
+  "prop": "flag_lines",
+  "keys": [
+   "T_LIVINGROOM_MAMA_TALK_F_01",
+   "T_LIVINGROOM_MAMA_TALK_F_02"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "Mama/Talk",
+  "prop": "stage_lines",
+  "stages": [
+   [
+    "T_LIVINGROOM_MAMA_TALK_S1_01",
+    "T_LIVINGROOM_MAMA_TALK_S1_02",
+    "T_LIVINGROOM_MAMA_TALK_S1_03"
+   ],
+   [
+    "T_LIVINGROOM_MAMA_TALK_S2_01"
+   ],
+   [
+    "T_LIVINGROOM_MAMA_TALK_S3_01"
+   ],
+   [
+    "T_LIVINGROOM_MAMA_TALK_S4_01"
+   ]
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "MorningStory/BreakfastTask",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_BREAKFASTTASK_L_01",
+   "T_LIVINGROOM_BREAKFASTTASK_L_02",
+   "T_LIVINGROOM_BREAKFASTTASK_L_03",
+   "T_LIVINGROOM_BREAKFASTTASK_L_04",
+   "T_LIVINGROOM_BREAKFASTTASK_L_05",
+   "T_LIVINGROOM_BREAKFASTTASK_L_06"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "MorningStory/ShoutLeave",
+  "prop": "lines",
+  "keys": [
+   "T_LIVINGROOM_SHOUTLEAVE_L_01"
+  ]
+ },
+ {
+  "scene": "levels/livingroom",
+  "path": "MorningStory/ShoutLeave",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_LIVINGROOM_SHOUTLEAVE_R_01",
+   "T_LIVINGROOM_SHOUTLEAVE_R_02"
+  ]
+ },
+ {
+  "scene": "levels/street",
+  "path": "Inspectables/Bakery",
+  "prop": "lines",
+  "keys": [
+   "T_STREET_BAKERY_L_01",
+   "T_STREET_BAKERY_L_02",
+   "T_STREET_BAKERY_L_03"
+  ],
+  "loop_lines": [
+   "T_STREET_BAKERY_L_LOOP_01"
+  ]
+ },
+ {
+  "scene": "levels/street",
+  "path": "Inspectables/Bakery",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_STREET_BAKERY_R_01"
+  ]
+ },
+ {
+  "scene": "levels/street",
+  "path": "Inspectables/Bench",
+  "prop": "lines",
+  "keys": [
+   "T_STREET_BENCH_L_01",
+   "T_STREET_BENCH_L_02"
+  ]
+ },
+ {
+  "scene": "levels/street",
+  "path": "Inspectables/Cat",
+  "prop": "lines",
+  "keys": [
+   "T_STREET_CAT_L_01",
+   "T_STREET_CAT_L_02"
+  ],
+  "loop_lines": [
+   "T_STREET_CAT_L_LOOP_01"
+  ],
+  "loop_repeat_lines": [
+   "T_STREET_CAT_L_LOOPR_01"
+  ]
+ },
+ {
+  "scene": "levels/street",
+  "path": "Inspectables/Cat",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_STREET_CAT_R_01"
+  ]
+ },
+ {
+  "scene": "levels/street",
+  "path": "Inspectables/Home",
+  "prop": "lines",
+  "keys": [
+   "T_STREET_HOME_L_01",
+   "T_STREET_HOME_L_02"
+  ]
+ },
+ {
+  "scene": "levels/street",
+  "path": "Inspectables/CarGreen",
+  "prop": "lines",
+  "keys": [
+   "T_STREET_CARGREEN_L_01",
+   "T_STREET_CARGREEN_L_02"
+  ]
+ },
+ {
+  "scene": "levels/street",
+  "path": "Inspectables/CarGreen",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_STREET_CARGREEN_R_01"
+  ]
+ },
+ {
+  "scene": "levels/street",
+  "path": "Doors/HomeDoor",
+  "prop": "locked_lines",
+  "keys": [
+   "T_STREET_HOMEDOOR_LK_01"
+  ]
+ },
+ {
+  "scene": "levels/street",
+  "path": "MorningStory/ArriveTrigger",
+  "prop": "lines",
+  "keys": [
+   "T_STREET_ARRIVETRIGGER_L_01",
+   "T_STREET_ARRIVETRIGGER_L_02"
+  ]
+ },
+ {
+  "scene": "levels/street",
+  "path": "MorningStory/BusTask",
+  "prop": "lines",
+  "keys": [
+   "T_STREET_BUSTASK_L_01",
+   "T_STREET_BUSTASK_L_02"
+  ]
+ },
+ {
+  "scene": "levels/bus",
+  "path": "Talk/Leo",
+  "prop": "lines",
+  "keys": [
+   "T_BUS_LEO_L_01",
+   "T_BUS_LEO_L_02",
+   "T_BUS_LEO_L_03"
+  ],
+  "loop_lines": [
+   "T_BUS_LEO_L_LOOP_01",
+   "T_BUS_LEO_L_LOOP_02",
+   "T_BUS_LEO_L_LOOP_03"
+  ]
+ },
+ {
+  "scene": "levels/bus",
+  "path": "Talk/Leo",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BUS_LEO_R_01"
+  ]
+ },
+ {
+  "scene": "levels/bus",
+  "path": "Talk/Marcos",
+  "prop": "lines",
+  "keys": [
+   "T_BUS_MARCOS_L_01",
+   "T_BUS_MARCOS_L_02",
+   "T_BUS_MARCOS_L_03"
+  ],
+  "loop_lines": [
+   "T_BUS_MARCOS_L_LOOP_01",
+   "T_BUS_MARCOS_L_LOOP_02",
+   "T_BUS_MARCOS_L_LOOP_03"
+  ]
+ },
+ {
+  "scene": "levels/bus",
+  "path": "Talk/Marcos",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BUS_MARCOS_R_01"
+  ]
+ },
+ {
+  "scene": "levels/bus",
+  "path": "Talk/Hugo",
+  "prop": "lines",
+  "keys": [
+   "T_BUS_HUGO_L_01",
+   "T_BUS_HUGO_L_02",
+   "T_BUS_HUGO_L_03"
+  ],
+  "loop_lines": [
+   "T_BUS_HUGO_L_LOOP_01",
+   "T_BUS_HUGO_L_LOOP_02",
+   "T_BUS_HUGO_L_LOOP_03"
+  ]
+ },
+ {
+  "scene": "levels/bus",
+  "path": "Talk/Hugo",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BUS_HUGO_R_01"
+  ]
+ },
+ {
+  "scene": "levels/bus",
+  "path": "Talk/Ivan",
+  "prop": "lines",
+  "keys": [
+   "T_BUS_IVAN_L_01",
+   "T_BUS_IVAN_L_02",
+   "T_BUS_IVAN_L_03"
+  ],
+  "loop_lines": [
+   "T_BUS_IVAN_L_LOOP_01",
+   "T_BUS_IVAN_L_LOOP_02",
+   "T_BUS_IVAN_L_LOOP_03"
+  ]
+ },
+ {
+  "scene": "levels/bus",
+  "path": "Talk/Ruben",
+  "prop": "lines",
+  "keys": [
+   "T_BUS_RUBEN_L_01",
+   "T_BUS_RUBEN_L_02",
+   "T_BUS_RUBEN_L_03"
+  ],
+  "loop_lines": [
+   "T_BUS_RUBEN_L_LOOP_01",
+   "T_BUS_RUBEN_L_LOOP_02",
+   "T_BUS_RUBEN_L_LOOP_03"
+  ]
+ },
+ {
+  "scene": "levels/bus",
+  "path": "Talk/Driver",
+  "prop": "lines",
+  "keys": [
+   "T_BUS_DRIVER_L_01",
+   "T_BUS_DRIVER_L_02"
+  ],
+  "loop_lines": [
+   "T_BUS_DRIVER_L_LOOP_01",
+   "T_BUS_DRIVER_L_LOOP_02",
+   "T_BUS_DRIVER_L_LOOP_03"
+  ]
+ },
+ {
+  "scene": "levels/bus",
+  "path": "Talk/Driver",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_BUS_DRIVER_R_01"
+  ]
+ },
+ {
+  "scene": "levels/school_street",
+  "path": "Inspectables/Pablo",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_STREET_PABLO_L_01",
+   "T_SCHOOL_STREET_PABLO_L_02",
+   "T_SCHOOL_STREET_PABLO_L_03",
+   "T_SCHOOL_STREET_PABLO_L_04"
+  ],
+  "loop_lines": [
+   "T_SCHOOL_STREET_PABLO_L_LOOP_01",
+   "T_SCHOOL_STREET_PABLO_L_LOOP_02",
+   "T_SCHOOL_STREET_PABLO_L_LOOP_03",
+   "T_SCHOOL_STREET_PABLO_L_LOOP_04"
+  ]
+ },
+ {
+  "scene": "levels/school_street",
+  "path": "Inspectables/Pablo",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_SCHOOL_STREET_PABLO_R_01"
+  ]
+ },
+ {
+  "scene": "levels/school_street",
+  "path": "Inspectables/CarRed",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_STREET_CARRED_L_01",
+   "T_SCHOOL_STREET_CARRED_L_02"
+  ]
+ },
+ {
+  "scene": "levels/school_street",
+  "path": "Inspectables/CarRed",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_SCHOOL_STREET_CARRED_R_01"
+  ]
+ },
+ {
+  "scene": "levels/school_street",
+  "path": "Inspectables/Van",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_STREET_VAN_L_01"
+  ]
+ },
+ {
+  "scene": "levels/school_street",
+  "path": "Inspectables/Van",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_SCHOOL_STREET_VAN_R_01"
+  ]
+ },
+ {
+  "scene": "levels/school_street",
+  "path": "Inspectables/Chloe",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_STREET_CHLOE_L_01",
+   "T_SCHOOL_STREET_CHLOE_L_02",
+   "T_SCHOOL_STREET_CHLOE_L_03"
+  ],
+  "loop_lines": [
+   "T_SCHOOL_STREET_CHLOE_L_LOOP_01",
+   "T_SCHOOL_STREET_CHLOE_L_LOOP_02",
+   "T_SCHOOL_STREET_CHLOE_L_LOOP_03"
+  ]
+ },
+ {
+  "scene": "levels/school_street",
+  "path": "Inspectables/Chloe",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_SCHOOL_STREET_CHLOE_R_01"
+  ]
+ },
+ {
+  "scene": "levels/school_street",
+  "path": "Inspectables/Kiosk",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_STREET_KIOSK_L_01",
+   "T_SCHOOL_STREET_KIOSK_L_02"
+  ]
+ },
+ {
+  "scene": "levels/school_street",
+  "path": "Inspectables/Sign",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_STREET_SIGN_L_01",
+   "T_SCHOOL_STREET_SIGN_L_02"
+  ]
+ },
+ {
+  "scene": "levels/school_street",
+  "path": "Doors/SchoolGate",
+  "prop": "locked_lines",
+  "keys": [
+   "T_SCHOOL_STREET_SCHOOLGATE_LK_01"
+  ]
+ },
+ {
+  "scene": "levels/school_street",
+  "path": "SchoolStory/ArriveTrigger",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_STREET_ARRIVETRIGGER_L_01",
+   "T_SCHOOL_STREET_ARRIVETRIGGER_L_02",
+   "T_SCHOOL_STREET_ARRIVETRIGGER_L_03"
+  ]
+ },
+ {
+  "scene": "levels/school_street",
+  "path": "SchoolStory/Daniel/Talk",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_STREET_DANIEL_TALK_L_01",
+   "T_SCHOOL_STREET_DANIEL_TALK_L_02",
+   "T_SCHOOL_STREET_DANIEL_TALK_L_03",
+   "T_SCHOOL_STREET_DANIEL_TALK_L_04"
+  ],
+  "loop_lines": [
+   "T_SCHOOL_STREET_DANIEL_TALK_L_LOOP_01",
+   "T_SCHOOL_STREET_DANIEL_TALK_L_LOOP_02",
+   "T_SCHOOL_STREET_DANIEL_TALK_L_LOOP_03"
+  ]
+ },
+ {
+  "scene": "levels/school_street",
+  "path": "SchoolStory/Daniel/Talk",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_SCHOOL_STREET_DANIEL_TALK_R_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Marcus",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_MARCUS_L_01",
+   "T_SCHOOL_MARCUS_L_02",
+   "T_SCHOOL_MARCUS_L_03",
+   "T_SCHOOL_MARCUS_L_04",
+   "T_SCHOOL_MARCUS_L_05"
+  ],
+  "loop_lines": [
+   "T_SCHOOL_MARCUS_L_LOOP_01",
+   "T_SCHOOL_MARCUS_L_LOOP_02",
+   "T_SCHOOL_MARCUS_L_LOOP_03"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Marcus",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_SCHOOL_MARCUS_R_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Lily",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_LILY_L_01",
+   "T_SCHOOL_LILY_L_02",
+   "T_SCHOOL_LILY_L_03",
+   "T_SCHOOL_LILY_L_04"
+  ],
+  "loop_lines": [
+   "T_SCHOOL_LILY_L_LOOP_01",
+   "T_SCHOOL_LILY_L_LOOP_02",
+   "T_SCHOOL_LILY_L_LOOP_03"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Lily",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_SCHOOL_LILY_R_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Fountain",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_FOUNTAIN_L_01",
+   "T_SCHOOL_FOUNTAIN_L_02",
+   "T_SCHOOL_FOUNTAIN_L_03"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Fountain",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_SCHOOL_FOUNTAIN_R_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/LostFound",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_LOSTFOUND_L_01",
+   "T_SCHOOL_LOSTFOUND_L_02",
+   "T_SCHOOL_LOSTFOUND_L_03"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/LostFound",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_SCHOOL_LOSTFOUND_R_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/WetFloor",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_WETFLOOR_L_01",
+   "T_SCHOOL_WETFLOOR_L_02"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/WetFloor",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_SCHOOL_WETFLOOR_R_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Trophy",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_TROPHY_L_01",
+   "T_SCHOOL_TROPHY_L_02"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/PosterRun",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_POSTERRUN_L_01",
+   "T_SCHOOL_POSTERRUN_L_02"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/BoardA",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_BOARDA_L_01",
+   "T_SCHOOL_BOARDA_L_02",
+   "T_SCHOOL_BOARDA_L_03"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/BoardB",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_BOARDB_L_01",
+   "T_SCHOOL_BOARDB_L_02"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/PosterPen",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_POSTERPEN_L_01",
+   "T_SCHOOL_POSTERPEN_L_02"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Clock",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_CLOCK_L_01",
+   "T_SCHOOL_CLOCK_L_02"
+  ],
+  "loop_lines": [
+   "T_SCHOOL_CLOCK_L_LOOP_01",
+   "T_SCHOOL_CLOCK_L_LOOP_02"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Extinguisher",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_EXTINGUISHER_L_01",
+   "T_SCHOOL_EXTINGUISHER_L_02"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/LockersA",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_LOCKERSA_L_01",
+   "T_SCHOOL_LOCKERSA_L_02",
+   "T_SCHOOL_LOCKERSA_L_03"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/LockersB",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_LOCKERSB_L_01",
+   "T_SCHOOL_LOCKERSB_L_02"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Door1A",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_DOOR1A_L_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Door1A",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_SCHOOL_DOOR1A_R_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/DoorStaff",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_DOORSTAFF_L_01",
+   "T_SCHOOL_DOORSTAFF_L_02"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/DoorStaff",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_SCHOOL_DOORSTAFF_R_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Door2B",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_DOOR2B_L_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Door2B",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_SCHOOL_DOOR2B_R_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/DoorLibrary",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_DOORLIBRARY_L_01",
+   "T_SCHOOL_DOORLIBRARY_L_02"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Door3A",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_DOOR3A_L_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Inspectables/Windows",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_WINDOWS_L_01",
+   "T_SCHOOL_WINDOWS_L_02"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "StairBlocker",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_STAIRBLOCKER_L_01",
+   "T_SCHOOL_STAIRBLOCKER_L_02",
+   "T_SCHOOL_STAIRBLOCKER_L_03",
+   "T_SCHOOL_STAIRBLOCKER_L_04",
+   "T_SCHOOL_STAIRBLOCKER_L_05"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Doors/ExitDoor",
+  "prop": "locked_lines",
+  "keys": [
+   "T_SCHOOL_EXITDOOR_LK_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Doors/MathDoor",
+  "prop": "locked_lines",
+  "keys": [
+   "T_SCHOOL_MATHDOOR_LK_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Doors/MathDoor",
+  "prop": "enter_lines",
+  "keys": [
+   "T_SCHOOL_MATHDOOR_EN_01",
+   "T_SCHOOL_MATHDOOR_EN_02"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Daniel/Talk",
+  "prop": "lines",
+  "keys": [
+   "T_SCHOOL_DANIEL_TALK_L_01",
+   "T_SCHOOL_DANIEL_TALK_L_02",
+   "T_SCHOOL_DANIEL_TALK_L_03",
+   "T_SCHOOL_DANIEL_TALK_L_04"
+  ],
+  "loop_lines": [
+   "T_SCHOOL_DANIEL_TALK_L_LOOP_01",
+   "T_SCHOOL_DANIEL_TALK_L_LOOP_02",
+   "T_SCHOOL_DANIEL_TALK_L_LOOP_03",
+   "T_SCHOOL_DANIEL_TALK_L_LOOP_04"
+  ],
+  "loop_repeat_lines": [
+   "T_SCHOOL_DANIEL_TALK_L_LOOPR_01"
+  ]
+ },
+ {
+  "scene": "levels/school",
+  "path": "Daniel/Talk",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_SCHOOL_DANIEL_TALK_R_01"
+  ]
+ },
+ {
+  "scene": "levels/classroom",
+  "path": "Daniel/Talk",
+  "prop": "lines",
+  "keys": [
+   "T_CLASSROOM_DANIEL_TALK_L_01",
+   "T_CLASSROOM_DANIEL_TALK_L_02",
+   "T_CLASSROOM_DANIEL_TALK_L_03",
+   "T_CLASSROOM_DANIEL_TALK_L_04"
+  ]
+ },
+ {
+  "scene": "levels/classroom",
+  "path": "Daniel/Talk",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_CLASSROOM_DANIEL_TALK_R_01"
+  ]
+ },
+ {
+  "scene": "levels/classroom",
+  "path": "TeacherTalk",
+  "prop": "lines",
+  "keys": [
+   "T_CLASSROOM_TEACHERTALK_L_01"
+  ]
+ },
+ {
+  "scene": "levels/classroom",
+  "path": "Inspectables/Blackboard",
+  "prop": "lines",
+  "keys": [
+   "T_CLASSROOM_BLACKBOARD_L_01",
+   "T_CLASSROOM_BLACKBOARD_L_02"
+  ],
+  "loop_lines": [
+   "T_CLASSROOM_BLACKBOARD_L_LOOP_01"
+  ],
+  "loop_repeat_lines": [
+   "T_CLASSROOM_BLACKBOARD_L_LOOPR_01"
+  ]
+ },
+ {
+  "scene": "levels/classroom",
+  "path": "Inspectables/Blackboard",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_CLASSROOM_BLACKBOARD_R_01"
+  ]
+ },
+ {
+  "scene": "levels/classroom",
+  "path": "Inspectables/Bookshelf",
+  "prop": "lines",
+  "keys": [
+   "T_CLASSROOM_BOOKSHELF_L_01"
+  ]
+ },
+ {
+  "scene": "levels/classroom",
+  "path": "Inspectables/Windows",
+  "prop": "lines",
+  "keys": [
+   "T_CLASSROOM_WINDOWS_L_01"
+  ]
+ },
+ {
+  "scene": "levels/classroom",
+  "path": "Doors/ExitDoor",
+  "prop": "locked_lines",
+  "keys": [
+   "T_CLASSROOM_EXITDOOR_LK_01"
+  ]
+ },
+ {
+  "scene": "characters/Daniel",
+  "path": "Talk",
+  "prop": "lines",
+  "keys": [
+   "T_DANIEL_TALK_L_01",
+   "T_DANIEL_TALK_L_02",
+   "T_DANIEL_TALK_L_03",
+   "T_DANIEL_TALK_L_04"
+  ],
+  "loop_lines": [
+   "T_DANIEL_TALK_L_LOOP_01",
+   "T_DANIEL_TALK_L_LOOP_02",
+   "T_DANIEL_TALK_L_LOOP_03",
+   "T_DANIEL_TALK_L_LOOP_04"
+  ],
+  "loop_repeat_lines": [
+   "T_DANIEL_TALK_L_LOOPR_01"
+  ]
+ },
+ {
+  "scene": "characters/Daniel",
+  "path": "Talk",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_DANIEL_TALK_R_01"
+  ]
+ },
+ {
+  "scene": "characters/Mama",
+  "path": "Talk",
+  "prop": "lines",
+  "keys": [
+   "T_MAMA_TALK_L_01",
+   "T_MAMA_TALK_L_02",
+   "T_MAMA_TALK_L_03",
+   "T_MAMA_TALK_L_04",
+   "T_MAMA_TALK_L_05",
+   "T_MAMA_TALK_L_06",
+   "T_MAMA_TALK_L_07",
+   "T_MAMA_TALK_L_08",
+   "T_MAMA_TALK_L_09",
+   "T_MAMA_TALK_L_10",
+   "T_MAMA_TALK_L_11",
+   "T_MAMA_TALK_L_12",
+   "T_MAMA_TALK_L_13"
+  ]
+ },
+ {
+  "scene": "characters/Mama",
+  "path": "Talk",
+  "prop": "repeat_lines",
+  "keys": [
+   "T_MAMA_TALK_R_01",
+   "T_MAMA_TALK_R_02"
+  ]
+ },
+ {
+  "scene": "characters/Mama",
+  "path": "Talk",
+  "prop": "flag_lines",
+  "keys": [
+   "T_MAMA_TALK_F_01",
+   "T_MAMA_TALK_F_02"
+  ]
+ },
+ {
+  "scene": "characters/Mama",
+  "path": "Talk",
+  "prop": "stage_lines",
+  "stages": [
+   [
+    "T_MAMA_TALK_S1_01",
+    "T_MAMA_TALK_S1_02",
+    "T_MAMA_TALK_S1_03"
+   ],
+   [
+    "T_MAMA_TALK_S2_01"
+   ],
+   [
+    "T_MAMA_TALK_S3_01"
+   ],
+   [
+    "T_MAMA_TALK_S4_01"
+   ]
+  ]
+ }
+]

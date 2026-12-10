@@ -31,6 +31,16 @@ var legs_angle: float = 0.0:
 		legs_angle = value
 		_apply()
 ## Longitud aparente de las piernas (<1 = rodillas dobladas / escorzo al sentarse).
+## Con la manta puesta las rodillas no deben asomar: las piernas se siguen viendo, pero se recortan
+## por encima de `blanket_top_y` (altura mundial de la manta) mientras `legs_covered` es true.
+var legs_covered: bool = false:
+	set(value):
+		legs_covered = value
+		_update_leg_clip()
+var blanket_top_y: float = 1.0e6:
+	set(value):
+		blanket_top_y = value
+		_update_leg_clip()
 var legs_length: float = 1.0:
 	set(value):
 		legs_length = value
@@ -95,6 +105,7 @@ func _build(template: SpriteBase3D) -> void:
 	add_child(_legs_pivot)
 	_legs = _make_sprite("Legs", null, template)
 	_legs_pivot.add_child(_legs)
+	_setup_leg_clip(template)
 	_torso_pivot = Node3D.new()
 	_torso_pivot.name = "TorsoPivot"
 	_torso_pivot.position.z = TORSO_DEPTH
@@ -129,6 +140,7 @@ func _apply_textures() -> void:
 	var prefix: String = "side_" if side_view else ""
 	_torso.texture = _tex[StringName(prefix + ("torso_sleep" if eyes_closed else "torso"))] as Texture2D
 	_legs.texture = _tex[StringName(prefix + "legs")] as Texture2D
+	_update_leg_clip()
 
 
 func _apply() -> void:
@@ -139,3 +151,48 @@ func _apply() -> void:
 	_torso_pivot.scale = Vector3(1.0 + breath, torso_stretch, 1.0)
 	_legs_pivot.rotation.z = legs_angle
 	_legs_pivot.scale = Vector3(1.0, legs_length, 1.0)
+
+
+const CLIP_SHADER: String = """
+shader_type spatial;
+render_mode cull_disabled, depth_draw_opaque, %s;
+uniform sampler2D albedo_tex : source_color, filter_nearest;
+uniform vec4 tint : source_color = vec4(1.0);
+uniform float clip_y = 1000000.0;
+varying float world_y;
+void vertex() {
+	world_y = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
+}
+void fragment() {
+	vec4 c = texture(albedo_tex, UV) * tint;
+	if (c.a < 0.5 || world_y > clip_y) {
+		discard;
+	}
+	ALBEDO = c.rgb;
+}
+"""
+
+var _clip_material: ShaderMaterial
+
+
+## Material que recorta las piernas por altura (solo se aplica mientras están «tapadas»).
+func _setup_leg_clip(template: SpriteBase3D) -> void:
+	var shader: Shader = Shader.new()
+	var lit: bool = template == null or template.shaded
+	shader.code = CLIP_SHADER % ("diffuse_lambert, specular_disabled" if lit else "unshaded")
+	_clip_material = ShaderMaterial.new()
+	_clip_material.shader = shader
+	if template != null:
+		_clip_material.set_shader_parameter(&"tint", template.modulate)
+	_update_leg_clip()
+
+
+func _update_leg_clip() -> void:
+	if _legs == null or _clip_material == null:
+		return
+	if legs_covered:
+		_clip_material.set_shader_parameter(&"albedo_tex", _legs.texture)
+		_clip_material.set_shader_parameter(&"clip_y", blanket_top_y)
+		_legs.material_override = _clip_material
+	else:
+		_legs.material_override = null

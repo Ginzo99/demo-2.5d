@@ -7,11 +7,11 @@
 [resource]
 script = ExtResource("1_data")
 id = "school_backpack"
-display_name = "Mochila"
-description = "Mi mochila azul de siempre. Lleva el estuche, el libro de mates y un llavero que ya no se ve de lo gastado."
+display_name = "ITEM_SCHOOL_BACKPACK_NAME"
+description = "ITEM_SCHOOL_BACKPACK_DESC"
 category = 0
 icon = ExtResource("2_icon")
 pov_image = ExtResource("3_pov")
 can_drop = false
-pickup_lines = PackedStringArray("(Mi mochila. Pesa más de lo que debería.)")
-view_lines = PackedStringArray("(La mochila azul. Con el estuche, el libro de mates y poco más.)", "(Y un bocadillo aplastado. Seguro.)")
+pickup_lines = PackedStringArray("ITEM_SCHOOL_BACKPACK_PICK_01")
+view_lines = PackedStringArray("ITEM_SCHOOL_BACKPACK_VIEW_01", "ITEM_SCHOOL_BACKPACK_VIEW_02")

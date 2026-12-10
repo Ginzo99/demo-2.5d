@@ -511,7 +511,7 @@ def banner():
     im = new(w, h)
     rect(im, 0, 0, w, h, INK)
     rect(im, 1, 1, w - 1, h - 1, hexc("2f5d9e"))
-    text(im, 1, 0, "LOS ALAMOS HIGH", hexc("fff4cf"), 9, center_w=w - 2)
+    text(im, 1, 0, "HARMONY HIGH SCHOOL", hexc("fff4cf"), 9, center_w=w - 2)
     text(im, 1, 10, "Where learning happens (in theory)", hexc("ffd84d"), 6, bold=False, center_w=w - 2)
     save(im, "banner")
 

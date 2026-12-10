@@ -64,6 +64,10 @@ var player_front_texture: Texture2D
 var enemy_trainer_texture: Texture2D
 var support_portrait: Texture2D
 var player_trainer_name: String = "Evan"
+## Si es true, el rival se cura entero cuando le queda poca vida: el combate solo puede perderse.
+@export var unwinnable: bool = true
+## Fracción de PS máximos por debajo de la cual el rival se cura entero.
+const UNWINNABLE_HEAL_BELOW: float = 0.25
 var enemy_trainer_name: String = "Brock"
 var support_name: String = "Daniel"
 
@@ -200,8 +204,9 @@ func _build() -> void:
 	_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_world.add_child(_stage)
 
-	_enemy_trainer = _make_sprite(enemy_trainer_texture, ENEMY_FOOT, 262.0, 3.0)
-	_player_trainer = _make_sprite(player_trainer_texture, PLAYER_FOOT, 312.0, 3.0)
+	# El sprite del rival es pixel art de 159 filas: se dibuja a 2×2 sin reducirlo (nítido).
+	_enemy_trainer = _make_sprite(enemy_trainer_texture, ENEMY_FOOT, 318.0, 4.0)
+	_player_trainer = _make_sprite(player_trainer_texture, PLAYER_FOOT, 312.0, 5.0)
 	_enemy.sprite = _make_sprite(_enemy.creature.sprite, ENEMY_FOOT, ENEMY_HEIGHT)
 	_player.sprite = _make_sprite(_player.creature.sprite, PLAYER_FOOT, PLAYER_HEIGHT)
 	for node: Control in [_enemy_trainer, _player_trainer, _enemy.sprite, _player.sprite]:
@@ -512,10 +517,23 @@ func _use_move(attacker: _Fighter, defender: _Fighter, index: int) -> bool:
 			await _say(tr("BATTLE_UI_CRIT"), 0.6)
 	if move.effect != BattleMove.Effect.NONE and _rng.randi_range(1, 100) <= move.effect_chance:
 		await _apply_effect(attacker, defender, move)
+	if unwinnable and defender == _enemy and defender.hp <= int(ceilf(defender.creature.max_hp * UNWINNABLE_HEAL_BELOW)):
+		await _bully_refill()
+		return false
 	if defender.hp <= 0:
 		await _faint(defender)
 		return true
 	return false
+
+
+## Trampa del matón: cuando está a punto de caer se recupera entero.
+func _bully_refill() -> void:
+	await _say(tr("BATTLE_UI_BULLY_REFILL").format({"trainer": enemy_trainer_name, "creature": _enemy.creature.get_display_name()}), 0.4)
+	await _heal_fx(_enemy)
+	var healed: int = _enemy.creature.max_hp - _enemy.hp
+	_popup("+%d" % healed, _center(_enemy) + Vector2(0.0, -50.0), Color("7fe08a"), 64)
+	await _change_hp(_enemy, healed)
+	await _say(tr("BATTLE_UI_BULLY_REFILL_2"), 0.9)
 
 
 func _damage(attacker: _Fighter, defender: _Fighter, move: BattleMove, critical: bool) -> int:
@@ -808,37 +826,93 @@ func _versus_intro() -> void:
 
 	var top_points: PackedVector2Array = PackedVector2Array([Vector2(0, 0), Vector2(SCREEN.x, 0), Vector2(SCREEN.x, 330), Vector2(0, 430)])
 	var bottom_points: PackedVector2Array = PackedVector2Array([Vector2(0, 430), Vector2(SCREEN.x, 330), Vector2(SCREEN.x, SCREEN.y), Vector2(0, SCREEN.y)])
-	var orange: _VsSlab = _VsSlab.new(top_points, Color("d9672a"), Color("a84a1c"), Color("f08a3c"))
-	var blue: _VsSlab = _VsSlab.new(bottom_points, Color("3567a8"), Color("274f85"), Color("5a8fd0"))
+	var orange: _VsSlab = _VsSlab.new(top_points, Color("d9672a"), Color("b9501f"), Color("f4a050"))
+	var blue: _VsSlab = _VsSlab.new(bottom_points, Color("3567a8"), Color("2a5390"), Color("6fa4de"))
 	var rival_bust: TextureRect = _bust(RIVAL_BUST)
-	var rival_home: Vector2 = Vector2(SCREEN.x - rival_bust.size.x - 110.0, 14.0)
+	var rival_home: Vector2 = Vector2(SCREEN.x - rival_bust.size.x - 100.0, 6.0)
 	var evan_bust: TextureRect = _bust(EVAN_BUST)
-	var evan_home: Vector2 = Vector2(110.0, 392.0)
+	var evan_home: Vector2 = Vector2(100.0, 338.0)
+	var rival_glow: _VsGlow = _VsGlow.new(Color("ffd9a0"), 620.0)
+	rival_glow.position = rival_home + Vector2(rival_bust.size.x * 0.5 - 310.0, 40.0)
+	var evan_glow: _VsGlow = _VsGlow.new(Color("bfe0ff"), 620.0)
+	evan_glow.position = evan_home + Vector2(evan_bust.size.x * 0.5 - 310.0, 20.0)
+	for glow: _VsGlow in [rival_glow, evan_glow]:
+		glow.modulate.a = 0.0
+	# Nombres gigantes y tenues al fondo de cada franja.
+	var rival_mark: Label = _title_label(enemy_trainer_name.to_upper(), 230)
+	rival_mark.position = Vector2(30.0, 20.0)
+	var evan_mark: Label = _title_label(player_trainer_name.to_upper(), 230)
+	evan_mark.position = Vector2(SCREEN.x - 700.0, 470.0)
+	for mark: Label in [rival_mark, evan_mark]:
+		mark.add_theme_color_override(&"font_color", Color(1, 1, 1, 0.12))
+		mark.add_theme_constant_override(&"outline_size", 0)
+		mark.modulate.a = 0.0
+
 	overlay.add_child(orange)
-	overlay.add_child(rival_bust)
 	overlay.add_child(blue)
+	overlay.add_child(rival_mark)
+	overlay.add_child(evan_mark)
+	overlay.add_child(rival_glow)
+	overlay.add_child(evan_glow)
+	overlay.add_child(rival_bust)
 	overlay.add_child(evan_bust)
+	for bust: TextureRect in [rival_bust, evan_bust]:
+		var drop: TextureRect = _bust(bust.texture)
+		drop.show_behind_parent = true
+		drop.modulate = Color(0.05, 0.02, 0.08, 0.45)
+		drop.position = Vector2(-12.0, 10.0)
+		bust.add_child(drop)
 	orange.position = Vector2(SCREEN.x, 0.0)
 	blue.position = Vector2(-SCREEN.x, 0.0)
 	rival_bust.position = rival_home + Vector2(SCREEN.x, 0.0)
 	evan_bust.position = evan_home + Vector2(-SCREEN.x, 0.0)
 
-	var rival_name: Label = _title_label(enemy_trainer_name.to_upper(), 110)
-	rival_name.position = Vector2(80.0, 130.0)
-	var evan_name: Label = _title_label(player_trainer_name.to_upper(), 110)
-	evan_name.position = Vector2(SCREEN.x - 80.0 - 330.0, 520.0)
-	var vs: Label = _title_label(tr("BATTLE_UI_VS"), 200)
-	vs.add_theme_color_override(&"font_color", Color("fff1c8"))
-	vs.add_theme_color_override(&"font_outline_color", Color("1b1420"))
-	vs.add_theme_constant_override(&"outline_size", 24)
-	vs.pivot_offset = Vector2(110.0, 110.0)
-	vs.position = Vector2(SCREEN.x * 0.5 - 110.0, SCREEN.y * 0.5 - 150.0)
-	vs.scale = Vector2(0.01, 0.01)
-	overlay.add_child(rival_name)
-	overlay.add_child(evan_name)
-	overlay.add_child(vs)
-	rival_name.modulate.a = 0.0
-	evan_name.modulate.a = 0.0
+	var rival_tag: _VsTag = _VsTag.new(Vector2(500.0, 160.0), enemy_trainer_name.to_upper(), tr("BATTLE_UI_VS_TAG_ENEMY"), Color("d9672a"), false)
+	rival_tag.position = Vector2(54.0, 112.0)
+	var evan_tag: _VsTag = _VsTag.new(Vector2(500.0, 160.0), player_trainer_name.to_upper(), tr("BATTLE_UI_VS_TAG_PLAYER"), Color("3567a8"), true)
+	evan_tag.position = Vector2(SCREEN.x - 54.0 - 500.0, 470.0)
+	var burst: _VsMark = _VsMark.new(tr("BATTLE_UI_VS"), 4.0)
+	burst.position = SCREEN * 0.5 - burst.size * 0.5
+	burst.pivot_offset = burst.size * 0.5
+	burst.scale = Vector2(0.01, 0.01)
+	overlay.add_child(rival_tag)
+	overlay.add_child(evan_tag)
+	overlay.add_child(burst)
+	rival_tag.position.x -= 700.0
+	evan_tag.position.x += 700.0
+	var rival_tag_home: float = rival_tag.position.x + 700.0
+	var evan_tag_home: float = evan_tag.position.x - 700.0
+
+	# Chispas que suben despacio por toda la pantalla.
+	var spark_tween: Tween = overlay.create_tween().set_parallel(true)
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 7
+	for i: int in 22:
+		var spark: ColorRect = ColorRect.new()
+		var side: float = 6.0 if i % 3 != 0 else 10.0
+		spark.size = Vector2(side, side)
+		spark.color = Color("fff1c8")
+		spark.modulate.a = 0.0
+		spark.position = Vector2(rng.randf_range(20.0, SCREEN.x - 20.0), rng.randf_range(300.0, SCREEN.y))
+		overlay.add_child(spark)
+		var delay: float = rng.randf_range(0.0, 1.6)
+		var rise: float = rng.randf_range(160.0, 320.0)
+		var life: float = rng.randf_range(1.4, 2.4)
+		spark_tween.tween_property(spark, "modulate:a", 0.8, 0.25).set_delay(delay)
+		spark_tween.tween_property(spark, "position:y", spark.position.y - rise, life).set_delay(delay)
+		spark_tween.tween_property(spark, "modulate:a", 0.0, 0.4).set_delay(delay + life - 0.4)
+	# Bandas de cine arriba y abajo.
+	for bar_y: float in [0.0, SCREEN.y - 26.0]:
+		var bar: ColorRect = ColorRect.new()
+		bar.color = Color("120d17")
+		bar.position = Vector2(0.0, bar_y)
+		bar.size = Vector2(SCREEN.x, 26.0)
+		overlay.add_child(bar)
+		var edge: ColorRect = ColorRect.new()
+		edge.color = Color("f6ead0")
+		edge.size = Vector2(SCREEN.x, 4.0)
+		edge.position = Vector2(0.0, 22.0 if bar_y == 0.0 else 0.0)
+		bar.add_child(edge)
 
 	var strobe: Tween = create_tween()
 	for i: int in 2:
@@ -848,17 +922,24 @@ func _versus_intro() -> void:
 	var slide: Tween = create_tween().set_parallel(true)
 	slide.tween_property(orange, "position:x", 0.0, 0.38).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	slide.tween_property(blue, "position:x", 0.0, 0.38).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	slide.tween_property(rival_bust, "position", rival_home, 0.5).set_delay(0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	slide.tween_property(evan_bust, "position", evan_home, 0.5).set_delay(0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	slide.tween_property(rival_bust, "position", rival_home, 0.55).set_delay(0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	slide.tween_property(evan_bust, "position", evan_home, 0.55).set_delay(0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	for node: Control in [rival_glow, evan_glow, rival_mark, evan_mark]:
+		slide.tween_property(node, "modulate:a", 1.0, 0.5).set_delay(0.2)
+	slide.tween_property(rival_tag, "position:x", rival_tag_home, 0.45).set_delay(0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	slide.tween_property(evan_tag, "position:x", evan_tag_home, 0.45).set_delay(0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await slide.finished
-	var reveal: Tween = create_tween().set_parallel(true)
-	for node: Control in [rival_name, evan_name]:
-		reveal.tween_property(node, "modulate:a", 1.0, 0.2)
-	reveal.tween_property(vs, "scale", Vector2.ONE, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var reveal: Tween = create_tween()
+	reveal.tween_property(burst, "scale", Vector2(1.2, 1.2), 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	reveal.tween_property(burst, "scale", Vector2.ONE, 0.12)
 	await reveal.finished
 	_shake = 12.0
 	_flash_screen(Color(1, 1, 1, 0.6), 0.2)
-	await _wait(1.1)
+	# Los dos se acercan despacio y el «VS» late mientras dura el cartel.
+	var hold: Tween = create_tween().set_parallel(true)
+	hold.tween_property(rival_bust, "position:x", rival_home.x - 22.0, 2.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	hold.tween_property(evan_bust, "position:x", evan_home.x + 22.0, 2.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await _wait(3.0)
 	# Sale: el cartel se va y aparece el pasillo.
 	_stage.visible = true
 	_backdrop.visible = true
@@ -1048,7 +1129,9 @@ func _gain_xp() -> void:
 
 
 func _change_hp(fighter: _Fighter, delta: int) -> void:
-	fighter.hp = clampi(fighter.hp + delta, 0, fighter.creature.max_hp)
+	# Red de seguridad del combate imposible: nunca llega a 0 antes de curarse.
+	var floor_hp: int = 1 if (unwinnable and fighter == _enemy) else 0
+	fighter.hp = clampi(fighter.hp + delta, floor_hp, fighter.creature.max_hp)
 	var box_home: Vector2 = fighter.box.position
 	if delta < 0:
 		var jolt: Tween = create_tween()
@@ -1508,6 +1591,13 @@ class _VsSlab extends Control:
 		# Filo claro y oscuro a lo largo del tajo diagonal.
 		draw_polyline(points, light, 8.0)
 		draw_polyline(points, dark.darkened(0.4), 3.0)
+		# Trama de puntos (media tinta) que da textura al color liso.
+		var dot: Color = Color(light, 0.22)
+		for row: int in 26:
+			for col: int in 46:
+				var p: Vector2 = Vector2(col * 28.0 + (14.0 if row % 2 == 1 else 0.0), row * 28.0)
+				if Geometry2D.is_point_in_polygon(p, points):
+					draw_rect(Rect2(p - Vector2(3.0, 3.0), Vector2(6.0, 6.0)), dot)
 
 
 ## Banda inclinada del cartel de VS (color liso, borde oscuro y rayas de velocidad).
@@ -1530,6 +1620,111 @@ class _Band extends Control:
 		for i: int in 14:
 			var x: float = i * 110.0 + (30.0 if flip else 0.0)
 			draw_line(Vector2(x, 24.0), Vector2(x - skew * 0.8, size.y - 24.0), Color(1, 1, 1, 0.16), 6.0)
+
+## Resplandor circular suave (círculos concéntricos) detrás de un retrato.
+class _VsGlow extends Control:
+	var tint: Color
+
+	func _init(color: Color, diameter: float) -> void:
+		tint = color
+		size = Vector2(diameter, diameter)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		for i: int in 8:
+			draw_circle(size * 0.5, size.x * 0.5 * (1.0 - i * 0.1), Color(tint, 0.09))
+
+
+## «VS» minimalista en píxeles gordos (letras de rejilla 5x7), crema con borde y sombra oscuros.
+class _VsMark extends Control:
+	const GLYPH_STEP: int = 16
+	const GLYPH_ROWS: int = 20
+	const GLYPHS: Dictionary = {
+		"V": ["11100000000111", "11100000000111", "01110000001110", "01110000001110", "01110000001110", "00111000011100", "00111000011100", "00111000011100", "00011100111000", "00011100111000", "00011100111000", "00001111110000", "00001111110000", "00001111110000", "00000111100000", "00000111100000", "00000111100000", "00000111100000", "00000111100000", "00000111100000"],
+		"S": ["01111111111111", "01111111111111", "01111111111111", "11110000000000", "11110000000000", "11110000000000", "11110000000000", "11110000000000", "11111111111110", "01111111111110", "01111111111110", "00000000001111", "00000000001111", "00000000001111", "00000000001111", "00000000001111", "00000000001111", "11111111111110", "11111111111110", "11111111111110"],
+	}
+	var cell: float
+	var cells: Array[Vector2i] = []
+
+	func _init(text: String, cell_size: float) -> void:
+		cell = cell_size
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var col: int = 0
+		for letter: String in text.to_upper():
+			if not GLYPHS.has(letter):
+				continue
+			var rows: Array = GLYPHS[letter]
+			for y: int in rows.size():
+				var row: String = rows[y]
+				for x: int in row.length():
+					if row[x] == "1":
+						cells.append(Vector2i(col + x, y))
+			col += GLYPH_STEP
+		size = Vector2((col - 2) * cell, GLYPH_ROWS * cell)
+
+	func _draw() -> void:
+		# Todo en la misma rejilla: borde de dos celdas y sombra desplazada dos celdas.
+		var inside: Dictionary = {}
+		for c: Vector2i in cells:
+			inside[c] = true
+		var outline: Dictionary = {}
+		for c: Vector2i in cells:
+			for dx: int in range(-2, 3):
+				for dy: int in range(-2, 3):
+					var n: Vector2i = c + Vector2i(dx, dy)
+					if not inside.has(n):
+						outline[n] = true
+		for c: Vector2i in outline:
+			draw_rect(Rect2(Vector2(c + Vector2i(2, 2)) * cell, Vector2(cell, cell)), Color(0, 0, 0, 0.35))
+		for c: Vector2i in inside:
+			draw_rect(Rect2(Vector2(c + Vector2i(2, 2)) * cell, Vector2(cell, cell)), Color(0, 0, 0, 0.35))
+		for c: Vector2i in outline:
+			draw_rect(Rect2(Vector2(c) * cell, Vector2(cell, cell)), Color("1b1420"))
+		for c: Vector2i in cells:
+			draw_rect(Rect2(Vector2(c) * cell, Vector2(cell, cell)), Color("f6ead0"))
+
+
+## Placa de nombre crema con borde oscuro, tira de color y etiqueta pequeña.
+class _VsTag extends Control:
+	var accent: Color
+	var mirrored: bool
+
+	func _init(tag_size: Vector2, title: String, caption: String, accent_color: Color, is_mirrored: bool) -> void:
+		size = tag_size
+		accent = accent_color
+		mirrored = is_mirrored
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var small: Label = Label.new()
+		small.text = caption
+		small.add_theme_font_size_override(&"font_size", 28)
+		small.add_theme_color_override(&"font_color", accent.darkened(0.15))
+		small.position = Vector2(64.0 if not mirrored else 44.0, 10.0)
+		small.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(small)
+		var big: Label = Label.new()
+		big.text = title
+		big.add_theme_font_size_override(&"font_size", 92)
+		big.add_theme_color_override(&"font_color", Color("33241b"))
+		big.position = Vector2(56.0 if not mirrored else 36.0, 34.0)
+		big.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(big)
+
+	func _poly(inset: float) -> PackedVector2Array:
+		var slant: float = 34.0
+		if mirrored:
+			return PackedVector2Array([Vector2(inset, inset), Vector2(size.x - slant, inset), Vector2(size.x - inset, size.y - inset), Vector2(inset, size.y - inset)])
+		return PackedVector2Array([Vector2(slant, inset), Vector2(size.x - inset, inset), Vector2(size.x - inset, size.y - inset), Vector2(inset, size.y - inset)])
+
+	func _draw() -> void:
+		var shadow: PackedVector2Array = _poly(0.0)
+		for i: int in shadow.size():
+			shadow[i] += Vector2(6.0, 8.0)
+		draw_colored_polygon(shadow, Color(0, 0, 0, 0.35))
+		draw_colored_polygon(_poly(0.0), Color("1b1420"))
+		draw_colored_polygon(_poly(6.0), Color("f6ead0"))
+		var strip: float = 14.0
+		var inner: PackedVector2Array = _poly(6.0)
+		draw_colored_polygon(PackedVector2Array([Vector2(inner[3].x, size.y - 6.0 - strip), Vector2(inner[2].x, size.y - 6.0 - strip), inner[2], inner[3]]), accent)
 
 
 ## Placa de datos plateada con borde oscuro y un lado inclinado (como en la referencia).
@@ -1568,44 +1763,24 @@ class _Plate extends Control:
 		draw_polyline(_poly(4.0) + PackedVector2Array([_poly(4.0)[0]]), Color("aeb5c0"), 2.0)
 
 
-## Fondo: ilustración del pasillo con rayos de luz que respiran, motas de polvo y sombras bajo los luchadores.
+## Fondo: ilustración del pasillo, estática, con sombras bajo los luchadores y viñeta suave.
 class _Stage extends Control:
 	var art: Texture2D
 	var shadows: Array[Vector3] = []
-	var _time: float = 0.0
-	var _motes: Array[Vector3] = []
-
-	func _init() -> void:
-		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-		rng.seed = 7
-		for i: int in 46:
-			_motes.append(Vector3(rng.randf() * 1280.0, rng.randf() * 580.0, rng.randf_range(0.3, 1.0)))
-
-	func _process(delta: float) -> void:
-		_time += delta
-		queue_redraw()
 
 	func _draw() -> void:
-		var drift: float = sin(_time * 0.35) * 5.0
 		if art != null:
-			draw_texture_rect(art, Rect2(-14.0 + drift, -8.0, 1308.0, 736.0), false)
-		var pulse: float = 0.5 + 0.5 * sin(_time * 0.6)
-		draw_colored_polygon(PackedVector2Array([Vector2(560, 120), Vector2(760, 120), Vector2(980, 600), Vector2(640, 600)]), Color(1.0, 0.93, 0.62, 0.05 + 0.05 * pulse))
-		draw_colored_polygon(PackedVector2Array([Vector2(830, 150), Vector2(960, 150), Vector2(1240, 600), Vector2(980, 600)]), Color(1.0, 0.93, 0.62, 0.04 + 0.04 * (1.0 - pulse)))
+			draw_texture_rect(art, Rect2(Vector2.ZERO, size), false)
 		for shadow: Vector3 in shadows:
 			_pixel_shadow(Vector2(shadow.x, shadow.y), shadow.z, Color(0.1, 0.07, 0.1, 0.2))
 			_pixel_shadow(Vector2(shadow.x, shadow.y), shadow.z * 0.68, Color(0.1, 0.07, 0.1, 0.22))
-		for mote: Vector3 in _motes:
-			var mx: float = fposmod(mote.x + _time * 14.0 * mote.z, size.x)
-			var my: float = mote.y + sin(_time * mote.z + mote.x) * 10.0
-			draw_rect(Rect2(mx, my, 4, 4), Color(1, 0.96, 0.8, 0.5 * mote.z))
 		# Viñeta suave en los bordes.
 		for i: int in 6:
 			var alpha: float = 0.05 * (6 - i)
 			draw_rect(Rect2(0, 0, 14.0 * (i + 1) * 0.5, size.y), Color(0.08, 0.04, 0.02, alpha * 0.5))
 			draw_rect(Rect2(size.x - 14.0 * (i + 1) * 0.5, 0, 14.0 * (i + 1) * 0.5, size.y), Color(0.08, 0.04, 0.02, alpha * 0.5))
 
-	## Elipse hecha de filas de píxeles (sombra de los luchadores).
+## Elipse hecha de filas de píxeles (sombra de los luchadores).
 	func _pixel_shadow(center: Vector2, radius: float, color: Color) -> void:
 		var step: float = 6.0
 		var rows: int = int(radius * 0.2 / step) + 1

@@ -69,6 +69,10 @@ var _idle_clock: float = 0.0
 var _sprite_base_y: float = 0.0
 
 
+## Cinemáticas que mueven al Player con un tween: velocidad ficticia para animar el caminar.
+var scripted_velocity: Vector3 = Vector3.ZERO
+
+
 func _ready() -> void:
 	add_to_group(PLAYER_GROUP)
 	_ensure_input_actions()
@@ -103,7 +107,10 @@ func _physics_process(delta: float) -> void:
 		_respawn()
 	elif is_on_floor():
 		_last_safe_position = global_position
-	_update_animation(Vector3(velocity.x, 0.0, velocity.z))
+	var anim_velocity: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
+	if scripted_velocity != Vector3.ZERO:
+		anim_velocity = scripted_velocity
+	_update_animation(anim_velocity)
 	_update_state(direction)
 
 

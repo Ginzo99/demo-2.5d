@@ -1,57 +1,62 @@
 class_name TitleLogo
 extends Control
-## Título «SAMEDAY» en pixel art: reloj con manecillas que giran a tirones, palabra con destello que
-## la recorre, adornos que se abren, brillos que parpadean y un resplandor cálido por bandas.
-## `play_intro()` lo monta con animación; después queda en reposo con vida.
+## Título «SAMEDAY» en pixel art (logo nuevo, ver tools/build_title_v2.py).
+## Piezas: reloj (con manecillas dibujadas por código), flecha izquierda, flecha derecha, palabra y arco.
+## `play_intro()` lo monta: la palabra cae con rebote, el reloj aterriza, las flechas vuelan hacia su sitio y
+## el arco se dibuja de arriba abajo. Después queda en reposo con vida: el bucle se «rebobina» cada pocos
+## segundos (las manecillas giran hacia atrás, un destello recorre flecha → reloj → flecha → arco → palabra),
+## todo a saltos de píxel.
 
-const SHEET: Texture2D = preload("res://assets/ui/sameday_title.png")
-const CLOCK: Rect2i = Rect2i(51, 0, 28, 28)
-const TOP_LEFT: Rect2i = Rect2i(14, 16, 32, 7)
-const TOP_RIGHT: Rect2i = Rect2i(86, 16, 32, 7)
-const WORD: Rect2i = Rect2i(2, 29, 126, 23)
-const BOTTOM: Rect2i = Rect2i(6, 55, 118, 13)
-const SHEET_SIZE: Vector2i = Vector2i(130, 68)
-## Centro de las manecillas dentro del recorte del reloj (en píxeles del arte).
-const HANDS_CENTER: Vector2 = Vector2(13.0, 13.0)
-const OUTLINE: Color = Color("3a2210")
+const TEX_CLOCK: Texture2D = preload("res://assets/ui/title/clock.png")
+const TEX_ARROW_L: Texture2D = preload("res://assets/ui/title/arrow_l.png")
+const TEX_ARROW_R: Texture2D = preload("res://assets/ui/title/arrow_r.png")
+const TEX_WORD: Texture2D = preload("res://assets/ui/title/word.png")
+const TEX_ARC: Texture2D = preload("res://assets/ui/title/arc.png")
+## Posición de cada pieza dentro del logo completo (en píxeles del arte).
+const POS_CLOCK: Vector2i = Vector2i(51, 0)
+const POS_ARROW_L: Vector2i = Vector2i(33, 11)
+const POS_ARROW_R: Vector2i = Vector2i(76, 10)
+const POS_WORD: Vector2i = Vector2i(0, 28)
+const POS_ARC: Vector2i = Vector2i(34, 50)
+const SHEET_SIZE: Vector2i = Vector2i(126, 70)
+## Segundos del ciclo de reposo y momento (dentro del ciclo) en que cada pieza recibe el destello.
+const CYCLE: float = 6.0
+const REWIND_START: float = 0.2
+const REWIND_STEP: float = 0.075
+const FLASH_AT: Dictionary = {&"arrow_l": 0.15, &"clock": 0.45, &"arrow_r": 0.75, &"arc": 1.05}
+const SWEEP_START: float = 1.35
+const SWEEP_TIME: float = 0.9
 
-@export_range(1, 8) var pixel_scale: int = 4
-## Relleno extra bajo el logo (px): sube el conjunto para que la palabra quede a la altura del centro de los botones.
-@export var bottom_pad: float = 60.0
-@export var tick_time: float = 0.16
-@export var shine_period: float = 4.5
+@export_range(1, 8) var pixel_scale: int = 5
+## Relleno extra bajo el logo (px) para subir o bajar el conjunto respecto al centro de los botones.
+@export var bottom_pad: float = 0.0
 @export var glow_color: Color = Color("ffb84a")
+## Sombra de mesa y resplandor tras el título (se apaga sobre fondos claros, como la hoja de créditos).
+@export var backdrop: bool = true
 
 var _clock: TextureRect
-var _hands: _Hands
-var _top_left: TextureRect
-var _top_right: TextureRect
+var _arrow_l: TextureRect
+var _arrow_r: TextureRect
 var _word: TextureRect
-var _bottom: TextureRect
+var _arc: TextureRect
+var _home: Dictionary = {}
+var _materials: Dictionary = {}
 var _sparkles: Array[Control] = []
-var _shine: ShaderMaterial
 var _time: float = 0.0
 var _shown: bool = false
 var _idle: bool = false
-var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
-	_rng.randomize()
 	custom_minimum_size = Vector2(SHEET_SIZE) * float(pixel_scale) + Vector2(0.0, bottom_pad)
 	size = custom_minimum_size
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_top_left = _part(TOP_LEFT)
-	_top_right = _part(TOP_RIGHT)
-	_bottom = _part(BOTTOM)
-	_word = _part(WORD)
-	_clock = _part(CLOCK)
-	_hands = _Hands.new(pixel_scale, HANDS_CENTER, OUTLINE)
-	_hands.size = _clock.size
-	_clock.add_child(_hands)
-	_shine = ShaderMaterial.new()
-	_shine.shader = _make_shine_shader()
-	_word.material = _shine
+	var shader: Shader = _make_shader()
+	_arc = _part(&"arc", TEX_ARC, POS_ARC, shader)
+	_arrow_l = _part(&"arrow_l", TEX_ARROW_L, POS_ARROW_L, shader)
+	_arrow_r = _part(&"arrow_r", TEX_ARROW_R, POS_ARROW_R, shader)
+	_word = _part(&"word", TEX_WORD, POS_WORD, shader)
+	_clock = _part(&"clock", TEX_CLOCK, POS_CLOCK, shader)
 	for i: int in 7:
 		var star: Control = _make_sparkle()
 		star.modulate.a = 0.0
@@ -62,30 +67,37 @@ func _ready() -> void:
 
 
 func _parts() -> Array[Control]:
-	return [_top_left, _top_right, _bottom, _word, _clock]
+	return [_arc, _arrow_l, _arrow_r, _word, _clock]
 
 
-## Recorta una zona de la hoja a su propia textura (los píxeles no se mezclan al animarla).
-func _part(region: Rect2i) -> TextureRect:
+## Cada pieza es su propio TextureRect (los píxeles no se mezclan al animarla) con su material.
+func _part(id: StringName, texture: Texture2D, pos: Vector2i, shader: Shader) -> TextureRect:
 	var rect: TextureRect = TextureRect.new()
-	rect.texture = ImageTexture.create_from_image(SHEET.get_image().get_region(region))
+	rect.texture = texture
 	rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	rect.stretch_mode = TextureRect.STRETCH_SCALE
 	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rect.size = Vector2(region.size) * float(pixel_scale)
-	rect.position = Vector2(region.position) * float(pixel_scale)
+	rect.size = Vector2(texture.get_size()) * float(pixel_scale)
+	rect.position = Vector2(pos) * float(pixel_scale)
 	rect.pivot_offset = rect.size * 0.5
+	var material: ShaderMaterial = ShaderMaterial.new()
+	material.shader = shader
+	rect.material = material
+	_materials[id] = material
+	_home[id] = rect.position
 	add_child(rect)
 	return rect
 
 
-func _make_shine_shader() -> Shader:
+func _make_shader() -> Shader:
 	var shader: Shader = Shader.new()
 	shader.code = """
 shader_type canvas_item;
-uniform float sweep = -1.0;
+uniform float sweep = -2.0;
 uniform float band = 0.07;
+uniform float flash = 0.0;
+uniform float reveal = 1.0;
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
 	float lum = dot(c.rgb, vec3(0.3, 0.59, 0.11));
@@ -93,10 +105,16 @@ void fragment() {
 	float hit = step(d, band) * step(0.55, lum);
 	float core = step(d, band * 0.4) * step(0.55, lum);
 	c.rgb = mix(c.rgb, vec3(1.0, 0.98, 0.9), hit * 0.55 + core * 0.35);
+	c.rgb = mix(c.rgb, vec3(1.0, 0.96, 0.78), flash * step(0.3, lum) * 0.65);
+	c.a *= step(UV.y, reveal);
 	COLOR = c;
 }
 """
 	return shader
+
+
+func _set_param(id: StringName, param: StringName, value: float) -> void:
+	(_materials[id] as ShaderMaterial).set_shader_parameter(param, value)
 
 
 func _make_sparkle() -> Control:
@@ -113,64 +131,120 @@ func _make_sparkle() -> Control:
 	return holder
 
 
-## Monta el título: el reloj cae, la palabra aterriza con rebote y los adornos se abren.
+## Vuelve al estado previo a la intro (para repetirla).
+func reset() -> void:
+	_shown = false
+	_idle = false
+	for node: Control in _parts():
+		node.modulate.a = 0.0
+		node.scale = Vector2.ONE
+	for id: StringName in _home:
+		_by_id(id).position = _home[id]
+		_set_param(id, &"flash", 0.0)
+	_set_param(&"arc", &"reveal", 1.0)
+	_set_param(&"word", &"sweep", -2.0)
+	for star: Control in _sparkles:
+		star.modulate.a = 0.0
+
+
+## Monta el título (≈2 s): palabra con rebote, reloj, flechas que vuelan y arco que se dibuja.
 func play_intro() -> void:
 	if _shown:
 		return
 	_shown = true
+	_set_param(&"arc", &"reveal", 0.0)
 	var cell: float = float(pixel_scale)
-	var word_home: Vector2 = _word.position
-	var clock_home: Vector2 = _clock.position
+	var word_home: Vector2 = _home[&"word"]
+	var clock_home: Vector2 = _home[&"clock"]
+	var left_home: Vector2 = _home[&"arrow_l"]
+	var right_home: Vector2 = _home[&"arrow_r"]
 	_word.position = word_home + Vector2(0.0, -cell * 18.0)
 	_clock.position = clock_home + Vector2(0.0, -cell * 22.0)
 	_clock.scale = Vector2(0.4, 0.4)
-	_top_left.scale = Vector2(0.0, 1.0)
-	_top_right.scale = Vector2(0.0, 1.0)
-	_bottom.scale = Vector2(0.0, 1.0)
 	var tween: Tween = create_tween().set_parallel(true)
 	tween.tween_property(_word, "modulate:a", 1.0, 0.12)
-	tween.tween_method(_snap_y.bind(_word, word_home.y - cell * 18.0, word_home.y), 0.0, 1.0, 0.5) \
+	tween.tween_method(_snap_pos.bind(_word, word_home + Vector2(0.0, -cell * 18.0), word_home), 0.0, 1.0, 0.5) \
 			.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	tween.tween_property(_clock, "modulate:a", 1.0, 0.1).set_delay(0.35)
-	tween.tween_method(_snap_y.bind(_clock, clock_home.y - cell * 22.0, clock_home.y), 0.0, 1.0, 0.45) \
+	tween.tween_method(_snap_pos.bind(_clock, clock_home + Vector2(0.0, -cell * 22.0), clock_home), 0.0, 1.0, 0.45) \
 			.set_delay(0.35).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	tween.tween_property(_clock, "scale", Vector2.ONE, 0.3).set_delay(0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	for node: TextureRect in [_top_left, _top_right]:
-		tween.tween_property(node, "modulate:a", 1.0, 0.05).set_delay(0.8)
-		tween.tween_property(node, "scale", Vector2.ONE, 0.3).set_delay(0.8).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tween.tween_property(_bottom, "modulate:a", 1.0, 0.05).set_delay(0.95)
-	tween.tween_property(_bottom, "scale", Vector2.ONE, 0.4).set_delay(0.95).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	# Destello al aterrizar la palabra.
-	tween.chain().tween_callback(_flash_word)
+	# Las flechas vuelan siguiendo el bucle: la izquierda sube desde abajo, la derecha cae desde arriba.
+	var left_from: Vector2 = left_home + Vector2(-cell * 3.0, cell * 9.0)
+	var right_from: Vector2 = right_home + Vector2(cell * 3.0, -cell * 9.0)
+	_arrow_l.position = left_from
+	_arrow_r.position = right_from
+	tween.tween_property(_arrow_l, "modulate:a", 1.0, 0.05).set_delay(0.8)
+	tween.tween_method(_snap_pos.bind(_arrow_l, left_from, left_home), 0.0, 1.0, 0.4) \
+			.set_delay(0.8).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(_arrow_r, "modulate:a", 1.0, 0.05).set_delay(0.95)
+	tween.tween_method(_snap_pos.bind(_arrow_r, right_from, right_home), 0.0, 1.0, 0.4) \
+			.set_delay(0.95).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	# El arco se dibuja de arriba abajo por los dos lados hasta cerrarse en el centro.
+	tween.tween_property(_arc, "modulate:a", 1.0, 0.05).set_delay(1.15)
+	tween.tween_method(_reveal_arc, 0.0, 1.0, 0.6).set_delay(1.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	tween.chain().tween_callback(_start_idle)
 
 
-func _snap_y(t: float, node: Control, from_y: float, to_y: float) -> void:
-	node.position.y = roundf(lerpf(from_y, to_y, t) / float(pixel_scale)) * float(pixel_scale)
+func _snap_pos(t: float, node: Control, from: Vector2, to: Vector2) -> void:
+	var cell: float = float(pixel_scale)
+	node.position = from.lerp(to, t)
 
 
-func _flash_word() -> void:
+func _reveal_arc(t: float) -> void:
+	var rows: float = float(TEX_ARC.get_height())
+	_set_param(&"arc", &"reveal", t * 1.02)
+
+
+func _start_idle() -> void:
 	_idle = true
-	_time = shine_period - 0.6 # El destello recorre la palabra nada más montarse.
+	_time = CYCLE - 1.2 # El primer rebobinado llega enseguida.
 
 
 func _process(delta: float) -> void:
 	_time += delta
 	if not _shown:
 		return
-	var cell: float = float(pixel_scale)
-	# La palabra «respira»: sube y baja un píxel, a saltos.
 	if _idle:
-		_word.position.y = (float(WORD.position.y) * cell) + (-cell if fposmod(_time, 2.4) > 1.2 else 0.0)
-	# Destello que cruza la palabra y se repite.
-	var phase: float = fposmod(_time, shine_period) / 0.9
-	_shine.set_shader_parameter(&"sweep", -0.3 + phase * 1.6 if phase < 1.0 else -2.0)
-	_hands.advance(_time, tick_time)
-	for i: int in _sparkles.size():
-		_twinkle(_sparkles[i], i)
+		_animate_idle()
 	queue_redraw()
 
 
-## Cada brillo aparece en un punto del borde de la palabra, parpadea y se mueve.
+func _animate_idle() -> void:
+	var cell: float = float(pixel_scale)
+	var phase: float = fposmod(_time, CYCLE)
+	# Palabra y adornos «flotan» con un vaivén suave, a contrapié.
+	_set_home_offset(_word, &"word", Vector2(0.0, sin(_time * 1.5) * cell * 0.8))
+	for id: StringName in [&"clock", &"arrow_l", &"arrow_r", &"arc"]:
+		_set_home_offset(_by_id(id), id, Vector2(0.0, sin(_time * 1.5 + 1.6) * cell * 0.8))
+	# Destello suave que viaja por el bucle: flecha → reloj → flecha → arco → palabra.
+	for id: StringName in FLASH_AT:
+		var distance: float = absf(phase - float(FLASH_AT[id])) / 0.5
+		_set_param(id, &"flash", smoothstep(0.0, 1.0, clampf(1.0 - distance, 0.0, 1.0)))
+	var sweep_phase: float = (phase - SWEEP_START) / SWEEP_TIME
+	_set_param(&"word", &"sweep", -0.3 + sweep_phase * 1.6 if sweep_phase >= 0.0 and sweep_phase < 1.0 else -2.0)
+	# El reloj late: tras el rebobinado (REWIND_START) da un pequeño pulso de escala y un balanceo suave.
+	var beat: float = clampf((phase - REWIND_START) / 1.3, 0.0, 1.0)
+	_clock.scale = Vector2.ONE * (1.0 + 0.08 * sin(beat * PI))
+	_clock.rotation = sin(beat * TAU) * 0.12 * sin(beat * PI)
+	for i: int in _sparkles.size():
+		_twinkle(_sparkles[i], i)
+
+
+func _by_id(id: StringName) -> Control:
+	match id:
+		&"clock": return _clock
+		&"arrow_l": return _arrow_l
+		&"arrow_r": return _arrow_r
+		&"arc": return _arc
+	return _word
+
+
+func _set_home_offset(node: Control, id: StringName, offset: Vector2) -> void:
+	node.position = (_home[id] as Vector2) + offset
+
+
+## Cada brillo aparece en un punto de la palabra, parpadea y se mueve.
 func _twinkle(star: Control, index: int) -> void:
 	var cycle: float = 1.6 + float(index) * 0.23
 	var local: float = fposmod(_time + float(index) * 0.7, cycle)
@@ -180,20 +254,19 @@ func _twinkle(star: Control, index: int) -> void:
 		var seed_rng: RandomNumberGenerator = RandomNumberGenerator.new()
 		seed_rng.seed = hash(Vector2i(index, step))
 		var cell: float = float(pixel_scale)
-		star.position = Vector2(roundf(seed_rng.randf_range(8.0, 122.0)), roundf(seed_rng.randf_range(31.0, 50.0))) * cell
-	var shown: bool = local < 0.45
-	star.modulate.a = 1.0 if shown and local > 0.1 else 0.0
-	star.scale = Vector2.ONE if local < 0.27 else Vector2(0.5, 0.5)
+		star.position = Vector2(roundf(seed_rng.randf_range(6.0, 120.0)), roundf(seed_rng.randf_range(29.0, 47.0))) * cell
+	var life: float = clampf(local / 0.6, 0.0, 1.0)
+	star.modulate.a = sin(life * PI)
+	star.scale = Vector2.ONE * (0.4 + 0.8 * sin(life * PI))
 
 
-## Resplandor cálido por bandas detrás de la palabra (cada banda es un óvalo de píxeles).
+## Sombra de mesa bajo el título y resplandor cálido por bandas (óvalos de píxeles) detrás.
 func _draw() -> void:
-	if not _shown:
+	if not _shown or not backdrop:
 		return
 	var cell: float = float(pixel_scale)
-	var center: Vector2 = Vector2(WORD.position + WORD.size / 2) * cell
+	var center: Vector2 = Vector2(POS_WORD) * cell + Vector2(63.0, 10.0) * cell
 	var pulse: float = 0.5 + 0.5 * sin(_time * 1.3)
-	# Sombra de mesa: óvalo oscuro por bandas bajo el título para asentarlo sobre el escritorio.
 	for band: int in 3:
 		var shadow_x: float = (66.0 - band * 6.0) * cell
 		var shadow_rows: int = int((20.0 - band * 3.0))
@@ -202,46 +275,9 @@ func _draw() -> void:
 			draw_rect(Rect2(roundf((center.x - half_width) / cell) * cell, center.y + (row + 4) * cell, roundf(half_width * 2.0 / cell) * cell, cell), Color(0.09, 0.03, 0.0, 0.11))
 	for band: int in 5:
 		var radius_x: float = (78.0 - band * 11.0 + pulse * 4.0) * cell
-		var radius_y: float = (26.0 - band * 4.0 + pulse * 1.5) * cell
+		var radius_y: float = (30.0 - band * 5.0 + pulse * 1.5) * cell
 		var rows: int = int(radius_y / cell)
 		var color: Color = Color(glow_color, 0.035 + 0.01 * pulse)
 		for row: int in range(-rows, rows + 1):
 			var half: float = radius_x * sqrt(maxf(1.0 - pow(float(row) / float(rows + 1), 2.0), 0.0))
 			draw_rect(Rect2(roundf((center.x - half) / cell) * cell, center.y + row * cell, roundf(half * 2.0 / cell) * cell, cell), color)
-
-
-## Manecillas del reloj: se dibujan con bloques del tamaño del píxel y giran a tirones.
-class _Hands extends Control:
-	var cell: float
-	var center: Vector2
-	var color: Color
-	var minute_angle: float = 0.0
-	var hour_angle: float = 0.0
-	var _last_tick: int = -1
-
-	func _init(pixel: int, hands_center: Vector2, hand_color: Color) -> void:
-		cell = float(pixel)
-		center = hands_center
-		color = hand_color
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	## El minutero salta 30° cada `tick_time`; la manecilla de las horas 2,5° por salto.
-	func advance(time: float, tick_time: float) -> void:
-		var tick: int = int(time / tick_time)
-		if tick == _last_tick:
-			return
-		_last_tick = tick
-		minute_angle = deg_to_rad(float(tick % 12) * 30.0)
-		hour_angle = deg_to_rad(float(tick % 144) * 2.5 + 300.0)
-		queue_redraw()
-
-	func _draw() -> void:
-		_hand(hour_angle, 6.0)
-		_hand(minute_angle, 9.0)
-		draw_rect(Rect2((center - Vector2(0.5, 0.5)).round() * cell, Vector2(cell * 2.0, cell * 2.0)), color)
-
-	func _hand(angle: float, length: float) -> void:
-		var steps: int = int(length)
-		for i: int in range(1, steps + 1):
-			var point: Vector2 = center + Vector2(sin(angle), -cos(angle)) * float(i)
-			draw_rect(Rect2(point.round() * cell, Vector2(cell, cell)), color)
