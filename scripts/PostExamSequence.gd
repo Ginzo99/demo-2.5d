@@ -90,7 +90,13 @@ const REFERENCE_SPEED: float = 1.4
 @export var run_speed: float = 3.8
 
 @export_group("Audio")
-@export var ambush_sfx: AudioStream = preload("res://assets/audio/sfx/ambush_sting.ogg")
+## Golpe final cuando Brock y Toby se plantan delante de Daniel.
+@export var ambush_sfx: AudioStream = preload("res://assets/audio/sfx/bully_stop.ogg")
+## Tensión en bucle mientras bajan la escalera (dura hasta que se paran).
+@export var approach_loop: AudioStream = preload("res://assets/audio/ambience/bully_approach_loop.ogg")
+@export var approach_db: float = -9.0
+## Pasos de los personajes de la escena (más bajos que los de Evan).
+@export var actor_footstep_db: float = -8.0
 @export var flee_sfx: AudioStream = preload("res://assets/audio/sfx/flee_run.ogg")
 @export var harris_sfx: AudioStream = preload("res://assets/audio/sfx/teacher_steps.ogg")
 ## Susto de Brock al ver llegar a Mr. Harris (mismo efecto que Evan en la panadería).
@@ -189,7 +195,7 @@ func _set_talk(item: InspectableItem, prefix: String, loop: int) -> void:
 func _run_ambush() -> void:
 	_battle_done = false
 	_freeze()
-	AudioManager.play_sfx(ambush_sfx)
+	var tension: AudioStreamPlayer = _start_tension()
 	_set_present(brock, true)
 	_set_present(toby, true)
 	_place(brock, brock_from)
@@ -208,6 +214,7 @@ func _run_ambush() -> void:
 	await _walk_done()
 	while not _daniel_arrived:
 		await get_tree().process_frame
+	_stop_tension(tension)
 	# Brock ya está detrás de Daniel: Daniel se da la vuelta y le mira.
 	(daniel as NPCWalker).face(NPCWalker.FACING_UP)
 	# Brock se gira de frente para hablarle a Daniel; Toby se queda mirando a la izquierda.
@@ -298,9 +305,35 @@ func _run_battle() -> void:
 
 ## Sustituye el Sprite3D del actor por un AnimatedSprite3D con ciclo de andar (hay que cargarlo
 ## una vez). Los sprites están en assets/sprites/post_exam (tools/build_post_exam_walkers.py, a partir de vídeos).
+func _start_tension() -> AudioStreamPlayer:
+	if approach_loop == null:
+		return null
+	var player: AudioStreamPlayer = AudioStreamPlayer.new()
+	player.bus = &"SFX"
+	player.stream = approach_loop
+	player.volume_db = -40.0
+	add_child(player)
+	player.play()
+	create_tween().tween_property(player, "volume_db", approach_db, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	return player
+
+
+## Corta la tensión justo cuando se paran, con un golpe seco.
+func _stop_tension(player: AudioStreamPlayer) -> void:
+	if ambush_sfx != null:
+		AudioManager.play_sfx(ambush_sfx, -4.0)
+	if player == null or not is_instance_valid(player):
+		return
+	var tw: Tween = create_tween()
+	tw.tween_property(player, "volume_db", -40.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.tween_callback(player.queue_free)
+
+
 func _prepare_actor(actor: Node3D, key: String) -> void:
 	if actor == null:
 		return
+	if key != "harris": # Harris ya suena con su propio taconeo (harris_sfx).
+		Footsteps.attach_to(actor, actor_footstep_db).stride = 0.42
 	var old: Sprite3D = actor.get_node_or_null("Sprite") as Sprite3D
 	var anim: AnimatedSprite3D = AnimatedSprite3D.new()
 	anim.name = "Anim"

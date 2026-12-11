@@ -23,7 +23,17 @@ const QUIET_GROUP: StringName = &"glitch_quiet"
 @export var ambient_duration: Vector2 = Vector2(0.12, 0.38)
 ## Probabilidad de un fallo nada más entrar en una escena (vuelta ≥ ambient_from_loop).
 @export_range(0.0, 1.0) var enter_chance: float = 0.45
-@export var burst_volume_db: float = -9.0
+@export var burst_volume_db: float = -11.0
+@export_group("Sonidos")
+## Fallos cortos grabados (CC0); si la lista está vacía se sintetizan.
+@export var burst_sfx: Array[AudioStream] = [
+	preload("res://assets/audio/sfx/glitch_burst_1.ogg"),
+	preload("res://assets/audio/sfx/glitch_burst_2.ogg"),
+	preload("res://assets/audio/sfx/glitch_burst_3.ogg"),
+]
+## Fallo largo y creciente (fin del día); si es null se sintetiza.
+@export var long_sfx: AudioStream = preload("res://assets/audio/sfx/glitch_long.ogg")
+@export_group("")
 
 var _rect: ColorRect
 var _material: ShaderMaterial
@@ -34,8 +44,8 @@ var _burst_tween: Tween
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _ambient_timer: float = 0.0
 var _suppress: Dictionary = {}
-var _short_sounds: Array[AudioStreamWAV] = []
-var _long_sound: AudioStreamWAV
+var _short_sounds: Array[AudioStream] = []
+var _long_sound: AudioStream
 var _player: AudioStreamPlayer
 
 
@@ -54,9 +64,13 @@ func _ready() -> void:
 	_player = AudioStreamPlayer.new()
 	_player.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
 	add_child(_player)
-	for i: int in 3:
-		_short_sounds.append(_make_burst_sound(0.22 + 0.08 * float(i), 100 + i))
-	_long_sound = _make_long_sound(3.2)
+	for stream: AudioStream in burst_sfx:
+		if stream != null:
+			_short_sounds.append(stream)
+	if _short_sounds.is_empty():
+		for i: int in 3:
+			_short_sounds.append(_make_burst_sound(0.22 + 0.08 * float(i), 100 + i))
+	_long_sound = long_sfx if long_sfx != null else _make_long_sound(3.2)
 	get_tree().scene_changed.connect(_on_scene_changed)
 	_reset_ambient_timer()
 	_apply()

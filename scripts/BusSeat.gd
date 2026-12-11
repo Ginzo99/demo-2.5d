@@ -12,6 +12,7 @@ signal sat_down
 ## Líneas al sentarse (opcional).
 @export var sit_lines: PackedStringArray = PackedStringArray()
 @export var sit_sfx: AudioStream = preload("res://assets/audio/sfx/sit_cloth.ogg")
+@export var sit_db: float = -4.0
 ## Flag que se pone a true al sentarse (p. ej. para ocultar la flecha guía).
 @export var set_flag_on_sit: String = ""
 
@@ -49,7 +50,7 @@ func _on_interacted(player: PlayerController) -> void:
 
 func _pose() -> void:
 	if sit_sfx != null:
-		AudioManager.play_sfx(sit_sfx)
+		AudioManager.play_sfx(sit_sfx, sit_db, 1.0, 0.03)
 	var sprite: AnimatedSprite3D = _sitter.sprite
 	if sprite != null and sprite.sprite_frames != null and sprite.sprite_frames.has_animation(sit_animation):
 		sprite.flip_h = false

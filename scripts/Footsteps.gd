@@ -23,6 +23,11 @@ const SURFACE_ASPHALT: StringName = &"asphalt"
 @export var teleport_distance: float = 0.6
 @export var pitch_range: Vector2 = Vector2(0.92, 1.08)
 @export var volume_range_db: Vector2 = Vector2(-13.0, -10.0)
+## Ajuste global (NPC: negativo para que se oigan por debajo de los pasos de Evan).
+@export var volume_offset_db: float = 0.0
+## Ajuste por superficie: la calle sonaba demasiado fuerte comparada con el interior.
+@export var asphalt_offset_db: float = -4.0
+@export var tile_offset_db: float = -1.0
 
 var _body: Node3D
 var _last_position: Vector3 = Vector3.ZERO
@@ -83,16 +88,53 @@ func _play_step() -> void:
 	_last_index = index
 	stream = pool[index]
 	pitch_scale = _rng.randf_range(pitch_range.x, pitch_range.y)
-	volume_db = _rng.randf_range(volume_range_db.x, volume_range_db.y)
+	volume_db = _rng.randf_range(volume_range_db.x, volume_range_db.y) + volume_offset_db + _surface_offset(surface)
 	play()
 	stepped.emit(surface)
 
 
+func _surface_offset(surface: StringName) -> float:
+	match surface:
+		SURFACE_ASPHALT:
+			return asphalt_offset_db
+		SURFACE_TILE:
+			return tile_offset_db
+	return 0.0
+
+
+## Si no se asignaron pisadas en el inspector (NPC creados por código) usa las del juego.
 func _pool_for(surface: StringName) -> Array[AudioStream]:
+	var pool: Array[AudioStream]
 	match surface:
 		SURFACE_TILE:
-			return tile_steps
+			pool = tile_steps
 		SURFACE_ASPHALT:
-			return asphalt_steps
+			pool = asphalt_steps
 		_:
-			return wood_steps
+			pool = wood_steps
+	if pool.is_empty():
+		pool = _default_pool(surface)
+	return pool
+
+
+static func _default_pool(surface: StringName) -> Array[AudioStream]:
+	var prefix: String = "res://assets/audio/sfx/footstep_%s_" % (surface if surface in [SURFACE_TILE, SURFACE_ASPHALT] else SURFACE_WOOD)
+	var out: Array[AudioStream] = []
+	for i: int in range(1, 4):
+		var path: String = prefix + str(i) + ".ogg"
+		if ResourceLoader.exists(path):
+			out.append(load(path) as AudioStream)
+	return out
+
+
+## Crea unos pasos para un NPC (más bajos que los del jugador). Idempotente.
+static func attach_to(body: Node3D, offset_db: float = -7.0) -> Footsteps:
+	for c: Node in body.get_children():
+		if c is Footsteps:
+			return c as Footsteps
+	var f: Footsteps = Footsteps.new()
+	f.name = "Footsteps"
+	f.volume_offset_db = offset_db
+	f.bus = &"SFX"
+	body.add_child(f)
+	return f

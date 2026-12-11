@@ -26,6 +26,9 @@ signal scene_finished
 @export var exit_delay: float = 0.9
 @export var exit_fade: float = 0.3
 @export var stand_duration: float = 0.35
+@export_group("Audio")
+@export var stand_sfx: AudioStream = preload("res://assets/audio/sfx/bench_stand.ogg")
+@export var stand_db: float = -7.0
 @export_group("Textos")
 @export var joke_lines: PackedStringArray = PackedStringArray()
 @export_group("Flags")
@@ -117,6 +120,12 @@ func _start_following() -> void:
 
 
 func _stand_up(player: PlayerController) -> void:
+	if stand_sfx != null:
+		AudioManager.play_sfx(stand_sfx, stand_db, 1.0, 0.03)
+	if player.visual != null:
+		var squash: Tween = create_tween()
+		squash.tween_property(player.visual, "scale", Vector3(0.95, 1.06, 1.0), 0.1).set_trans(Tween.TRANS_SINE)
+		squash.tween_property(player.visual, "scale", Vector3.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if stand_point != null:
 		var tw: Tween = create_tween()
 		var target: Vector3 = Vector3(stand_point.global_position.x, player.global_position.y, stand_point.global_position.z)

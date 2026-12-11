@@ -256,7 +256,7 @@ texture = ExtResource("sit_phone")
 script = ExtResource("s_idle")
 
 [node name="Hugo" type="Sprite3D" parent="Body/Passengers" unique_id=734719840]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.76, -0.68)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.73, -0.6)
 pixel_size = 0.0063157897
 shaded = true
 alpha_cut = 1

@@ -12,12 +12,23 @@ signal bounced(impact_speed: float)
 ## Pequeño impulso vertical al empujar (rebote "de chut").
 @export var lift_ratio: float = 0.32
 ## Velocidad mínima de impacto para emitir `bounced` (asignar sonido desde fuera).
-@export var bounce_signal_speed: float = 1.2
+@export var bounce_signal_speed: float = 0.7
 ## Límite de velocidad (evita salir disparado por solapamientos).
 @export var max_speed: float = 5.0
 ## Si cae por debajo de esta altura vuelve a su posición inicial.
 @export var respawn_below_y: float = -2.0
 @export var inspectable: Node3D
+
+@export_group("Audio")
+## Toque al empujarlo y golpe al chocar con suelo, paredes o muebles (posicionales).
+@export var kick_sfx: AudioStream = preload("res://assets/audio/sfx/ball_kick.ogg")
+@export var bounce_sfx: AudioStream = preload("res://assets/audio/sfx/ball_bounce.tres")
+@export var kick_db: float = -6.0
+@export var bounce_db: float = -4.0
+## Velocidad de impacto con la que el golpe suena a volumen completo.
+@export var bounce_full_speed: float = 4.0
+
+var _bounce_cooldown: float = 0.0
 
 var _last_velocity: Vector3 = Vector3.ZERO
 var _push_cooldown: float = 0.0
@@ -38,6 +49,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_push_cooldown = maxf(_push_cooldown - delta, 0.0)
+	_bounce_cooldown = maxf(_bounce_cooldown - delta, 0.0)
 	_last_velocity = linear_velocity
 	if global_position.y < respawn_below_y:
 		reset_to(_spawn.origin)
@@ -72,6 +84,11 @@ func push(direction: Vector3, speed: float) -> void:
 	flat = flat.normalized()
 	apply_central_impulse(flat * strength + Vector3.UP * strength * lift_ratio)
 	_push_cooldown = 0.12
+	if kick_sfx != null:
+		var k: float = clampf(strength / max_push_impulse, 0.0, 1.0)
+		var p: AudioStreamPlayer3D = AudioManager.play_sfx_at(kick_sfx, global_position, kick_db + linear_to_db(lerpf(0.35, 1.0, k)))
+		if p != null:
+			p.pitch_scale = randf_range(0.94, 1.08)
 	kicked.emit(strength)
 
 
@@ -85,4 +102,8 @@ func _sync_inspectable() -> void:
 func _on_body_entered(_body: Node) -> void:
 	var impact: float = _last_velocity.length()
 	if impact >= bounce_signal_speed:
+		if bounce_sfx != null and _bounce_cooldown <= 0.0:
+			_bounce_cooldown = 0.09
+			var k: float = clampf((impact - bounce_signal_speed) / maxf(bounce_full_speed - bounce_signal_speed, 0.01), 0.0, 1.0)
+			AudioManager.play_sfx_at(bounce_sfx, global_position, bounce_db + linear_to_db(lerpf(0.3, 1.0, k)))
 		bounced.emit(impact)

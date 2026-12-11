@@ -261,11 +261,11 @@ T_LIVINGROOM_CALENDAR_L_02,(No recuerdo quién lo marcó. Ni por qué. Y me da m
 T_LIVINGROOM_CALENDAR_L_LOOP_01,(El círculo rojo. Viernes. Otra vez viernes.),(The red circle. Friday. Friday again.)
 T_LIVINGROOM_CALENDAR_L_LOOP_02,(Esto no es casualidad. Lo que no sé es qué se supone que tengo que hacer.),(This is no coincidence. What I don't know is what I'm supposed to do.)
 T_LIVINGROOM_CALENDAR_L_LOOPR_01,(Viernes. En rojo. Como una alarma que nadie apaga.),(Friday. In red. Like an alarm nobody turns off.)
-T_LIVINGROOM_FAMILYPHOTO_L_01,(Papá y yo en la playa. Yo era tan canijo que tenía que estirar el brazo para cogerle la mano.),(Dad and me at the beach. I was so tiny I had to stretch my arm up to hold his hand.)
-T_LIVINGROOM_FAMILYPHOTO_L_02,"(Él iba descalzo, con los vaqueros remangados. Yo no quise quitarme las zapatillas rojas.)","(He was barefoot, jeans rolled up. I refused to take off my red trainers.)"
-T_LIVINGROOM_FAMILYPHOTO_L_03,"(La hizo mamá, supongo. Ella no sale en ninguna foto de esta casa.)","(Mum took it, I guess. She's not in any photo in this house.)"
+T_LIVINGROOM_FAMILYPHOTO_L_01,"(Yo de pequeño en la playa. Ojos cerrados, sonrisa de bobo, como si el sol fuera solo para mí.)","(Me as a kid at the beach. Eyes shut, goofy grin, like the sun was all mine.)"
+T_LIVINGROOM_FAMILYPHOTO_L_02,"(El castillo duró cinco minutos. Vino una ola y lloré como si se acabara el mundo.)","(The sandcastle lasted five minutes. A wave came and I cried like it was the end of the world.)"
+T_LIVINGROOM_FAMILYPHOTO_L_03,"(La hizo papá. Decía que era su foto favorita. Mamá no sale en ninguna foto de esta casa.)","(Dad took it. He said it was his favourite. Mum isn't in a single photo in this house.)"
 T_LIVINGROOM_FAMILYPHOTO_L_04,(...Nunca me había parado a pensarlo.),(...I'd never stopped to think about it.)
-T_LIVINGROOM_FAMILYPHOTO_L_LOOP_01,"(Papá sonríe. Hace meses que no oigo su voz, y ya empiezo a olvidarla.)","(Dad is smiling. I haven't heard his voice in months, and I'm starting to forget it.)"
+T_LIVINGROOM_FAMILYPHOTO_L_LOOP_01,"(Papá estaba detrás de la cámara. Hace meses que no oigo su voz, y ya empiezo a olvidarla.)","(Dad was behind the camera. I haven't heard his voice in months, and I'm starting to forget it.)"
 T_LIVINGROOM_FAMILYPHOTO_L_LOOP_02,(Eso es lo que más me asusta de hoy: que se me esté olvidando.),(That's what scares me most about today: that I'm forgetting.)
 T_LIVINGROOM_TV_L_01,"(La tele sigue encendida y el salón, vacío. Nadie la ha apagado.)",(The TV is still on and the living room's empty. Nobody turned it off.)
 T_LIVINGROOM_TV_L_02,(«Última hora: no está pasando nada. Una paloma local se niega a moverse».),(«Breaking news: nothing is happening. A local pigeon refuses to move».)
@@ -444,10 +444,6 @@ T_SCHOOL_FOUNTAIN_L_01,(La fuente. Tiene un chicle pegado en el grifo.),(The wat
 T_SCHOOL_FOUNTAIN_L_02,(Y otro en el botón. Y otro encima del otro. Una obra de arte asquerosa.),(And more on the button. And one on top of the other. A disgusting work of art.)
 T_SCHOOL_FOUNTAIN_L_03,(...Y encima hay un charquito. Genial.),(...And there's a puddle too. Great.)
 T_SCHOOL_FOUNTAIN_R_01,(No. Ni loco.),(No. No way.)
-T_SCHOOL_LOSTFOUND_L_01,"(Objetos perdidos. «Para siempre», dice el cartel. Qué optimista.)","(Lost and found. «Forever», says the sign. How optimistic.)"
-T_SCHOOL_LOSTFOUND_L_02,"(Un bolígrafo, un gorro rosa y... un calcetín tieso.)","(A pen, a pink hat and... a stiff sock.)"
-T_SCHOOL_LOSTFOUND_L_03,(...Me suena. Mejor no pensar de quién era.),(...It looks familiar. Better not think whose it was.)
-T_SCHOOL_LOSTFOUND_R_01,(El calcetín sigue mirándome.),(The sock is still looking at me.)
 T_SCHOOL_WETFLOOR_L_01,(Cartel de «suelo mojado». El suelo está perfectamente seco.),(«Wet floor» sign. The floor is perfectly dry.)
 T_SCHOOL_WETFLOOR_L_02,(Lo pusieron una vez y se olvidaron de que el suelo se seca.),(They put it up once and forgot floors dry.)
 T_SCHOOL_WETFLOOR_R_01,(Lo he pisado a propósito. Seco. Qué decepción.),(I stepped on it on purpose. Dry. What a letdown.)
@@ -494,6 +490,9 @@ T_SCHOOL_EXITDOOR_LK_01,"(Ahora no. Antes el examen. Luego, lo que sea.)",(Not n
 T_SCHOOL_STAIRBLOCKER_AFTER_L_01,"Daniel::¡Eh, Evan! ¿Adónde vas? Mr. Harris nos ha mandado recoger la clase.","Daniel::Hey, Evan! Where are you going? Mr. Harris told us to tidy the classroom."
 T_SCHOOL_STAIRBLOCKER_AFTER_L_02,"Daniel::Como nos escaqueemos, nos mata. Y a mí el primero.","Daniel::If we skive off, he'll kill us. Me first."
 T_SCHOOL_STAIRBLOCKER_AFTER_L_03,"Evan::...Vale, vale. Primero la clase.","Evan::...Okay, okay. Classroom first."
+T_SCHOOL_STAIRBLOCKER_DONE_L_01,"Daniel::Tío, ¿otra vez? La salida es por el otro lado.","Daniel::Dude, again? The exit's the other way."
+T_SCHOOL_STAIRBLOCKER_DONE_L_02,"Daniel::Llevo aquí desde las ocho. Quiero ver el sol antes de que se ponga.","Daniel::I've been here since eight. I want to see the sun before it sets."
+T_SCHOOL_STAIRBLOCKER_DONE_L_03,"Evan::Vale, vale... Ya voy.","Evan::Okay, okay... Coming."
 T_SCHOOL_EXITDOOR_BLOCK_L_01,Daniel::¡Evan! ¿Dónde crees que vas? Hay que recoger la clase.,Daniel::Evan! Where do you think you're going? We have to tidy the classroom.
 T_SCHOOL_EXITDOOR_BLOCK_L_02,"Daniel::Como nos larguemos sin hacerlo, el profe nos mata. A los dos.","Daniel::If we leave without doing it, the teacher will kill us. Both of us."
 T_SCHOOL_EXITDOOR_BLOCK_L_03,"Evan::...Tienes razón. Antes, la clase.",Evan::...You're right. Classroom first.

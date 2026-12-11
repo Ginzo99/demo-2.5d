@@ -20,8 +20,8 @@ signal finished
 ## Tecleo suave de los pensamientos (más grave y bajo que el de los diálogos: es la voz interior).
 @export var typing_sfx: AudioStream = preload("res://assets/audio/sfx/dialogue_blip.ogg")
 @export var typing_sfx_every: int = 2
-@export var typing_db: float = -11.0
-@export var typing_pitch: float = 0.72
+@export var typing_db: float = -17.0
+@export var typing_pitch: float = 0.84
 ## Al pasar de cuadro.
 @export var advance_sfx: AudioStream = preload("res://assets/audio/sfx/thought_advance.ogg")
 @export var advance_db: float = -9.0

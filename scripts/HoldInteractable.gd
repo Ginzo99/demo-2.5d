@@ -11,10 +11,14 @@ signal completed(player: PlayerController)
 @export var bar_size: Vector2 = Vector2(150.0, 12.0)
 @export var bar_color: Color = Color("f4efe6")
 @export var hold_sfx: AudioStream
+## Sonido en bucle mientras se mantiene (p. ej. arrastrar una silla): dura lo que tarda en llenarse la barra.
+@export var hold_loop_sfx: AudioStream
+@export var hold_loop_db: float = -8.0
 
 var progress: float = 0.0
 var _holding: bool = false
 var _bar: Control
+var _loop: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -41,6 +45,7 @@ func _start_hold() -> void:
 	_player.set_can_move(false)
 	if hold_sfx != null:
 		AudioManager.play_sfx(hold_sfx)
+	_start_loop()
 
 
 func _process(delta: float) -> void:
@@ -58,6 +63,7 @@ func _process(delta: float) -> void:
 
 func _cancel() -> void:
 	_holding = false
+	_stop_loop()
 	progress = 0.0
 	progress_changed.emit(0.0)
 	if _player != null and is_instance_valid(_player):
@@ -67,12 +73,35 @@ func _cancel() -> void:
 
 func _complete() -> void:
 	_holding = false
+	_stop_loop()
 	var who: PlayerController = _player
 	enabled = false
 	if who != null and is_instance_valid(who):
 		who.set_can_move(true)
 	completed.emit(who)
 	progress = 0.0
+
+
+func _start_loop() -> void:
+	if hold_loop_sfx == null:
+		return
+	if _loop == null:
+		_loop = AudioStreamPlayer.new()
+		_loop.bus = &"SFX"
+		add_child(_loop)
+	_loop.stream = hold_loop_sfx
+	_loop.volume_db = hold_loop_db - 10.0
+	_loop.pitch_scale = randf_range(0.95, 1.05)
+	_loop.play(randf() * 0.5)
+	create_tween().tween_property(_loop, "volume_db", hold_loop_db, 0.12)
+
+
+func _stop_loop() -> void:
+	if _loop == null or not _loop.playing:
+		return
+	var tw: Tween = create_tween()
+	tw.tween_property(_loop, "volume_db", -40.0, 0.12)
+	tw.tween_callback(_loop.stop)
 
 
 func _build_bar() -> void:

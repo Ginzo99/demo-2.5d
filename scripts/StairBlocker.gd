@@ -19,6 +19,8 @@ const PLAYER_GROUP: StringName = &"player"
 @export var relock_flag: String = ""
 @export var final_flag: String = ""
 @export var relock_lines: PackedStringArray = PackedStringArray()
+## Con `final_flag` ya a true (p. ej. clase recogida): textos del último bloqueo. Vacío = paso libre.
+@export var final_lines: PackedStringArray = PackedStringArray()
 @export_group("")
 ## Hasta dónde se aparta andando el Player (X en mundo; conserva su Z).
 @export var push_back_x: float = 0.0
@@ -51,6 +53,8 @@ func _active_lines() -> PackedStringArray:
 	if not unlock_flag.is_empty() and SaveManager.get_flag(unlock_flag, false) == true:
 		if not relock_flag.is_empty() and SaveManager.get_flag(relock_flag, false) == true 				and (final_flag.is_empty() or SaveManager.get_flag(final_flag, false) != true):
 			return relock_lines
+		if not final_flag.is_empty() and SaveManager.get_flag(final_flag, false) == true:
+			return final_lines
 		return PackedStringArray()
 	return lines
 

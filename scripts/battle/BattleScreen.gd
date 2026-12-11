@@ -58,6 +58,9 @@ const COMMAND_COLORS: Dictionary = {
 @export var faint_sfx: AudioStream = preload("res://assets/audio/sfx/battle_faint.ogg")
 @export var summon_sfx: AudioStream = preload("res://assets/audio/sfx/battle_summon.ogg")
 @export var menu_sfx: AudioStream = preload("res://assets/audio/sfx/battle_menu.ogg")
+## Presentación «VS»: barrido al entrar los dos retratos y golpe cuando estalla el VS.
+@export var vs_swoosh_sfx: AudioStream = preload("res://assets/audio/sfx/battle_vs_swoosh.ogg")
+@export var vs_impact_sfx: AudioStream = preload("res://assets/audio/sfx/bully_stop.ogg")
 var player_trainer_texture: Texture2D
 var player_front_texture: Texture2D
 var enemy_trainer_texture: Texture2D
@@ -934,6 +937,8 @@ func _versus_intro() -> void:
 		strobe.tween_property(_flash, "color:a", 0.85, 0.06)
 		strobe.tween_property(_flash, "color:a", 0.0, 0.09)
 	await strobe.finished
+	if vs_swoosh_sfx != null:
+		AudioManager.play_sfx(vs_swoosh_sfx, -5.0, 1.0, 0.03)
 	var slide: Tween = create_tween().set_parallel(true)
 	slide.tween_property(orange, "position:x", 0.0, 0.38).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	slide.tween_property(blue, "position:x", 0.0, 0.38).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -948,6 +953,8 @@ func _versus_intro() -> void:
 	reveal.tween_property(burst, "scale", Vector2(1.2, 1.2), 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	reveal.tween_property(burst, "scale", Vector2.ONE, 0.12)
 	await reveal.finished
+	if vs_impact_sfx != null:
+		AudioManager.play_sfx(vs_impact_sfx, -3.0, 1.25)
 	_shake = 12.0
 	_flash_screen(Color(1, 1, 1, 0.6), 0.2)
 	# Los dos se acercan despacio y el «VS» late mientras dura el cartel.

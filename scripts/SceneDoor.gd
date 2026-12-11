@@ -63,6 +63,8 @@ static var _pending_door_id: String = ""
 @export var locked_sfx: AudioStream
 ## Suena al aparecer el Player por esta puerta (llegada desde otra escena).
 @export var close_sfx: AudioStream
+## Volumen de los sonidos de puerta (dB). Las puertas sonaban demasiado fuertes a 0 dB.
+@export var door_volume_db: float = -8.0
 @export var close_delay: float = 0.25
 
 var _is_leaving: bool = false
@@ -146,7 +148,7 @@ func _go_through(player: PlayerController) -> void:
 	_is_leaving = true
 	player.set_can_move(false)
 	if open_sfx != null:
-		AudioManager.play_sfx(open_sfx)
+		AudioManager.play_sfx(open_sfx, door_volume_db, 1.0, 0.04)
 	_pending_door_id = target_door_id
 	door_opened.emit(target_scene)
 	# Sin await: esta puerta se libera al cambiar de escena.
@@ -156,7 +158,7 @@ func _go_through(player: PlayerController) -> void:
 func _show_locked() -> void:
 	door_locked.emit()
 	if locked_sfx != null:
-		AudioManager.play_sfx(locked_sfx)
+		AudioManager.play_sfx(locked_sfx, door_volume_db)
 	if _is_blocked() and not blocked_lines.is_empty():
 		var talk: DialogueBox = get_tree().get_first_node_in_group(DialogueBox.GROUP) as DialogueBox
 		if talk != null:
@@ -186,6 +188,6 @@ func _place_arriving_player() -> void:
 	if cam != null:
 		cam.snap_to_target()
 	if close_sfx != null:
-		get_tree().create_timer(close_delay).timeout.connect(AudioManager.play_sfx.bind(close_sfx))
+		get_tree().create_timer(close_delay).timeout.connect(AudioManager.play_sfx.bind(close_sfx, door_volume_db - 1.0, 1.0, 0.04))
 	if autosave_on_arrive:
 		SaveManager.autosave()

@@ -339,6 +339,7 @@ texture = ExtResource("dc_coat_rack")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.62, -1.3)
 script = ExtResource("s_picture")
 texture = ExtResource("tex_mountains")
+texel_size = 0.007
 frame_material = ExtResource("mat_wood_dark")
 
 [node name="MountainsLamp" type="MeshInstance3D" parent="Pictures" unique_id=1583557071]
@@ -350,6 +351,7 @@ mesh = ExtResource("m_picture_lamp")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.62, -1.3)
 script = ExtResource("s_picture")
 texture = ExtResource("tex_sea")
+texel_size = 0.0056
 frame_material = ExtResource("mat_wood")
 
 [node name="SeaLamp" type="MeshInstance3D" parent="Pictures" unique_id=1894613417]

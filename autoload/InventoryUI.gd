@@ -350,10 +350,10 @@ func _build() -> void:
 	icon_frame.add_theme_stylebox_override(&"panel", _slot_style(Color(1.0, 0.985, 0.94), Color(INK, 0.25)))
 	icon_holder.add_child(icon_frame)
 	_detail_icon = TextureRect.new()
-	_detail_icon.custom_minimum_size = Vector2(150.0, 150.0)
+	_detail_icon.custom_minimum_size = Vector2(128.0, 128.0)
 	_detail_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_detail_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_detail_icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_detail_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST # Iconos pixel-art (rejilla 2 px).
 	icon_frame.add_child(_detail_icon)
 	# «?» grande para los huecos vacíos (mismo tamaño que el icono).
 	_detail_unknown = Label.new()
@@ -449,7 +449,7 @@ func _build_toast() -> void:
 	_toast_icon.custom_minimum_size = Vector2(56.0, 56.0)
 	_toast_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_toast_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_toast_icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_toast_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	row.add_child(_toast_icon)
 	var col: VBoxContainer = VBoxContainer.new()
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -527,7 +527,7 @@ func _make_slot(data: ItemData, number: int, amount: int) -> Button:
 	b.custom_minimum_size = SLOT_SIZE
 	b.expand_icon = true
 	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var is_album: bool = number > 0
 	var base: StyleBoxFlat = _style_slot_found if (data != null and is_album) else _style_slot
 	if data == null and not is_album:

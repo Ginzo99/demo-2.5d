@@ -150,6 +150,7 @@ const CINEMATIC_FACING: StringName = &"down"
 ## Crujido de la cama al incorporarse y al bajar.
 @export var creak_sfx: AudioStream = preload("res://assets/audio/sfx/bed_creak.ogg")
 ## Pies en el suelo.
+@export var sit_cloth_sfx: AudioStream = preload("res://assets/audio/sfx/sit_cloth.ogg")
 @export var land_sfx: AudioStream = preload("res://assets/audio/sfx/footstep_wood_1.ogg")
 
 @export_group("Textos")
@@ -716,24 +717,33 @@ func _go_to_bed(lines: PackedStringArray, on_asleep: Callable, delay: float = -1
 	# 1. Coge impulso y se sube al borde.
 	_tween.tween_method(_land.bind(_stand_hip()), 0.0, 1.0, 0.25)
 	_tween.tween_method(_hop.bind(_stand_hip(), _edge_hip(), 1.0, EDGE_LEGS_LENGTH), 0.0, 1.0, climb_duration)
+	# Al caer sentado en el borde: crujido del somier.
+	_tween.tween_callback(_sfx.bind(creak_sfx, -9.0, 0.92))
 	_tween.tween_method(_dangle, 0.4, 1.0, 0.7)
 	# 2. Bostezo.
+	_tween.tween_callback(_sfx.bind(stir_sfx, -14.0, 1.1))
 	_tween.tween_method(_stretch, 0.0, 1.0, stretch_duration)
 	# 3. Sube las piernas a la cama y se echa hacia atrás.
+	_tween.tween_callback(_sfx.bind(sit_cloth_sfx, -11.0, 0.95))
 	_tween.tween_property(p, "legs_angle", LEGS_HALF, swing_duration).set_trans(Tween.TRANS_SINE)
 	_tween.parallel().tween_property(p, "legs_length", 0.8, swing_duration).set_trans(Tween.TRANS_SINE)
 	_tween.parallel().tween_method(_set_hip, _edge_hip(), _edge_up_hip(), swing_duration).set_trans(Tween.TRANS_SINE)
 	_tween.tween_method(_turn.bind(true), 0.0, 1.0, turn_duration)
+	_tween.tween_callback(_sfx.bind(creak_sfx, -13.0, 1.05))
 	_tween.tween_method(_scoot.bind(_edge_up_hip(), _bed_sit_hip()), 0.0, 1.0, scoot_duration)
 	_tween.parallel().tween_property(p, "legs_angle", LYING_LEGS, scoot_duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.parallel().tween_property(p, "legs_length", LYING_LEGS_LENGTH, scoot_duration).set_trans(Tween.TRANS_SINE)
-	# 4. Se tumba despacio.
+	# 4. Se tumba despacio (la almohada amortigua el final).
+	_tween.tween_callback(_sfx.bind(creak_sfx, -15.0, 0.85))
 	_tween.tween_property(p, "torso_angle", LYING_TORSO, lie_down_duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_tween.parallel().tween_callback(_sfx.bind(stir_sfx, -13.0, 0.9)).set_delay(lie_down_duration * 0.75)
 	_tween.parallel().tween_method(_set_hip, _bed_sit_hip(), _lie_hip(), lie_down_duration).set_trans(Tween.TRANS_SINE)
 	# 5. Se tapa con la manta, se acomoda y cierra los ojos.
 	# Las piernas se ocultan a medida que el borde de la manta pasa por encima (ver _set_blanket_fold).
 	_tween.tween_callback(func() -> void: p.legs_covered = true)
+	_tween.tween_callback(_sfx.bind(blanket_sfx, -7.0, 0.92))
 	_tween.tween_method(_set_blanket_fold, 1.0, 0.0, blanket_duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_tween.tween_callback(_sfx.bind(stir_sfx, -12.0, 1.0))
 	_tween.tween_method(_stir, 0.0, 0.5, 0.8)
 	_tween.tween_callback(_set_eyes.bind(true))
 	_tween.tween_interval(0.5)
@@ -832,6 +842,8 @@ func _play_trapped() -> void:
 	_kill(_tween)
 	_tween = create_tween()
 	# Se incorpora de golpe: la manta sale despedida hacia los pies un instante antes que el tronco.
+	_sfx(blanket_sfx, -3.0, 1.1)
+	_sfx(creak_sfx, -8.0, 1.05)
 	_tween.tween_method(_set_blanket_fold, 0.0, 1.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_tween.parallel().tween_property(p, "torso_angle", SIT_TORSO - 0.08, 0.42).set_delay(0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.parallel().tween_method(_set_hip, _lie_hip(), _bed_sit_hip(), 0.42).set_delay(0.1).set_trans(Tween.TRANS_SINE)

@@ -36,6 +36,11 @@ const PRAISE_KEYS: Array[String] = ["CHALK_CHAIR_PRAISE_01", "CHALK_CHAIR_PRAISE
 @export var chair_indices: PackedInt32Array = PackedInt32Array([1, 2, 5, 6, 9])
 @export var chair_hold_time: float = 3.0
 @export var chair_place_sfx: AudioStream = preload("res://assets/audio/sfx/chair_place.ogg")
+## Arrastre en bucle mientras se llena la barra.
+@export var chair_drag_sfx: AudioStream = preload("res://assets/audio/sfx/chair_drag_loop.ogg")
+## «¡Completado!» junto al texto que sube al colocar cada silla (y uno mayor con la última).
+@export var chair_done_sfx: AudioStream = preload("res://assets/audio/sfx/chair_done_chime.ogg")
+@export var chairs_all_done_sfx: AudioStream = preload("res://assets/audio/sfx/chair_all_done.ogg")
 ## Cómo está desplazada y girada cada silla (en el orden de `chair_indices`).
 const CHAIR_OFFSETS: Array[Vector3] = [Vector3(-0.45, 0.0, 0.35), Vector3(0.42, 0.0, 0.5), Vector3(-0.3, 0.0, 0.52), Vector3(0.5, 0.0, 0.22), Vector3(0.36, 0.0, 0.55)]
 const CHAIR_YAWS: Array[float] = [0.9, -1.1, 2.2, -0.6, 1.4]
@@ -180,7 +185,7 @@ func _create_chair_spots() -> void:
 		spot.name = "ChairSpot%d" % seat
 		spot.hold_time = chair_hold_time
 		spot.prompt_offset = Vector3(0.0, 1.25, 0.0)
-		spot.hold_sfx = chair_place_sfx
+		spot.hold_loop_sfx = chair_drag_sfx
 		var shape: CollisionShape3D = CollisionShape3D.new()
 		var box_shape: BoxShape3D = BoxShape3D.new()
 		box_shape.size = Vector3(1.3, 1.6, 1.3)
@@ -214,9 +219,13 @@ func _on_chair_placed(player: PlayerController, seat: int) -> void:
 	hop.tween_property(chair, "position:y", home.origin.y + 0.06, 0.07)
 	hop.tween_property(chair, "position:y", home.origin.y, 0.1)
 	if chair_place_sfx != null:
-		AudioManager.play_sfx(chair_place_sfx)
+		AudioManager.play_sfx(chair_place_sfx, -3.0, 1.0, 0.05)
 	var placed: Array = _placed().duplicate()
-	_praise(chair, placed.size() + 1 >= chair_indices.size())
+	var last: bool = placed.size() + 1 >= chair_indices.size()
+	var done_sfx: AudioStream = chairs_all_done_sfx if last else chair_done_sfx
+	if done_sfx != null:
+		AudioManager.play_sfx(done_sfx, -6.0)
+	_praise(chair, last)
 	placed.append(seat)
 	SaveManager.set_flag(chairs_flag, placed)
 	_spots.erase(seat)

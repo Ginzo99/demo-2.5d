@@ -60,7 +60,6 @@ var _panels: Array[MeshInstance3D] = []
 var _sides: Array[int] = []
 var _indices: Array[int] = []
 var _blend: float = 0.0
-var _base_energy: Dictionary[Light3D, float] = {}
 var _mat: StandardMaterial3D
 var _tween: Tween
 var _t: float = 0.0
@@ -70,9 +69,6 @@ func _ready() -> void:
 	var saved: Variant = SaveManager.get_flag(save_flag, null) if not save_flag.is_empty() else null
 	if saved != null:
 		closed = saved == true
-	for l: Light3D in window_lights:
-		if l != null:
-			_base_energy[l] = l.light_energy
 	_prepare_material()
 	_build()
 	_apply(1.0 if closed else 0.0)
@@ -204,13 +200,8 @@ func _apply(blend: float) -> void:
 		s.rotation.y = yaw
 	_mat.emission_energy_multiplier = backlight_energy * blend
 	var factor: float = lerpf(1.0, closed_light_factor, blend)
-	for l: Light3D in _base_energy:
-		if is_instance_valid(l):
-			var dyn: DynamicLight = l.get_node_or_null("DynamicLight") as DynamicLight
-			if dyn != null:
-				dyn.set_base_energy(_base_energy[l] * factor)
-			else:
-				l.light_energy = _base_energy[l] * factor
+	for l: Light3D in window_lights:
+		LightMix.set_factor(l, &"curtains", factor)
 
 
 func _on_switch(_player: PlayerController) -> void:

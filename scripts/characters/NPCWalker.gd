@@ -41,6 +41,12 @@ const FACING_SIDE: StringName = &"side"
 @export var idle_sway_degrees: float = 0.9
 @export var idle_sway_speed: float = 0.7
 
+@export_group("Pasos")
+## Pisadas propias (más bajas que las de Evan para que el jugador siga siendo el protagonista).
+@export var footsteps_enabled: bool = true
+@export var footstep_offset_db: float = -7.0
+@export var footstep_stride: float = 0.55
+
 @export_group("Persistencia")
 ## Si no está vacío, la posición y el punto de ruta se guardan (SaveManager) y se recuperan
 ## al volver a la escena o al cargar partida, en vez de empezar siempre donde está en el editor.
@@ -85,6 +91,8 @@ func _ready() -> void:
 	if sprite != null:
 		_sprite_base_y = sprite.position.y
 		_idle_clock = randf() * TAU
+	if footsteps_enabled:
+		Footsteps.attach_to(self, footstep_offset_db).stride = footstep_stride
 
 
 func _exit_tree() -> void:

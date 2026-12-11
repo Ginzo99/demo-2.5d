@@ -63,7 +63,6 @@
 [ext_resource type="Texture2D" uid="uid://t7w6uhaplccc" path="res://assets/textures/school/door_math.png" id="t_door_math"]
 [ext_resource type="Texture2D" uid="uid://cvvooirvyxywn" path="res://assets/textures/school/door_math_lit.png" id="t_door_math_lit"]
 [ext_resource type="Texture2D" uid="uid://bmjf2klsaxgch" path="res://assets/textures/school/door_staff.png" id="t_door_staff"]
-[ext_resource type="Texture2D" uid="uid://byxkdpwyho5fg" path="res://assets/textures/school/lostfound.png" id="t_lostfound"]
 [ext_resource type="Texture2D" uid="uid://bdp5yv10iwi3m" path="res://assets/textures/school/note_1a.png" id="t_note_1a"]
 [ext_resource type="Texture2D" uid="uid://jjdwhj0oyvmf" path="res://assets/textures/school/note_2b.png" id="t_note_2b"]
 [ext_resource type="Texture2D" uid="uid://nmsblj505j10" path="res://assets/textures/school/note_library.png" id="t_note_library"]
@@ -145,8 +144,8 @@ albedo_color = Color(0.16, 0.18, 0.23, 1)
 metallic = 0.4
 roughness = 0.45
 
-[sub_resource type="BoxShape3D" id="Col_LostFound"]
-size = Vector3(1.4, 0.8, 0.5)
+[sub_resource type="BoxShape3D" id="Col_WetFloor"]
+size = Vector3(0.5, 0.8, 0.35)
 
 [sub_resource type="BoxShape3D" id="Shape_kid"]
 size = Vector3(0.6, 1.8, 0.5)
@@ -889,14 +888,6 @@ mesh = ExtResource("m_school_tablones")
 
 [node name="Props" type="Node3D" parent="." unique_id=1368272475]
 
-[node name="LostFound" type="Sprite3D" parent="Props" unique_id=994529269]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.3663, -24.6)
-pixel_size = 0.0111
-shaded = true
-alpha_cut = 1
-texture_filter = 2
-texture = ExtResource("t_lostfound")
-
 [node name="WetFloor" type="Sprite3D" parent="Props" unique_id=1780884481]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.3996, -4.6)
 pixel_size = 0.0111
@@ -905,11 +896,11 @@ alpha_cut = 1
 texture_filter = 2
 texture = ExtResource("t_wet_floor")
 
-[node name="LostFoundBody" type="StaticBody3D" parent="Props" unique_id=1681102610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.4, -24.6)
+[node name="WetFloorBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.4, -4.6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/LostFoundBody" unique_id=1322648672]
-shape = SubResource("Col_LostFound")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/WetFloorBody"]
+shape = SubResource("Col_WetFloor")
 
 [node name="Students" type="Node3D" parent="." unique_id=667510404]
 
@@ -1168,17 +1159,6 @@ stage_flags = PackedStringArray()
 loop_lines = PackedStringArray()
 loop_repeat_lines = PackedStringArray()
 
-[node name="LostFound" parent="Inspectables" unique_id=1633103495 instance=ExtResource("p_insp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -24.6)
-item_id = "school_lostfound"
-speaker_name = "Evan"
-lines = PackedStringArray("T_SCHOOL_LOSTFOUND_L_01", "T_SCHOOL_LOSTFOUND_L_02", "T_SCHOOL_LOSTFOUND_L_03")
-repeat_lines = PackedStringArray("T_SCHOOL_LOSTFOUND_R_01")
-flag_lines = PackedStringArray()
-stage_flags = PackedStringArray()
-loop_lines = PackedStringArray()
-loop_repeat_lines = PackedStringArray()
-
 [node name="WetFloor" parent="Inspectables" unique_id=1596805513 instance=ExtResource("p_insp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -4.6)
 item_id = "school_wetfloor"
@@ -1382,6 +1362,7 @@ lines = PackedStringArray("T_SCHOOL_STAIRBLOCKER_L_01", "T_SCHOOL_STAIRBLOCKER_L
 relock_flag = "post_exam_ambush_done"
 final_flag = "classroom_tidied"
 relock_lines = PackedStringArray("T_SCHOOL_STAIRBLOCKER_AFTER_L_01", "T_SCHOOL_STAIRBLOCKER_AFTER_L_02", "T_SCHOOL_STAIRBLOCKER_AFTER_L_03")
+final_lines = PackedStringArray("T_SCHOOL_STAIRBLOCKER_DONE_L_01", "T_SCHOOL_STAIRBLOCKER_DONE_L_02", "T_SCHOOL_STAIRBLOCKER_DONE_L_03")
 push_back_x = 1.2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StairBlocker" unique_id=1196889608]

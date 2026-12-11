@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bdn2dsx7q4ip7"]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/lampara_pie.res" id="m_lamp_bed"]
 [ext_resource type="Texture2D" uid="uid://bddufijf0kmb7" path="res://assets/sprites/decor/jar_blue.png" id="17_tejn3"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/door_open.ogg" id="sfx_door_open"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/door_close.ogg" id="sfx_door_close"]
@@ -60,6 +61,8 @@
 [ext_resource type="Texture2D" uid="uid://id6nnkbvftxp" path="res://assets/ui/pizza/eat_4.png" id="tex_eat_4"]
 [ext_resource type="Texture2D" uid="uid://bw7faycamiu3e" path="res://assets/ui/pizza/eat_5.png" id="tex_eat_5"]
 [ext_resource type="Texture2D" uid="uid://cecxfjpc14dtt" path="res://assets/ui/pizza/eat_6.png" id="tex_eat_6"]
+[ext_resource type="Texture2D" path="res://assets/ui/pizza/eat_7.png" id="tex_eat_7"]
+[ext_resource type="Texture2D" path="res://assets/ui/pizza/eat_8.png" id="tex_eat_8"]
 [ext_resource type="Texture2D" uid="uid://bba3u3h127ikg" path="res://assets/textures/livingroom/family_photo.png" id="tex_photo"]
 [ext_resource type="Texture2D" uid="uid://b53rry6njm2y2" path="res://assets/textures/livingroom/night_window.png" id="tex_window"]
 [ext_resource type="Script" path="res://scripts/EveningHomeSequence.gd" id="s_evening_home"]
@@ -540,7 +543,12 @@ shadow_enabled = true
 omni_range = 3.2
 omni_attenuation = 1.3
 
+[node name="Model" type="MeshInstance3D" parent="Living/FloorLamp"]
+cast_shadow = 0
+mesh = ExtResource("m_lamp_bed")
+
 [node name="Art" type="Sprite3D" parent="Living/FloorLamp" unique_id=570570355]
+visible = false
 cast_shadow = 0
 offset = Vector2(0, 48.5)
 pixel_size = 0.016
@@ -552,7 +560,7 @@ texture = ExtResource("35_emc3m")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.55, -2.75)
 script = ExtResource("s_picture")
 texture = ExtResource("tex_photo")
-texel_size = 0.0047
+texel_size = 0.0036
 frame_material = ExtResource("mat_wood_dark")
 
 [node name="WindowRight" type="Node3D" parent="Living" unique_id=501614609]
@@ -782,7 +790,7 @@ fridge_lines = PackedStringArray("S_LIVINGROOM_PIZZASTORY_FRIDGE_LINES_01", "S_L
 microwave_lines = PackedStringArray("S_LIVINGROOM_PIZZASTORY_MICROWAVE_LINES_01", "S_LIVINGROOM_PIZZASTORY_MICROWAVE_LINES_02", "S_LIVINGROOM_PIZZASTORY_MICROWAVE_LINES_03")
 ding_lines = PackedStringArray("S_LIVINGROOM_PIZZASTORY_DING_LINES_01", "S_LIVINGROOM_PIZZASTORY_DING_LINES_02")
 eat_lines = PackedStringArray("S_LIVINGROOM_PIZZASTORY_EAT_LINES_01", "S_LIVINGROOM_PIZZASTORY_EAT_LINES_02")
-eat_frames = Array[Texture2D]([ExtResource("tex_eat_0"), ExtResource("tex_eat_1"), ExtResource("tex_eat_2"), ExtResource("tex_eat_3"), ExtResource("tex_eat_4"), ExtResource("tex_eat_5"), ExtResource("tex_eat_6")])
+eat_frames = Array[Texture2D]([ExtResource("tex_eat_0"), ExtResource("tex_eat_1"), ExtResource("tex_eat_2"), ExtResource("tex_eat_3"), ExtResource("tex_eat_4"), ExtResource("tex_eat_5"), ExtResource("tex_eat_6"), ExtResource("tex_eat_7"), ExtResource("tex_eat_8")])
 mom_lines = PackedStringArray("S_LIVINGROOM_PIZZASTORY_MOM_LINES_01", "S_LIVINGROOM_PIZZASTORY_MOM_LINES_02", "S_LIVINGROOM_PIZZASTORY_MOM_LINES_03", "S_LIVINGROOM_PIZZASTORY_MOM_LINES_04", "S_LIVINGROOM_PIZZASTORY_MOM_LINES_05", "S_LIVINGROOM_PIZZASTORY_MOM_LINES_06", "S_LIVINGROOM_PIZZASTORY_MOM_LINES_07", "S_LIVINGROOM_PIZZASTORY_MOM_LINES_08", "S_LIVINGROOM_PIZZASTORY_MOM_LINES_09")
 
 [node name="FridgeAction" type="Area3D" parent="PizzaStory" unique_id=1225250747]
@@ -988,7 +996,7 @@ script = ExtResource("s_flaglight")
 off_flag = "home_street_arrived"
 lights = [NodePath("../Lights/MoonRight"), NodePath("../Lights/FillLight"), NodePath("../Lights/PendantLight"), NodePath("../Lights/UnderCabinetLight")]
 colors = Array[Color]([Color(1, 0.86, 0.64, 1), Color(1, 0.93, 0.82, 1), Color(1, 0.88, 0.7, 1), Color(1, 0.9, 0.74, 1)])
-energy_scales = PackedFloat32Array(2.8, 5, 0.6, 0.7)
+energy_scales = PackedFloat32Array(2.8, 5, 1, 0.7)
 world_environment = NodePath("../WorldEnvironment")
 active_ambient_scale = 1.5
 active_exposure_scale = 1.12

@@ -29,6 +29,12 @@ extends Node
 @export var daniel_walk_speed: float = 1.4
 @export var daniel_sit_lift: float = 26.0
 
+@export_group("Audio")
+## Daniel al sentarse (más flojo y grave que Evan).
+@export var daniel_sit_sfx: AudioStream = preload("res://assets/audio/sfx/sit_cloth.ogg")
+@export var daniel_sit_db: float = -7.0
+@export var daniel_sit_pitch: float = 0.9
+
 @export_group("Textos")
 @export var intro_lines: PackedStringArray = PackedStringArray()
 @export var talk_lines: PackedStringArray = PackedStringArray()
@@ -145,6 +151,8 @@ func _daniel_sit() -> void:
 	var tw: Tween = create_tween()
 	tw.tween_property(daniel, "global_position", target, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tw.finished
+	if daniel_sit_sfx != null:
+		AudioManager.play_sfx(daniel_sit_sfx, daniel_sit_db, daniel_sit_pitch, 0.03)
 	var spr: AnimatedSprite3D = daniel.sprite
 	if spr != null and spr.sprite_frames != null and spr.sprite_frames.has_animation(&"sit_down"):
 		spr.flip_h = false

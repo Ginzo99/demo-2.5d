@@ -143,6 +143,8 @@ func _run() -> void:
 	await _wait(0.4)
 	# A partir de la 2ª vuelta Evan ya se sabe las respuestas: examen mucho más fácil.
 	minigame.set_foreknowledge(SaveManager.get_loop_count() >= 2)
+	# La primera vez, sin saberse nada: mucho más difícil.
+	minigame.set_first_time(SaveManager.get_loop_count() < 2)
 	minigame.start()
 	var grade: int = await minigame.finished
 	player.set_can_move(false)

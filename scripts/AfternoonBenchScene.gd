@@ -63,6 +63,11 @@ signal scene_finished
 
 @export_group("Audio")
 @export var sit_sfx: AudioStream = preload("res://assets/audio/sfx/bench_sit.ogg")
+@export var stand_sfx: AudioStream = preload("res://assets/audio/sfx/bench_stand.ogg")
+@export var bench_db: float = -7.0
+## Daniel suena algo más grave y más flojo que Evan (pasos y banco de NPC por debajo del Player).
+@export var daniel_pitch: float = 0.9
+@export var daniel_db_offset: float = -2.0
 @export_group("Flags")
 @export var required_flag: String = "classroom_tidied"
 @export var done_flag: String = "afternoon_bench_done"
@@ -178,7 +183,7 @@ func _sit_player() -> void:
 	var tw: Tween = create_tween()
 	tw.tween_property(_player, "global_position", target, sit_duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tw.finished
-	_play_sit(_player.sprite)
+	_play_sit(_player.sprite, false)
 	await _squash(_player.visual)
 
 
@@ -191,15 +196,14 @@ func _sit_daniel() -> void:
 	var tw: Tween = create_tween()
 	tw.tween_property(daniel, "global_position", target, sit_duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tw.finished
-	_play_sit(daniel.sprite)
+	_play_sit(daniel.sprite, true)
 	if daniel.sprite != null:
 		daniel.sprite.offset.y = daniel_sit_lift
 	await _squash(daniel.get_node_or_null("Visual") as Node3D)
 
 
-func _play_sit(sprite: AnimatedSprite3D) -> void:
-	if sit_sfx != null:
-		AudioManager.play_sfx(sit_sfx)
+func _play_sit(sprite: AnimatedSprite3D, is_daniel: bool) -> void:
+	_bench_sfx(sit_sfx, is_daniel)
 	if sprite != null and sprite.sprite_frames != null and sprite.sprite_frames.has_animation(&"sit_down"):
 		sprite.flip_h = false
 		sprite.play(&"sit_down")
@@ -218,12 +222,14 @@ func _squash(visual: Node3D) -> void:
 func _stand_up() -> void:
 	var evan_target: Vector3 = Vector3(evan_front.global_position.x, _player.global_position.y, evan_front.global_position.z)
 	var daniel_target: Vector3 = Vector3(daniel_front.global_position.x, daniel.global_position.y, daniel_front.global_position.z)
-	_rise(_player, _player.visual, evan_target, func() -> void: _player.face(PlayerController.FACING_DOWN))
+	_rise(_player, _player.visual, evan_target, func() -> void:
+		_bench_sfx(stand_sfx, false)
+		_player.face(PlayerController.FACING_DOWN))
 	await _wait(0.55)
 	await _rise(daniel, daniel.get_node_or_null("Visual") as Node3D, daniel_target, _daniel_stands)
 	daniel.set_physics_process(true)
 	await _wait(0.25)
-	daniel.face(NPCWalker.FACING_SIDE, true)
+	daniel.face_towards(_player.global_position)
 
 
 ## Levantarse: se encoge un poco (impulso), cambia a la pose de pie, da un pequeño salto hacia delante
@@ -251,9 +257,19 @@ func _hop(t: float, body: Node3D, start: Vector3, target: Vector3) -> void:
 
 
 func _daniel_stands() -> void:
+	_bench_sfx(stand_sfx, true)
 	if daniel.sprite != null:
 		daniel.sprite.offset.y = 0.0
 	daniel.face(NPCWalker.FACING_DOWN)
+
+
+func _bench_sfx(stream: AudioStream, is_daniel: bool) -> void:
+	if stream == null:
+		return
+	if is_daniel:
+		AudioManager.play_sfx(stream, bench_db + daniel_db_offset, daniel_pitch, 0.03)
+	else:
+		AudioManager.play_sfx(stream, bench_db, 1.0, 0.03)
 
 
 ## Después del banco, hablar con Daniel le hace meter prisa para ir a la parada.

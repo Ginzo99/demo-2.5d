@@ -53,6 +53,13 @@ const HOLD_WEIGHT: float = 0.5
 ## Penalización (en notas) por pulsar sin que haya ninguna: evita aporrear.
 @export var stray_penalty: float = 0.25
 
+@export_group("Primera vez")
+## 1ª vuelta del bucle: Evan no se sabe nada. Notas más rápidas, ventanas más estrechas y partitura más densa.
+@export var first_time_travel_time: float = 1.3
+@export var first_time_window_scale: float = 0.7
+@export var first_time_good_points: float = 0.55
+@export var first_time_stray_penalty: float = 0.4
+
 @export_group("Bucle temporal")
 ## Evan ya ha hecho este examen: ventanas más anchas, notas más lentas y partitura más sencilla.
 @export var foreknowledge: bool = false
@@ -60,6 +67,8 @@ const HOLD_WEIGHT: float = 0.5
 @export var foreknowledge_travel_time: float = 2.15
 @export var foreknowledge_good_points: float = 0.9
 
+var _first_time: bool = false
+var _base_tuning: Array[float] = []
 var _state: State = State.IDLE
 var _view: ExamStageView
 var _player: AudioStreamPlayer
@@ -127,6 +136,26 @@ func set_foreknowledge(on: bool) -> void:
 		travel_time = foreknowledge_travel_time
 		good_points = foreknowledge_good_points
 		stray_penalty *= 0.4
+
+
+## Modo difícil de la primera vez. Llamar antes de start(); no se combina con `foreknowledge`.
+func set_first_time(on: bool) -> void:
+	if on == _first_time or (on and foreknowledge):
+		return
+	_first_time = on
+	if on:
+		_base_tuning = [travel_time, perfect_window, good_window, good_points, stray_penalty]
+		travel_time = first_time_travel_time
+		perfect_window *= first_time_window_scale
+		good_window *= first_time_window_scale
+		good_points = first_time_good_points
+		stray_penalty = first_time_stray_penalty
+	elif _base_tuning.size() == 5:
+		travel_time = _base_tuning[0]
+		perfect_window = _base_tuning[1]
+		good_window = _base_tuning[2]
+		good_points = _base_tuning[3]
+		stray_penalty = _base_tuning[4]
 
 
 func start() -> void:
@@ -288,6 +317,8 @@ func _build_chart() -> void:
 		var question: int = bar / bars_per_question
 		if foreknowledge:
 			question = mini(question, 1) # Sin la parte densa del final.
+		elif _first_time:
+			question += 1 # Un nivel más denso en cada pregunta; la última, a semicorcheas.
 		var odd: bool = bar % 2 == 1
 		var beats: Array[float] = []
 		var hold_beat: float = -1.0
@@ -301,10 +332,14 @@ func _build_chart() -> void:
 				beats.assign([0.0, 1.5, 2.0, 3.0] if odd else [0.0, 1.0, 2.0, 2.5])
 				hold_beat = 0.0 if bar % 3 == 0 else -1.0
 				chord_beat = 3.0 if bar % 4 == 3 else -1.0
-			_:
+			2:
 				beats.assign([0.0, 1.0, 1.5, 2.0, 2.5, 3.0] if odd else [0.0, 0.5, 1.0, 2.0, 3.0])
 				chord_beat = 0.0 if not odd else -1.0
 				hold_beat = 3.0 if bar % 3 == 1 else -1.0
+			_:
+				beats.assign([0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5] if odd else [0.0, 0.5, 1.0, 1.75, 2.0, 2.5, 3.0, 3.25, 3.5])
+				chord_beat = 2.0 if odd else 0.0
+				hold_beat = 1.0 if bar % 2 == 0 else -1.0
 		for b: float in beats:
 			var time: float = first_beat_offset + (float(count_in_bars + bar) * 4.0 + b) * beat
 			var free: Array[int] = []

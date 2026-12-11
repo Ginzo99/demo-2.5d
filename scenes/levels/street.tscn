@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://5in444e554h8"]
 
+[ext_resource type="Texture2D" path="res://assets/textures/street/bakery_door_inside.png" id="t_bakery_door_inside"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bakery_puerta.res" id="m_bakery_door"]
 [ext_resource type="PackedScene" path="res://scenes/props/StreetLamp.tscn" id="9_eaurf"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/door_open.ogg" id="sfx_door_open"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/door_close.ogg" id="sfx_door_close"]
@@ -102,6 +104,12 @@ size = Vector3(1.6, 2, 1.2)
 [sub_resource type="BoxShape3D" id="Shape_task"]
 size = Vector3(1.6, 1.8, 1.2)
 
+
+[sub_resource type="StandardMaterial3D" id="Mat_hidden_door"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+albedo_color = Color(1, 1, 1, 0)
+
 [node name="Street" type="Node3D" unique_id=997832016]
 script = ExtResource("s_level")
 footstep_surface = "asphalt"
@@ -167,8 +175,42 @@ mesh = ExtResource("m_st_calle")
 [node name="Aceras" type="MeshInstance3D" parent="Ground" unique_id=322230695]
 mesh = ExtResource("m_st_aceras")
 
+[node name="CalleExtLeft" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 0)
+mesh = ExtResource("m_st_calle")
+
+[node name="AcerasExtLeft" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 0)
+mesh = ExtResource("m_st_aceras")
+
+[node name="CalleExtRight" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, 0)
+mesh = ExtResource("m_st_calle")
+
+[node name="AcerasExtRight" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, 0)
+mesh = ExtResource("m_st_aceras")
+
 [node name="Fachadas" type="MeshInstance3D" parent="Ground" unique_id=1678706017]
 mesh = ExtResource("m_st_fachadas")
+surface_material_override/33 = SubResource("Mat_hidden_door")
+surface_material_override/34 = SubResource("Mat_hidden_door")
+surface_material_override/35 = SubResource("Mat_hidden_door")
+
+[node name="BakeryDoorModel" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.45, 0.08, 1.04)
+mesh = ExtResource("m_bakery_door")
+
+[node name="BakeryDoorGlass" type="Sprite3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.6, -3.085)
+cast_shadow = 0
+pixel_size = 0.02
+shaded = false
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("t_bakery_door_inside")
+meta/no_contact_shadow = true
 
 [node name="FacadeDecor" parent="Ground" unique_id=221019758 instance=ExtResource("p_facade_decor")]
 
@@ -414,6 +456,7 @@ delay = 0.6
 speaker_name = "Evan"
 lines = PackedStringArray("T_STREET_ARRIVETRIGGER_L_01", "T_STREET_ARRIVETRIGGER_L_02")
 set_flag = "went_outside"
+keep_pending_on_exit = true
 blocked_by_flag = "classroom_tidied"
 extra_blocked_flags = PackedStringArray("arrived_home_bus", "home_street_arrived", "bread_bought")
 

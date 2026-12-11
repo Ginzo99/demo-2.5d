@@ -4,9 +4,8 @@ http://creativecommons.org/publicdomain/zero/1.0/
 Origen: Kenney (www.kenney.nl) - el crédito no es obligatorio, pero se agradece.
   - Impact Sounds (1.0):    footstep_wood_1..3 (footstep_wood_000..002)
                             footstep_tile_1..3 (footstep_concrete_000/002/004, filtro paso alto)
-  - RPG Audio:              footstep_asphalt_1..3 (footstep00/01/03, filtro paso bajo)
+  - RPG Audio:              footstep_asphalt_1..3 (footstep00/01/03, recortados a un solo golpe, paso bajo 3,8 kHz, pico -8 dBFS)
                             door_open (doorOpen_1), door_close (doorClose_4), interact (bookFlip3)
-  - Interface Sounds (1.0): dialogue_blip (tick_002)
 
 Procesado: mono 44,1 kHz, silencio inicial recortado, fundido de 20 ms y pico normalizado a -1 dBFS (ffmpeg).
 
@@ -23,7 +22,7 @@ Freesound.org (licencia Creative Commons 0, comprobada en cada página):
   bus_arrive_brake             <- kyles #454420 "bus coach ext pull up brake air release idle"
   paper_move_1..3              <- eyesonlegs #464302 "PaperSlide"
   paper_move_4                 <- scholzi982 #566189 "Pickup_Note_01"
-  paper_crumple                <- razrox #197179 "Paper Crumpled 001"
+  paper_crumple                <- razrox #197179 "Paper Crumpled 001" (sin el silencio inicial)
   bite                         <- wadaltmon #275015 "Bite (Apple)"
   munch                        <- Kodack #256311 "Munching Food"
   microwave_start              <- vcspran #344600 "Microwaving_Food_Start"
@@ -36,7 +35,7 @@ Freesound.org (licencia Creative Commons 0, comprobada en cada página):
   toilet_flush                 <- lorenzgillner #274448 "Toilet Flushing"
   lamp_click                   <- Mindloop #253659 "StandardLamp-Switch"
   pc_boot                      <- Fewes #170658 "CPU fan startup and shutdown"
-  bench_sit                    <- kyles #454378 "wood creak low sit down on loose park bench"
+  bench_sit, bench_stand       <- kyles #454378 "wood creak low sit down on loose park bench and get up" (sentarse 0,88-1,75 s; levantarse 7,82-8,75 s)
   flee_run                     <- Rudmer_Rotteveel #316923 "Footsteps Running Away Fading 1"
   teacher_steps                <- felix.blume #413910 "Footsteps aproching over wooden floor"
 Kenney.nl (CC0):
@@ -46,8 +45,20 @@ Kenney.nl (CC0):
   battle_faint (Digital lowDown), battle_summon (phaserUp4), pushbar_perfect (Music Jingles PIZZI07),
   pushbar_fail (PIZZI03), ambush_sting (HIT05), studio_jingle (STEEL00).
 Propios (sintetizados con ffmpeg): bus_door (aire neumático + golpe Kenney impactMetal_light_002), bus_brake.
-  camera_shutter               <- akonze #157812 "DSLR Camera Click" (Freesound, CC0)
+  camera_shutter               <- akonze #157812 "DSLR Camera Click" (Freesound, CC0; un solo disparo)
   blanket_pull                 <- AntoineRomo #587036 "Bed sheets" (Freesound, CC0)
   blanket_stir                 <- MootMcnoodles #444405 "Sheets Rustling" (Freesound, CC0)
   bed_creak                    <- MootMcnoodles #444389 "Bed creak" (Freesound, CC0)
   thought_advance              <- derivado de ui_move (Kenney select_001, CC0), más grave y filtrado
+Freesound (CC0, licencia comprobada en la ficha), añadidos en la revisión de sonido:
+  ball_kick                    <- bittermelonheart #555042
+  ball_bounce_1..3             <- Hashdemboii #493236
+  bully_approach_loop (ambience) <- Zat_Dude #402563 (bucle de 8 s)
+  bully_stop (+ impacto del VS)  <- Capashen #118934
+  battle_vs_swoosh             <- Electroviolence #234553
+  chair_drag_loop              <- #325278 (usuario eliminado, CC0) (bucle)
+  chair_done_chime             <- Rob_Marion #541985
+  chair_all_done               <- Qvantor #878622
+  glitch_burst_1..3            <- The-Sacha-Rush #474686 "Short-Fi Glitch"
+  glitch_long                  <- gumballrimpoche #65428 "glitchys.wav" (14-17,4 s, entrada en rampa)
+Propios: dialogue_blip (tono suave de 587 Hz sintetizado con ffmpeg, 75 ms, paso bajo).

@@ -9,8 +9,8 @@ const LAYER: int = 150
 
 @export var logo: Texture2D
 @export var jingle: AudioStream = preload("res://assets/audio/sfx/studio_jingle.ogg")
-@export var start_delay: float = 0.4
-@export var fade_in: float = 0.8
+@export var start_delay: float = 0.15
+@export var fade_in: float = 0.45
 ## Tiempo con el logo ya visible.
 @export var hold: float = 3.0
 ## Fundido del logo a negro.
@@ -50,10 +50,26 @@ func _ready() -> void:
 	_logo_rect.modulate.a = 0.0
 	_background.add_child(_logo_rect)
 
+	_start_when_stable()
+
+
+## Los primeros fotogramas del arranque son muy largos (carga de escena y shaders): si el
+## logo y el jingle se programan ahí, el audio llega tarde. Se espera a que el juego vaya fluido.
+func _start_when_stable() -> void:
+	var stable: int = 0
+	var waited: float = 0.0
+	while stable < 4 and waited < 2.5:
+		await get_tree().process_frame
+		var dt: float = get_process_delta_time()
+		waited += dt
+		stable = stable + 1 if dt < 0.05 else 0
+	if _leaving:
+		return
 	_tween = create_tween()
 	_tween.tween_interval(start_delay)
+	# Jingle y logo arrancan en el mismo fotograma.
 	_tween.tween_callback(_play_jingle)
-	_tween.tween_property(_logo_rect, "modulate:a", 1.0, fade_in)
+	_tween.tween_property(_logo_rect, "modulate:a", 1.0, fade_in).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	_tween.tween_interval(hold)
 	_tween.tween_callback(_leave.bind(fade_out))
 
@@ -75,7 +91,8 @@ func _leave(duration: float) -> void:
 	if _leaving:
 		return
 	_leaving = true
-	_tween.kill()
+	if _tween != null:
+		_tween.kill()
 	_tween = create_tween()
 	_tween.tween_property(_logo_rect, "modulate:a", 0.0, duration)
 	_tween.tween_callback(func() -> void: get_tree().paused = false)

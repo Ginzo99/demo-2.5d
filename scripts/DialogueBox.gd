@@ -64,7 +64,9 @@ static var _reopen_cooldown_msec: int = 400
 
 @export_group("Audio")
 @export var typing_sfx: AudioStream
-@export var typing_sfx_every: int = 2
+@export var typing_sfx_every: int = 3
+## Volumen del «blip» al escribir (suave: se oye muchas veces seguidas).
+@export var typing_db: float = -15.0
 ## Suena al pasar a la siguiente línea (o cerrar el cuadro).
 @export var advance_sfx: AudioStream
 
@@ -397,7 +399,7 @@ func _play_typing_sfx(shown: int, ch: String) -> void:
 		return
 	if ch.strip_edges().is_empty():
 		return
-	AudioManager.play_sfx(typing_sfx, -8.0, 1.0, 0.08)
+	AudioManager.play_sfx(typing_sfx, typing_db, 1.0, 0.025)
 
 
 func _apply_font_size(font_size: int) -> void:

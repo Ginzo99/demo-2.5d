@@ -15,6 +15,9 @@ const RETRY_INTERVAL: float = 0.5
 ## Segundos que el Player debe permanecer dentro antes de dispararse.
 @export var delay: float = 0.0
 @export_flags_3d_physics var player_layers: int = 1
+## Si el Player sale de la zona antes de que se pueda disparar (otro diálogo, llegada por una puerta...),
+## sigue pendiente y se dispara en cuanto sea posible. Útil en zonas de llegada que dan paso a la historia.
+@export var keep_pending_on_exit: bool = false
 
 @export_group("Diálogo")
 ## Vacío = sin nombre (narración / pensamiento).
@@ -138,6 +141,10 @@ func _on_body_entered(body: Node3D) -> void:
 
 
 func _on_body_exited(body: Node3D) -> void:
+	if body == _player and keep_pending_on_exit and can_fire():
+		if _timer.is_stopped():
+			_timer.start(RETRY_INTERVAL)
+		return
 	if body == _player:
 		_player = null
 		_delay_done = false

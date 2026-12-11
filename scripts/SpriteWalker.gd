@@ -24,6 +24,9 @@ const WALKERS_GROUP: StringName = &"sprite_walkers"
 @export var stride: float = 1.25
 ## Variación aleatoria de velocidad en cada pasada (0.1 = ±10 %).
 @export_range(0.0, 0.4) var speed_variation: float = 0.12
+## Pisadas suaves (muy por debajo de las de Evan: son alumnos de fondo).
+@export var footsteps_enabled: bool = true
+@export var footstep_offset_db: float = -14.0
 
 ## Índice del aspecto en uso, para que dos caminantes visibles no vayan iguales.
 var look_index: int = -1
@@ -44,6 +47,8 @@ func _ready() -> void:
 	_base_pixel = pixel_size
 	_hide()
 	_timer = start_delay
+	if footsteps_enabled:
+		Footsteps.attach_to(self, footstep_offset_db).stride = stride * 0.5
 
 
 func _process(delta: float) -> void:
