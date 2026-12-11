@@ -30,17 +30,11 @@ signal brushing_finished
 @export var bubble_count: int = 14
 ## Altura de la boca sobre los pies del Player.
 @export var mouth_height: float = 1.42
-@export var brush_sfx: AudioStream
-
+@export var brush_sfx: AudioStream = preload("res://assets/audio/sfx/brush_teeth.ogg")
 @export_group("Textos")
 @export var speaker: String = "Evan"
-@export var before_lines: PackedStringArray = PackedStringArray([
-	"(Cepillo, pasta... allá vamos.)",
-])
-@export var after_lines: PackedStringArray = PackedStringArray([
-	"(Arriba, abajo, las muelas de atrás... y la lengua, que dice mamá.)",
-	"(Aliento a menta. Ahora sí: a la cama.)",
-])
+@export var before_lines: PackedStringArray = PackedStringArray()
+@export var after_lines: PackedStringArray = PackedStringArray()
 
 var _running: bool = false
 var _bubble_tex: Texture2D

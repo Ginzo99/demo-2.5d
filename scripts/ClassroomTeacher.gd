@@ -15,7 +15,7 @@ signal arrived
 @export var walk_fps: float = 7.0
 ## Ritmo del paso de perfil (8 fotogramas), ajustado a walk_speed para que los pies no patinen.
 @export var side_walk_fps: float = 11.0
-@export var step_sfx: AudioStream
+@export var step_sfx: AudioStream = preload("res://assets/audio/sfx/footstep_wood_2.ogg")
 @export_group("Colisión")
 @export var collision_radius: float = 0.3
 @export var collision_height: float = 1.8

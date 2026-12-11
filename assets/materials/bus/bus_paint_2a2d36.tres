@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/bus/bus_paint.png" id="1_x3of7"]
+[ext_resource type="Texture2D" path="res://assets/textures/bus/bus_paint_n.png" id="2_7h21s"]
+
+[resource]
+resource_name = "bus_paint_2a2d36"
+albedo_color = Color(0.16470589, 0.1764706, 0.21176471, 1)
+albedo_texture = ExtResource("1_x3of7")
+metallic_specular = 0.3
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2_7h21s")
+uv1_triplanar = true
+texture_filter = 2

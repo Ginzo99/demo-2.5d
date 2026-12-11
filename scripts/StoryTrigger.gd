@@ -33,6 +33,8 @@ const RETRY_INTERVAL: float = 0.5
 @export var required_flag: String = ""
 ## No se dispara si esta flag es true (vacío = sin condición).
 @export var blocked_by_flag: String = ""
+## Más flags que también lo bloquean (basta con que una sea true).
+@export var extra_blocked_flags: PackedStringArray = PackedStringArray()
 
 var _player: PlayerController = null
 var _delay_done: bool = false
@@ -65,6 +67,9 @@ func can_fire() -> bool:
 		return false
 	if not blocked_by_flag.is_empty() and SaveManager.get_flag(blocked_by_flag, false) == true:
 		return false
+	for flag: String in extra_blocked_flags:
+		if SaveManager.get_flag(flag, false) == true:
+			return false
 	return true
 
 

@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/school_street/school_street_poster.png" id="1_5sdyl"]
+
+[resource]
+resource_name = "school_street_poster"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_5sdyl")
+metallic_specular = 0.2
+roughness = 0.95
+emission_enabled = true
+emission_energy_multiplier = 0.9
+emission_texture = ExtResource("1_5sdyl")
+texture_filter = 0

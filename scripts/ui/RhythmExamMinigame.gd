@@ -21,7 +21,7 @@ signal finished(grade: int)
 enum State { IDLE, PLAYING, RESULT }
 
 const ACTIONS: Array[StringName] = [&"move_left", &"move_down", &"move_up", &"move_right"]
-const QUESTIONS: PackedStringArray = ["PREGUNTA 1 · ÁLGEBRA", "PREGUNTA 2 · GEOMETRÍA", "PREGUNTA 3 · ENCUENTRA LA X"]
+const QUESTIONS: PackedStringArray = ["EXAM_Q1", "EXAM_Q2", "EXAM_Q3"]
 const SYMBOLS: PackedStringArray = ["x²", "π", "√2", "∑", "7", "-b", "∫", "½", "x=3", "90°", "2a", "∞"]
 const HOLD_WEIGHT: float = 0.5
 
@@ -53,6 +53,13 @@ const HOLD_WEIGHT: float = 0.5
 ## Penalización (en notas) por pulsar sin que haya ninguna: evita aporrear.
 @export var stray_penalty: float = 0.25
 
+@export_group("Bucle temporal")
+## Evan ya ha hecho este examen: ventanas más anchas, notas más lentas y partitura más sencilla.
+@export var foreknowledge: bool = false
+@export var foreknowledge_window_scale: float = 1.7
+@export var foreknowledge_travel_time: float = 2.15
+@export var foreknowledge_good_points: float = 0.9
+
 var _state: State = State.IDLE
 var _view: ExamStageView
 var _player: AudioStreamPlayer
@@ -77,6 +84,7 @@ var _question: int = -1
 
 
 func _ready() -> void:
+	add_to_group(&"glitch_quiet") # Sin glitches ambientales mientras se ve.
 	layer = 95 # Debajo del diálogo (100) y de la pausa (110).
 	_view = ExamStageView.new()
 	_view.name = "Stage"
@@ -105,6 +113,20 @@ func prepare() -> void:
 		pass_sfx = ExamBeatSynth.arpeggio([69, 73, 76, 81, 76, 81, 85], 0.11)
 	if fail_sfx == null:
 		fail_sfx = ExamBeatSynth.arpeggio([64, 63, 62, 56], 0.24)
+
+
+## Modo «ya me lo sé» (2ª vuelta del bucle en adelante). Llamar antes de start().
+func set_foreknowledge(on: bool) -> void:
+	if on == foreknowledge:
+		return
+	foreknowledge = on
+	var k: float = foreknowledge_window_scale if on else 1.0 / foreknowledge_window_scale
+	perfect_window *= k
+	good_window *= k
+	if on:
+		travel_time = foreknowledge_travel_time
+		good_points = foreknowledge_good_points
+		stray_penalty *= 0.4
 
 
 func start() -> void:
@@ -264,6 +286,8 @@ func _build_chart() -> void:
 	var total_bars: int = bars_per_question * QUESTIONS.size()
 	for bar: int in total_bars:
 		var question: int = bar / bars_per_question
+		if foreknowledge:
+			question = mini(question, 1) # Sin la parte densa del final.
 		var odd: bool = bar % 2 == 1
 		var beats: Array[float] = []
 		var hold_beat: float = -1.0
@@ -297,7 +321,7 @@ func _build_chart() -> void:
 			if length > 0.0:
 				busy[lane] = time + length + beat * 0.25
 			_add_note(time, lane, length, rng)
-			if is_equal_approx(b, chord_beat):
+			if is_equal_approx(b, chord_beat) and not foreknowledge:
 				free.erase(lane)
 				if not free.is_empty():
 					_add_note(time, free[rng.randi() % free.size()], 0.0, rng)

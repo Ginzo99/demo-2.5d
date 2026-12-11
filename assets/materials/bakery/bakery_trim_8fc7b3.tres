@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/bakery/bakery_trim.png" id="1_wwwfk"]
+[ext_resource type="Texture2D" path="res://assets/textures/bakery/bakery_trim_n.png" id="2_otj4e"]
+
+[resource]
+resource_name = "bakery_trim_8fc7b3"
+albedo_color = Color(0.56078434, 0.78039217, 0.7019608, 1)
+albedo_texture = ExtResource("1_wwwfk")
+metallic_specular = 0.3
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_otj4e")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

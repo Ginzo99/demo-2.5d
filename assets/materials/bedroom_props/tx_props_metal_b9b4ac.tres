@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d3o51bxr7v5nb"]
+
+[ext_resource type="Texture2D" uid="uid://ff37dhp1fd00" path="res://assets/textures/bedroom/props_metal.png" id="1_lvdwr"]
+[ext_resource type="Texture2D" uid="uid://c8y622ttsiqyj" path="res://assets/textures/bedroom/props_metal_n.png" id="2_6lptb"]
+
+[resource]
+resource_name = "tx_props_metal_b9b4ac"
+albedo_color = Color(0.7254902, 0.7058824, 0.6745098, 1)
+albedo_texture = ExtResource("1_lvdwr")
+metallic_specular = 0.3
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2_6lptb")
+uv1_triplanar = true
+texture_filter = 2

@@ -3,6 +3,8 @@ extends Node3D
 ## Cortinas plisadas a ambos lados de una ventana. Se abren/cierran con un Interactable
 ## (texto del prompt cambia según el estado), atenúan las luces de la ventana y guardan su estado.
 ## Las tiras (pliegues) se generan en _ready(); el nodo se coloca en el centro de la ventana.
+## Con `left_mesh`/`right_mesh` usa mallas modeladas (pivote en su esquina superior exterior, con el
+## blend shape `closed_shape` = cerrada) en lugar de las tiras.
 
 signal toggled(closed: bool)
 
@@ -10,8 +12,8 @@ signal toggled(closed: bool)
 @export var save_flag: String = "curtains_closed"
 ## Interactable que alterna las cortinas (opcional).
 @export var switch: Interactable
-@export var open_prompt: String = "Abrir cortinas"
-@export var close_prompt: String = "Cerrar cortinas"
+@export var open_prompt: String = "PROMPT_OPEN_CURTAINS"
+@export var close_prompt: String = "PROMPT_CLOSE_CURTAINS"
 
 @export_group("Forma")
 @export var material: Material
@@ -32,6 +34,15 @@ signal toggled(closed: bool)
 @export var rod_material: Material
 @export var rod_extra: float = 0.12
 
+@export_group("Mallas modeladas")
+## Cortina izquierda / derecha. Se colocan en (∓outer_edge, top_y) y se extienden hacia el centro.
+@export var left_mesh: Mesh
+@export var right_mesh: Mesh
+## Barra con remates y soportes (origen en top_y, centro de la ventana).
+@export var rod_mesh: Mesh
+## Blend shape de las mallas con la cortina corrida hasta el centro.
+@export var closed_shape: StringName = &"Cerrada"
+
 @export_group("Animación")
 @export var duration: float = 1.1
 @export var sway_amount: float = 0.015
@@ -45,6 +56,7 @@ signal toggled(closed: bool)
 @export var backlight_energy: float = 0.35
 
 var _strips: Array[MeshInstance3D] = []
+var _panels: Array[MeshInstance3D] = []
 var _sides: Array[int] = []
 var _indices: Array[int] = []
 var _blend: float = 0.0
@@ -73,6 +85,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	# Leve balanceo de la tela (la ventana deja pasar algo de aire).
+	for k: int in _panels.size():
+		var side: float = -1.0 if k == 0 else 1.0
+		_panels[k].rotation.z = sin(_t * 0.9 + float(k) * 1.7) * sway_amount * 0.35 * side * (0.4 + 0.6 * _blend)
 	for i: int in _strips.size():
 		var s: MeshInstance3D = _strips[i]
 		s.rotation.z = sin(_t * 0.9 + float(i) * 0.7) * sway_amount * (0.3 + 0.7 * float(_indices[i]) / float(strips_per_side))
@@ -108,6 +123,9 @@ func _prepare_material() -> void:
 
 
 func _build() -> void:
+	if left_mesh != null and right_mesh != null:
+		_build_meshes()
+		return
 	var strip_w: float = maxf(outer_edge, cover_width * 0.5) / float(strips_per_side) * 1.25
 	var mesh: BoxMesh = BoxMesh.new()
 	mesh.size = Vector3(strip_w, height, thickness)
@@ -140,9 +158,36 @@ func _build() -> void:
 			add_child(cap)
 
 
+func _build_meshes() -> void:
+	for side: int in [-1, 1]:
+		var mi: MeshInstance3D = MeshInstance3D.new()
+		mi.name = "Panel_L" if side < 0 else "Panel_R"
+		mi.mesh = left_mesh if side < 0 else right_mesh
+		mi.material_override = _mat
+		mi.position = Vector3(float(side) * outer_edge, top_y, 0.0)
+		add_child(mi)
+		_panels.append(mi)
+	var rod: MeshInstance3D = MeshInstance3D.new()
+	rod.name = "Rod"
+	if rod_mesh != null:
+		rod.mesh = rod_mesh
+		rod.position = Vector3(0.0, top_y, 0.0)
+	else:
+		var rm: BoxMesh = BoxMesh.new()
+		rm.size = Vector3((outer_edge + rod_extra) * 2.0, 0.045, 0.045)
+		rm.material = rod_material
+		rod.mesh = rm
+		rod.position = Vector3(0.0, top_y + 0.04, 0.0)
+	add_child(rod)
+
+
 ## 0 = recogidas a los lados, 1 = cerradas en el centro.
 func _apply(blend: float) -> void:
 	_blend = blend
+	for mi: MeshInstance3D in _panels:
+		var idx: int = mi.find_blend_shape_by_name(closed_shape)
+		if idx >= 0:
+			mi.set_blend_shape_value(idx, blend)
 	for k: int in _strips.size():
 		var side: float = float(_sides[k])
 		var i: int = _indices[k]

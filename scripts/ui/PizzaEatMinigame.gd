@@ -17,7 +17,7 @@ const GOLD: Color = Color("f2c14e")
 const PAPER: Color = Color(0.976, 0.953, 0.894)
 const INK: Color = Color("2b2d42")
 const CRUMB_COLORS: Array[Color] = [Color("e0a24a"), Color("c9772f"), Color("f4d27a"), Color("b8452c")]
-const BITE_WORDS: PackedStringArray = ["¡Ñam!", "Mmm...", "¡Ñam, ñam!", "¡Quema!", "Mmmh!", "¡Ñam!"]
+const BITE_WORDS: PackedStringArray = ["PIZZA_BITE_1", "PIZZA_BITE_2", "PIZZA_BITE_3", "PIZZA_BITE_4", "PIZZA_BITE_5", "PIZZA_BITE_1"]
 
 var frames: Array[Texture2D] = []
 var lines_after: PackedStringArray = PackedStringArray()
@@ -52,6 +52,7 @@ static func present(host: Node, textures: Array[Texture2D], after: PackedStringA
 
 
 func _ready() -> void:
+	add_to_group(&"glitch_quiet") # Sin glitches ambientales mientras se ve.
 	layer = LAYER
 	Interactable.ensure_interact_action()
 	_build()
@@ -115,7 +116,7 @@ func _commit_image() -> void:
 func _finish_eating() -> void:
 	_done = true
 	_show_prompt(false)
-	_title.text = "¡Plato limpio!"
+	_title.text = tr("PIZZA_CLEAN_PLATE")
 	var tw: Tween = create_tween()
 	tw.tween_property(_title, "scale", Vector2(1.15, 1.15), 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(_title, "scale", Vector2.ONE, 0.25)
@@ -169,7 +170,7 @@ func _spawn_crumbs() -> void:
 ## Onomatopeya que sube y se desvanece.
 func _spawn_word(text: String) -> void:
 	var word: Label = Label.new()
-	word.text = text
+	word.text = tr(text)
 	word.add_theme_font_size_override(&"font_size", 44)
 	word.add_theme_color_override(&"font_color", GOLD)
 	word.add_theme_color_override(&"font_outline_color", Color(0.1, 0.05, 0.02))
@@ -257,7 +258,7 @@ func _build() -> void:
 	_frame.add_child(_flash)
 
 	_title = Label.new()
-	_title.text = "Pizza de microondas"
+	_title.text = tr("PIZZA_TITLE")
 	_title.add_theme_font_size_override(&"font_size", 30)
 	_title.add_theme_color_override(&"font_color", PAPER)
 	_title.add_theme_color_override(&"font_outline_color", Color(0.08, 0.04, 0.02))
@@ -297,7 +298,7 @@ func _build() -> void:
 	key_label.add_theme_color_override(&"font_color", INK)
 	key.add_child(key_label)
 	var action: Label = Label.new()
-	action.text = "Dar un bocado"
+	action.text = tr("PIZZA_BITE_ACTION")
 	action.add_theme_font_size_override(&"font_size", 34)
 	action.add_theme_color_override(&"font_color", PAPER)
 	action.add_theme_color_override(&"font_outline_color", Color(0.08, 0.04, 0.02))

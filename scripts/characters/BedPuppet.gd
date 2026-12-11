@@ -41,6 +41,13 @@ var blanket_top_y: float = 1.0e6:
 	set(value):
 		blanket_top_y = value
 		_update_leg_clip()
+## Borde de la manta (X mundial, lado cabecera): con `legs_covered` se descartan los píxeles de las
+## piernas que quedan bajo la manta (x mayor que este borde, hacia los pies).
+var blanket_edge_x: float = 1.0e6:
+	set(value):
+		blanket_edge_x = value
+		if _clip_material != null:
+			_clip_material.set_shader_parameter(&"clip_x", blanket_edge_x)
 var legs_length: float = 1.0:
 	set(value):
 		legs_length = value
@@ -159,13 +166,14 @@ render_mode cull_disabled, depth_draw_opaque, %s;
 uniform sampler2D albedo_tex : source_color, filter_nearest;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform float clip_y = 1000000.0;
-varying float world_y;
+uniform float clip_x = 1000000.0;
+varying vec3 world_pos;
 void vertex() {
-	world_y = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 void fragment() {
 	vec4 c = texture(albedo_tex, UV) * tint;
-	if (c.a < 0.5 || world_y > clip_y) {
+	if (c.a < 0.5 || world_pos.y > clip_y || world_pos.x > clip_x) {
 		discard;
 	}
 	ALBEDO = c.rgb;
@@ -193,6 +201,7 @@ func _update_leg_clip() -> void:
 	if legs_covered:
 		_clip_material.set_shader_parameter(&"albedo_tex", _legs.texture)
 		_clip_material.set_shader_parameter(&"clip_y", blanket_top_y)
+		_clip_material.set_shader_parameter(&"clip_x", blanket_edge_x)
 		_legs.material_override = _clip_material
 	else:
 		_legs.material_override = null

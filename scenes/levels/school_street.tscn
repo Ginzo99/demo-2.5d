@@ -1,12 +1,22 @@
 [gd_scene format=3 uid="uid://4gwa2r5ecxj6"]
 
 [ext_resource type="PackedScene" path="res://scenes/props/StreetLamp.tscn" id="10_hcftj"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/door_open.ogg" id="sfx_door_open"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/door_close.ogg" id="sfx_door_close"]
 [ext_resource type="Script" uid="uid://cdd4lputv6r3v" path="res://scripts/FlagPresence.gd" id="44_wcdxd"]
 [ext_resource type="Texture2D" uid="uid://c7478savdp8ju" path="res://assets/sprites/decor/bin.png" id="dc_bin"]
+[ext_resource type="Texture2D" uid="uid://df40cyeon7mdt" path="res://assets/sprites/decor/bus_map.png" id="dc_bus_map"]
+[ext_resource type="Texture2D" uid="uid://beqfnv6po2i6c" path="res://assets/sprites/decor/bus_sign.png" id="dc_bus_sign"]
 [ext_resource type="Texture2D" uid="uid://d3go8pjhl5tm8" path="res://assets/sprites/decor/padlock.png" id="dc_padlock"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/street/bench.res" id="m_bench"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/street/bus_stop.res" id="m_bus_stop"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/bus/school_gate.res" id="m_gate"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_street_calle.res" id="m_ss_calle"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_street_aceras.res" id="m_ss_aceras"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_street_fachadas.res" id="m_ss_fachadas"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_street_verja.res" id="m_ss_verja"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_street_mobiliario.res" id="m_ss_mobiliario"]
+[ext_resource type="PackedScene" path="res://scenes/props/SchoolStreetFacadeDecor.tscn" id="p_ss_decor"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_street_banco.res" id="m_bench"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_street_marquesina.res" id="m_bus_stop"]
+[ext_resource type="Material" path="res://assets/materials/school_street/school_street_poster_dino.tres" id="mat_poster_dino"]
 [ext_resource type="PackedScene" path="res://scenes/props/BusModel.tscn" id="p_bus"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Daniel.tscn" id="p_daniel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="p_dlg"]
@@ -19,8 +29,10 @@
 [ext_resource type="Texture2D" uid="uid://d1lptheo1pbkb" path="res://assets/sprites/kids/stand_chloe.png" id="st_chloe"]
 [ext_resource type="Texture2D" uid="uid://culxaeqo0psjk" path="res://assets/sprites/kids/stand_beanie.png" id="st_chris"]
 [ext_resource type="Texture2D" uid="uid://btuh4y0l4qqoj" path="res://assets/sprites/kids/stand_red.png" id="st_sarah"]
+[ext_resource type="Script" uid="uid://cvsp7st5koo4a" path="res://scripts/AfternoonBenchScene.gd" id="s_afternoon"]
 [ext_resource type="Script" uid="uid://vcyr6jq2s17o" path="res://scripts/GuideArrow.gd" id="s_arrow"]
 [ext_resource type="Script" uid="uid://1bm7ha81xsbm" path="res://scripts/SchoolBenchScene.gd" id="s_bench_scene"]
+[ext_resource type="Script" uid="uid://cjmjrb0j2d722" path="res://scripts/BusArrival.gd" id="s_bus_arrival"]
 [ext_resource type="Script" uid="uid://cd2jafypvsljn" path="res://scripts/BusDeparture.gd" id="s_bus_leave"]
 [ext_resource type="Script" uid="uid://b8ftdyencewr1" path="res://scripts/Camera25D.gd" id="s_cam"]
 [ext_resource type="Script" uid="uid://da5mndnu2ebct" path="res://scripts/FlagLighting.gd" id="s_flaglight"]
@@ -28,15 +40,14 @@
 [ext_resource type="Script" uid="uid://4qloqcildrtl" path="res://scripts/LevelRoot.gd" id="s_level"]
 [ext_resource type="Script" uid="uid://cvdei4jgv0b1f" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
 [ext_resource type="Script" uid="uid://byrfjlmyh8adl" path="res://scripts/SceneDoor.gd" id="s_scene_door"]
-[ext_resource type="Script" uid="uid://6lwjg1sr7fx6" path="res://scripts/SchoolStreetBuilder.gd" id="s_school_builder"]
+[ext_resource type="Script" uid="uid://mhoafw5ix7fp" path="res://scripts/SchoolBusStop.gd" id="s_school_stop"]
 [ext_resource type="Script" uid="uid://yjmj3tiq6fh4" path="res://scripts/BusSeat.gd" id="s_seat"]
+[ext_resource type="Script" uid="uid://duyqkefc73q0j" path="res://scripts/StoryTask.gd" id="s_task"]
 [ext_resource type="Script" uid="uid://bn8wqw1o6fpyy" path="res://scripts/StoryTrigger.gd" id="s_trigger"]
 [ext_resource type="Texture2D" uid="uid://uctw0npkk2t6" path="res://assets/sprites/props/car_red.png" id="tex_car_red"]
-[ext_resource type="Texture2D" uid="uid://bco1fimhfsufw" path="res://assets/textures/street/v2/paving.png" id="tex_paving"]
-[ext_resource type="Texture2D" uid="uid://jo77llms0bs7" path="res://assets/textures/street/v2/paving_n.png" id="tex_paving_n"]
-[ext_resource type="Texture2D" uid="uid://bfotcvfbev24q" path="res://assets/textures/street/v2/road.png" id="tex_road"]
-[ext_resource type="Texture2D" uid="uid://kwmo631bi18t" path="res://assets/textures/street/v2/road_n.png" id="tex_road_n"]
 [ext_resource type="Texture2D" uid="uid://bomwpaabxiksi" path="res://assets/sprites/props/van_white.png" id="tex_van"]
+[ext_resource type="Script" path="res://scripts/EnvironmentTuning.gd" id="s_env_tuning"]
+[ext_resource type="Script" path="res://scripts/AmbientParticles.gd" id="s_amb_particles"]
 
 [sub_resource type="Environment" id="Environment_street"]
 background_mode = 1
@@ -62,52 +73,6 @@ adjustment_enabled = true
 adjustment_brightness = 0.8
 adjustment_contrast = 1.1
 adjustment_saturation = 1.05
-
-[sub_resource type="BoxMesh" id="Mesh_sidewalk"]
-size = Vector3(34, 0.15, 3.4)
-
-[sub_resource type="StandardMaterial3D" id="Mat_sidewalk"]
-albedo_texture = ExtResource("tex_paving")
-roughness = 0.9
-normal_enabled = true
-normal_texture = ExtResource("tex_paving_n")
-uv1_scale = Vector3(0.25, 0.25, 0.25)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="Mesh_curb"]
-size = Vector3(34, 0.17, 0.2)
-
-[sub_resource type="StandardMaterial3D" id="Mat_curb"]
-albedo_color = Color(0.82, 0.8, 0.75, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="Mesh_road"]
-size = Vector3(34, 0.1, 7)
-
-[sub_resource type="StandardMaterial3D" id="Mat_asphalt"]
-albedo_texture = ExtResource("tex_road")
-roughness = 0.95
-normal_enabled = true
-normal_texture = ExtResource("tex_road_n")
-uv1_scale = Vector3(0.25, 0.25, 0.25)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="Mesh_backing"]
-size = Vector3(34, 7, 0.2)
-
-[sub_resource type="StandardMaterial3D" id="Mat_base"]
-albedo_color = Color(0.35, 0.33, 0.32, 1)
-
-[sub_resource type="BoxMesh" id="Mesh_line"]
-size = Vector3(1.4, 0.01, 0.12)
-
-[sub_resource type="StandardMaterial3D" id="Mat_paint"]
-albedo_color = Color(0.95, 0.93, 0.86, 1)
-roughness = 0.9
 
 [sub_resource type="BoxShape3D" id="Shape_floor"]
 size = Vector3(34, 0.2, 12)
@@ -142,8 +107,12 @@ size = Vector3(1.6, 2, 1.2)
 [sub_resource type="BoxShape3D" id="Shape_bench_seat"]
 size = Vector3(1.8, 1.8, 1.4)
 
+[sub_resource type="BoxShape3D" id="Shape_stop_task"]
+size = Vector3(1.8, 1.8, 1.2)
+
 [node name="SchoolStreet" type="Node3D" unique_id=466238636]
 script = ExtResource("s_level")
+footstep_surface = "asphalt"
 level_id = "school_street"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=352368659]
@@ -189,82 +158,18 @@ omni_range = 3.2
 
 [node name="Ground" type="Node3D" parent="." unique_id=281019228]
 
-[node name="Sidewalk" type="MeshInstance3D" parent="Ground" unique_id=265631425]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, -1.3)
-mesh = SubResource("Mesh_sidewalk")
-surface_material_override/0 = SubResource("Mat_sidewalk")
+[node name="Calle" type="MeshInstance3D" parent="Ground"]
+mesh = ExtResource("m_ss_calle")
 
-[node name="Curb" type="MeshInstance3D" parent="Ground" unique_id=1215254558]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, 0.5)
-mesh = SubResource("Mesh_curb")
-surface_material_override/0 = SubResource("Mat_curb")
+[node name="Aceras" type="MeshInstance3D" parent="Ground"]
+mesh = ExtResource("m_ss_aceras")
 
-[node name="Road" type="MeshInstance3D" parent="Ground" unique_id=892804233]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 4.1)
-mesh = SubResource("Mesh_road")
-surface_material_override/0 = SubResource("Mat_asphalt")
+[node name="Fachadas" type="MeshInstance3D" parent="Ground"]
+mesh = ExtResource("m_ss_fachadas")
+
+[node name="FacadeDecor" parent="Ground" instance=ExtResource("p_ss_decor")]
 
 [node name="Grime" parent="Ground" unique_id=1149779954 instance=ExtResource("p_grime")]
-
-[node name="Backing" type="MeshInstance3D" parent="Ground" unique_id=495692315]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -3.75)
-mesh = SubResource("Mesh_backing")
-surface_material_override/0 = SubResource("Mat_base")
-
-[node name="Line1" type="MeshInstance3D" parent="Ground" unique_id=835034599]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, -0.125, 4.1)
-mesh = SubResource("Mesh_line")
-surface_material_override/0 = SubResource("Mat_paint")
-
-[node name="Line2" type="MeshInstance3D" parent="Ground" unique_id=806844174]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -0.125, 4.1)
-mesh = SubResource("Mesh_line")
-surface_material_override/0 = SubResource("Mat_paint")
-
-[node name="Line3" type="MeshInstance3D" parent="Ground" unique_id=377294940]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, -0.125, 4.1)
-mesh = SubResource("Mesh_line")
-surface_material_override/0 = SubResource("Mat_paint")
-
-[node name="Line4" type="MeshInstance3D" parent="Ground" unique_id=1260229335]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -0.125, 4.1)
-mesh = SubResource("Mesh_line")
-surface_material_override/0 = SubResource("Mat_paint")
-
-[node name="Line5" type="MeshInstance3D" parent="Ground" unique_id=1660251298]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.125, 4.1)
-mesh = SubResource("Mesh_line")
-surface_material_override/0 = SubResource("Mat_paint")
-
-[node name="Line6" type="MeshInstance3D" parent="Ground" unique_id=1507746085]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 4.1)
-mesh = SubResource("Mesh_line")
-surface_material_override/0 = SubResource("Mat_paint")
-
-[node name="Line7" type="MeshInstance3D" parent="Ground" unique_id=266883902]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.125, 4.1)
-mesh = SubResource("Mesh_line")
-surface_material_override/0 = SubResource("Mat_paint")
-
-[node name="Line8" type="MeshInstance3D" parent="Ground" unique_id=583837471]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -0.125, 4.1)
-mesh = SubResource("Mesh_line")
-surface_material_override/0 = SubResource("Mat_paint")
-
-[node name="Line9" type="MeshInstance3D" parent="Ground" unique_id=42927963]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -0.125, 4.1)
-mesh = SubResource("Mesh_line")
-surface_material_override/0 = SubResource("Mat_paint")
-
-[node name="Line10" type="MeshInstance3D" parent="Ground" unique_id=1573377591]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.125, 4.1)
-mesh = SubResource("Mesh_line")
-surface_material_override/0 = SubResource("Mat_paint")
-
-[node name="Line11" type="MeshInstance3D" parent="Ground" unique_id=306491116]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -0.125, 4.1)
-mesh = SubResource("Mesh_line")
-surface_material_override/0 = SubResource("Mat_paint")
 
 [node name="Bounds" type="StaticBody3D" parent="Ground" unique_id=1816751691]
 
@@ -288,16 +193,13 @@ shape = SubResource("Shape_wall_z")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.5, -1.3)
 shape = SubResource("Shape_wall_z")
 
-[node name="StreetBuilder" type="Node3D" parent="." unique_id=1223762680]
-script = ExtResource("s_school_builder")
-
 [node name="Props" type="Node3D" parent="." unique_id=125593917]
 
 [node name="Gate" type="StaticBody3D" parent="Props" unique_id=1182016763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.55)
 
 [node name="Model" type="MeshInstance3D" parent="Props/Gate" unique_id=2027177169]
-mesh = ExtResource("m_gate")
+mesh = ExtResource("m_ss_verja")
 
 [node name="Padlock" type="Sprite3D" parent="Props/Gate" unique_id=1229404340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.08)
@@ -310,6 +212,9 @@ texture = ExtResource("dc_padlock")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Props/Gate" unique_id=685528956]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 shape = SubResource("Shape_gate")
+
+[node name="Mobiliario" type="MeshInstance3D" parent="Props"]
+mesh = ExtResource("m_ss_mobiliario")
 
 [node name="LampA" parent="Props" unique_id=1154070597 instance=ExtResource("10_hcftj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 0.2)
@@ -356,10 +261,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, -0.75)
 
 [node name="Model" type="MeshInstance3D" parent="Props/BusStop" unique_id=109085401]
 mesh = ExtResource("m_bus_stop")
+surface_material_override/5 = ExtResource("mat_poster_dino")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Props/BusStop" unique_id=530114199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.25, -0.38)
 shape = SubResource("Shape_bus_stop")
+
+[node name="BusMap" type="Sprite3D" parent="Props/BusStop" unique_id=1650931152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.94, -0.345)
+offset = Vector2(0, 38)
+pixel_size = 0.0125
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("dc_bus_map")
+
+[node name="BusSign" type="Sprite3D" parent="Props/BusStop" unique_id=9348045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0, 0.3)
+offset = Vector2(0, 101.5)
+pixel_size = 0.0125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("dc_bus_sign")
 
 [node name="ParkedCars" type="Node3D" parent="." unique_id=568165162]
 
@@ -497,9 +420,14 @@ spawn_point = NodePath("SpawnPoint")
 required_flag = "school_open"
 locked_lines = PackedStringArray("T_SCHOOL_STREET_SCHOOLGATE_LK_01")
 locked_flag_lines = PackedStringArray()
+blocked_after_flag = "afternoon_bench_done"
+blocked_speaker = "Evan"
+blocked_lines = PackedStringArray("T_SCHOOL_STREET_GATE_CLOSED_01", "T_SCHOOL_STREET_GATE_CLOSED_02")
 enter_lines = PackedStringArray()
 enter_repeat_lines = PackedStringArray()
-prompt_text = "Entrar al instituto"
+prompt_text = "PROMPT_ENTER"
+open_sfx = ExtResource("sfx_door_open")
+close_sfx = ExtResource("sfx_door_close")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/SchoolGate" unique_id=2132011528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -519,6 +447,7 @@ start_doors_open = true
 script = ExtResource("s_bus_leave")
 bus = NodePath("../Bus")
 end_x = -34.0
+skip_flags = PackedStringArray("math_exam_done")
 delay = 1.2
 camera = NodePath("../../Camera3D")
 shot_offset = Vector3(0, 4, 13)
@@ -531,6 +460,7 @@ delay = 5.0
 speaker_name = "Evan"
 lines = PackedStringArray("T_SCHOOL_STREET_ARRIVETRIGGER_L_01", "T_SCHOOL_STREET_ARRIVETRIGGER_L_02", "T_SCHOOL_STREET_ARRIVETRIGGER_L_03")
 set_flag = "school_street_arrived"
+blocked_by_flag = "classroom_tidied"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SchoolStory/ArriveTrigger" unique_id=872984741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -548,7 +478,7 @@ script = ExtResource("s_seat")
 seat_point = NodePath("SeatPoint")
 sit_lines = PackedStringArray()
 set_flag_on_sit = "school_bench_seated"
-prompt_text = "Sentarse"
+prompt_text = "PROMPT_SIT"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SchoolStory/BenchSeat" unique_id=1320768455]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -575,7 +505,7 @@ flag = "school_open"
 energy_scales = PackedFloat32Array()
 hide_when_active = [NodePath("../../Props/Gate/Padlock")]
 
-[node name="BenchScene" type="Node" parent="SchoolStory" unique_id=161586762 node_paths=PackedStringArray("seat", "daniel", "daniel_talk", "daniel_start", "stand_point", "exit_point")]
+[node name="BenchScene" type="Node" parent="SchoolStory" unique_id=161586762 node_paths=PackedStringArray("seat", "daniel", "daniel_talk", "daniel_start", "stand_point", "exit_point", "afternoon_scene")]
 script = ExtResource("s_bench_scene")
 seat = NodePath("../BenchSeat")
 daniel = NodePath("../Daniel")
@@ -583,7 +513,96 @@ daniel_talk = NodePath("../Daniel/Talk")
 daniel_start = NodePath("../DanielStart")
 stand_point = NodePath("../StandPoint")
 exit_point = NodePath("../GateExit")
-joke_lines = PackedStringArray("Daniel::¡Evan! ¿Qué haces ahí sentado con cara de funeral? ¿Esperando a que te adopten?", "Evan::Muy gracioso. Llevo aquí un siglo.", "Daniel::Cinco minutos, como mucho. Aunque con esa cara parece que te haya atropellado el bus. Otra vez.", "Evan::...Gracias, Daniel. De verdad.", "Daniel::Anda, que no es para tanto. Mira, acaban de abrir la puerta. Vamos, antes de que se nos adelante todo el instituto.")
+afternoon_scene = NodePath("../AfternoonBench")
+joke_lines = PackedStringArray("S_SCHOOL_STREET_BENCH_JOKE_01", "S_SCHOOL_STREET_BENCH_JOKE_02", "S_SCHOOL_STREET_BENCH_JOKE_03", "S_SCHOOL_STREET_BENCH_JOKE_04", "S_SCHOOL_STREET_BENCH_JOKE_05")
+
+[node name="AfternoonEvanSeat" type="Marker3D" parent="SchoolStory" unique_id=1265587038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -2.3)
+
+[node name="AfternoonDanielSeat" type="Marker3D" parent="SchoolStory" unique_id=1735546938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.95, 0, -2.3)
+
+[node name="AfternoonEvanFront" type="Marker3D" parent="SchoolStory" unique_id=1136464944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -1.6)
+
+[node name="AfternoonDanielFront" type="Marker3D" parent="SchoolStory" unique_id=1177615291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.95, 0, -1.6)
+
+[node name="AfternoonBench" type="Node" parent="SchoolStory" unique_id=1856004960 node_paths=PackedStringArray("daniel", "daniel_talk", "morning_scene", "remove_in_afternoon", "padlock", "gate_exit", "evan_seat", "daniel_seat", "evan_front", "daniel_front", "world_environment", "sun", "sky_fill", "night_lights")]
+script = ExtResource("s_afternoon")
+daniel = NodePath("../Daniel")
+daniel_talk = NodePath("../Daniel/Talk")
+morning_scene = NodePath("../BenchScene")
+remove_in_afternoon = [NodePath("../../Students/Pablo"), NodePath("../../Students/Sara"), NodePath("../../Inspectables/Pablo"), NodePath("../BenchArrow")]
+padlock = NodePath("../../Props/Gate/Padlock")
+gate_exit = NodePath("../GateExit")
+evan_seat = NodePath("../AfternoonEvanSeat")
+daniel_seat = NodePath("../AfternoonDanielSeat")
+evan_front = NodePath("../AfternoonEvanFront")
+daniel_front = NodePath("../AfternoonDanielFront")
+world_environment = NodePath("../../WorldEnvironment")
+sun = NodePath("../../Lights/Sun")
+sky_fill = NodePath("../../Lights/SkyFill")
+night_lights = [NodePath("../../Lights/LampLightA"), NodePath("../../Lights/LampLightB"), NodePath("../../Lights/KioskLight")]
+intro_lines = PackedStringArray("AFT_INTRO_01", "AFT_INTRO_02", "AFT_INTRO_03", "AFT_INTRO_04")
+bench_lines = PackedStringArray("AFT_BENCH_01", "AFT_BENCH_02", "AFT_BENCH_03", "AFT_BENCH_04", "AFT_BENCH_05", "AFT_BENCH_06", "AFT_BENCH_07", "AFT_BENCH_08", "AFT_BENCH_09", "AFT_BENCH_10", "AFT_BENCH_11", "AFT_BENCH_12", "AFT_BENCH_13", "AFT_BENCH_14", "AFT_BENCH_15", "AFT_BENCH_16", "AFT_BENCH_17", "AFT_BENCH_18", "AFT_BENCH_19", "AFT_BENCH_20", "AFT_BENCH_21")
+outro_lines = PackedStringArray("AFT_OUTRO_01")
+home_lines = PackedStringArray("AFT_HOME_01", "AFT_HOME_02", "AFT_HOME_03", "AFT_HOME_04", "AFT_HOME_05", "AFT_HOME_06")
+bus_talk_lines = PackedStringArray("AFT_BUS_TALK_01")
+
+[node name="HomeBusTask" type="Area3D" parent="SchoolStory" unique_id=266330483 node_paths=PackedStringArray("focus_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, -0.1)
+script = ExtResource("s_task")
+required_flag = "afternoon_bench_done"
+done_flag = "at_school_bus_stop"
+extra_flags = PackedStringArray()
+focus_target = NodePath("../../Props/BusStop")
+give_items = PackedStringArray()
+lines = PackedStringArray("AFT_STOP_TASK_01", "AFT_STOP_TASK_02")
+prompt_text = "PROMPT_WAIT_BUS"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SchoolStory/HomeBusTask" unique_id=1959441633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_stop_task")
+
+[node name="HomeBusArrow" type="Node3D" parent="SchoolStory" unique_id=1969403157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 2.85, -0.6)
+script = ExtResource("s_arrow")
+show_when_flag = "afternoon_bench_done"
+hide_when_flag = "at_school_bus_stop"
+
+[node name="HomeBus" parent="SchoolStory" unique_id=957170716 instance=ExtResource("p_bus")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 1.95)
+visible = false
+start_empty = true
+
+[node name="HomeDoorArrow" type="Node3D" parent="SchoolStory" unique_id=1315830822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.54, 2.55, 0.35)
+script = ExtResource("s_arrow")
+manual = true
+
+[node name="HomeBusArrival" type="Node" parent="SchoolStory" unique_id=1125171683 node_paths=PackedStringArray("bus", "door_arrow", "camera")]
+script = ExtResource("s_bus_arrival")
+bus = NodePath("../HomeBus")
+required_flag = "at_school_bus_stop"
+boarded_flag = "on_bus_home"
+start_x = 24.0
+stop_x = -9.6
+drive_time = 7.0
+door_arrow = NodePath("../HomeDoorArrow")
+arrive_lines = PackedStringArray("AFT_STOP_ARRIVE_01")
+doors_lines = PackedStringArray("AFT_STOP_DOORS_01", "AFT_STOP_DOORS_02")
+nag_lines = PackedStringArray("AFT_STOP_NAG_01", "AFT_STOP_NAG_02")
+driver_greets = true
+camera = NodePath("../../Camera3D")
+shot_offset = Vector3(0, 4, 13)
+board_offset = Vector3(0, 4, 8)
+target_scene = "res://scenes/levels/bus.tscn"
+
+[node name="HomeCurb" type="Node" parent="SchoolStory" unique_id=907651155 node_paths=PackedStringArray("curb_edge", "bus_arrival")]
+script = ExtResource("s_school_stop")
+curb_edge = NodePath("../../Ground/Bounds/CurbEdge")
+bus_arrival = NodePath("../HomeBusArrival")
 
 [node name="Player" parent="." unique_id=625663048 instance=ExtResource("p_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.54, 0, -0.2)
@@ -624,3 +643,23 @@ dither_strength = 0.5
 script = ExtResource("44_wcdxd")
 flag = "math_exam_done"
 targets = [NodePath("../Students/Chloe"), NodePath("../Inspectables/Chloe")]
+
+[node name="EnvironmentTuning" type="Node" parent="."]
+script = ExtResource("s_env_tuning")
+ssao_radius = 1.3
+distance_fog = true
+fog_color = Color(0.7, 0.7, 0.86, 1)
+fog_depth_begin = 16.0
+fog_depth_end = 75.0
+
+[node name="WindLeaves" type="GPUParticles3D" parent="."]
+script = ExtResource("s_amb_particles")
+preset = 2
+area = Vector3(16, 3, 6)
+count = 16
+particle_size = 0.07
+tint = Color(1, 1, 1, 1)
+glow = 0.0
+wind = Vector3(0.9, 0.05, 0.15)
+follow_camera = true
+camera_offset = Vector3(-3, 1.8, -6)

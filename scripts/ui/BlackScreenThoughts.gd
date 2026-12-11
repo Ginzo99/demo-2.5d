@@ -16,6 +16,15 @@ signal finished
 ## 0 = esperar siempre a que el jugador pulse.
 @export var auto_advance: float = 0.0
 @export var box_width: float = 620.0
+@export_group("Audio")
+## Tecleo suave de los pensamientos (más grave y bajo que el de los diálogos: es la voz interior).
+@export var typing_sfx: AudioStream = preload("res://assets/audio/sfx/dialogue_blip.ogg")
+@export var typing_sfx_every: int = 2
+@export var typing_db: float = -11.0
+@export var typing_pitch: float = 0.72
+## Al pasar de cuadro.
+@export var advance_sfx: AudioStream = preload("res://assets/audio/sfx/thought_advance.ogg")
+@export var advance_db: float = -9.0
 
 var _root: Control
 var _panel: PanelContainer
@@ -28,6 +37,7 @@ var _waiting: bool = false
 var _visible_f: float = 0.0
 var _wait_time: float = 0.0
 var _tween: Tween
+var _last_blip: int = 0
 
 
 func _ready() -> void:
@@ -60,6 +70,7 @@ func _process(delta: float) -> void:
 		var fast: bool = Input.is_action_pressed(Interactable.ADVANCE_ACTION)
 		_visible_f += chars_per_second * (3.0 if fast else 1.0) * delta
 		_label.visible_characters = mini(int(_visible_f), _label.text.length())
+		_blip(_label.visible_characters)
 		if _label.visible_characters >= _label.text.length():
 			_finish_typing()
 	elif _waiting and auto_advance > 0.0:
@@ -88,6 +99,7 @@ func _show_line(i: int) -> void:
 	_label.text = _lines[i]
 	_label.visible_characters = 0
 	_visible_f = 0.0
+	_last_blip = 0
 	_hint.modulate.a = 0.0
 	_waiting = false
 	_kill()
@@ -97,6 +109,17 @@ func _show_line(i: int) -> void:
 	_tween.tween_property(_panel, "modulate:a", 1.0, fade_time)
 	_tween.tween_property(_panel, "scale", Vector2.ONE, fade_time)
 	_tween.chain().tween_callback(func() -> void: _typing = true)
+
+
+## Un «tic» cada `typing_sfx_every` letras nuevas (sin contar espacios).
+func _blip(shown: int) -> void:
+	if typing_sfx == null or typing_sfx_every <= 0 or shown <= _last_blip:
+		return
+	var ch: String = _label.text.substr(shown - 1, 1)
+	_last_blip = shown
+	if ch.strip_edges().is_empty() or shown % typing_sfx_every != 0:
+		return
+	AudioManager.play_sfx(typing_sfx, typing_db, typing_pitch, 0.05)
 
 
 func _finish_typing() -> void:
@@ -112,6 +135,8 @@ func _finish_typing() -> void:
 
 
 func _advance() -> void:
+	if advance_sfx != null:
+		AudioManager.play_sfx(advance_sfx, advance_db, 1.0, 0.04)
 	_waiting = false
 	var tw_hint: Variant = _hint.get_meta(&"tween", null)
 	if tw_hint is Tween and (tw_hint as Tween).is_valid():
@@ -185,7 +210,7 @@ func _build() -> void:
 	vbox.add_child(_label)
 
 	_hint = Label.new()
-	_hint.text = "[Espacio]"
+	_hint.text = tr("UI_HINT_SPACE")
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint.add_theme_font_size_override(&"font_size", 24)
 	_hint.add_theme_color_override(&"font_color", Color(1.0, 0.82, 0.5))

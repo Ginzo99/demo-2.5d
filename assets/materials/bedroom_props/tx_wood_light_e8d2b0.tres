@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bif1m8nksdssp"]
+
+[ext_resource type="Texture2D" uid="uid://cm0p1gbf31hvk" path="res://assets/textures/props/wood_light.png" id="1_ko066"]
+[ext_resource type="Texture2D" uid="uid://bakjeij07ug0q" path="res://assets/textures/props/wood_light_n.png" id="2_12ubm"]
+
+[resource]
+resource_name = "tx_wood_light_e8d2b0"
+albedo_color = Color(0.9098039, 0.8235294, 0.6901961, 1)
+albedo_texture = ExtResource("1_ko066")
+metallic_specular = 0.3
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2_12ubm")
+uv1_triplanar = true
+texture_filter = 2

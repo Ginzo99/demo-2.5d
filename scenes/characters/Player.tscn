@@ -2,6 +2,17 @@
 
 [ext_resource type="Script" path="res://scripts/PlayerController.gd" id="1_ctrl"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player/player_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scripts/Footsteps.gd" id="s_footsteps"]
+[ext_resource type="Script" path="res://scripts/PlayerGameFeel.gd" id="s_game_feel"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_wood_1.ogg" id="sfx_wood_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_wood_2.ogg" id="sfx_wood_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_wood_3.ogg" id="sfx_wood_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_tile_1.ogg" id="sfx_tile_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_tile_2.ogg" id="sfx_tile_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_tile_3.ogg" id="sfx_tile_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_asphalt_1.ogg" id="sfx_asphalt_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_asphalt_2.ogg" id="sfx_asphalt_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_asphalt_3.ogg" id="sfx_asphalt_3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.35
@@ -28,3 +39,14 @@ texture_filter = 2
 sprite_frames = ExtResource("2_frames")
 animation = &"idle_down"
 autoplay = "idle_down"
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+script = ExtResource("s_footsteps")
+wood_steps = Array[AudioStream]([ExtResource("sfx_wood_1"), ExtResource("sfx_wood_2"), ExtResource("sfx_wood_3")])
+tile_steps = Array[AudioStream]([ExtResource("sfx_tile_1"), ExtResource("sfx_tile_2"), ExtResource("sfx_tile_3")])
+asphalt_steps = Array[AudioStream]([ExtResource("sfx_asphalt_1"), ExtResource("sfx_asphalt_2"), ExtResource("sfx_asphalt_3")])
+
+[node name="GameFeel" type="Node3D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("s_game_feel")
+player = NodePath("..")

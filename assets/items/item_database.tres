@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ItemDatabase" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="ItemDatabase" load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/items/ItemDatabase.gd" id="1_db"]
 [ext_resource type="Resource" path="res://assets/items/broken_phone.tres" id="2_phone"]
@@ -7,8 +7,9 @@
 [ext_resource type="Resource" path="res://assets/items/stiff_sock.tres" id="5_sock"]
 [ext_resource type="Resource" path="res://assets/items/school_backpack.tres" id="6_bag"]
 [ext_resource type="Resource" path="res://assets/items/math_homework.tres" id="7_hw"]
+[ext_resource type="Resource" path="res://assets/items/bread.tres" id="8_bread"]
 
 [resource]
 script = ExtResource("1_db")
-items = Array[Resource]([ExtResource("2_phone"), ExtResource("3_card"), ExtResource("4_pizza"), ExtResource("5_sock"), ExtResource("6_bag"), ExtResource("7_hw")])
+items = Array[Resource]([ExtResource("2_phone"), ExtResource("3_card"), ExtResource("4_pizza"), ExtResource("5_sock"), ExtResource("6_bag"), ExtResource("7_hw"), ExtResource("8_bread")])
 total_collectibles = 30

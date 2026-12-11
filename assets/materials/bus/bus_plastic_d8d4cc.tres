@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/bus/bus_plastic.png" id="1_x68ru"]
+[ext_resource type="Texture2D" path="res://assets/textures/bus/bus_plastic_n.png" id="2_yvy2o"]
+
+[resource]
+resource_name = "bus_plastic_d8d4cc"
+albedo_color = Color(0.84705883, 0.83137256, 0.8, 1)
+albedo_texture = ExtResource("1_x68ru")
+metallic_specular = 0.3
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2_yvy2o")
+uv1_triplanar = true
+texture_filter = 2

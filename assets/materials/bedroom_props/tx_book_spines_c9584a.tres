@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/book_spines.png" id="1_j8ueg"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/book_spines_n.png" id="2_03p12"]
+
+[resource]
+resource_name = "tx_book_spines_c9584a"
+albedo_color = Color(0.7882353, 0.34509805, 0.2901961, 1)
+albedo_texture = ExtResource("1_j8ueg")
+metallic_specular = 0.3
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2_03p12")
+uv1_triplanar = true
+texture_filter = 2

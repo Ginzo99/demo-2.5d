@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=16 format=3]
+[gd_resource type="SpriteFrames" load_steps=17 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/daniel/idle_down.png" id="tex_idle_down"]
 [ext_resource type="Texture2D" path="res://assets/sprites/daniel/idle_side.png" id="tex_idle_side"]
@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_up_1.png" id="tex_walk_up_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_up_2.png" id="tex_walk_up_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/daniel/walk_up_3.png" id="tex_walk_up_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/daniel/sit_down.png" id="tex_sit_down"]
 
 [resource]
 animations = [{
@@ -101,4 +102,12 @@ animations = [{
 "loop": true,
 "name": &"walk_side",
 "speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_sit_down")
+}],
+"loop": true,
+"name": &"sit_down",
+"speed": 5.0
 }]

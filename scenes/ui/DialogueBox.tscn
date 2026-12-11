@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/DialogueBox.gd" id="1_dlg"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/dialogue_blip.ogg" id="sfx_blip"]
 [ext_resource type="Texture2D" path="res://assets/ui/dialogue/dialog_frame.png" id="2_frame"]
 [ext_resource type="Texture2D" path="res://assets/ui/dialogue/name_plate.png" id="3_plate"]
 [ext_resource type="Texture2D" path="res://assets/ui/dialogue/continue_arrow.png" id="4_arrow"]
@@ -32,6 +33,8 @@ texture_margin_bottom = 9.0
 [node name="DialogueBox" type="CanvasLayer" node_paths=PackedStringArray("panel", "speaker_plate", "speaker_label", "text_label", "continue_indicator", "image_view", "image_rect")]
 layer = 100
 script = ExtResource("1_dlg")
+typing_sfx = ExtResource("sfx_blip")
+advance_sfx = ExtResource("sfx_blip")
 panel = NodePath("Box")
 speaker_plate = NodePath("Box/NamePlate")
 speaker_label = NodePath("Box/NamePlate/SpeakerLabel")
@@ -110,7 +113,7 @@ theme_override_constants/line_separation = 3
 theme_override_fonts/normal_font = ExtResource("5_body")
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
-text = "Texto del diálogo."
+text = ""
 scroll_active = false
 
 [node name="NamePlate" type="PanelContainer" parent="Box"]

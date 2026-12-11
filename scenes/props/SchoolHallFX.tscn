@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/school/sun_patch.png" id="1_v841a"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/light_shaft.png" id="2_fbuda"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qepom"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.42)
+albedo_texture = ExtResource("1_v841a")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gdc2f"]
+material = SubResource("StandardMaterial3D_qepom")
+size = Vector2(1.5, 1.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pmaao"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.5)
+albedo_texture = ExtResource("2_fbuda")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_o3gel"]
+material = SubResource("StandardMaterial3D_pmaao")
+size = Vector2(1.7, 3.1642535)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7d6id"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.42)
+albedo_texture = ExtResource("1_v841a")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xk0e1"]
+material = SubResource("StandardMaterial3D_7d6id")
+size = Vector2(1.5, 1.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yfohf"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.5)
+albedo_texture = ExtResource("2_fbuda")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_xjuv0"]
+material = SubResource("StandardMaterial3D_yfohf")
+size = Vector2(1.7, 3.1642535)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5jiab"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.42)
+albedo_texture = ExtResource("1_v841a")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_a8kbf"]
+material = SubResource("StandardMaterial3D_5jiab")
+size = Vector2(1.5, 1.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_07pfh"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.5)
+albedo_texture = ExtResource("2_fbuda")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_0s5r1"]
+material = SubResource("StandardMaterial3D_07pfh")
+size = Vector2(1.7, 3.1642535)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8kdh6"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.42)
+albedo_texture = ExtResource("1_v841a")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_glcvv"]
+material = SubResource("StandardMaterial3D_8kdh6")
+size = Vector2(1.5, 1.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gs1hk"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.5)
+albedo_texture = ExtResource("2_fbuda")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_u5kb7"]
+material = SubResource("StandardMaterial3D_gs1hk")
+size = Vector2(1.7, 3.1642535)
+
+[node name="SchoolHallFX" type="Node3D" unique_id=212897690]
+
+[node name="SunPatch0" type="MeshInstance3D" parent="." unique_id=932201691]
+transform = Transform3D(0.73168886, 0, -0.6816388, 0, 1, 0, 0.6816388, 0, 0.73168886, -1.2, 0.012, -5.7000003)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_gdc2f")
+
+[node name="Shaft1" type="MeshInstance3D" parent="." unique_id=1726073616]
+transform = Transform3D(0, -0.44244245, -0.8911631, 0, 0.86908334, -0.45368305, 1, -0.22122115, 0, -1.7, 1.425, -5.7000003)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_o3gel")
+
+[node name="SunPatch2" type="MeshInstance3D" parent="." unique_id=562266381]
+transform = Transform3D(0.73168886, 0, -0.6816388, 0, 1, 0, 0.6816388, 0, 0.73168886, -1.2, 0.012, -18.3)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_xk0e1")
+
+[node name="Shaft3" type="MeshInstance3D" parent="." unique_id=1114503610]
+transform = Transform3D(0, -0.44244245, -0.8911631, 0, 0.86908334, -0.45368305, 1, -0.22122146, 0, -1.7, 1.425, -18.3)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_xjuv0")
+
+[node name="SunPatch4" type="MeshInstance3D" parent="." unique_id=464959883]
+transform = Transform3D(0.73168886, 0, -0.6816388, 0, 1, 0, 0.6816388, 0, 0.73168886, -1.2, 0.012, -30.3)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_a8kbf")
+
+[node name="Shaft5" type="MeshInstance3D" parent="." unique_id=1066227974]
+transform = Transform3D(0, -0.44244245, -0.8911631, 0, 0.86908334, -0.45368305, 1, -0.22122146, 0, -1.7, 1.425, -30.3)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_0s5r1")
+
+[node name="SunPatch6" type="MeshInstance3D" parent="." unique_id=2120234451]
+transform = Transform3D(0.73168886, 0, 0.6816388, 0, 1, 0, -0.6816388, 0, 0.73168886, 1.2, 0.012, -15.900001)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_glcvv")
+
+[node name="Shaft7" type="MeshInstance3D" parent="." unique_id=2024853933]
+transform = Transform3D(0, 0.44244245, -0.8911631, 0, 0.86908334, 0.45368305, 1, -0.22122115, 0, 1.7, 1.425, -15.9)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_u5kb7")

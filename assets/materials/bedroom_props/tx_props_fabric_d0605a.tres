@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dhvhe01lcfxjg"]
+
+[ext_resource type="Texture2D" uid="uid://bxu6nukngk2so" path="res://assets/textures/bedroom/props_fabric.png" id="1_b6onb"]
+[ext_resource type="Texture2D" uid="uid://jivm5x5cqn6p" path="res://assets/textures/bedroom/props_fabric_n.png" id="2_kd6gn"]
+
+[resource]
+resource_name = "tx_props_fabric_d0605a"
+albedo_color = Color(0.8156863, 0.3764706, 0.3529412, 1)
+albedo_texture = ExtResource("1_b6onb")
+metallic_specular = 0.3
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2_kd6gn")
+uv1_triplanar = true
+texture_filter = 2

@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/bedroom/props_canvas.png" id="1_wkqej"]
+[ext_resource type="Texture2D" path="res://assets/textures/bedroom/props_canvas_n.png" id="2_jpncd"]
+
+[resource]
+resource_name = "tx_props_canvas_4d6fc0"
+albedo_color = Color(0.3019608, 0.43529412, 0.7529412, 1)
+albedo_texture = ExtResource("1_wkqej")
+metallic_specular = 0.3
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2_jpncd")
+uv1_triplanar = true
+texture_filter = 2

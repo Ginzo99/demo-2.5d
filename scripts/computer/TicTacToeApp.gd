@@ -62,7 +62,7 @@ func _process(delta: float) -> void:
 		dirty = true
 	if _bot_turn:
 		_think_t += delta
-		_status.text = "Byte está pensando" + ".".repeat(1 + int(_think_t * 4.0) % 3)
+		_status.text = tr("TTT_THINKING") + ".".repeat(1 + int(_think_t * 4.0) % 3)
 	if dirty:
 		_board.queue_redraw()
 
@@ -89,20 +89,20 @@ func _build() -> void:
 	side.alignment = BoxContainer.ALIGNMENT_CENTER
 	add_child(side)
 	var title: Label = Label.new()
-	title.text = "TRES EN RAYA"
+	title.text = tr("TTT_TITLE")
 	title.add_theme_font_size_override(&"font_size", 46)
 	title.add_theme_color_override(&"font_color", INK)
 	side.add_child(title)
 	var lvl: Label = Label.new()
-	lvl.text = "Nivel 1  ·  contra BYTE el bot"
+	lvl.text = tr("TTT_LEVEL")
 	lvl.add_theme_font_size_override(&"font_size", 24)
 	lvl.add_theme_color_override(&"font_color", INK_SOFT)
 	side.add_child(lvl)
 	var legend: HBoxContainer = HBoxContainer.new()
 	legend.add_theme_constant_override(&"separation", 18)
 	side.add_child(legend)
-	legend.add_child(_legend_label("Tú: X", X_COLOR))
-	legend.add_child(_legend_label("Byte: O", O_COLOR))
+	legend.add_child(_legend_label(tr("TTT_LEGEND_YOU"), X_COLOR))
+	legend.add_child(_legend_label(tr("TTT_LEGEND_BYTE"), O_COLOR))
 	var card: PanelContainer = PanelContainer.new()
 	var csb: StyleBoxFlat = StyleBoxFlat.new()
 	csb.bg_color = Color("e6dfd0")
@@ -120,7 +120,7 @@ func _build() -> void:
 	_status.add_theme_font_size_override(&"font_size", 32)
 	_status.add_theme_color_override(&"font_color", INK)
 	side.add_child(_status)
-	_new_button = ComputerWindow.make_button("Nueva partida", Color("2b2d42"), Color("ffb86b"), 28)
+	_new_button = ComputerWindow.make_button(tr("UI_MENU_NEW_GAME"), Color("2b2d42"), Color("ffb86b"), 28)
 	_new_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_new_button.pressed.connect(_new_game)
 	side.add_child(_new_button)
@@ -146,7 +146,7 @@ func _new_game() -> void:
 	_win_anim = 0.0
 	_bot_turn = false
 	if _player_starts:
-		_status.text = "Tu turno. Empiezas tú."
+		_status.text = tr("TTT_FIRST_TURN")
 	else:
 		_start_bot_turn()
 	_player_starts = not _player_starts
@@ -188,7 +188,7 @@ func _bot_move() -> void:
 		return
 	_place(_choose_bot_cell(), Cell.BOT)
 	if not _check_end():
-		_status.text = "Tu turno."
+		_status.text = tr("TTT_TURN")
 
 
 func _choose_bot_cell() -> int:
@@ -248,13 +248,13 @@ func _check_end() -> bool:
 	match _result:
 		Result.PLAYER_WIN:
 			_score_player += 1
-			_status.text = "¡Has ganado! Toma ya."
+			_status.text = tr("TTT_WIN")
 		Result.BOT_WIN:
 			_score_bot += 1
-			_status.text = "Gana Byte. Bip bup."
+			_status.text = tr("TTT_LOSE")
 		Result.DRAW:
 			_score_draw += 1
-			_status.text = "Empate. Nadie cede."
+			_status.text = tr("TTT_DRAW")
 		_:
 			return false
 	_update_score()
@@ -263,7 +263,7 @@ func _check_end() -> bool:
 
 
 func _update_score() -> void:
-	_score_label.text = "Tú  %d   ·   Empates  %d   ·   Byte  %d" % [_score_player, _score_draw, _score_bot]
+	_score_label.text = tr("TTT_SCORE") % [_score_player, _score_draw, _score_bot]
 
 
 func _cell_at(p: Vector2) -> int:

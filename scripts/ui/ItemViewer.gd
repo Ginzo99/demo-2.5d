@@ -14,6 +14,10 @@ const BANNER_TOP: float = 8.0
 const GOLD: Color = Color("f2c14e")
 const PAPER: Color = Color(0.976, 0.953, 0.894)
 const INK: Color = Color("2b2d42")
+## Primera vez que sale la imagen (al recogerlo): disparo de cámara con flash.
+const SHUTTER_SFX: AudioStream = preload("res://assets/audio/sfx/camera_shutter.ogg")
+## Al volver a verlo desde el inventario.
+const REVIEW_SFX: AudioStream = preload("res://assets/audio/sfx/pickup.ogg")
 
 var item: ItemData
 var lines: PackedStringArray = PackedStringArray()
@@ -40,6 +44,7 @@ static func present(host: Node, show_item: ItemData, show_lines: PackedStringArr
 
 
 func _ready() -> void:
+	add_to_group(&"glitch_quiet") # Sin glitches ambientales mientras se ve.
 	layer = LAYER
 	_build()
 
@@ -109,9 +114,9 @@ func _banner_text() -> String:
 	if not item.is_collectible():
 		return tr(item.display_name)
 	var total: int = Inventory.get_total_collectibles()
-	var number: String = "Nº %02d" % item.number
+	var number: String = tr("ITEM_NUMBER") % item.number
 	if is_new:
-		return "¡NUEVO COLECCIONABLE!   %s   ·   %d / %d" % [number, Inventory.get_collectible_count(), total]
+		return tr("ITEM_NEW_COLLECTIBLE") % [number, Inventory.get_collectible_count(), total]
 	return "%s   ·   %s" % [number, tr(item.display_name)]
 
 
@@ -150,9 +155,12 @@ func _animate_in() -> Signal:
 	tw.tween_property(_banner, "position:y", banner_y, 0.35).set_delay(0.2) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if is_new:
-		# Destello al «sacar» el objeto.
-		tw.tween_property(_flash, "color:a", 0.55, 0.08).set_delay(0.12)
-		tw.chain().tween_property(_flash, "color:a", 0.0, 0.35)
+		# «Foto» del hallazgo: suena el obturador y salta el flash justo cuando aparece la imagen.
+		tw.tween_callback(AudioManager.play_sfx.bind(SHUTTER_SFX, -3.0)).set_delay(0.06)
+		tw.tween_property(_flash, "color:a", 0.9, 0.05).set_delay(0.12)
+		tw.chain().tween_property(_flash, "color:a", 0.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	else:
+		AudioManager.play_sfx(REVIEW_SFX, -2.0)
 	return tw.finished
 
 

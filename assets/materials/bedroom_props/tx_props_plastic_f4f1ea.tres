@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/bedroom/props_plastic.png" id="1_dqoon"]
+[ext_resource type="Texture2D" path="res://assets/textures/bedroom/props_plastic_n.png" id="2_dtuk6"]
+
+[resource]
+resource_name = "tx_props_plastic_f4f1ea"
+albedo_color = Color(0.95686275, 0.94509804, 0.91764706, 1)
+albedo_texture = ExtResource("1_dqoon")
+metallic_specular = 0.3
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2_dtuk6")
+uv1_triplanar = true
+texture_filter = 2

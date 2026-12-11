@@ -11,7 +11,7 @@ signal sat_down
 @export var speaker_name: String = "Evan"
 ## Líneas al sentarse (opcional).
 @export var sit_lines: PackedStringArray = PackedStringArray()
-@export var sit_sfx: AudioStream
+@export var sit_sfx: AudioStream = preload("res://assets/audio/sfx/sit_cloth.ogg")
 ## Flag que se pone a true al sentarse (p. ej. para ocultar la flecha guía).
 @export var set_flag_on_sit: String = ""
 
@@ -19,7 +19,7 @@ var _sitter: PlayerController = null
 
 
 func _init() -> void:
-	prompt_text = "Sentarse"
+	prompt_text = "PROMPT_SIT"
 
 
 func _ready() -> void:

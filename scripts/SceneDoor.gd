@@ -33,8 +33,10 @@ static var _pending_door_id: String = ""
 @export_group("Bloqueo")
 ## Si no está vacío, la puerta solo se abre con esta flag a true.
 @export var required_flag: String = ""
+## Si alguna de estas flags es true, `required_flag` deja de hacer falta (otra forma de abrirla).
+@export var unlock_flags: PackedStringArray = PackedStringArray()
 @export var locked_speaker: String = "Evan"
-@export var locked_lines: PackedStringArray = PackedStringArray(["(Ahora no tengo nada que hacer ahí fuera.)"])
+@export var locked_lines: PackedStringArray = PackedStringArray(["DOOR_LOCKED_DEFAULT"])
 ## Si esta flag es true (y la puerta sigue cerrada) se usan locked_flag_lines en lugar de locked_lines.
 @export var locked_flag_condition: String = ""
 @export var locked_flag_lines: PackedStringArray = PackedStringArray()
@@ -59,12 +61,16 @@ static var _pending_door_id: String = ""
 @export_group("Audio")
 @export var open_sfx: AudioStream
 @export var locked_sfx: AudioStream
+## Suena al aparecer el Player por esta puerta (llegada desde otra escena).
+@export var close_sfx: AudioStream
+@export var close_delay: float = 0.25
 
 var _is_leaving: bool = false
 
 
 func _init() -> void:
-	prompt_text = "Abrir puerta"
+	prompt_text = "PROMPT_ENTER"
+	use_default_sfx = false # Las puertas usan open_sfx / close_sfx.
 
 
 func _ready() -> void:
@@ -93,7 +99,16 @@ func _on_player_walked_in(player: PlayerController) -> void:
 
 
 func is_locked() -> bool:
-	return (not required_flag.is_empty() and SaveManager.get_flag(required_flag, false) != true) or _is_blocked()
+	return _missing_required() or _is_blocked()
+
+
+func _missing_required() -> bool:
+	if required_flag.is_empty() or SaveManager.get_flag(required_flag, false) == true:
+		return false
+	for flag: String in unlock_flags:
+		if SaveManager.get_flag(flag, false) == true:
+			return false
+	return true
 
 
 func _is_blocked() -> bool:
@@ -170,5 +185,7 @@ func _place_arriving_player() -> void:
 	var cam: Camera25D = get_viewport().get_camera_3d() as Camera25D
 	if cam != null:
 		cam.snap_to_target()
+	if close_sfx != null:
+		get_tree().create_timer(close_delay).timeout.connect(AudioManager.play_sfx.bind(close_sfx))
 	if autosave_on_arrive:
 		SaveManager.autosave()

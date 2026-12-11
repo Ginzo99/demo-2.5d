@@ -6,7 +6,13 @@ signal closed
 
 const CANCEL_ACTION: StringName = &"ui_cancel"
 ## Color de los encabezados del texto (sustituye al dorado del tema antiguo).
-const OLD_HEADER_COLOR: String = "#ffd994"
+## Pares [rol, nombres] (claves de textos.csv; los nombres se separan con «|»).
+const ROWS: Array[PackedStringArray] = [
+	["CREDITS_ROLE_DESIGN", "CREDITS_NAME_DESIGN"],
+	["CREDITS_ROLE_ART", "CREDITS_NAME_ART"],
+	["CREDITS_ROLE_SOUND", "CREDITS_NAME_SOUND"],
+	["CREDITS_ROLE_ENGINE", "CREDITS_NAME_ENGINE"],
+]
 
 @export var header_color: Color = PaperSheet.RED_INK
 
@@ -27,7 +33,7 @@ func _ready() -> void:
 	PaperSheet.apply(self, _panel, _dim, _title)
 	_credits_text.autowrap_mode = TextServer.AUTOWRAP_OFF # Sin ajuste: la altura no se dispara al medir.
 	_credits_text.fit_content = true
-	_credits_text.text = _credits_text.text.replace(OLD_HEADER_COLOR, "#" + header_color.to_html(false))
+	_credits_text.text = _build_text()
 	_back_button.pressed.connect(close)
 	visibility_changed.connect(_on_visibility_changed)
 
@@ -74,3 +80,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func _kill_anim() -> void:
 	if _anim != null and _anim.is_valid():
 		_anim.kill()
+
+
+func _build_text() -> String:
+	var hex: String = "#" + header_color.to_html(false)
+	var parts: PackedStringArray = PackedStringArray()
+	for pair: PackedStringArray in ROWS:
+		parts.append("[color=%s]%s[/color]\n%s" % [hex, tr(pair[0]), tr(pair[1]).replace("|", "\n")])
+	parts.append(tr("CREDITS_THANKS"))
+	return "[center]%s[/center]" % "\n\n".join(parts)

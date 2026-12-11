@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/classroom/classroom_plastic.png" id="1_1ilhv"]
+[ext_resource type="Texture2D" path="res://assets/textures/classroom/classroom_plastic_n.png" id="2_8g1hu"]
+
+[resource]
+resource_name = "classroom_prop_plastic_46507a"
+albedo_color = Color(0.27450982, 0.3137255, 0.47843137, 1)
+albedo_texture = ExtResource("1_1ilhv")
+metallic_specular = 0.3
+roughness = 0.75
+normal_enabled = true
+normal_texture = ExtResource("2_8g1hu")
+uv1_triplanar = true
+texture_filter = 2

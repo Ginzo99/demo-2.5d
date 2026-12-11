@@ -4,6 +4,8 @@ extends Node
 ## (p. ej. luz de mañana tras dormir). Se aplica al cargar la escena y al cambiar la flag.
 
 @export var flag: String = "chapter1_started"
+## Si esta flag está a true se vuelve al estado inactivo (p. ej. de noche al volver a casa por la tarde).
+@export var off_flag: String = ""
 @export var lights: Array[Light3D] = []
 ## Color de cada luz con la flag activa (mismo índice que `lights`; si falta, no cambia).
 @export var colors: Array[Color] = []
@@ -17,6 +19,9 @@ extends Node
 @export var world_environment: WorldEnvironment
 @export var inactive_ambient_scale: float = 1.0
 @export var inactive_exposure_scale: float = 1.0
+## Opcional: aclara ambiente y exposición con la flag activa (escenas cuya base es de noche).
+@export var active_ambient_scale: float = 1.0
+@export var active_exposure_scale: float = 1.0
 
 var _base_colors: Array[Color] = []
 var _base_energy: PackedFloat32Array = PackedFloat32Array()
@@ -38,6 +43,8 @@ func _ready() -> void:
 
 
 func _is_on() -> bool:
+	if not off_flag.is_empty() and SaveManager.get_flag(off_flag, false) == true:
+		return false
 	return SaveManager.get_flag(flag, false) == true
 
 
@@ -57,8 +64,8 @@ func _apply(on: bool, animate: bool) -> void:
 			l.light_color = color
 			l.light_energy = energy
 	if world_environment != null and world_environment.environment != null:
-		world_environment.environment.ambient_light_energy = _base_ambient * (1.0 if on else inactive_ambient_scale)
-		world_environment.environment.tonemap_exposure = _base_exposure * (1.0 if on else inactive_exposure_scale)
+		world_environment.environment.ambient_light_energy = _base_ambient * (active_ambient_scale if on else inactive_ambient_scale)
+		world_environment.environment.tonemap_exposure = _base_exposure * (active_exposure_scale if on else inactive_exposure_scale)
 	for n: Node3D in show_when_active:
 		if n != null:
 			n.visible = on
@@ -68,7 +75,7 @@ func _apply(on: bool, animate: bool) -> void:
 
 
 func _on_flag_changed(key: String, _value: Variant) -> void:
-	if key == flag and _is_on() != _active:
+	if (key == flag or key == off_flag) and _is_on() != _active:
 		_apply(_is_on(), true)
 
 

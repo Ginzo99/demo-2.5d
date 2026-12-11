@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/street/street_roof.png" id="1_gtkqo"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/street_roof_n.png" id="2_1ttak"]
+
+[resource]
+resource_name = "street_roof_6e4a44"
+albedo_color = Color(0.43137255, 0.2901961, 0.26666668, 1)
+albedo_texture = ExtResource("1_gtkqo")
+metallic_specular = 0.25
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_1ttak")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

@@ -29,9 +29,8 @@ const DUST_COLORS: Array[Color] = [Color("f3f1e6"), Color("d9d6c6"), Color("bdba
 
 ## Porcentaje (0-1) de tiza borrada a partir del cual la pizarra se termina de limpiar sola.
 @export_range(0.5, 1.0) var auto_finish_ratio: float = 0.93
-@export var erase_sfx: AudioStream
-@export var done_sfx: AudioStream
-
+@export var erase_sfx: AudioStream = preload("res://assets/audio/sfx/chalk_erase.ogg")
+@export var done_sfx: AudioStream = preload("res://assets/audio/sfx/task_done.ogg")
 var _image: Image
 var _texture: ImageTexture
 var _total: int = 0
@@ -39,6 +38,8 @@ var _remaining: int = 0
 var _done: bool = false
 var _closing: bool = false
 var _holding: bool = false
+## Segundos hasta el siguiente «frotado» audible (no suena en cada fotograma).
+var _rub_cooldown: float = 0.0
 var _last_pos: Vector2 = Vector2(-1.0, -1.0)
 var _dust: Array[Dictionary] = []
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -62,6 +63,7 @@ static func present(host: Node) -> ChalkboardMinigame:
 
 
 func _ready() -> void:
+	add_to_group(&"glitch_quiet") # Sin glitches ambientales mientras se ve.
 	layer = LAYER
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_rng.randomize()
@@ -281,6 +283,7 @@ func _process(delta: float) -> void:
 	_eraser.position = _eraser.position.lerp(mouse - _eraser.size * 0.5, 1.0 - exp(-40.0 * delta))
 	var pressed: bool = _holding and not _done
 	_eraser.scale = _eraser.scale.lerp(Vector2(0.94, 0.94) if pressed else Vector2.ONE, 1.0 - exp(-18.0 * delta))
+	_rub_cooldown -= delta
 	if pressed:
 		_erase_towards(mouse)
 	_update_dust(delta)
@@ -301,6 +304,9 @@ func _erase_towards(mouse: Vector2) -> void:
 	if erased_any:
 		_texture.update(_image)
 		_spawn_dust(mouse, mini(4, 1 + steps))
+		if erase_sfx != null and _rub_cooldown <= 0.0:
+			_rub_cooldown = 0.13
+			AudioManager.play_sfx(erase_sfx, -12.0, 1.0, 0.12)
 		progress_changed.emit(get_progress())
 		_update_bar()
 		if get_progress() >= auto_finish_ratio:

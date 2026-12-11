@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/classroom/classroom_panel.png" id="1_4t2df"]
+[ext_resource type="Texture2D" path="res://assets/textures/classroom/classroom_panel_n.png" id="2_vwyf1"]
+
+[resource]
+resource_name = "classroom_panel"
+albedo_texture = ExtResource("1_4t2df")
+metallic_specular = 0.3
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_vwyf1")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

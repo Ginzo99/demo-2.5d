@@ -16,8 +16,10 @@ const RETRY_INTERVAL: float = 0.5
 @export var required_flag: String = ""
 @export var blocked_by_flag: String = ""
 @export var delay: float = 2.0
+## Última vuelta del bucle en la que puede sonar (0 = todas).
+@export var max_loop: int = 0
 @export_group("Textos")
-@export var speaker_name: String = "Mamá"
+@export var speaker_name: String = "SPK_MOM"
 ## "Texto" o "Hablante::Texto".
 @export var lines: PackedStringArray = PackedStringArray()
 ## 0 = solo una vez (se guarda en la partida).
@@ -43,6 +45,8 @@ func _ready() -> void:
 
 func can_shout() -> bool:
 	if lines.is_empty():
+		return false
+	if max_loop > 0 and TimeLoop.current_loop() > max_loop:
 		return false
 	if repeat_interval <= 0.0 and SaveManager.get_flag(DONE_FLAG_PREFIX + shout_id, false) == true:
 		return false

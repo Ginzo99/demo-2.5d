@@ -14,9 +14,9 @@ const KEY_ACTIONS: Dictionary[String, StringName] = {
 @export var done_flag: String = "tutorial_move_done"
 ## Metros que hay que caminar para completar la guía.
 @export var required_distance: float = 3.0
-@export var title_text: String = "Muévete"
-@export var subtitle_text: String = "o usa las flechas"
-@export var interact_hint_text: String = "Interactúa con lo que tengas cerca"
+@export var title_text: String = "TUT_MOVE_TITLE"
+@export var subtitle_text: String = "TUT_MOVE_SUB"
+@export var interact_hint_text: String = "TUT_INTERACT"
 @export var interact_hint_time: float = 6.0
 
 @export_group("Estilo")
@@ -98,7 +98,7 @@ func _complete() -> void:
 	_active = false
 	if not done_flag.is_empty():
 		SaveManager.set_flag(done_flag, true)
-	_title.text = "¡Bien!"
+	_title.text = tr("TUT_GOOD")
 	for k: String in _keys:
 		_style_key(k, true)
 	var tw: Tween = create_tween()
@@ -202,12 +202,12 @@ func _build() -> void:
 	info.add_theme_constant_override(&"separation", 2)
 	hb.add_child(info)
 	_title = Label.new()
-	_title.text = title_text
+	_title.text = tr(title_text)
 	_title.add_theme_font_size_override(&"font_size", 48)
 	_title.add_theme_color_override(&"font_color", accent)
 	info.add_child(_title)
 	var sub: Label = Label.new()
-	sub.text = subtitle_text
+	sub.text = tr(subtitle_text)
 	sub.add_theme_font_size_override(&"font_size", 26)
 	sub.add_theme_color_override(&"font_color", Color(text_color, 0.7))
 	info.add_child(sub)
@@ -240,7 +240,7 @@ func _build() -> void:
 	_key_labels.erase("E")
 	hint_row.add_child(e_key)
 	var hint: Label = Label.new()
-	hint.text = interact_hint_text
+	hint.text = tr(interact_hint_text)
 	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	hint.add_theme_font_size_override(&"font_size", 32)
 	hint.add_theme_color_override(&"font_color", text_color)

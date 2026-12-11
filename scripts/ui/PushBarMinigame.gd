@@ -45,16 +45,15 @@ const BOARD_SIZE: Vector2 = Vector2(48.0, 186.0)
 @export var margin_left: float = 48.0
 
 @export_group("Resultado")
-@export var perfect_text: String = "¡Ufff, tremendo PERFECT!"
-@export var fail_text: String = "Vaya... parece infinito"
+@export var perfect_text: String = "PUSHBAR_PERFECT"
+@export var fail_text: String = "PUSHBAR_FAIL"
 @export var result_hold: float = 2.6
 
 @export_group("Audio")
-@export var hit_sfx: AudioStream
-@export var miss_sfx: AudioStream
-@export var perfect_sfx: AudioStream
-@export var fail_sfx: AudioStream
-
+@export var hit_sfx: AudioStream = preload("res://assets/audio/sfx/pushbar_hit.ogg")
+@export var miss_sfx: AudioStream = preload("res://assets/audio/sfx/pushbar_miss.ogg")
+@export var perfect_sfx: AudioStream = preload("res://assets/audio/sfx/pushbar_perfect.ogg")
+@export var fail_sfx: AudioStream = preload("res://assets/audio/sfx/pushbar_fail.ogg")
 enum Phase { IDLE, READY, MOVING, FROZEN, RESULT }
 
 var _phase: Phase = Phase.IDLE
@@ -76,6 +75,7 @@ var _result_label: Label
 
 
 func _ready() -> void:
+	add_to_group(&"glitch_quiet") # Sin glitches ambientales mientras se ve.
 	layer = 95
 	_build()
 	_root.hide()
@@ -190,7 +190,7 @@ func _pick(values: PackedFloat32Array, index: int) -> float:
 
 func _finish(perfect: bool) -> void:
 	_phase = Phase.RESULT
-	_result_label.text = perfect_text if perfect else fail_text
+	_result_label.text = tr(perfect_text if perfect else fail_text)
 	_result_label.add_theme_color_override(&"font_color", GOLD if perfect else Color(0.72, 0.78, 0.9))
 	_result_label.show()
 	_result_label.pivot_offset = _result_label.size * 0.5

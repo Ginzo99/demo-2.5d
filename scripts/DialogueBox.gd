@@ -26,6 +26,9 @@ static var _reopen_cooldown_msec: int = 400
 @export var uppercase_speaker: bool = true
 ## Multiplica el tamaño de subtítulos de Ajustes (las fuentes pixel tienen ojo pequeño).
 @export var font_size_scale: float = 1.15
+## Con letra grande el cuadro crece para que quepan al menos estas líneas (sin pasar de max_box_ratio de la pantalla).
+@export var min_visible_lines: int = 3
+@export var max_box_ratio: float = 0.42
 
 @export_group("Ritmo del texto")
 @export var chars_per_second: float = 45.0
@@ -62,6 +65,8 @@ static var _reopen_cooldown_msec: int = 400
 @export_group("Audio")
 @export var typing_sfx: AudioStream
 @export var typing_sfx_every: int = 2
+## Suena al pasar a la siguiente línea (o cerrar el cuadro).
+@export var advance_sfx: AudioStream
 
 var _lines: Array[Dictionary] = []
 var _index: int = -1
@@ -76,6 +81,7 @@ var _focus_target: Node3D = null
 var _anim_tween: Tween
 var _base_offset_top: float = 0.0
 var _base_offset_bottom: float = 0.0
+var _min_box_height: float = 0.0
 
 
 func _ready() -> void:
@@ -95,6 +101,7 @@ func _ready() -> void:
 		return
 	_base_offset_top = panel.offset_top
 	_base_offset_bottom = panel.offset_bottom
+	_min_box_height = _base_offset_bottom - _base_offset_top
 	if image_view != null:
 		image_view.hide()
 	hide()
@@ -198,6 +205,8 @@ func _input(event: InputEvent) -> void:
 		_finish_typing()
 		_lock_input(advance_input_delay)
 	else:
+		if advance_sfx != null:
+			AudioManager.play_sfx(advance_sfx, -4.0, 0.8, 0.04)
 		_next_line()
 
 
@@ -243,6 +252,7 @@ func _show_line(index: int) -> void:
 	if speaker_plate != null:
 		speaker_plate.visible = not speaker.is_empty()
 	text_label.text = str(line.get("text", ""))
+	_paginate(index)
 	_parsed_text = text_label.get_parsed_text()
 	_total_chars = _parsed_text.length()
 	text_label.visible_characters = 0
@@ -251,6 +261,74 @@ func _show_line(index: int) -> void:
 	_is_typing = true
 	continue_indicator.visible = false
 	line_started.emit(index, speaker)
+
+
+## Si el texto no cabe en el cuadro (subtítulos grandes), lo parte en varios cuadros seguidos del mismo
+## hablante, cortando por frases cuando se puede y si no por palabras.
+func _paginate(index: int) -> void:
+	var full: String = text_label.text
+	# Con el cuadro oculto el contenedor aún no ha colocado la etiqueta: se le da ya su tamaño final.
+	var frame: Control = text_label.get_parent() as Control
+	if frame is PanelContainer:
+		var style: StyleBox = frame.get_theme_stylebox("panel")
+		text_label.size = frame.size - (style.get_minimum_size() if style != null else Vector2.ZERO)
+	if _fits(full):
+		return
+	var words: PackedStringArray = full.split(" ", false)
+	if words.size() < 2:
+		return
+	# Máximo de palabras que caben (búsqueda binaria; siempre al menos una).
+	var low: int = 1
+	var high: int = words.size() - 1
+	while low < high:
+		var mid: int = (low + high + 1) / 2
+		if _fits(" ".join(words.slice(0, mid))):
+			low = mid
+		else:
+			high = mid - 1
+	var cut: int = low
+	# Mejor cortar tras un final de frase (o coma) si no deja el cuadro casi vacío.
+	for marks: String in [".!?…)", ",;:"]:
+		var found: bool = false
+		for i: int in range(cut, maxi(cut / 2, 1) - 1, -1):
+			if marks.contains(words[i - 1].right(1)):
+				cut = i
+				found = true
+				break
+		if found:
+			break
+	var first: String = _page_text(words, cut, true)
+	while cut > 1 and not _fits(first):
+		cut -= 1
+		first = _page_text(words, cut, true)
+	var rest: String = _page_text(words, cut, false)
+	var extra: Dictionary = (_lines[index] as Dictionary).duplicate()
+	extra["text"] = rest
+	_lines[index]["text"] = first
+	_lines.insert(index + 1, extra)
+	text_label.text = first
+
+
+## Trozo de las palabras: las primeras `cut` (head) o el resto. Un pensamiento entre «( )» partido mantiene
+## los paréntesis en cada cuadro.
+func _page_text(words: PackedStringArray, cut: int, head: bool) -> String:
+	var thought: bool = words[0].begins_with("(") and words[words.size() - 1].ends_with(")")
+	# Si se corta al final de una frase no hacen falta puntos suspensivos.
+	var clean_cut: bool = LONG_PAUSE_CHARS.contains(words[cut - 1].right(1))
+	if head:
+		var first: String = " ".join(words.slice(0, cut))
+		if thought and not first.ends_with(")"):
+			first += ")" if clean_cut else "…)"
+		return first
+	var rest: String = " ".join(words.slice(cut))
+	if thought and not rest.begins_with("("):
+		rest = ("(" if clean_cut else "(…") + rest
+	return rest
+
+
+func _fits(candidate: String) -> bool:
+	text_label.text = candidate
+	return text_label.get_content_height() <= text_label.size.y + 0.5
 
 
 func _finish_typing() -> void:
@@ -327,21 +405,45 @@ func _apply_font_size(font_size: int) -> void:
 	text_label.add_theme_font_size_override("normal_font_size", scaled)
 	text_label.add_theme_font_size_override("bold_font_size", scaled)
 	text_label.add_theme_font_size_override("italics_font_size", scaled)
+	_fit_box_height(scaled)
+
+
+## Alto del cuadro según el tamaño de letra (lo que no quepa igualmente se pasa a otro cuadro, ver _paginate).
+func _fit_box_height(font_px: int) -> void:
+	if panel == null or _min_box_height <= 0.0:
+		return
+	var font: Font = text_label.get_theme_font("normal_font")
+	var line_h: float = font.get_height(font_px) + float(text_label.get_theme_constant("line_separation"))
+	var frame: Control = text_label.get_parent() as Control
+	var margins: float = 0.0
+	if frame is PanelContainer and frame.get_theme_stylebox("panel") != null:
+		margins = frame.get_theme_stylebox("panel").get_minimum_size().y
+	var wanted: float = ceilf(line_h * float(min_visible_lines) + margins + 4.0)
+	var limit: float = panel.get_viewport_rect().size.y * max_box_ratio
+	var height: float = clampf(wanted, _min_box_height, maxf(limit, _min_box_height))
+	_base_offset_top = _base_offset_bottom - height
+	if _anim_tween == null or not _anim_tween.is_running():
+		panel.offset_top = _base_offset_top
+		panel.offset_bottom = _base_offset_bottom
 
 
 func _on_setting_changed(section: String, key: String, value: Variant) -> void:
 	if section == "subtitles" and key == "font_size":
 		_apply_font_size(int(value))
+		# El cuadro abierto se vuelve a partir con el nuevo tamaño.
+		if _is_active and _index >= 0:
+			_show_line(_index)
 
 
 ## Convierte ["Texto", "Hablante::Texto"] en líneas para start_dialogue().
 static func build_lines(source: PackedStringArray, default_speaker: String) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	for key: String in source:
+	# A partir de la 2ª vuelta del bucle, cada grupo de claves usa su variante (_LP2, _LP3...) si existe.
+	for key: String in LoopText.resolve(source):
 		if key.strip_edges().is_empty():
 			continue
 		var raw: String = TranslationServer.translate(key)
-		var speaker: String = default_speaker
+		var speaker: String = TranslationServer.translate(default_speaker) # Admite claves (SPK_...).
 		var text: String = raw
 		var sep: int = raw.find(SPEAKER_SEPARATOR)
 		if sep != -1:

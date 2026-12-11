@@ -22,6 +22,8 @@ signal mom_talk_finished
 ## La pone mamá al mandarle a lavarse los dientes (enciende la flecha del baño).
 @export var teeth_flag: String = "teeth_task"
 @export var item_id: String = "frozen_pizza"
+## Con cualquiera de estas flags la escena de la pizza ya no está disponible (solo es del prólogo).
+@export var blocked_by_flags: PackedStringArray = PackedStringArray(["chapter1_started", "bread_bought"])
 
 @export_group("Nodos")
 @export var player: PlayerController
@@ -43,6 +45,8 @@ signal mom_talk_finished
 @export var microwave_glow: Node3D
 ## Mamá: se acerca al terminar de comer (opcional).
 @export var mom: NPCWalker
+## Flechas guía de la pizza: se ocultan cuando la escena está bloqueada.
+@export var arrows: Array[GuideArrow] = []
 
 @export_group("Tiempos")
 @export var heat_time: float = 4.0
@@ -53,44 +57,22 @@ signal mom_talk_finished
 
 @export_group("Textos")
 @export var speaker: String = "Evan"
-@export var fridge_lines: PackedStringArray = PackedStringArray([
-	"(A ver, el congelador... guisantes, hielo, más guisantes...)",
-	"(¡Aquí está! Pizza de pepperoni.)",
-])
-@export var microwave_lines: PackedStringArray = PackedStringArray([
-	"(Al microondas.)",
-	"(Ya sé que mucha gente dice que así sabe fatal, que se queda blanda...)",
-	"(...pero a mí me gusta más así. Y punto.)",
-])
-@export var ding_lines: PackedStringArray = PackedStringArray([
-	"(¡Lista!)",
-	"(Cuidado, cuidado... que quema.)",
-])
-@export var eat_lines: PackedStringArray = PackedStringArray([
-	"(Blandita, calentita... perfecta.)",
-	"(Que digan lo que quieran. Esto es alta cocina.)",
-])
+@export var fridge_lines: PackedStringArray = PackedStringArray()
+@export var microwave_lines: PackedStringArray = PackedStringArray()
+@export var ding_lines: PackedStringArray = PackedStringArray()
+@export var eat_lines: PackedStringArray = PackedStringArray()
 ## Imágenes del minijuego de comer, de pizza entera a plato vacío.
 @export var eat_frames: Array[Texture2D] = []
 ## Formato «Hablante::Texto».
-@export var mom_lines: PackedStringArray = PackedStringArray([
-	"Mamá::¿Ya está? Madre mía, si no has dejado ni las migas.",
-	"Evan::Estaba buenísima.",
-	"Mamá::Pues ahora, a lavarte los dientes y a la cama.",
-	"Evan::Pero si no tengo sueño... He dormido todo el día.",
-	"Mamá::Ya, ya. Precisamente por eso. Mañana hay clase y no quiero que te acuestes tarde.",
-	"Mamá::Venga: dientes y a dormir. Buenas noches, cariño.",
-	"Evan::...Buenas noches, mamá.",
-])
+@export var mom_lines: PackedStringArray = PackedStringArray()
 
 @export_group("Audio")
-@export var fridge_sfx: AudioStream
-@export var microwave_start_sfx: AudioStream
+@export var fridge_sfx: AudioStream = preload("res://assets/audio/sfx/fridge_open.ogg")
+@export var microwave_start_sfx: AudioStream = preload("res://assets/audio/sfx/microwave_start.ogg")
 ## Zumbido mientras calienta (opcional, se reproduce y para aquí).
 @export var hum_player: Node
-@export var ding_sfx: AudioStream
-@export var bite_sfx: AudioStream
-
+@export var ding_sfx: AudioStream = preload("res://assets/audio/sfx/microwave_ding.ogg")
+@export var bite_sfx: AudioStream = preload("res://assets/audio/sfx/bite.ogg")
 var _running: bool = false
 
 
@@ -112,8 +94,12 @@ func _flag(key: String) -> bool:
 
 ## Habilita cada acción solo en su paso de la historia.
 func _refresh() -> void:
-	var fridge_step: bool = _flag(task_flag) and not _flag(taken_flag)
-	var micro_step: bool = _flag(taken_flag) and not _flag(heating_flag) and not _flag(done_flag)
+	var blocked: bool = _is_blocked()
+	var fridge_step: bool = _flag(task_flag) and not _flag(taken_flag) and not blocked
+	var micro_step: bool = _flag(taken_flag) and not _flag(heating_flag) and not _flag(done_flag) and not blocked
+	for arrow: GuideArrow in arrows:
+		if arrow != null:
+			arrow.suppress(blocked)
 	if fridge_action != null:
 		fridge_action.enabled = fridge_step and not _running
 	if microwave_action != null:
@@ -124,6 +110,13 @@ func _refresh() -> void:
 	for it: Interactable in microwave_blocked:
 		if it != null:
 			it.enabled = not micro_step
+
+
+func _is_blocked() -> bool:
+	for key: String in blocked_by_flags:
+		if _flag(key):
+			return true
+	return false
 
 
 ## Si se guardó a mitad del microondas, se vuelve al paso anterior (pizza en la mano).

@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/classroom/classroom_plaster.png" id="1_2fc2g"]
+[ext_resource type="Texture2D" path="res://assets/textures/classroom/classroom_plaster_n.png" id="2_t4p7w"]
+
+[resource]
+resource_name = "classroom_plaster"
+albedo_texture = ExtResource("1_2fc2g")
+metallic_specular = 0.3
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_t4p7w")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

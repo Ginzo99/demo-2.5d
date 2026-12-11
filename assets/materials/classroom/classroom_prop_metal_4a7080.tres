@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/classroom/classroom_metal.png" id="1_k5rol"]
+[ext_resource type="Texture2D" path="res://assets/textures/classroom/classroom_metal_n.png" id="2_vfqj5"]
+
+[resource]
+resource_name = "classroom_prop_metal_4a7080"
+albedo_color = Color(0.2901961, 0.4392157, 0.5019608, 1)
+albedo_texture = ExtResource("1_k5rol")
+metallic_specular = 0.3
+roughness = 0.9
+normal_enabled = true
+normal_texture = ExtResource("2_vfqj5")
+uv1_triplanar = true
+texture_filter = 2

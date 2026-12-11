@@ -1,0 +1,53 @@
+Efectos de sonido (SFX) - Licencia CC0 1.0 (dominio público)
+http://creativecommons.org/publicdomain/zero/1.0/
+
+Origen: Kenney (www.kenney.nl) - el crédito no es obligatorio, pero se agradece.
+  - Impact Sounds (1.0):    footstep_wood_1..3 (footstep_wood_000..002)
+                            footstep_tile_1..3 (footstep_concrete_000/002/004, filtro paso alto)
+  - RPG Audio:              footstep_asphalt_1..3 (footstep00/01/03, filtro paso bajo)
+                            door_open (doorOpen_1), door_close (doorClose_4), interact (bookFlip3)
+  - Interface Sounds (1.0): dialogue_blip (tick_002)
+
+Procesado: mono 44,1 kHz, silencio inicial recortado, fundido de 20 ms y pico normalizado a -1 dBFS (ffmpeg).
+
+Interfaz (menús, ajustes, inventario):
+  - Interface Sounds (1.0): ui_move (select_001), ui_confirm (toggle_002), ui_back (back_002),
+                            ui_toggle (switch_003), ui_slider (tick_001), ui_open (open_001), ui_close (close_001)
+  - RPG Audio:              inventory_open (cloth1), inventory_close (cloth2), ui_tab (bookFlip2)
+
+== Ampliación (todos CC0 / dominio público, sin atribución obligatoria) ==
+Freesound.org (licencia Creative Commons 0, comprobada en cada página):
+  ambience/amb_school_hallway  <- kyles #629920 "high school hallway light crowd..." (bucle 50 s)
+  ambience/bus_engine_loop     <- kyles #451668 "school bus truck ext idle engine close2" (bucle)
+  ambience/bus_interior_loop   <- ivolipa #264440 "bus_interior_highway_2" (bucle)
+  bus_arrive_brake             <- kyles #454420 "bus coach ext pull up brake air release idle"
+  paper_move_1..3              <- eyesonlegs #464302 "PaperSlide"
+  paper_move_4                 <- scholzi982 #566189 "Pickup_Note_01"
+  paper_crumple                <- razrox #197179 "Paper Crumpled 001"
+  bite                         <- wadaltmon #275015 "Bite (Apple)"
+  munch                        <- Kodack #256311 "Munching Food"
+  microwave_start              <- vcspran #344600 "Microwaving_Food_Start"
+  microwave_ding               <- wormer2 #699188 "Microwave Ding"
+  fridge_open                  <- babuhr #513340 "Fridge door1"
+  brush_teeth                  <- esperri #119129 "Brushing Teeth 1"
+  chair_scrape, chair_place    <- harrietniamh #219677 "Wooden Chair Move"
+  backpack_zip                 <- Nox_Sound #519477 "Foley_Bag_Backpack_Zipper_Mono"
+  school_bell                  <- #378394 "School bell" (usuario eliminado, CC0)
+  toilet_flush                 <- lorenzgillner #274448 "Toilet Flushing"
+  lamp_click                   <- Mindloop #253659 "StandardLamp-Switch"
+  pc_boot                      <- Fewes #170658 "CPU fan startup and shutdown"
+  bench_sit                    <- kyles #454378 "wood creak low sit down on loose park bench"
+  flee_run                     <- Rudmer_Rotteveel #316923 "Footsteps Running Away Fading 1"
+  teacher_steps                <- felix.blume #413910 "Footsteps aproching over wooden floor"
+Kenney.nl (CC0):
+  pc_click (Interface click_002), surprise (pluck_002), chalk_erase (scratch_003), task_done (confirmation_002),
+  battle_menu (select_003), pushbar_miss (error_004), pickup (RPG handleSmallLeather), homework_pack (bookPlace2),
+  sit_cloth (cloth3), give_item (cloth4), battle_hit (Impact impactPunch_medium_001), pushbar_hit (impactSoft_heavy_001),
+  battle_faint (Digital lowDown), battle_summon (phaserUp4), pushbar_perfect (Music Jingles PIZZI07),
+  pushbar_fail (PIZZI03), ambush_sting (HIT05), studio_jingle (STEEL00).
+Propios (sintetizados con ffmpeg): bus_door (aire neumático + golpe Kenney impactMetal_light_002), bus_brake.
+  camera_shutter               <- akonze #157812 "DSLR Camera Click" (Freesound, CC0)
+  blanket_pull                 <- AntoineRomo #587036 "Bed sheets" (Freesound, CC0)
+  blanket_stir                 <- MootMcnoodles #444405 "Sheets Rustling" (Freesound, CC0)
+  bed_creak                    <- MootMcnoodles #444389 "Bed creak" (Freesound, CC0)
+  thought_advance              <- derivado de ui_move (Kenney select_001, CC0), más grave y filtrado

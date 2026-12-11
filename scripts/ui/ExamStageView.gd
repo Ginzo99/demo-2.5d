@@ -38,12 +38,12 @@ const FORMULA_SPOTS: PackedVector2Array = [
 	Vector2(310, 406), Vector2(880, 420), Vector2(40, 78), Vector2(1000, 74), Vector2(306, 500), Vector2(878, 512),
 	Vector2(40, 668), Vector2(912, 628),
 ]
-const TEACHER_IDLE: PackedStringArray = ["Silencio.", "La vista en SU hoja.", "Mmm.", "El reloj corre."]
-const TEACHER_GOOD: PackedStringArray = ["¿Está copiando?", "Interesante...", "No me lo creo.", "Siga. Siga."]
-const TEACHER_BAD: PackedStringArray = ["Eso no es una x.", "Qué lástima.", "Lo estoy viendo.", "Respire, Evan."]
-const DANIEL_IDLE: PackedStringArray = ["(tose, tose)", "Yo puse C.", "¿Qué era π?"]
-const DANIEL_GOOD: PackedStringArray = ["¡DALE!", "¡Máquina!", "Pásame esa.", "¡Estás on fire!"]
-const DANIEL_BAD: PackedStringArray = ["Uy...", "Tranqui.", "No mires atrás.", "Yo voy peor."]
+const TEACHER_IDLE: PackedStringArray = ["EXAM_T_IDLE_1", "EXAM_T_IDLE_2", "EXAM_T_IDLE_3", "EXAM_T_IDLE_4"]
+const TEACHER_GOOD: PackedStringArray = ["EXAM_T_GOOD_1", "EXAM_T_GOOD_2", "EXAM_T_GOOD_3", "EXAM_T_GOOD_4"]
+const TEACHER_BAD: PackedStringArray = ["EXAM_T_BAD_1", "EXAM_T_BAD_2", "EXAM_T_BAD_3", "EXAM_T_BAD_4"]
+const DANIEL_IDLE: PackedStringArray = ["EXAM_D_IDLE_1", "EXAM_D_IDLE_2", "EXAM_D_IDLE_3"]
+const DANIEL_GOOD: PackedStringArray = ["EXAM_D_GOOD_1", "EXAM_D_GOOD_2", "EXAM_D_GOOD_3", "EXAM_D_GOOD_4"]
+const DANIEL_BAD: PackedStringArray = ["EXAM_D_BAD_1", "EXAM_D_BAD_2", "EXAM_D_BAD_3", "EXAM_D_BAD_4"]
 
 @export var teacher_portrait: Texture2D = preload("res://assets/sprites/classroom/portrait_harris.png")
 @export var daniel_portrait: Texture2D = preload("res://assets/sprites/classroom/portrait_daniel.png")
@@ -63,8 +63,8 @@ var _judge_color: Color = GOLD
 var _judge_age: float = 9.0
 var _banner_text: String = ""
 var _banner_age: float = 9.0
-var _teacher_line: String = "Pueden empezar."
-var _daniel_line: String = "Suerte, tío."
+var _teacher_line: String = "EXAM_T_START"
+var _daniel_line: String = "EXAM_D_START"
 var _teacher_hop: float = 0.0
 var _daniel_hop: float = 0.0
 var _chatter_left: float = 4.0
@@ -100,8 +100,8 @@ func open() -> void:
 	_judge_age = 9.0
 	_banner_age = 9.0
 	_particles.clear()
-	_teacher_line = "Pueden empezar."
-	_daniel_line = "Suerte, tío."
+	_teacher_line = "EXAM_T_START"
+	_daniel_line = "EXAM_D_START"
 	_chatter_left = 4.0
 	_stamped = false
 	_verdict_played = false
@@ -115,17 +115,17 @@ func _on_lane_pressed(lane: int) -> void:
 
 func _on_note_hit(lane: int, perfect: bool) -> void:
 	_burst[lane] = 1.0
-	_judge("¡PERFECTO!" if perfect else "BIEN", GOLD if perfect else Color("9fe8ff"))
+	_judge("EXAM_JUDGE_PERFECT" if perfect else "EXAM_JUDGE_GOOD", GOLD if perfect else Color("9fe8ff"))
 	_sparks(Vector2(_lane_x(float(lane), 1.0), HIT_Y), LANE_COLORS[lane], 22 if perfect else 12)
 	_combo_pop = 1.0
 	var combo: int = _game.get_combo()
 	if combo > 0 and combo % 10 == 0:
-		_banner("¡RACHA DE %d!  x%d" % [combo, _game.get_multiplier()])
+		_banner(tr("EXAM_STREAK_BANNER") % [combo, _game.get_multiplier()])
 		_react(TEACHER_GOOD, DANIEL_GOOD)
 
 
 func _on_note_missed(_lane: int) -> void:
-	_judge("BORRÓN", RED)
+	_judge("EXAM_JUDGE_MISS", RED)
 	_shake = 1.0
 	_bad_flash = 1.0
 	if _game.get_misses() % 3 == 1:
@@ -134,16 +134,16 @@ func _on_note_missed(_lane: int) -> void:
 
 func _on_stray(_lane: int) -> void:
 	_shake = maxf(_shake, 0.5)
-	_judge("TACHÓN", Color("ff8d6a"))
+	_judge("EXAM_JUDGE_CROSS", Color("ff8d6a"))
 
 
 func _on_hold_ended(lane: int, complete: bool) -> void:
 	if complete:
-		_judge("¡SUBRAYADO!", Color("c9a2ff"))
+		_judge("EXAM_JUDGE_HOLD", Color("c9a2ff"))
 		_burst[lane] = 1.0
 		_sparks(Vector2(_lane_x(float(lane), 1.0), HIT_Y), Color("e5d4ff"), 18)
 	else:
-		_judge("A MEDIAS", Color("ff8d6a"))
+		_judge("EXAM_JUDGE_HALF", Color("ff8d6a"))
 
 
 func _on_question_changed(index: int) -> void:
@@ -152,8 +152,8 @@ func _on_question_changed(index: int) -> void:
 
 func _on_graded(grade: int) -> void:
 	_particles.clear()
-	_teacher_line = "Entreguen." if grade >= 5 else "Hablaremos."
-	_daniel_line = "¿Qué has sacado?"
+	_teacher_line = "EXAM_T_END_PASS" if grade >= 5 else "EXAM_T_END_FAIL"
+	_daniel_line = "EXAM_D_END"
 
 
 func _judge(text: String, color: Color) -> void:
@@ -336,7 +336,7 @@ func _chalk_doodles(tint: Color) -> void:
 
 func _draw_header() -> void:
 	_card(Rect2(380.0, 14.0, 520.0, 74.0))
-	_text("EXAMEN FINAL · MATEMÁTICAS 3ºB", Vector2(380.0, 44.0), 28, INK, 520.0)
+	_text("EXAM_HEADER", Vector2(380.0, 44.0), 28, INK, 520.0)
 	var start: float = 404.0
 	var progress: float = _game.get_progress()
 	for i: int in 3:
@@ -346,7 +346,7 @@ func _draw_header() -> void:
 		# Subrayado con fluorescente.
 		draw_rect(Rect2(cell.position, Vector2(cell.size.x * filled, cell.size.y)), Color(LANE_COLORS[[1, 2, 3][i]], 0.7))
 		draw_rect(cell, PEN, false, 2.0)
-		_text("Pregunta %d" % (i + 1), Vector2(cell.position.x, 72.0), 20, INK, cell.size.x)
+		_text(tr("EXAM_QUESTION_N") % (i + 1), Vector2(cell.position.x, 72.0), 20, INK, cell.size.x)
 
 
 # ------------------------------------------------------------- Pista
@@ -491,7 +491,7 @@ func _draw_receptors() -> void:
 func _draw_scoreboard() -> void:
 	var x: float = 34.0 - (1.0 - ease(_open, 0.35)) * 340.0
 	_card(Rect2(x, 110.0, 270.0, 100.0))
-	_text("PUNTOS", Vector2(x, 140.0), 22, PEN, 270.0, TITLE_FONT)
+	_text("EXAM_POINTS_LABEL", Vector2(x, 140.0), 22, PEN, 270.0, TITLE_FONT)
 	_text("%07d" % roundi(_shown_score), Vector2(x, 194.0), 58, INK, 270.0)
 
 	# Racha en un pósit que da saltos.
@@ -503,15 +503,15 @@ func _draw_scoreboard() -> void:
 	draw_rect(Rect2(local.position + Vector2(8.0, 10.0), local.size), Color(0.0, 0.0, 0.0, 0.35))
 	draw_rect(local, GOLD if combo < 20 else Color("ff9e54"))
 	draw_rect(Rect2(-34.0, local.position.y - 12.0, 68.0, 24.0), Color(1.0, 1.0, 1.0, 0.6))
-	_text("RACHA", Vector2(local.position.x, -50.0), 26, INK, note.size.x, TITLE_FONT)
+	_text("EXAM_COMBO", Vector2(local.position.x, -50.0), 26, INK, note.size.x, TITLE_FONT)
 	_text(str(combo), Vector2(local.position.x, 40.0), 110, INK if combo < 10 else RED, note.size.x)
-	_text("multiplicador x%d" % _game.get_multiplier(), Vector2(local.position.x, 76.0), 26, INK, note.size.x)
+	_text(tr("EXAM_MULTIPLIER") % _game.get_multiplier(), Vector2(local.position.x, 76.0), 26, INK, note.size.x)
 	_pop()
 
 	# Termómetro de la nota que llevas.
 	var live: int = _game.get_live_grade()
 	_card(Rect2(x, 470.0, 270.0, 132.0))
-	_text("NOTA PREVISTA", Vector2(x, 500.0), 18, PEN, 270.0, TITLE_FONT)
+	_text("EXAM_LIVE_GRADE", Vector2(x, 500.0), 18, PEN, 270.0, TITLE_FONT)
 	for i: int in 10:
 		var cell: Rect2 = Rect2(x + 16.0 + 24.0 * float(i), 512.0 + 18.0 - 2.0 * float(i), 20.0, 24.0 + 2.0 * float(i))
 		var tone: Color = _grade_color(i + 1)
@@ -595,12 +595,12 @@ func _draw_countdown() -> void:
 		var slate: Rect2 = Rect2(390.0, 180.0, 500.0, 220.0)
 		draw_rect(slate, BOARD.darkened(0.25))
 		_wood_frame(slate, 14.0)
-		_outlined("¡A EXAMEN!", Vector2(390.0, 244.0), 46, GOLD, 500.0)
-		_text("Pulsa la flecha cuando la ficha", Vector2(390.0, 292.0), 30, CHALK, 500.0)
-		_text("llegue a la línea.", Vector2(390.0, 320.0), 30, CHALK, 500.0)
-		_text("Si tiene cola, ¡mantén pulsado!", Vector2(390.0, 366.0), 30, Color("ffe08a"), 500.0)
+		_outlined("EXAM_INTRO_TITLE", Vector2(390.0, 244.0), 46, GOLD, 500.0)
+		_text("EXAM_INTRO_1", Vector2(390.0, 292.0), 30, CHALK, 500.0)
+		_text("EXAM_INTRO_2", Vector2(390.0, 320.0), 30, CHALK, 500.0)
+		_text("EXAM_INTRO_3", Vector2(390.0, 366.0), 30, Color("ffe08a"), 500.0)
 		return
-	var message: String = "¡YA!" if beats_left <= 0 else str(beats_left)
+	var message: String = "EXAM_GO" if beats_left <= 0 else str(beats_left)
 	var phase: float = fposmod(left / beat, 1.0)
 	_push(Vector2(CENTER_X, 300.0), 0.0, 1.0 + phase * phase * 0.7)
 	_outlined(message, Vector2(-300.0, 50.0), 150, GOLD if beats_left <= 0 else CHALK, 600.0)
@@ -632,12 +632,12 @@ func _draw_report() -> void:
 	for corner: float in [sheet.position.x - 30.0, sheet.end.x - 70.0]:
 		draw_rect(Rect2(corner, sheet.position.y - 12.0, 100.0, 30.0), TAPE)
 	var y: float = sheet.position.y
-	_text("BOLETÍN DE EXAMEN", Vector2(sheet.position.x, y + 58.0), 40, INK, sheet.size.x, TITLE_FONT)
-	_text("Alumno: Evan     Asignatura: Matemáticas     Curso: 3ºB", Vector2(sheet.position.x, y + 94.0), 28, Color("3a4a8a"), sheet.size.x)
+	_text("EXAM_REPORT_TITLE", Vector2(sheet.position.x, y + 58.0), 40, INK, sheet.size.x, TITLE_FONT)
+	_text("EXAM_REPORT_HEADER", Vector2(sheet.position.x, y + 94.0), 28, Color("3a4a8a"), sheet.size.x)
 
 	var total: int = _game.get_notes().size()
-	var rows: Array[Array] = [["Perfectas", _game.get_perfects(), Color("2f9a54")], ["Bien", _game.get_goods(), Color("2f7ac0")],
-			["Borrones", _game.get_misses(), RED]]
+	var rows: Array[Array] = [["EXAM_ROW_PERFECT", _game.get_perfects(), Color("2f9a54")], ["EXAM_ROW_GOOD", _game.get_goods(), Color("2f7ac0")],
+			["EXAM_ROW_MISS", _game.get_misses(), RED]]
 	for i: int in rows.size():
 		var shown: float = ease(clampf((t - 0.5 - 0.3 * float(i)) / 0.5, 0.0, 1.0), 0.5)
 		var at: Vector2 = Vector2(sheet.position.x + 90.0, y + 176.0 + 68.0 * float(i))
@@ -647,11 +647,11 @@ func _draw_report() -> void:
 		draw_rect(Rect2(at.x, at.y + 12.0, 300.0, 18.0), INK, false, 2.0)
 		_text(str(roundi(float(int(rows[i][1])) * shown)), Vector2(at.x + 190.0, at.y), 36, rows[i][2] as Color, 110.0)
 	var extra: float = ease(clampf((t - 1.4) / 0.5, 0.0, 1.0), 0.5)
-	_text("Mejor racha: %d" % roundi(float(_game.get_best_combo()) * extra), Vector2(sheet.position.x + 90.0, y + 400.0), 34, INK, -1.0)
-	_text("Puntos: %d" % roundi(float(_game.get_score()) * extra), Vector2(sheet.position.x + 90.0, y + 440.0), 34, INK, -1.0)
+	_text(tr("EXAM_BEST_STREAK") % roundi(float(_game.get_best_combo()) * extra), Vector2(sheet.position.x + 90.0, y + 400.0), 34, INK, -1.0)
+	_text(tr("EXAM_POINTS") % roundi(float(_game.get_score()) * extra), Vector2(sheet.position.x + 90.0, y + 440.0), 34, INK, -1.0)
 
 	var center: Vector2 = Vector2(sheet.position.x + 578.0, y + 300.0)
-	_text("NOTA", Vector2(center.x - 100.0, center.y - 130.0), 36, INK, 200.0, TITLE_FONT)
+	_text("EXAM_GRADE", Vector2(center.x - 100.0, center.y - 130.0), 36, INK, 200.0, TITLE_FONT)
 	draw_arc(center, 106.0, 0.0, TAU, 64, Color(INK, 0.18), 3.0)
 	if t < 2.0:
 		var rolling: int = 1 + int(_clock * 18.0) % 10
@@ -670,29 +670,29 @@ func _draw_report() -> void:
 			_push(Vector2(center.x, center.y + 168.0), -0.05, pop)
 			_outlined(_verdict(grade), Vector2(-200.0, 0.0), 40, tone.lightened(0.15), 400.0)
 			_pop()
-			_text("Mr. Harris: «%s»" % _comment(grade), Vector2(sheet.position.x, y + 556.0), 32, Color("8a3a3a"), sheet.size.x)
+			_text(tr("EXAM_HARRIS_SAYS") % tr(_comment(grade)), Vector2(sheet.position.x, y + 556.0), 32, Color("8a3a3a"), sheet.size.x)
 	if t > 3.2 and fmod(t, 0.9) < 0.62:
-		_text("[Espacio]  Entregar el examen", Vector2(sheet.position.x, y + 610.0), 32, INK, sheet.size.x)
+		_text("EXAM_HAND_IN", Vector2(sheet.position.x, y + 610.0), 32, INK, sheet.size.x)
 
 
 func _verdict(grade: int) -> String:
 	if grade >= 9:
-		return "SOBRESALIENTE"
+		return "EXAM_VERDICT_A"
 	if grade >= 7:
-		return "NOTABLE"
+		return "EXAM_VERDICT_B"
 	if grade >= 5:
-		return "APROBADO"
-	return "SUSPENSO"
+		return "EXAM_VERDICT_C"
+	return "EXAM_VERDICT_F"
 
 
 func _comment(grade: int) -> String:
 	if grade >= 9:
-		return "Revisaré las cámaras."
+		return "EXAM_COMMENT_A"
 	if grade >= 7:
-		return "Bien. No se emocione."
+		return "EXAM_COMMENT_B"
 	if grade >= 5:
-		return "Por los pelos."
-	return "Venga a verme."
+		return "EXAM_COMMENT_C"
+	return "EXAM_COMMENT_F"
 
 
 # ------------------------------------------------------------- Primitivas
@@ -741,9 +741,9 @@ func _arrow(center: Vector2, lane: int, radius: float, color: Color) -> void:
 ## Texto centrado en `width` a partir de `pos` (línea base); con width -1, alineado a la izquierda.
 func _text(message: String, pos: Vector2, font_size: int, color: Color, width: float, font: Font = BODY_FONT) -> void:
 	var align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER if width > 0.0 else HORIZONTAL_ALIGNMENT_LEFT
-	draw_string(font, pos, message, align, width, font_size, color)
+	draw_string(font, pos, tr(message), align, width, font_size, color)
 
 
 func _outlined(message: String, pos: Vector2, font_size: int, color: Color, width: float) -> void:
-	draw_string_outline(TITLE_FONT, pos, message, HORIZONTAL_ALIGNMENT_CENTER, width, font_size, 14, Color(INK, color.a))
-	draw_string(TITLE_FONT, pos, message, HORIZONTAL_ALIGNMENT_CENTER, width, font_size, color)
+	draw_string_outline(TITLE_FONT, pos, tr(message), HORIZONTAL_ALIGNMENT_CENTER, width, font_size, 14, Color(INK, color.a))
+	draw_string(TITLE_FONT, pos, tr(message), HORIZONTAL_ALIGNMENT_CENTER, width, font_size, color)

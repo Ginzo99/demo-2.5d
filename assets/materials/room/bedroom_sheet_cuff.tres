@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/bedroom/bedroom_sheet_cuff.png" id="1_albedo"]
+[ext_resource type="Texture2D" path="res://assets/textures/bedroom/bedroom_sheet_cuff_n.png" id="9_normal"]
+
+[resource]
+resource_name = "bedroom_sheet_cuff"
+cull_mode = 2
+albedo_texture = ExtResource("1_albedo")
+roughness = 0.95
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("9_normal")
+texture_filter = 2

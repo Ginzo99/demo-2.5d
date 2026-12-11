@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/ItemData.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/ui/items/icon_bread.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_data")
+id = "bread"
+display_name = "ITEM_BREAD_NAME"
+icon = ExtResource("2_icon")
+can_drop = false
+description = "ITEM_BREAD_DESC"
+speaker = "Evan"
+pickup_lines = PackedStringArray("ITEM_BREAD_PICK_01", "ITEM_BREAD_PICK_02")
+view_lines = PackedStringArray("ITEM_BREAD_VIEW_01")

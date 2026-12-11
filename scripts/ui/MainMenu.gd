@@ -11,8 +11,7 @@ extends Control
 @export_group("Logo del estudio")
 ## Sale solo al arrancar el juego, no al volver al menú. Vacío = sin logo.
 @export var studio_logo: Texture2D = preload("res://assets/ui/studio_logo.png")
-@export var studio_jingle: AudioStream
-
+@export var studio_jingle: AudioStream = preload("res://assets/audio/sfx/studio_jingle.ogg")
 @export_group("Intro")
 ## Espera antes de que aparezca el título (el flexo se enciende primero).
 @export var title_delay: float = 0.7
@@ -158,8 +157,8 @@ func _on_load_menu_closed() -> void:
 func _update_continue_button() -> void:
 	var count: int = SaveManager.get_saved_slots().size()
 	_continue_button.visible = count > 0
-	_continue_button.text = "Cargar partida" if count > 1 else "Continuar"
-	_new_game_button.text = "Nueva partida" if count > 0 else "Jugar"
+	_continue_button.text = tr("UI_MENU_LOAD") if count > 1 else tr("UI_MENU_CONTINUE")
+	_new_game_button.text = tr("UI_MENU_NEW_GAME") if count > 0 else tr("UI_MENU_PLAY")
 	UIFocus.link_vertical(_buttons())
 
 

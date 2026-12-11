@@ -17,16 +17,21 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/bus/driver_body.png" id="drv_body"]
 [ext_resource type="Texture2D" path="res://assets/sprites/bus/driver_head.png" id="drv_head"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kids/stand_hoodie.png" id="kid4i"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/bus/bus_ceiling.res" id="m_ceiling"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/bus/bus_door_13.res" id="m_door13"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/bus/bus_door_16.res" id="m_door16"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/bus/bus_glass_far.res" id="m_glass_far"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/bus/bus_glass_near.res" id="m_glass_near"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/bus/bus_interior.res" id="m_interior"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/bus/bus_lights.res" id="m_lights"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/bus/bus_near.res" id="m_near"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/bus/bus_roof.res" id="m_roof"]
-[ext_resource type="ArrayMesh" path="res://assets/models/props/bus/bus_shell.res" id="m_shell"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_techo_interior.res" id="m_ceiling"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_puerta_delantera.res" id="m_door13"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_puerta_central.res" id="m_door16"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_ventanas.res" id="m_glass_far"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_ventanas_cercanas.res" id="m_glass_near"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_interior.res" id="m_interior"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_asientos.res" id="m_bus_asientos"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_barras.res" id="m_bus_barras"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_conductor.res" id="m_bus_conductor"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_validadora.res" id="m_bus_validadora"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_paneles.res" id="m_bus_paneles"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_luces.res" id="m_lights"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_lateral.res" id="m_near"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_techo.res" id="m_roof"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bus_carroceria.res" id="m_shell"]
 [ext_resource type="ArrayMesh" path="res://assets/models/props/bus/bus_wheel.res" id="m_wheel"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kids/sit_phone.png" id="sit_phone"]
 [ext_resource type="Script" path="res://scripts/BusVehicle.gd" id="s_bus"]
@@ -140,6 +145,21 @@ mesh = ExtResource("m_shell")
 
 [node name="Interior" type="MeshInstance3D" parent="Body" unique_id=621548312]
 mesh = ExtResource("m_interior")
+
+[node name="Asientos" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("m_bus_asientos")
+
+[node name="Barras" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("m_bus_barras")
+
+[node name="Conductor" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("m_bus_conductor")
+
+[node name="Validadora" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("m_bus_validadora")
+
+[node name="Paneles" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("m_bus_paneles")
 
 [node name="GlassFar" type="MeshInstance3D" parent="Body" unique_id=197835495]
 cast_shadow = 0

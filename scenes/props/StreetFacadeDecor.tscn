@@ -1,0 +1,752 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/poster_gig.png" id="1_o27l8"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/ivy.png" id="2_4j8uo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/bread_0.png" id="3_los4m"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/bread_1.png" id="4_n4b70"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/bread_2.png" id="5_qc4gp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/bread_3.png" id="6_lcna1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/bread_4.png" id="7_4e7k2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/bread_5.png" id="8_vbu8r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/bread_6.png" id="9_yqh7v"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/sign_offer.png" id="10_2xdee"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/sign_bakery.png" id="11_nk30n"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/flowers.png" id="12_k2vgi"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/doorbell.png" id="13_g32de"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/shirt_red.png" id="14_ulhiw"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/shirt_blue.png" id="15_cb5q8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/shirt_yellow.png" id="16_rr6ie"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_c.png" id="17_y00aa"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_b.png" id="18_qhxui"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/poster_cat.png" id="19_mt7dn"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/manhole.png" id="20_so4vs"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/dry_leaves.png" id="21_nx5pq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2lboq"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_o27l8")
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_2y5db"]
+material = SubResource("StandardMaterial3D_2lboq")
+size = Vector2(0.5, 0.64)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cnn1e"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("2_4j8uo")
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_rpob0"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.7, 0.52)
+
+[sub_resource type="QuadMesh" id="QuadMesh_nnc2s"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.66499996, 0.494)
+
+[sub_resource type="QuadMesh" id="QuadMesh_d7ead"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.63, 0.46799996)
+
+[sub_resource type="QuadMesh" id="QuadMesh_nq2nk"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.595, 0.442)
+
+[sub_resource type="QuadMesh" id="QuadMesh_g1kcg"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.56, 0.41599998)
+
+[sub_resource type="QuadMesh" id="QuadMesh_b4xsm"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.525, 0.39)
+
+[sub_resource type="QuadMesh" id="QuadMesh_i5wcd"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.48999998, 0.364)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4m01w"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("10_2xdee")
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_pf18l"]
+material = SubResource("StandardMaterial3D_4m01w")
+size = Vector2(1.65, 0.32)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sg6af"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("11_nk30n")
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_87uog"]
+material = SubResource("StandardMaterial3D_sg6af")
+size = Vector2(2.6, 0.49)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_umrn7"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("12_k2vgi")
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_e207i"]
+material = SubResource("StandardMaterial3D_umrn7")
+size = Vector2(0.5, 0.36)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ktjds"]
+material = SubResource("StandardMaterial3D_umrn7")
+size = Vector2(0.5, 0.36)
+
+[sub_resource type="QuadMesh" id="QuadMesh_2g3hk"]
+material = SubResource("StandardMaterial3D_umrn7")
+size = Vector2(0.5, 0.36)
+
+[sub_resource type="QuadMesh" id="QuadMesh_nwmvt"]
+material = SubResource("StandardMaterial3D_umrn7")
+size = Vector2(0.5, 0.36)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ibtmb"]
+material = SubResource("StandardMaterial3D_umrn7")
+size = Vector2(0.5, 0.36)
+
+[sub_resource type="QuadMesh" id="QuadMesh_yqu6y"]
+material = SubResource("StandardMaterial3D_umrn7")
+size = Vector2(0.5, 0.36)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r8gac"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("19_mt7dn")
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_k8amu"]
+material = SubResource("StandardMaterial3D_r8gac")
+size = Vector2(0.46, 0.58)
+
+[sub_resource type="QuadMesh" id="QuadMesh_0oll4"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.7, 0.52)
+
+[sub_resource type="QuadMesh" id="QuadMesh_xti7c"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.66499996, 0.494)
+
+[sub_resource type="QuadMesh" id="QuadMesh_d0wlm"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.63, 0.46799996)
+
+[sub_resource type="QuadMesh" id="QuadMesh_585gt"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.595, 0.442)
+
+[sub_resource type="QuadMesh" id="QuadMesh_n5sfv"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.56, 0.41599998)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ngc0o"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.525, 0.39)
+
+[sub_resource type="QuadMesh" id="QuadMesh_d6ewl"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.48999998, 0.364)
+
+[sub_resource type="QuadMesh" id="QuadMesh_d28p1"]
+material = SubResource("StandardMaterial3D_cnn1e")
+size = Vector2(0.45499998, 0.33799997)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qry5j"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("20_so4vs")
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_ts8ct"]
+material = SubResource("StandardMaterial3D_qry5j")
+size = Vector2(0.62, 0.62)
+
+[sub_resource type="QuadMesh" id="QuadMesh_cwx67"]
+material = SubResource("StandardMaterial3D_qry5j")
+size = Vector2(0.62, 0.62)
+
+[sub_resource type="QuadMesh" id="QuadMesh_f45ww"]
+material = SubResource("StandardMaterial3D_qry5j")
+size = Vector2(0.62, 0.62)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ohi5o"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("21_nx5pq")
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_0jaju"]
+material = SubResource("StandardMaterial3D_ohi5o")
+size = Vector2(0.8, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_qhefm"]
+material = SubResource("StandardMaterial3D_ohi5o")
+size = Vector2(0.8, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_1yxo5"]
+material = SubResource("StandardMaterial3D_ohi5o")
+size = Vector2(0.8, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_1j0v8"]
+material = SubResource("StandardMaterial3D_ohi5o")
+size = Vector2(0.8, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_50cuo"]
+material = SubResource("StandardMaterial3D_ohi5o")
+size = Vector2(0.8, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_xyk65"]
+material = SubResource("StandardMaterial3D_ohi5o")
+size = Vector2(0.8, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_kki2c"]
+material = SubResource("StandardMaterial3D_ohi5o")
+size = Vector2(0.8, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_l2bu8"]
+material = SubResource("StandardMaterial3D_ohi5o")
+size = Vector2(0.8, 0.8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_7cpwh"]
+material = SubResource("StandardMaterial3D_ohi5o")
+size = Vector2(0.8, 0.8)
+
+[node name="StreetFacadeDecor" type="Node3D" unique_id=1324041780]
+
+[node name="lantern_light_1" type="OmniLight3D" parent="." unique_id=1653458185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 2.15, -2.62)
+light_color = Color(1, 0.74, 0.44, 1)
+light_energy = 1.1
+omni_range = 2.3
+omni_attenuation = 1.3
+
+[node name="poster_gig_1" type="MeshInstance3D" parent="." unique_id=544867670]
+transform = Transform3D(0.9986295, 0.05233596, 0, -0.05233596, 0.9986295, 0, 0, 0, 1, -13.95, 1.45, -2.988)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_2y5db")
+
+[node name="ivy_1" type="MeshInstance3D" parent="." unique_id=1380064101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.8, 0.9, -2.93)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_rpob0")
+
+[node name="ivy_2" type="MeshInstance3D" parent="." unique_id=1161682303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.591203, 1.14, -2.922)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_nnc2s")
+
+[node name="ivy_3" type="MeshInstance3D" parent="." unique_id=204310393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.078234, 1.38, -2.914)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_d7ead")
+
+[node name="ivy_4" type="MeshInstance3D" parent="." unique_id=1317248208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.638037, 1.62, -2.93)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_nq2nk")
+
+[node name="ivy_5" type="MeshInstance3D" parent="." unique_id=1967931081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.737591, 1.8599999, -2.922)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_g1kcg")
+
+[node name="ivy_6" type="MeshInstance3D" parent="." unique_id=219498705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.045126, 2.1, -2.914)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_b4xsm")
+
+[node name="ivy_7" type="MeshInstance3D" parent="." unique_id=1569113602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.535766, 2.3400002, -2.93)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_i5wcd")
+
+[node name="bread_0_1" type="Sprite3D" parent="." unique_id=623144155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.92, 0.645, -3.14)
+offset = Vector2(0, 17.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_los4m")
+
+[node name="bread_1_1" type="Sprite3D" parent="." unique_id=995958950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.645, -3.14)
+offset = Vector2(0, 21)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4_n4b70")
+
+[node name="bread_2_1" type="Sprite3D" parent="." unique_id=1187964622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.08, 0.645, -3.14)
+offset = Vector2(0, 19.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_qc4gp")
+
+[node name="bread_3_1" type="Sprite3D" parent="." unique_id=2050854000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.66, 0.645, -3.14)
+offset = Vector2(0, 19.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_lcna1")
+
+[node name="bread_4_1" type="Sprite3D" parent="." unique_id=149522595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.24, 0.645, -3.14)
+offset = Vector2(0, 19.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_4e7k2")
+
+[node name="bread_5_1" type="Sprite3D" parent="." unique_id=505240484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8199997, 0.645, -3.14)
+offset = Vector2(0, 17.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_vbu8r")
+
+[node name="bread_6_1" type="Sprite3D" parent="." unique_id=844262907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3999996, 0.645, -3.14)
+offset = Vector2(0, 17)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_yqh7v")
+
+[node name="bread_0_2" type="Sprite3D" parent="." unique_id=607582126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.98, 0.645, -3.14)
+offset = Vector2(0, 17.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_los4m")
+
+[node name="bread_3_2" type="Sprite3D" parent="." unique_id=504115216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.92, 1.165, -3.14)
+offset = Vector2(0, 19.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_lcna1")
+
+[node name="bread_4_2" type="Sprite3D" parent="." unique_id=1277373270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 1.165, -3.14)
+offset = Vector2(0, 19.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_4e7k2")
+
+[node name="bread_5_2" type="Sprite3D" parent="." unique_id=1548908216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.08, 1.165, -3.14)
+offset = Vector2(0, 17.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_vbu8r")
+
+[node name="bread_6_2" type="Sprite3D" parent="." unique_id=932101278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.66, 1.165, -3.14)
+offset = Vector2(0, 17)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_yqh7v")
+
+[node name="bread_0_3" type="Sprite3D" parent="." unique_id=1707242266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.24, 1.165, -3.14)
+offset = Vector2(0, 17.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_los4m")
+
+[node name="bread_1_2" type="Sprite3D" parent="." unique_id=1448920916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8199997, 1.165, -3.14)
+offset = Vector2(0, 21)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4_n4b70")
+
+[node name="bread_2_2" type="Sprite3D" parent="." unique_id=1408342064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3999996, 1.165, -3.14)
+offset = Vector2(0, 19.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_qc4gp")
+
+[node name="bread_3_3" type="Sprite3D" parent="." unique_id=784328258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.98, 1.165, -3.14)
+offset = Vector2(0, 19.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_lcna1")
+
+[node name="bread_6_3" type="Sprite3D" parent="." unique_id=706418895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.92, 1.685, -3.14)
+offset = Vector2(0, 17)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_yqh7v")
+
+[node name="bread_0_4" type="Sprite3D" parent="." unique_id=299912125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 1.685, -3.14)
+offset = Vector2(0, 17.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_los4m")
+
+[node name="bread_1_3" type="Sprite3D" parent="." unique_id=1327094046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.08, 1.685, -3.14)
+offset = Vector2(0, 21)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4_n4b70")
+
+[node name="bread_2_3" type="Sprite3D" parent="." unique_id=916675671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.66, 1.685, -3.14)
+offset = Vector2(0, 19.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_qc4gp")
+
+[node name="bread_3_4" type="Sprite3D" parent="." unique_id=1515583346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.24, 1.685, -3.14)
+offset = Vector2(0, 19.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_lcna1")
+
+[node name="bread_4_3" type="Sprite3D" parent="." unique_id=758236193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8199997, 1.685, -3.14)
+offset = Vector2(0, 19.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_4e7k2")
+
+[node name="bread_5_3" type="Sprite3D" parent="." unique_id=1762844848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3999996, 1.685, -3.14)
+offset = Vector2(0, 17.5)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_vbu8r")
+
+[node name="bread_6_4" type="Sprite3D" parent="." unique_id=1343188091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.98, 1.685, -3.14)
+offset = Vector2(0, 17)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_yqh7v")
+
+[node name="sign_offer_1" type="MeshInstance3D" parent="." unique_id=1797961555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.73, 1.91, -2.988)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_pf18l")
+
+[node name="sign_bakery_1" type="MeshInstance3D" parent="." unique_id=1224161333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3.06, -2.89)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_87uog")
+
+[node name="lantern_light_2" type="OmniLight3D" parent="." unique_id=1952050307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.62, 2.05, -2.62)
+light_color = Color(1, 0.74, 0.44, 1)
+light_energy = 1.1
+omni_range = 2.3
+omni_attenuation = 1.3
+
+[node name="flowers_1" type="MeshInstance3D" parent="." unique_id=1175749773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.47, 0.84000003, -2.84)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_e207i")
+
+[node name="flowers_2" type="MeshInstance3D" parent="." unique_id=527666595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1200001, 0.84000003, -2.83)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_ktjds")
+
+[node name="flowers_3" type="MeshInstance3D" parent="." unique_id=294450385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7700001, 0.84000003, -2.84)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_2g3hk")
+
+[node name="flowers_4" type="MeshInstance3D" parent="." unique_id=64589490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7700001, 0.84000003, -2.84)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_nwmvt")
+
+[node name="flowers_5" type="MeshInstance3D" parent="." unique_id=594180238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1200001, 0.84000003, -2.83)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_ibtmb")
+
+[node name="flowers_6" type="MeshInstance3D" parent="." unique_id=1506726018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.47, 0.84000003, -2.84)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_yqu6y")
+
+[node name="lantern_light_3" type="OmniLight3D" parent="." unique_id=1977905253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98, 1.85, -2.62)
+light_color = Color(1, 0.74, 0.44, 1)
+light_energy = 1.1
+omni_range = 2.3
+omni_attenuation = 1.3
+
+[node name="doorbell_1" type="Sprite3D" parent="." unique_id=1308581957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 1.09, -2.97)
+offset = Vector2(0, 33)
+pixel_size = 0.0033333334
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("13_g32de")
+
+[node name="shirt_red_1" type="Sprite3D" parent="." unique_id=947122066]
+transform = Transform3D(0.9986295, -0.05233596, 0, 0.05233596, 0.9986295, 0, 0, 0, 1, -0.47, 3.285, -2.66)
+offset = Vector2(0, -25.5)
+pixel_size = 0.0072
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14_ulhiw")
+
+[node name="shirt_blue_1" type="Sprite3D" parent="." unique_id=267151351]
+transform = Transform3D(0.99939084, 0.034899496, 0, -0.034899496, 0.99939084, 0, 0, 0, 1, -0.01, 3.285, -2.66)
+offset = Vector2(0, -25.5)
+pixel_size = 0.0072
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_cb5q8")
+
+[node name="shirt_yellow_1" type="Sprite3D" parent="." unique_id=786430340]
+transform = Transform3D(0.99904823, -0.043619387, 0, 0.043619387, 0.99904823, 0, 0, 0, 1, 0.45, 3.285, -2.66)
+offset = Vector2(0, -25.5)
+pixel_size = 0.0072
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("16_rr6ie")
+
+[node name="plant_c_1" type="Sprite3D" parent="." unique_id=703558164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 3.2, -2.76)
+offset = Vector2(0, 40)
+pixel_size = 0.007
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("17_y00aa")
+
+[node name="plant_b_1" type="Sprite3D" parent="." unique_id=1271652005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.82, 3.2, -2.78)
+offset = Vector2(0, 64)
+pixel_size = 0.0062
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("18_qhxui")
+
+[node name="plant_c_2" type="Sprite3D" parent="." unique_id=1667496787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.150001, 3.2, -2.76)
+offset = Vector2(0, 40)
+pixel_size = 0.007
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("17_y00aa")
+
+[node name="plant_b_2" type="Sprite3D" parent="." unique_id=378334257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.02, 3.2, -2.78)
+offset = Vector2(0, 64)
+pixel_size = 0.0062
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("18_qhxui")
+
+[node name="doorbell_2" type="Sprite3D" parent="." unique_id=1124177635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 1.14, -2.97)
+offset = Vector2(0, 33)
+pixel_size = 0.0063636363
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("13_g32de")
+
+[node name="lantern_light_4" type="OmniLight3D" parent="." unique_id=199615343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.62, 2.1, -2.62)
+light_color = Color(1, 0.74, 0.44, 1)
+light_energy = 1.1
+omni_range = 2.3
+omni_attenuation = 1.3
+
+[node name="lantern_light_5" type="OmniLight3D" parent="." unique_id=1224715204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 2.1, -2.62)
+light_color = Color(1, 0.74, 0.44, 1)
+light_energy = 1.1
+omni_range = 2.3
+omni_attenuation = 1.3
+
+[node name="poster_cat_1" type="MeshInstance3D" parent="." unique_id=1875662330]
+transform = Transform3D(0.9975641, -0.06975647, 0, 0.06975647, 0.9975641, 0, 0, 0, 1, 12, 1.4, -2.988)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_k8amu")
+
+[node name="ivy_8" type="MeshInstance3D" parent="." unique_id=1516841983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 1.1, -2.93)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_0oll4")
+
+[node name="ivy_9" type="MeshInstance3D" parent="." unique_id=1975004111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.108797, 1.34, -2.922)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_xti7c")
+
+[node name="ivy_10" type="MeshInstance3D" parent="." unique_id=1185181904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.621766, 1.58, -2.914)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_d0wlm")
+
+[node name="ivy_11" type="MeshInstance3D" parent="." unique_id=941178498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.061962, 1.82, -2.93)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_585gt")
+
+[node name="ivy_12" type="MeshInstance3D" parent="." unique_id=1158912193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.962409, 2.06, -2.922)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_n5sfv")
+
+[node name="ivy_13" type="MeshInstance3D" parent="." unique_id=2129852854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.654873, 2.3000002, -2.914)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_ngc0o")
+
+[node name="ivy_14" type="MeshInstance3D" parent="." unique_id=416581725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.164234, 2.54, -2.93)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_d6ewl")
+
+[node name="ivy_15" type="MeshInstance3D" parent="." unique_id=955711957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.793019, 2.78, -2.922)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_d28p1")
+
+[node name="manhole_1" type="MeshInstance3D" parent="." unique_id=1592412492]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -6, 0.014, -0.4)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_ts8ct")
+
+[node name="manhole_2" type="MeshInstance3D" parent="." unique_id=459754345]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 3.9, 0.014, -1.2)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_cwx67")
+
+[node name="manhole_3" type="MeshInstance3D" parent="." unique_id=971859459]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 11.2, 0.014, -0.3)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_f45ww")
+
+[node name="dry_leaves_1" type="MeshInstance3D" parent="." unique_id=1099278997]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -11, 0.016, -0.2)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_0jaju")
+
+[node name="dry_leaves_2" type="MeshInstance3D" parent="." unique_id=1294884905]
+transform = Transform3D(-0.12884454, -0.9916648, -4.3347047e-08, 0, -4.371139e-08, 1, -0.9916648, 0.12884454, 5.631974e-09, -3.8, 0.0164, -0.1)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_qhefm")
+
+[node name="dry_leaves_3" type="MeshInstance3D" parent="." unique_id=308053726]
+transform = Transform3D(-0.9667982, 0.2555412, 1.117006e-08, 0, -4.371139e-08, 1, 0.2555412, 0.9667982, 4.226009e-08, -3.2, 0.0168, -0.7)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_1yxo5")
+
+[node name="dry_leaves_4" type="MeshInstance3D" parent="." unique_id=2106585154]
+transform = Transform3D(0.37797767, 0.92581475, 4.046865e-08, 0, -4.371139e-08, 1, 0.92581475, -0.37797767, -1.6521929e-08, 3.3, 0.0172, -0.15)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_1j0v8")
+
+[node name="dry_leaves_5" type="MeshInstance3D" parent="." unique_id=378021834]
+transform = Transform3D(0.8693974, -0.4941135, -2.1598387e-08, 0, -4.371139e-08, 1, -0.4941135, -0.8693974, -3.8002568e-08, 2.6, 0.0176, -0.8)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_50cuo")
+
+[node name="dry_leaves_6" type="MeshInstance3D" parent="." unique_id=336872992]
+transform = Transform3D(-0.6020119, -0.7984871, -3.4902982e-08, 0, -4.371139e-08, 1, -0.7984871, 0.6020119, 2.6314776e-08, -9.3, 0.018, -2.7)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_xyk65")
+
+[node name="dry_leaves_7" type="MeshInstance3D" parent="." unique_id=1251167924]
+transform = Transform3D(-0.71426576, 0.6998746, 3.059249e-08, 0, -4.371139e-08, 1, 0.6998746, 0.71426576, 3.122155e-08, 2.9, 0.0184, -2.72)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_kki2c")
+
+[node name="dry_leaves_8" type="MeshInstance3D" parent="." unique_id=563522259]
+transform = Transform3D(0.78607005, 0.6181374, 2.7019645e-08, 0, -4.371139e-08, 1, 0.6181374, -0.78607005, -3.4360212e-08, 10.4, 0.0188, -2.68)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_l2bu8")
+
+[node name="dry_leaves_9" type="MeshInstance3D" parent="." unique_id=270051647]
+transform = Transform3D(0.51170367, -0.85916203, -3.7555164e-08, 0, -4.371139e-08, 1, -0.85916203, -0.51170367, -2.2367278e-08, -0.9, 0.0192, -0.1)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_7cpwh")

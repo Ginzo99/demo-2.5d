@@ -37,21 +37,21 @@ signal inspected(item_id: String)
 
 
 func _init() -> void:
-	prompt_text = "Examinar"
+	prompt_text = "PROMPT_EXAMINE"
 
 
 func _ready() -> void:
 	super._ready()
 	if lines.is_empty():
-		lines = PackedStringArray(["No ves nada fuera de lo normal."])
+		lines = PackedStringArray(["T_INSPECT_DEFAULT"])
 	interacted.connect(_on_interacted)
 	refresh_prompt()
 
 
 ## Con personas se «habla»; con todo lo demás se «examina». Llamar de nuevo si cambian las líneas en juego.
 func refresh_prompt() -> void:
-	if prompt_text == "Examinar" and _is_person():
-		set_prompt_text("Hablar")
+	if prompt_text == "PROMPT_EXAMINE" and _is_person():
+		set_prompt_text("PROMPT_TALK")
 
 
 ## True si el hablante del objeto (o de alguna de sus líneas) no es Evan: es un PNJ.

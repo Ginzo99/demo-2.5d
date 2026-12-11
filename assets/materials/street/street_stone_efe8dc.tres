@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/street/street_stone.png" id="1_v2w2v"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/street_stone_n.png" id="2_qbulp"]
+
+[resource]
+resource_name = "street_stone_efe8dc"
+albedo_color = Color(0.9372549, 0.9098039, 0.8627451, 1)
+albedo_texture = ExtResource("1_v2w2v")
+metallic_specular = 0.25
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_qbulp")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

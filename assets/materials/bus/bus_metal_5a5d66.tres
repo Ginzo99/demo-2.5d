@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://copd7tcvsbyhb"]
+
+[ext_resource type="Texture2D" uid="uid://dfarswm6glo4o" path="res://assets/textures/bus/bus_metal.png" id="1_cquxr"]
+[ext_resource type="Texture2D" uid="uid://dgdqr3v6ojwr0" path="res://assets/textures/bus/bus_metal_n.png" id="2_4leet"]
+
+[resource]
+resource_name = "bus_metal_5a5d66"
+albedo_color = Color(0.3529412, 0.3647059, 0.4, 1)
+albedo_texture = ExtResource("1_cquxr")
+metallic_specular = 0.3
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2_4leet")
+uv1_triplanar = true
+texture_filter = 2

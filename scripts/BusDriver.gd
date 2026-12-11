@@ -102,6 +102,20 @@ func _process(delta: float) -> void:
 		_check_mirror()
 
 
+## Saluda a quien sube: gira la cabeza hacia la puerta y cabecea dos veces.
+func greet() -> void:
+	if _mirror_tween != null and _mirror_tween.is_valid():
+		_mirror_tween.kill()
+	_mirror_in = 6.0
+	_mirror_tween = create_tween()
+	_mirror_tween.tween_property(self, "_mirror_amount", 1.0, 0.3).set_trans(Tween.TRANS_SINE)
+	for i: int in 2:
+		_mirror_tween.tween_property(self, "_mirror_amount", 1.6, 0.14).set_trans(Tween.TRANS_SINE)
+		_mirror_tween.tween_property(self, "_mirror_amount", 1.0, 0.18).set_trans(Tween.TRANS_SINE)
+	_mirror_tween.tween_interval(1.0)
+	_mirror_tween.tween_property(self, "_mirror_amount", 0.0, 0.45).set_trans(Tween.TRANS_SINE)
+
+
 ## Mira hacia atrás (retrovisor / pasajeros) un momento y vuelve a la carretera.
 func _check_mirror() -> void:
 	if _mirror_tween != null and _mirror_tween.is_valid():

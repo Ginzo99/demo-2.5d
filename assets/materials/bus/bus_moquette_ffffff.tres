@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/bus/bus_moquette.png" id="1_ir6pb"]
+[ext_resource type="Texture2D" path="res://assets/textures/bus/bus_moquette_n.png" id="2_e5aok"]
+
+[resource]
+resource_name = "bus_moquette_ffffff"
+albedo_texture = ExtResource("1_ir6pb")
+metallic_specular = 0.3
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2_e5aok")
+uv1_triplanar = true
+texture_filter = 2

@@ -42,15 +42,14 @@ enum State { IDLE, WALKING, SITTING, PLAYING, STANDING }
 @export var speaker_name: String = "Evan"
 ## Antes de sentarse (opcional).
 @export var intro_lines: PackedStringArray = PackedStringArray()
-@export var perfect_lines: PackedStringArray = PackedStringArray(["(Me siento diez kilos más ligero.)"])
-@export var fail_lines: PackedStringArray = PackedStringArray(["(Bueno... ya lo intentaré luego.)"])
+@export var perfect_lines: PackedStringArray = PackedStringArray(["S_BATHROOM_TOILET_PERFECT_LINES_01"])
+@export var fail_lines: PackedStringArray = PackedStringArray(["S_BATHROOM_TOILET_FAIL_LINES_01"])
 ## Flag que se activa la primera vez que se consigue un perfect.
 @export var perfect_flag: String = "toilet_perfect"
 
 @export_group("Audio")
-@export var sit_sfx: AudioStream
-@export var flush_sfx: AudioStream
-
+@export var sit_sfx: AudioStream = preload("res://assets/audio/sfx/sit_cloth.ogg")
+@export var flush_sfx: AudioStream = preload("res://assets/audio/sfx/toilet_flush.ogg")
 var _state: State = State.IDLE
 var _sitter: PlayerController = null
 var _tween: Tween
@@ -58,7 +57,7 @@ var _strain_tween: Tween
 
 
 func _init() -> void:
-	prompt_text = "Sentarse"
+	prompt_text = "PROMPT_SIT"
 
 
 func _ready() -> void:

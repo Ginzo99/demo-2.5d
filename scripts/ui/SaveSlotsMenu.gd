@@ -62,9 +62,9 @@ func open(open_mode: Mode) -> void:
 	_closing = false
 	_kill_anim()
 	_feedback.text = ""
-	_title.text = "Guardar partida" if mode == Mode.SAVE else "Cargar partida"
-	_hint.text = "Elige una ranura. Si ya tiene partida, pulsa dos veces para sobrescribir." \
-		if mode == Mode.SAVE else "Elige la partida que quieres continuar."
+	_title.text = tr("UI_PAUSE_SAVE") if mode == Mode.SAVE else tr("UI_MENU_LOAD")
+	_hint.text = tr("UI_SLOTS_HINT_SAVE") \
+		if mode == Mode.SAVE else tr("UI_SLOTS_HINT_LOAD")
 	_refresh()
 	show()
 	_focus_first()
@@ -138,7 +138,7 @@ func _build() -> void:
 	_feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(_feedback)
 	_back_button = Button.new()
-	_back_button.text = "Volver"
+	_back_button.text = tr("UI_BACK")
 	_back_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_back_button.pressed.connect(close)
 	vbox.add_child(_back_button)
@@ -152,7 +152,7 @@ func _refresh() -> void:
 	var chain: Array[Control] = []
 	if slots.is_empty():
 		var empty: Label = Label.new()
-		empty.text = "No hay partidas guardadas."
+		empty.text = tr("UI_SLOTS_NONE")
 		empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_list.add_child(empty)
 	for slot: String in slots:
@@ -171,7 +171,7 @@ func _refresh() -> void:
 		chain.append(main)
 		var del: Button = Button.new()
 		del.name = "Delete_" + slot
-		del.text = "Borrar"
+		del.text = tr("UI_SLOTS_DELETE")
 		del.set_meta(&"slot", slot)
 		del.pressed.connect(_on_delete_pressed.bind(del))
 		del.visible = info["exists"]
@@ -197,7 +197,7 @@ func _refresh_keep_focus() -> void:
 func _row_text(slot: String, info: Dictionary) -> String:
 	var title: String = SaveManager.get_slot_title(slot)
 	if not info["exists"]:
-		return "%s  ·  Vacía" % title
+		return tr("UI_SLOTS_EMPTY") % title
 	return "%s  ·  %s  ·  %s" % [title, SaveManager.get_scene_display_name(info["scene"] as String),
 		_format_date(info["date"] as String)]
 
@@ -221,28 +221,28 @@ func _on_slot_pressed(button: Button) -> void:
 		slot_selected.emit(slot)
 		return
 	if SaveManager.has_save(slot) and not _pending.has(button):
-		_ask_confirm(button, "¿Sobrescribir %s? Pulsa otra vez" % SaveManager.get_slot_title(slot))
+		_ask_confirm(button, tr("UI_SLOTS_OVERWRITE") % SaveManager.get_slot_title(slot))
 		return
 	_pending.erase(button)
 	if SaveManager.save_game(slot):
-		_feedback.text = "Partida guardada en %s." % SaveManager.get_slot_title(slot)
+		_feedback.text = tr("UI_SLOTS_SAVED") % SaveManager.get_slot_title(slot)
 		saved.emit(slot)
 	else:
-		_feedback.text = "No se pudo guardar."
+		_feedback.text = tr("UI_SLOTS_SAVE_FAILED")
 	_refresh_keep_focus()
 
 
 func _on_delete_pressed(button: Button) -> void:
 	var slot: String = button.get_meta(&"slot") as String
 	if not _pending.has(button):
-		_ask_confirm(button, "¿Seguro?")
+		_ask_confirm(button, tr("UI_SLOTS_SURE"))
 		return
 	_pending.erase(button)
 	if SaveManager.delete_save(slot):
-		_feedback.text = "%s borrada." % SaveManager.get_slot_title(slot)
+		_feedback.text = tr("UI_SLOTS_DELETED") % SaveManager.get_slot_title(slot)
 		deleted.emit(slot)
 	else:
-		_feedback.text = "No se pudo borrar."
+		_feedback.text = tr("UI_SLOTS_DELETE_FAILED")
 	_refresh_keep_focus()
 
 

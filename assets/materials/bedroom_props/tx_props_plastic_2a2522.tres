@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://del8wsx7hnv4"]
+
+[ext_resource type="Texture2D" uid="uid://b478e4o75bqp2" path="res://assets/textures/bedroom/props_plastic.png" id="1_tn2hy"]
+[ext_resource type="Texture2D" uid="uid://7c6i2ih74olu" path="res://assets/textures/bedroom/props_plastic_n.png" id="2_wmfme"]
+
+[resource]
+resource_name = "tx_props_plastic_2a2522"
+albedo_color = Color(0.16470589, 0.14509805, 0.13333334, 1)
+albedo_texture = ExtResource("1_tn2hy")
+metallic_specular = 0.3
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2_wmfme")
+uv1_triplanar = true
+texture_filter = 2

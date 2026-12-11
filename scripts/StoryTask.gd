@@ -42,17 +42,22 @@ signal task_completed(done_flag: String)
 @export var swap_at_line: int = -1
 @export var swap_show: Node3D
 @export var swap_hide: Node3D
-
+## Al usarla, el Player se gira hacia aquí («up», «down», «side»; vacío = no se gira).
+@export var face_on_use: StringName = &""
+## En `swap_at_line` el Player hace una pequeña animación de comer (mordiscos).
+@export var munch_on_swap: bool = false
+@export var munch_sfx: AudioStream = preload("res://assets/audio/sfx/munch.ogg")
 @export_group("Audio")
 @export var done_sfx: AudioStream
 
 @export var autosave_on_done: bool = true
 
 var _running: bool = false
+var _user: PlayerController = null
 
 
 func _init() -> void:
-	prompt_text = "Usar"
+	prompt_text = "PROMPT_USE"
 
 
 func _ready() -> void:
@@ -71,9 +76,12 @@ func is_done() -> bool:
 	return _flag(done_flag, false)
 
 
-func _on_interacted(_player: PlayerController) -> void:
+func _on_interacted(player: PlayerController) -> void:
 	if _running or not is_task_available():
 		return
+	_user = player
+	if player != null and not face_on_use.is_empty():
+		player.face(face_on_use)
 	var box: DialogueBox = get_tree().get_first_node_in_group(DialogueBox.GROUP) as DialogueBox
 	if lines.is_empty() or box == null:
 		_complete()
@@ -94,6 +102,23 @@ func _on_line_started(index: int, _speaker: String) -> void:
 		swap_show.visible = true
 	if swap_hide != null:
 		swap_hide.visible = false
+	if munch_on_swap:
+		_munch()
+
+
+## Tres mordiscos: el sprite se aplasta y rebota (con sonido si hay).
+func _munch() -> void:
+	if _user == null or _user.visual == null:
+		return
+	var v: Node3D = _user.visual
+	var base: Vector3 = v.scale
+	var tw: Tween = create_tween()
+	for i: int in 3:
+		if munch_sfx != null:
+			tw.tween_callback(AudioManager.play_sfx.bind(munch_sfx))
+		tw.tween_property(v, "scale", Vector3(base.x * 1.06, base.y * 0.94, base.z), 0.09).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(v, "scale", base, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(0.18)
 
 
 func _complete() -> void:

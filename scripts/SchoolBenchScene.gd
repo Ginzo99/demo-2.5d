@@ -16,6 +16,8 @@ signal scene_finished
 @export var stand_point: Marker3D
 ## Puerta de la verja: si se vuelve del instituto, Daniel sale por aquí detrás de Evan.
 @export var exit_point: Marker3D
+## Escena del banco por la tarde: si toca, ella saca a Daniel por la puerta.
+@export var afternoon_scene: AfternoonBenchScene
 @export_group("Tiempos")
 @export var wait_before_card: float = 3.0
 @export var card_text: String = "5 MINUTOS DESPUÉS"
@@ -43,6 +45,8 @@ func _ready() -> void:
 			daniel_talk.enabled = true
 		if seat != null:
 			seat.enabled = false
+		if afternoon_scene != null and afternoon_scene.should_run():
+			return
 		_exit_through_gate.call_deferred()
 	else:
 		_hide_daniel()
@@ -96,6 +100,10 @@ func _run() -> void:
 	if daniel_talk != null:
 		daniel_talk.enabled = true
 	scene_finished.emit()
+
+
+func start_following() -> void:
+	_start_following()
 
 
 func _start_following() -> void:

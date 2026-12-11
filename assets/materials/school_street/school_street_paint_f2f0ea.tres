@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/school_street/school_street_paint.png" id="1_du2ip"]
+[ext_resource type="Texture2D" path="res://assets/textures/school_street/school_street_paint_n.png" id="2_nmgw3"]
+
+[resource]
+resource_name = "school_street_paint_f2f0ea"
+albedo_color = Color(0.9490196, 0.9411765, 0.91764706, 1)
+albedo_texture = ExtResource("1_du2ip")
+metallic_specular = 0.25
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_nmgw3")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

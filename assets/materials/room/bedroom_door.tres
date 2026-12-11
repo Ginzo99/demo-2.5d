@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/bedroom/bedroom_door_wood.png" id="1_albedo"]
+[ext_resource type="Texture2D" path="res://assets/textures/bedroom/bedroom_door_wood_n.png" id="9_normal"]
+
+[resource]
+resource_name = "bedroom_door"
+albedo_texture = ExtResource("1_albedo")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 1.0
+normal_texture = ExtResource("9_normal")
+uv1_triplanar = true
+texture_filter = 2

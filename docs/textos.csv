@@ -24,24 +24,24 @@ PX_AMBUSH_L1_08,"Brock::¿Una paliza? ¿Este? Ja. Toby, ¿dónde está mi bocadi
 PX_AMBUSH_L1_09,Toby::¿El que le hemos... el que has cogido de la cantina?,Toby::The one we... the one you took from the canteen?
 PX_AMBUSH_L1_10,Brock::¡Toby! ¡Solo es «robado» si nos pillan!,Brock::Toby! It's only «stolen» if we get caught!
 PX_AMBUSH_L2_01,"Brock::Vaya, vaya. Mira a quién nos encontramos.","Brock::Well, well. Look who we ran into."
-PX_AMBUSH_L2_02,"Evan::Y ahora Toby dirá «mira, a quién, lo que ha dicho Brock».","Evan::And now Toby will say «look, who, what Brock said»."
-PX_AMBUSH_L2_03,Toby::Los listos. Del... ¿eh? ¡Lo iba a decir yo!,Toby::The smart kids. From the... huh? I was going to say that!
-PX_AMBUSH_L2_04,Brock::¿Cómo...? Da igual. Hoy toca pagar el peaje del pasillo.,Brock::How...? Whatever. Today you pay the hallway toll.
-PX_AMBUSH_L2_05,"Daniel::¿Peaje? Si llevas tres años quitándole el bocata a todo el mundo, Brock.","Daniel::A toll? You've spent three years stealing everyone's sandwiches, Brock."
-PX_AMBUSH_L2_06,"Evan::Daniel, no lo digas. Ahora vas a decir que yo le puedo dar una paliza.","Evan::Daniel, don't. You're about to say I could beat him up."
-PX_AMBUSH_L2_07,"Daniel::¡Pues sí! Brock, mi colega te puede dar una paliza. ¡Y me lee la mente!","Daniel::Well, yes! Brock, my buddy could beat you up. And he reads my mind!"
-PX_AMBUSH_L2_08,Evan::¡Que nos vas a meter en un follón!,Evan::You're going to get us into a mess!
-PX_AMBUSH_L2_09,"Evan::(Ahora sacará su bocadillo robado. Y yo, la calculadora.)",Evan::(Now he'll pull out his stolen sandwich. And I'll pull out my calculator.)
+PX_AMBUSH_L2_02,Toby::Sí. Mira. A quién. Lo que ha dicho... ¿eh? ¿Por qué me mira así?,Toby::Yeah. Look. Who. What he... huh? Why's he looking at me like that?
+PX_AMBUSH_L2_03,"Evan::(Brock, Toby, el pasillo vacío. Todo colocado igual que ayer, como en un decorado.)","Evan::(Brock, Toby, the empty hallway. Everything placed just like yesterday, like a film set.)"
+PX_AMBUSH_L2_04,"Brock::Hoy toca pagar el peaje del pasillo. Móviles, cartera, lo que llevéis.","Brock::Today you pay the hallway toll. Phones, wallets, whatever you've got."
+PX_AMBUSH_L2_05,"Daniel::¿Peaje? ¿Tú? Si llevas tres años quitándole el bocata a todo el mundo, Brock.","Daniel::A toll? You? You've been nicking everyone's sandwich for three years, Brock."
+PX_AMBUSH_L2_06,Evan::(Esta vez no pienso esconderme detrás de Daniel. Sé cómo pelea.),Evan::(This time I'm not hiding behind Daniel. I know how he fights.)
+PX_AMBUSH_L2_07,"Evan::Déjalo, Daniel. ¿Quieres pelea, Brock? Venga. Saca ese bocadillo robado.","Evan::Leave it, Daniel. You want a fight, Brock? Fine. Bring out that stolen sandwich."
+PX_AMBUSH_L2_08,Brock::¿«Robado»? ¡Toby! ¿Se lo has contado tú?,Brock::«Stolen»? Toby! Did you tell him?
+PX_AMBUSH_L2_09,Toby::¡Yo no he dicho nada! ¡Te lo juro por mi madre!,Toby::I didn't say anything! I swear on my mum!
+PX_AMBUSH_L2_10,Daniel::Evan... ¿y este morro desde cuándo?,Daniel::Evan... since when do you have this much nerve?
 PX_SUMMON_L1_01,"Brock::Vas a ver lo que es bueno. ¡Sal ya, {enemy}!","Brock::You're about to see something good. Come out, {enemy}!"
 PX_SUMMON_L1_02,"Evan::Mira lo que has conseguido, Daniel. ¿En serio vamos a hacer esto?","Evan::Look what you did, Daniel. Are we seriously doing this?"
 PX_SUMMON_L1_03,"Daniel::Ya que estamos, tú puedes con él, Evan. Saca la calculadora.","Daniel::Since we are here, you can take him, Evan. Get your calculator out."
 PX_SUMMON_L1_04,"Evan::...Está bien. ¡{player}, yo te elijo!","Evan::...Fine. {player}, I choose you!"
 PX_SUMMON_L1_05,"Daniel::¡Y yo te apoyo desde la retaguardia! ¡Tú puedes, colega!","Daniel::And I've got your back from behind! You can do it, buddy!"
-PX_SUMMON_L2_01,"Evan::¡Sácalo ya, Brock! El {enemy}. Te estoy viendo.","Evan::Pull it out already, Brock! The {enemy}. I can see it."
-PX_SUMMON_L2_02,"Brock::¡¿Quién te ha dicho...?! ¡Sal ya, {enemy}!","Brock::Who told you...?! Come out, {enemy}!"
-PX_SUMMON_L2_03,Evan::(Lo sabía. Lo sabía antes de que lo dijera.),Evan::(I knew it. I knew before he said it.)
-PX_SUMMON_L2_04,"Evan::¡{player}, yo te elijo!","Evan::{player}, I choose you!"
-PX_SUMMON_L2_05,"Daniel::¡Y yo te apoyo desde atrás! ¡Machácalo, Evan!","Daniel::And I've got your back! Crush him, Evan!"
+PX_SUMMON_L2_01,"Brock::Te vas a arrepentir. ¡Sal ya, {enemy}!","Brock::You're going to regret this. Come out, {enemy}!"
+PX_SUMMON_L2_02,Evan::(Lo sabía. Hasta la mancha de kétchup del envoltorio.),Evan::(I knew it. Down to the ketchup stain on the wrapper.)
+PX_SUMMON_L2_03,"Evan::¡{player}, yo te elijo!","Evan::{player}, I choose you!"
+PX_SUMMON_L2_04,"Daniel::¡Y yo te apoyo desde la retaguardia! ¡Machácalo, Evan!","Daniel::And I've got your back from behind! Crush him, Evan!"
 PX_BATTLE_L1_01,¡{player} usa {player_move_a}!,{player} uses {player_move_a}!
 PX_BATTLE_L1_02,Aparece un número enorme en la pantalla. ¡Es muy eficaz!,A huge number shows up on the screen. It's super effective!
 PX_BATTLE_L1_03,"Brock::¡No te rindas, {enemy}! ¡Usa {enemy_move_a}!","Brock::Don't give up, {enemy}! Use {enemy_move_a}!"
@@ -69,7 +69,7 @@ PX_HARRIS_AFTER_L1_02,"Mr. Harris::En cuanto a ustedes: no sé qué hacían, per
 PX_HARRIS_AFTER_L1_03,Mr. Harris::El aula está hecha un desastre. Pupitres por recoger y pizarra por borrar. Ya.,Mr. Harris::The classroom is a mess. Desks to tidy and the board to wipe. Now.
 PX_HARRIS_AFTER_L1_04,Daniel::¿Nosotros? ¡Pero si somos las víctimas!,Daniel::Us? But we're the victims!
 PX_HARRIS_AFTER_L1_05,Mr. Harris::Las víctimas también tienen manos.,Mr. Harris::Victims have hands too.
-PX_HARRIS_AFTER_L1_06,Evan::(Hemos perdido el combate. Y encima nos quedamos sin tarde.),Evan::(We lost the battle. And now we lose the afternoon too.)
+PX_HARRIS_AFTER_L1_06,"Evan::(Hemos perdido, y encima nos hacen recoger.)","Evan::(We lost, and on top of that they make us clean up.)"
 PX_HARRIS_AFTER_L2_01,Mr. Harris::Ya hablaré con esos dos. Y el bocadillo irá a objetos perdidos.,Mr. Harris::I'll deal with those two later. And the sandwich goes to lost property.
 PX_HARRIS_AFTER_L2_02,Evan::Y ahora nos mandará recoger los pupitres y borrar la pizarra.,Evan::And now he'll make us tidy the desks and wipe the board.
 PX_HARRIS_AFTER_L2_03,Mr. Harris::...Exacto. Pupitres recogidos y pizarra limpia. Ahora.,Mr. Harris::...Exactly. Desks tidied and board clean. Now.
@@ -142,32 +142,32 @@ PX_DANIEL_T0_L1_02,Evan::Yo también flipo. Creo que fue la calculadora.,Evan::M
 PX_DANIEL_T0_L1_03,Daniel::La calculadora y un milagro. Yo me he quedado «en revisión».,Daniel::The calculator and a miracle. I'm «under review».
 PX_DANIEL_T0_L1_04,Evan::Te dejo copiarme en el próximo. Pero no se lo digas a nadie.,Evan::You can copy me on the next one. But don't tell anyone.
 PX_DANIEL_T0_L1_05,"Daniel::Trato. Así que la x sí existe, entonces.",Daniel::Deal. So x does exist after all.
-PX_DANIEL_T0_L2_01,Daniel::Sigo flipando con tu nota. ¿Un sobresaliente?,Daniel::I'm still stunned by your grade. An A?
-PX_DANIEL_T0_L2_02,"Evan::Me suena de algo, no sé por qué.",Evan::It feels familiar somehow. I don't know why.
-PX_DANIEL_T0_L2_03,Daniel::...Qué raro estás hoy. Pero con ese notón te lo perdono.,"Daniel::...You're so weird today. But with a grade like that, I'll let it slide."
-PX_DANIEL_T0_L2_04,Evan::(Ya he hecho este examen. Y esta vez ha salido bien.),Evan::(I've taken this exam before. And this time it went well.)
-PX_DANIEL_T0_L2_05,"Daniel::Venga, que a mí «en revisión» me pide consuelo.","Daniel::Come on, my «under review» needs some comfort."
+PX_DANIEL_T0_L2_01,Daniel::Sigo flipando. ¿Un sobresaliente? ¿Tú? ¿En mates?,Daniel::I'm still in shock. Top marks? You? In maths?
+PX_DANIEL_T0_L2_02,Evan::Ya te lo he dicho: me sabía el examen.,Evan::I told you: I knew the exam.
+PX_DANIEL_T0_L2_03,Daniel::¿Me lo has dicho? ¿Cuándo?,Daniel::You told me? When?
+PX_DANIEL_T0_L2_04,Evan::...Da igual.,Evan::...Never mind.
+PX_DANIEL_T0_L2_05,"Daniel::Pues la próxima vez me lo chivas a mí también, egoísta.","Daniel::Well, next time you tip me off too, you selfish git."
 PX_DANIEL_T1_L1_01,"Daniel::Un notable, Evan. ¿Desde cuándo sabes mates?","Daniel::A B, Evan. Since when do you know maths?"
 PX_DANIEL_T1_L1_02,Evan::Desde hoy a las nueve. Todavía lo estoy asimilando.,Evan::Since nine this morning. I'm still processing it.
 PX_DANIEL_T1_L1_03,"Daniel::Yo puse «B» y un poco de fe, y me he quedado «en revisión».","Daniel::I put «B» and a little faith, and I'm «under review»."
 PX_DANIEL_T1_L1_04,Evan::Yo puse «la x vale cinco». Con mucha seguridad. Funciona.,Evan::I put «x is five». Very confidently. It works.
 PX_DANIEL_T1_L1_05,"Daniel::No funciona, pero a ti te ha funcionado. Qué injusto.","Daniel::It doesn't work, but it worked for you. So unfair."
-PX_DANIEL_T1_L2_01,"Daniel::Un notable... Oye, ¿tú no ibas a suspender?",Daniel::A B... Weren't you supposed to fail?
-PX_DANIEL_T1_L2_02,Evan::Eso creía. Hoy tengo una racha rara.,Evan::That's what I thought. I'm on a strange streak today.
-PX_DANIEL_T1_L2_03,"Daniel::Rara y buena. Yo sigo «en revisión», por si acaso.","Daniel::Strange and good. I'm still «under review», just in case."
-PX_DANIEL_T1_L2_04,Evan::Claro. «En revisión».,Evan::Of course. «Under review».
+PX_DANIEL_T1_L2_01,"Daniel::Un notable, Evan. ¿Desde cuándo sabes mates?","Daniel::A B, Evan. Since when do you know maths?"
+PX_DANIEL_T1_L2_02,Evan::Desde ayer. Es una historia muy larga.,Evan::Since yesterday. It's a very long story.
+PX_DANIEL_T1_L2_03,Daniel::¿Ayer? Si ayer no abriste el libro.,Daniel::Yesterday? You didn't even open the book yesterday.
+PX_DANIEL_T1_L2_04,Evan::Ya. Es complicado.,Evan::Yeah. It's complicated.
 T_BEDROOM_BED_L_01,"(Ni de coña. Si me tumbo otra vez, ya no me levanto hasta mañana.)","(No way. If I lie down again, I'm not getting up till tomorrow.)"
 T_BEDROOM_BED_L_02,(Y lo último que necesito es dormir más. Lo que necesito es que el día deje de escurrirse.),(And the last thing I need is more sleep. What I need is for the day to stop slipping away.)
-T_BEDROOM_BED_L_LOOP_01,"(La cama de siempre. Cada vez que cierro los ojos aquí, los abro aquí.)","(The same old bed. Every time I close my eyes here, I open them here.)"
-T_BEDROOM_BED_L_LOOP_02,(Qué manera más tonta de tenerle miedo a dormir.),(What a dumb way to be afraid of sleeping.)
-T_BEDROOM_BED_L_LOOPR_01,(Esta cama ya no es un sitio seguro. Es un punto de partida.),(This bed isn't a safe place anymore. It's a starting line.)
+T_BEDROOM_BED_L_LOOP_01,"(Anoche me acosté aquí pensando «mañana, sábado». Y aquí sigo.)",(Last night I went to bed here thinking «tomorrow's Saturday». And here I am.)
+T_BEDROOM_BED_L_LOOP_02,(Qué noche más rara. Me he despertado más cansado que ayer.),(What a weird night. I woke up more tired than yesterday.)
+T_BEDROOM_BED_L_LOOPR_01,(Ni se me ocurre volver a meterme. Por si acaso.),(No way I'm getting back in. Just in case.)
 T_BEDROOM_BED_R_01,"(No. Si me acuesto ahora, ya no salgo.)","(No. If I lie down now, I won't get out.)"
 T_BEDROOM_WINDOW_L_01,"(Un azul oscurísimo, sin una nube. Parece pintado.)","(Deep dark blue, not a cloud. Looks painted.)"
 T_BEDROOM_WINDOW_L_02,"(Me eché después de comer, con sol. ¿Cuántas horas me he tragado?)","(I lay down after lunch, in daylight. How many hours did I swallow?)"
 T_BEDROOM_WINDOW_L_03,"(Y mañana, examen de mates. Gran planificación, Evan.)","(And tomorrow, maths exam. Great planning, Evan.)"
-T_BEDROOM_WINDOW_L_LOOP_01,"(Otra vez esta noche. La misma luna, el mismo silencio, el mismo yo.)","(This night again. Same moon, same silence, same me.)"
-T_BEDROOM_WINDOW_L_LOOP_02,"(Si es un sueño, es el más aburrido de la historia.)","(If it's a dream, it's the most boring one ever.)"
-T_BEDROOM_WINDOW_L_LOOPR_01,(Cuento las farolas. Siempre sale el mismo número. Qué mierda de consuelo.),(I count the streetlights. Same number every time. What a shitty comfort.)
+T_BEDROOM_WINDOW_L_LOOP_01,"(Amanece igual que ayer: la misma farola encendida, el mismo coche aparcado.)","(Dawn breaks just like yesterday: the same streetlight on, the same car parked.)"
+T_BEDROOM_WINDOW_L_LOOP_02,"(Si de verdad es sábado, la calle no se ha enterado.)","(If it really is Saturday, the street hasn't heard.)"
+T_BEDROOM_WINDOW_L_LOOPR_01,(Hasta la vecina saca la basura a la misma hora. Qué mal rollo.),(Even the neighbour takes the bins out at the same time. Creepy.)
 T_BEDROOM_WINDOW_R_01,(La calle está muda. Todo el mundo duerme menos yo.),(The street is silent. Everyone's asleep except me.)
 T_BEDROOM_BOOKSHELF_L_01,"(Cómics, libros de clase y esas novelas que juré que leería.)","(Comics, schoolbooks and those novels I swore I'd read.)"
 T_BEDROOM_BOOKSHELF_L_02,(Este tomo no es mío. No sé de quién es ni desde cuándo lo tengo.),(This one isn't mine. I don't know whose it is or since when I've had it.)
@@ -205,7 +205,7 @@ T_BEDROOM_SHOUTCOMEDOWN_R_01,Mamá::¡EVAN! ¿¡Bajas o qué!?,Mum::EVAN! Are yo
 T_BEDROOM_SHOUTCOMEDOWN_R_02,"Mamá::¡Que subo yo, eh! ¡Y no te va a gustar!","Mum::I'm coming up, you know! And you won't like it!"
 T_BATHROOM_SINK_L_01,(Cara de almohada y pelo de erizo enchufado. Un clásico.),(Pillow face and hair like a plugged-in hedgehog. A classic.)
 T_BATHROOM_SINK_L_02,(Pero hoy los ojos pesan más que la cara entera. Como si llevara semanas sin dormir bien.),(But today my eyes weigh more than my whole face. Like I haven't slept properly in weeks.)
-T_BATHROOM_SINK_L_LOOP_01,"(Mismo reflejo, misma cara. Solo que ahora sé que me estoy mirando.)","(Same reflection, same face. Only now I know I'm looking at myself.)"
+T_BATHROOM_SINK_L_LOOP_01,"(Misma cara de almohada que ayer. El mismo pelo de erizo, pelo por pelo.)","(Same pillow face as yesterday. The same hedgehog hair, strand by strand.)"
 T_BATHROOM_SINK_R_01,(Un poco de agua en la cara. Algo mejor.),(A splash of water on my face. A bit better.)
 T_BATHROOM_BATHTUB_L_01,(La bañera. El patito de goma lleva aquí desde que tengo memoria.),(The bathtub. The rubber duck has been here as long as I can remember.)
 T_BATHROOM_BATHTUB_L_02,(Se llama Capitán. No hagas preguntas.),(His name is Captain. Don't ask.)
@@ -248,7 +248,7 @@ T_HALLWAY_SHOUTHALL_L_01,"Mamá::¡Te oigo arrastrar los pies! ¡Más rápido, q
 T_LIVINGROOM_FRIDGE_L_01,"(Mi dibujo de cuando tenía seis años: una casa, un sol y un señor que podría ser papá... o un árbol.)","(My drawing from when I was six: a house, a sun and a man who could be Dad... or a tree.)"
 T_LIVINGROOM_FRIDGE_L_02,(Papá dice que es su obra favorita. No lo ha quitado en diez años.),(Dad says it's his favourite piece. He hasn't taken it down in ten years.)
 T_LIVINGROOM_FRIDGE_L_LOOP_01,"(El dibujo, la lista, los imanes. Todo exactamente donde lo dejé... ayer.)","(The drawing, the list, the magnets. Everything exactly where I left it... yesterday.)"
-T_LIVINGROOM_FRIDGE_L_LOOPR_01,(La lista sigue pidiendo «¿?». Me sé el día entero y aún no sé qué es el «¿?».),(The list still asks for «?». I know the whole day by heart and I still don't know what the «?» is.)
+T_LIVINGROOM_FRIDGE_L_LOOPR_01,"(La lista sigue pidiendo «leche», «pan» y «¿?». Ayer también. Y ayer compré el pan.)","(The list still says «milk», «bread» and «?». Yesterday too. And yesterday I bought the bread.)"
 T_LIVINGROOM_FRIDGE_R_01,"(La lista de la compra: «leche», «pan» y «¿?». Me da miedo preguntar qué es el «¿?».)","(The shopping list: «milk», «bread» and «?». I'm scared to ask what the «?» is.)"
 T_LIVINGROOM_SINK_L_01,(Los platos de la cena. Hoy me toca fregar a mí.),(Dinner plates. It's my turn to wash up.)
 T_LIVINGROOM_SINK_L_02,(...Mañana. Hoy me toca mañana. Fregar de noche es de gente con otra vida.),(...Tomorrow. Today it's my turn tomorrow. Washing up at night is for people with another life.)
@@ -256,11 +256,11 @@ T_LIVINGROOM_STOVE_L_01,(Lentejas de ayer. Y de anteayer.),(Yesterday's lentils.
 T_LIVINGROOM_STOVE_L_02,(Papá cocinaba como si fuera a cenar un regimiento. Mamá cocina para dos y le sobra la mitad.),(Dad used to cook as if a regiment was coming for dinner. Mum cooks for two and half is left over.)
 T_LIVINGROOM_DININGTABLE_L_01,(Tres sillas. La de la cabecera es la de papá.),(Three chairs. The one at the head is Dad's.)
 T_LIVINGROOM_DININGTABLE_L_02,"(Siempre está impecable, como si nadie se sentara nunca en ella. Mamá la limpia más que las otras.)","(It's always spotless, as if nobody ever sat in it. Mum cleans it more than the others.)"
-T_LIVINGROOM_CALENDAR_L_01,"(Hay un día marcado en rojo: hoy, jueves. Sin nota, solo el círculo.)","(One day is circled in red: today, Thursday. No note, just the circle.)"
+T_LIVINGROOM_CALENDAR_L_01,"(Hay un día marcado en rojo: hoy, viernes. Sin nota, solo el círculo.)","(One day is circled in red: today, Friday. No note, just the circle.)"
 T_LIVINGROOM_CALENDAR_L_02,(No recuerdo quién lo marcó. Ni por qué. Y me da mala espina.),(I don't remember who circled it. Or why. And it gives me a bad feeling.)
-T_LIVINGROOM_CALENDAR_L_LOOP_01,(El círculo rojo. Jueves. Hoy. Otra vez hoy.),(The red circle. Thursday. Today. Today again.)
+T_LIVINGROOM_CALENDAR_L_LOOP_01,(El círculo rojo. Viernes. Otra vez viernes.),(The red circle. Friday. Friday again.)
 T_LIVINGROOM_CALENDAR_L_LOOP_02,(Esto no es casualidad. Lo que no sé es qué se supone que tengo que hacer.),(This is no coincidence. What I don't know is what I'm supposed to do.)
-T_LIVINGROOM_CALENDAR_L_LOOPR_01,(Jueves. En rojo. Como una alarma que nadie apaga.),(Thursday. In red. Like an alarm nobody turns off.)
+T_LIVINGROOM_CALENDAR_L_LOOPR_01,(Viernes. En rojo. Como una alarma que nadie apaga.),(Friday. In red. Like an alarm nobody turns off.)
 T_LIVINGROOM_FAMILYPHOTO_L_01,(Papá y yo en la playa. Yo era tan canijo que tenía que estirar el brazo para cogerle la mano.),(Dad and me at the beach. I was so tiny I had to stretch my arm up to hold his hand.)
 T_LIVINGROOM_FAMILYPHOTO_L_02,"(Él iba descalzo, con los vaqueros remangados. Yo no quise quitarme las zapatillas rojas.)","(He was barefoot, jeans rolled up. I refused to take off my red trainers.)"
 T_LIVINGROOM_FAMILYPHOTO_L_03,"(La hizo mamá, supongo. Ella no sale en ninguna foto de esta casa.)","(Mum took it, I guess. She's not in any photo in this house.)"
@@ -319,6 +319,9 @@ T_LIVINGROOM_BREAKFASTTASK_L_03,"Mamá::Come rápido, que como pierdas el autob�
 T_LIVINGROOM_BREAKFASTTASK_L_04,"Evan::Que sí, que sí...","Evan::Yes, yes..."
 T_LIVINGROOM_BREAKFASTTASK_L_05,(...),(...)
 T_LIVINGROOM_BREAKFASTTASK_L_06,(Listo. Mochila a la espalda y a la calle.),(Done. Backpack on and out the door.)
+T_LIVINGROOM_BREAKFASTTASK_L_07,"Mamá::¡Ah! Y a la vuelta pásate por la tienda y trae pan, que no queda ni para un bocadillo.","Mum::Oh! And on your way back, stop by the shop and get some bread, we're out."
+T_LIVINGROOM_BREAKFASTTASK_L_08,"Evan::Vale, vale. Pan.","Evan::Okay, okay. Bread."
+T_LIVINGROOM_BREAKFASTTASK_L_09,"Mamá::Que no se te olvide, ¿eh? Que te conozco.","Mum::Don't you forget, okay? I know you."
 T_LIVINGROOM_SHOUTLEAVE_L_01,Mamá::¡Evan! ¿Qué haces todavía aquí? ¡El autobús no espera!,Mum::Evan! What are you still doing here? The bus won't wait!
 T_LIVINGROOM_SHOUTLEAVE_R_01,Mamá::¿¡Sigues ahí!? ¡A la calle!,Mum::You're still here!? Out you go!
 T_LIVINGROOM_SHOUTLEAVE_R_02,"Mamá::¡Que me voy a enfadar, Evan! ¡Fuera!","Mum::I'm going to get angry, Evan! Out!"
@@ -331,7 +334,7 @@ T_STREET_BENCH_L_01,(Un banco. Por las tardes siempre hay alguien dando de comer
 T_STREET_BENCH_L_02,(Ahora no hay nadie. Hasta las palomas parecen tener prisa.),(Now there's nobody. Even the pigeons seem to be in a hurry.)
 T_STREET_CAT_L_01,(Un gato naranja me mira fijamente desde el portal de al lado.),(An orange cat stares at me from the next doorway.)
 T_STREET_CAT_L_02,"(Se parece a Michi, el del cuadro del pasillo.)","(He looks like Michi, the one in the hallway painting.)"
-T_STREET_CAT_L_LOOP_01,(El gato me mira igual que ayer. Y que antes de ayer. Este sabe algo.),(The cat stares at me just like yesterday. And the day before. This one knows something.)
+T_STREET_CAT_L_LOOP_01,"(El gato naranja, en el mismo portal que ayer. Mirándome igual.)","(The orange cat, in the same doorway as yesterday. Staring at me the same way.)"
 T_STREET_CAT_L_LOOPR_01,(No parpadea. Ni una sola vez.),(He doesn't blink. Not once.)
 T_STREET_CAT_R_01,"(Sigue mirándome. Juzgando, como Michi.)","(He's still staring. Judging, like Michi.)"
 T_STREET_HOME_L_01,(Mi casa. Desde fuera parece más pequeña.),(My house. It looks smaller from outside.)
@@ -346,7 +349,7 @@ T_STREET_BUSTASK_L_01,"(La parada. Según el cartel, el autobús pasa a las ocho
 T_STREET_BUSTASK_L_02,(Llego justo. Por una vez en la vida.),(I'm right on time. For once in my life.)
 T_BUS_LEO_L_01,"Jade::¡Buenas, Evan! ¿Qué tal la mañana?","Jade::Morning, Evan! How's your morning going?"
 T_BUS_LEO_L_02,"Evan::Buenas, Jade. Aquí, sobreviviendo.","Evan::Hey, Jade. Surviving, you know."
-T_BUS_LEO_L_03,"Jade::Pues ánimo, que hoy es jueves y ya queda poco.","Jade::Hang in there, it's Thursday, almost over."
+T_BUS_LEO_L_03,"Jade::Pues ánimo, que hoy es viernes y ya queda poco.","Jade::Hang in there, it's Friday, almost over."
 T_BUS_LEO_L_LOOP_01,"Jade::¡Buenas, Evan! ¿Qué tal la mañana?","Jade::Morning, Evan! How's your morning going?"
 T_BUS_LEO_L_LOOP_02,(Me ha saludado igual que ayer. La misma sonrisa y las mismas palabras.),"(She greeted me just like yesterday. Same smile, same words.)"
 T_BUS_LEO_L_LOOP_03,(Ni un centímetro de diferencia. Me estoy asustando.),(Not an inch of difference. I'm getting scared.)
@@ -434,8 +437,8 @@ T_SCHOOL_LILY_L_02,Evan::¿Dónde?,Evan::Where?
 T_SCHOOL_LILY_L_03,Lily::En un sitio muy serio. Un vídeo de quince segundos.,Lily::Somewhere very serious. A fifteen-second video.
 T_SCHOOL_LILY_L_04,Lily::Deberías probarlo. Tienes cara de no haber oxigenado nada en semanas.,Lily::You should try it. You look like you haven't oxygenated anything in weeks.
 T_SCHOOL_LILY_L_LOOP_01,Lily::Estirar antes de un examen oxigena el cerebro.,Lily::Stretching before an exam oxygenates the brain.
-T_SCHOOL_LILY_L_LOOP_02,Evan::Lo has leído en un vídeo de quince segundos.,Evan::You read it in a fifteen-second video.
-T_SCHOOL_LILY_L_LOOP_03,Lily::...Eran dieciséis. ¿Cómo lo sabes?,Lily::...It was sixteen. How do you know that?
+T_SCHOOL_LILY_L_LOOP_02,"Evan::¿Y sirve para algo más? ¿Para dormir bien, por ejemplo?","Evan::Is it good for anything else? Sleeping properly, for example?"
+T_SCHOOL_LILY_L_LOOP_03,Lily::Ni idea. Pero tienes cara de necesitarlo.,Lily::No idea. But you look like you need it.
 T_SCHOOL_LILY_R_01,"Lily::Uno... dos... Si suspendo, por lo menos estaré flexible.","Lily::One... two... If I fail, at least I'll be flexible."
 T_SCHOOL_FOUNTAIN_L_01,(La fuente. Tiene un chicle pegado en el grifo.),(The water fountain. There's gum stuck to the tap.)
 T_SCHOOL_FOUNTAIN_L_02,(Y otro en el botón. Y otro encima del otro. Una obra de arte asquerosa.),(And more on the button. And one on top of the other. A disgusting work of art.)
@@ -709,15 +712,17 @@ EX_ENTRANCE_L1_01,Daniel::Uf. Justo a tiempo. Mira qué caras: parece un velator
 EX_ENTRANCE_L1_02,Evan::Es un examen de mates. Es un velatorio.,Evan::It's a maths exam. It is a wake.
 EX_ENTRANCE_L1_03,"Daniel::Siéntate en nuestro sitio antes de que llegue Harris. Los del medio, como siempre.","Daniel::Sit in our spot before Harris arrives. The middle ones, as always."
 EX_ENTRANCE_L2_01,Daniel::Uf. Justo a tiempo. Mira qué caras: parece un velatorio.,Daniel::Phew. Just in time. Look at those faces: it's like a wake.
-EX_ENTRANCE_L2_02,Evan::Un velatorio. Lo sé.,Evan::A wake. I know.
-EX_ENTRANCE_L2_03,"Daniel::...Oye, hoy me terminas las frases. Me estás poniendo nervioso.","Daniel::...Hey, you're finishing my sentences today. You're making me nervous."
-EX_ENTRANCE_L2_04,Evan::Siéntate. Ya te lo explicaré. Si me lo creo yo.,Evan::Sit down. I'll explain later. If I believe it myself.
+EX_ENTRANCE_L2_02,Evan::(La misma frase. El mismo olor a típex. La misma mosca pegándose contra la ventana.),Evan::(Same line. Same smell of correction fluid. Same fly bumping into the window.)
+EX_ENTRANCE_L2_03,Daniel::¿Hola? ¿Evan? Te has quedado mirando la ventana como un pasmarote.,Daniel::Hello? Evan? You're staring at the window like a zombie.
+EX_ENTRANCE_L2_04,Evan::Perdona. ¿Tú nunca has tenido la sensación de estar viviendo algo dos veces?,Evan::Sorry. Have you ever felt like you're living something twice?
+EX_ENTRANCE_L2_05,"Daniel::Constantemente. Se llama «lunes». Venga, siéntate.","Daniel::All the time. It's called «Monday». Come on, sit down."
 EX_SEATED_L1_01,"Daniel::Oye. Si me quedo en blanco, tose dos veces.","Daniel::Hey. If I blank out, cough twice."
 EX_SEATED_L1_02,Evan::¿Y eso de qué te sirve?,Evan::And what good does that do you?
 EX_SEATED_L1_03,Daniel::De nada. Pero me sentiré acompañado.,Daniel::None. But I'll feel accompanied.
-EX_SEATED_L2_01,"Daniel::Oye. Si me quedo en blanco, tose dos veces.","Daniel::Hey. If I blank out, cough twice."
-EX_SEATED_L2_02,Evan::No te servirá de nada. Pero te sentirás acompañado.,Evan::It won't help. But you'll feel accompanied.
-EX_SEATED_L2_03,Daniel::...Vale. Ahora sí me das miedo de verdad.,Daniel::...Okay. Now you really do scare me.
+EX_SEATED_L2_01,"Daniel::Oye. Si me quedo en blanco, tose dos veces.","Daniel::Hey. If I go blank, cough twice."
+EX_SEATED_L2_02,Evan::(Ayer tosí. No le sirvió de nada.),Evan::(I coughed yesterday. It didn't help him at all.)
+EX_SEATED_L2_03,"Evan::Mejor apúntate esto: en la tres, la x vale cinco.","Evan::Better write this down: in question three, x is five."
+EX_SEATED_L2_04,"Daniel::¿Y tú qué sabes? ...Vale, cinco. Pero si suspendo, la culpa es tuya.","Daniel::And how would you know? ...Fine, five. But if I fail, it's your fault."
 EX_TEACHER_L1_01,Mr. Harris::Buenos días. Silencio. Más silencio. Ese silencio me vale.,Mr. Harris::Good morning. Silence. More silence. That silence will do.
 EX_TEACHER_L1_02,"Mr. Harris::Hoy es el examen final. Y no, no se puede ir al baño. Ni «es una emergencia». Tampoco.","Mr. Harris::Today is the final exam. And no, you can't go to the toilet. Not even «it's an emergency». That neither."
 EX_TEACHER_L1_03,Mr. Harris::La dirección quiere «aprendizaje dinámico». Así que este año se contesta a ritmo.,Mr. Harris::Management wants «dynamic learning». So this year you answer to the beat.
@@ -727,9 +732,9 @@ EX_TEACHER_L1_06,Mr. Harris::Y las respuestas con cola se mantienen pulsadas has
 EX_TEACHER_L1_07,Evan::(...¿Esto es legal?),Evan::(...Is this legal?)
 EX_TEACHER_L1_08,Mr. Harris::Bolígrafos arriba. Móviles abajo. Podéis empezar.,Mr. Harris::Pens up. Phones down. You may begin.
 EX_TEACHER_L2_01,Mr. Harris::Buenos días. Silencio. Más silencio. Ese silencio me vale.,Mr. Harris::Good morning. Silence. More silence. That silence will do.
-EX_TEACHER_L2_02,Evan::(Ahora dirá lo del baño. Y lo del aprendizaje dinámico.),Evan::(Now he'll say the toilet thing. And the dynamic learning thing.)
-EX_TEACHER_L2_03,"Mr. Harris::Y no, no se puede ir al baño. Ni «es una emergencia». Tampoco.","Mr. Harris::And no, you can't go to the toilet. Not even «it's an emergency». That neither."
-EX_TEACHER_L2_04,"Evan::(Las flechas, la línea roja, el ritmo. Me lo sé de memoria.)","Evan::(The arrows, the red line, the beat. I know it by heart.)"
+EX_TEACHER_L2_02,Evan::(Me sé este discurso de memoria. Lo raro no es eso. Lo raro es que me lo sé de ayer.),Evan::(I know this speech by heart. That's not the weird part. The weird part is I know it from yesterday.)
+EX_TEACHER_L2_03,"Mr. Harris::Y no, no se puede ir al baño. Ni «es una emergencia». Tampoco.","Mr. Harris::And no, you can't go to the toilet. Not even «it's an emergency». Nope."
+EX_TEACHER_L2_04,"Evan::(Las flechas, la línea roja, el ritmo. Esta vez no me pillan.)","Evan::(The arrows, the red line, the rhythm. They won't catch me out this time.)"
 EX_TEACHER_L2_05,Mr. Harris::Bolígrafos arriba. Móviles abajo. Podéis empezar.,Mr. Harris::Pens up. Phones down. You may begin.
 EX_GRADE_T0_L1_01,Mr. Harris::Evan... un {nota}. He repasado el examen tres veces buscando la trampa.,Mr. Harris::Evan... a {nota}. I've gone over the exam three times looking for the trick.
 EX_GRADE_T0_L1_02,Daniel::¡¿UN {nota}?! ¿Quién eres y qué has hecho con mi amigo?,Daniel::A {nota}?! Who are you and what have you done with my friend?
@@ -786,12 +791,12 @@ PX_CHLOE_L1_03,Chloe::Sí. Y tampoco. Los números están para confundir.,Chloe:
 PX_CHLOE_L1_04,Chloe::Y ojo con los del fondo. Brock lleva toda la mañana buscando a alguien con quien desahogarse.,Chloe::And watch out for the ones at the back. Brock's been looking all morning for someone to take it out on.
 PX_CHLOE_L1_05,Evan::Qué alegría. Gracias por el aviso.,Evan::Great. Thanks for the warning.
 PX_CHLOE_REPEAT_L1_01,"Chloe::Si ves una taquilla con una pegatina de gato, avísame. Y cuidado con Brock.","Chloe::If you see a locker with a cat sticker, tell me. And watch out for Brock."
-PX_CHLOE_L2_01,Chloe::Otra vez tú por aquí. ¿Me sigues?,Chloe::You again. Are you following me?
-PX_CHLOE_L2_02,Evan::Es un pasillo. Pasa todo el mundo.,Evan::It's a corridor. Everyone passes through.
-PX_CHLOE_L2_03,Chloe::Pues hoy te veo más raro de lo normal.,"Chloe::Well, you seem weirder than usual today."
-PX_CHLOE_L2_04,Evan::Hoy me ha pasado algo muy raro. Mejor no preguntes.,Evan::Something really strange happened to me today. Better not ask.
-PX_CHLOE_L2_05,"Chloe::...Vale. Pero si quieres contármelo luego, yo no muerdo. Mucho.","Chloe::...Okay. But if you want to tell me later, I don't bite. Much."
-PX_CHLOE_REPEAT_L2_01,"Chloe::Me preocupas, Evan. Hoy más que nunca.","Chloe::You worry me, Evan. Today more than ever."
+PX_CHLOE_L2_01,Chloe::Llevo diez minutos buscando mi taquilla. Jurarías que era esta.,Chloe::I've spent ten minutes looking for my locker. You'd swear it was this one.
+PX_CHLOE_L2_02,Evan::La tuya es la de la pegatina de gato.,Evan::Yours is the one with the cat sticker.
+PX_CHLOE_L2_03,Chloe::...¿Y tú cómo sabes lo de la pegatina?,Chloe::...And how do you know about the sticker?
+PX_CHLOE_L2_04,Evan::Me lo dijiste tú. Bueno... me lo ibas a decir.,Evan::You told me. Well... you were going to.
+PX_CHLOE_L2_05,"Chloe::Vale, hoy das muy mal rollo. Y ojo con Brock, que va buscando bronca.","Chloe::Okay, you're seriously creepy today. And watch out for Brock, he's looking for trouble."
+PX_CHLOE_REPEAT_L2_01,"Chloe::Pegatina de gato. Apuntado. Y tú, aléjate de Brock.","Chloe::Cat sticker. Noted. And you, stay away from Brock."
 ITEM_BROKEN_PHONE_NAME,Móvil roto,Broken phone
 ITEM_BROKEN_PHONE_DESC,Mi móvil. Se me cayó por la ventana de clase por hacer el imbécil delante de todos. La pantalla es una telaraña y ya no enciende. Lo escondí en mi taquilla para que mamá no se enterara.,My phone. It fell out of the classroom window while I was playing the fool in front of everyone. The screen is a spiderweb and it won't turn on. I hid it in my locker so Mum wouldn't find out.
 ITEM_BROKEN_PHONE_PICK_01,(Ahí está. Lo escondí en la taquilla para que mamá no lo viera.),(There it is. I hid it in the locker so Mum wouldn't see.)
@@ -831,26 +836,26 @@ ITEM_STIFF_SOCK_PICK_02,"(Mi fiel compañero de fatigas. Y yo, prometiendo lavar
 ITEM_STIFF_SOCK_PICK_03,(Debería meterlo en la lavadora de una vez... antes de que lo vea mi madre.),(I should put it in the washing machine once and for all... before Mum sees it.)
 ITEM_STIFF_SOCK_VIEW_01,(El calcetín tieso. Cruje si lo doblas.),(The stiff sock. It crunches if you fold it.)
 ITEM_STIFF_SOCK_VIEW_02,"(Si mamá lo ve, me mata.)","(If Mum sees it, she'll kill me.)"
-UI_CREDITS_BUTTON,"Créditos","Credits"
-CREDITS_ROLE_DESIGN,"Guion y programación","Story and programming"
-CREDITS_NAME_DESIGN,"Teo Gutiérrez|Alejandro Ginzo","Teo Gutiérrez|Alejandro Ginzo"
-CREDITS_ROLE_ART,"Arte y modelos","Art and models"
-CREDITS_NAME_ART,"Teo Gutiérrez|Alejandro Ginzo","Teo Gutiérrez|Alejandro Ginzo"
-CREDITS_ROLE_SOUND,"Música y sonido","Music and sound"
-CREDITS_NAME_SOUND,"Teo Gutiérrez|Alejandro Ginzo","Teo Gutiérrez|Alejandro Ginzo"
-CREDITS_ROLE_ENGINE,"Hecho con","Made with"
-CREDITS_NAME_ENGINE,"Godot Engine","Godot Engine"
-CREDITS_THANKS,"Gracias por vivir el mismo día.","Thanks for living the same day."
-CHALK_PROMPT,"Borrar la pizarra","Wipe the board"
-CHALK_TITLE,"Borra la pizarra","Wipe the board"
-CHALK_HINT,"Mantén el clic izquierdo y pasa el borrador por la tiza","Hold the left click and drag the eraser over the chalk"
-CHALK_DONE,"¡Pizarra limpia!","Board clean!"
-T_CLASSROOM_BLACKBOARD_CLEAN_01,"(Limpia del todo. Casi da pena volver a ensuciarla.)","(Spotless. Almost a shame to dirty it again.)"
+UI_CREDITS_BUTTON,Créditos,Credits
+CREDITS_ROLE_DESIGN,Guion y programación,Story and programming
+CREDITS_NAME_DESIGN,Teo Gutiérrez|Alejandro Ginzo,Teo Gutiérrez|Alejandro Ginzo
+CREDITS_ROLE_ART,Arte y modelos,Art and models
+CREDITS_NAME_ART,Teo Gutiérrez|Alejandro Ginzo,Teo Gutiérrez|Alejandro Ginzo
+CREDITS_ROLE_SOUND,Música y sonido,Music and sound
+CREDITS_NAME_SOUND,Teo Gutiérrez|Alejandro Ginzo,Teo Gutiérrez|Alejandro Ginzo
+CREDITS_ROLE_ENGINE,Hecho con,Made with
+CREDITS_NAME_ENGINE,Godot Engine,Godot Engine
+CREDITS_THANKS,Gracias por vivir el mismo día.,Thanks for living the same day.
+CHALK_PROMPT,Borrar la pizarra,Wipe the board
+CHALK_TITLE,Borra la pizarra,Wipe the board
+CHALK_HINT,Mantén el clic izquierdo y pasa el borrador por la tiza,Hold the left click and drag the eraser over the chalk
+CHALK_DONE,¡Pizarra limpia!,Board clean!
+T_CLASSROOM_BLACKBOARD_CLEAN_01,(Limpia del todo. Casi da pena volver a ensuciarla.),(Spotless. Almost a shame to dirty it again.)
 CHALK_INTRO_01,"Daniel::Mira, hay que borrar la pizarra y colocar cinco sillas que están por medio.","Daniel::Look, we've got to wipe the board and put five chairs back that are in the way."
 CHALK_INTRO_02,"Daniel::Yo... no me encuentro muy bien, ¿sabes? *cof, cof* Hazlo tú, anda.","Daniel::I... don't feel too well, you know? *cough, cough* You do it, come on."
-CHALK_INTRO_03,"Evan::(Se encuentra mal. Ya. Y yo soy el Papa.)","Evan::(He feels ill. Sure. And I'm the Pope.)"
-CHALK_BOARD_DONE_01,"(La pizarra, lista. Ahora las sillas.)","(Board done. Now the chairs.)"
-CHALK_DONE_01,"Evan::(Pizarra limpia y las cinco sillas en su sitio. Y Daniel mirando.)","Evan::(Board clean and all five chairs back in place. And Daniel watching.)"
+CHALK_INTRO_03,Evan::(Se encuentra mal. Ya. Y yo soy el Papa.),Evan::(He feels ill. Sure. And I'm the Pope.)
+CHALK_BOARD_DONE_01,"(La pizarra, lista. Ahora las sillas.)",(Board done. Now the chairs.)
+CHALK_DONE_01,Evan::(Pizarra limpia y las cinco sillas en su sitio. Y Daniel mirando.),Evan::(Board clean and all five chairs back in place. And Daniel watching.)
 CHALK_DONE_02,"Daniel::¡Genial, tío! Mira, qué cosas, ya se me ha pasado todo.","Daniel::Great, man! Look at that, it's all gone away."
 CHALK_DONE_03,"Daniel::Venga, vámonos fuera antes de que vuelva alguien.","Daniel::Come on, let's get out of here before anyone comes back."
 CHALK_CHAIR_PROMPT,Colocar,Place
@@ -859,4 +864,642 @@ CHALK_DANIEL_SICK_02,"Daniel::En serio, eh. Hazlo tú, que yo te animo desde aqu
 CHALK_DANIEL_HALL_01,"Daniel::Oye, hay que ir a limpiar la clase: borrar la pizarra y colocar unas sillas. El imbécil de Harris lo ha mandado.","Daniel::Hey, we have to go clean the classroom: wipe the board and put some chairs back. The idiot Harris ordered it."
 CHALK_DANIEL_HALL_02,"Daniel::Si no lo hacemos se enfada y nos la monta. Vamos, anda.","Daniel::If we don't, he gets angry and makes our lives hell. Come on."
 CHALK_DANIEL_DONE_ROOM_01,"Daniel::Listo, pirémonos de aquí ya.","Daniel::Done, let's get out of here already."
-CHALK_DANIEL_DONE_HALL_01,"Daniel::¿Nos vamos de aquí ya o qué?","Daniel::So are we leaving already or what?"
+CHALK_DANIEL_DONE_HALL_01,Daniel::¿Nos vamos de aquí ya o qué?,Daniel::So are we leaving already or what?
+AFT_INTRO_01,"Daniel::Buah... vamos a sentarnos un rato en el banco, que estoy cansadísimo.","Daniel::Ugh... let's sit on the bench for a bit, I'm absolutely knackered."
+AFT_INTRO_02,"Evan::¿Cansado? ¿Y eso por qué será, si no has hecho nada?","Evan::Tired? Now why would that be, when you didn't do anything?"
+AFT_INTRO_03,"Daniel::Perdona, estaba muy malito. Estar malito agota, que lo sepas.","Daniel::Excuse me, I was very poorly. Being poorly is exhausting, for your information."
+AFT_INTRO_04,Evan::(Y se ha curado justo al cruzar la puerta. Un milagro.),Evan::(And he got better the second he walked out the door. A miracle.)
+AFT_BENCH_01,"Daniel::Ahhh... esto es vida. Mira qué luz, parece un anuncio de colonia.","Daniel::Ahhh... this is the life. Look at that light, it's like a cologne advert."
+AFT_BENCH_02,Evan::Un anuncio de colonia con un tío que huele a tiza.,Evan::A cologne advert starring a guy who smells of chalk.
+AFT_BENCH_03,Daniel::Eso es culpa tuya. Borrabas como si la pizarra te debiera dinero.,Daniel::That's on you. You were wiping like the board owed you money.
+AFT_BENCH_04,Evan::Alguien tenía que hacerlo. Tú estabas agonizando en una silla.,Evan::Someone had to do it. You were busy dying on a chair.
+AFT_BENCH_05,"Daniel::Y con mucha dignidad, que conste. Harris casi me da un Óscar.","Daniel::With great dignity, for the record. Harris nearly gave me an Oscar."
+AFT_BENCH_06,Evan::Harris casi te pone un parte.,Evan::Harris nearly gave you a detention slip.
+AFT_BENCH_07,Daniel::Detalles.,Daniel::Details.
+AFT_BENCH_08,"Daniel::...Oye. ¿Y en casa qué tal? Lo de tu padre, digo.","Daniel::...Hey. How are things at home? With your dad, I mean."
+AFT_BENCH_09,Evan::Pues... lleva bastante tiempo sin venir. Bastante.,Evan::Well... he hasn't been home in a while. Quite a while.
+AFT_BENCH_10,Daniel::¿Cuánto es «bastante»?,Daniel::How long is «quite a while»?
+AFT_BENCH_11,Evan::Ya ni lo cuento. Mi madre dice que trabaja mucho para que no nos falte de nada.,Evan::I've stopped counting. Mum says he works hard so we don't go without.
+AFT_BENCH_12,"Daniel::Ya, pero eso es lo que dice tu madre. ¿Tú qué dices?","Daniel::Yeah, but that's what your mum says. What do you say?"
+AFT_BENCH_13,Evan::Que su chubasquero amarillo sigue colgado en el perchero. Como si fuera a volver a por él cualquier día.,Evan::That his yellow raincoat is still hanging by the door. Like he'll come back for it any day now.
+AFT_BENCH_14,Evan::(Lo veo cada mañana al salir. Ya no sé si me molesta o me consuela.),Evan::(I see it every morning on my way out. I can't tell anymore if it bugs me or helps.)
+AFT_BENCH_15,Daniel::...,Daniel::...
+AFT_BENCH_16,"Daniel::Oye, si algún día te rayas con eso, me lo dices, ¿vale? Aunque sea para quejarte.","Daniel::Hey, if it ever gets to you, you tell me, okay? Even if it's just to moan."
+AFT_BENCH_17,Evan::Para quejarme ya te tengo todos los días.,Evan::I already moan to you every single day.
+AFT_BENCH_18,Daniel::Exacto. Para eso están los amigos: para quejarse y para escaquearse de limpiar.,Daniel::Exactly. That's what mates are for: moaning and dodging the cleaning.
+AFT_BENCH_19,Evan::Lo segundo solo lo haces tú.,Evan::Only you do the second one.
+AFT_BENCH_20,Daniel::Y lo hago de maravilla.,Daniel::And I'm brilliant at it.
+AFT_BENCH_21,"Evan::(Se queda mirando el cielo naranja. Por un momento, el día parece normal de verdad.)","Evan::(He stares at the orange sky. For a moment, the day feels genuinely normal.)"
+AFT_OUTRO_01,"Daniel::Venga, vámonos, que como me quede un minuto más echo raíces aquí.","Daniel::Right, let's go, one more minute and I'll grow roots on this bench."
+CHALK_CHAIR_PRAISE_01,¡Bien!,Nice!
+CHALK_CHAIR_PRAISE_02,¡Genial!,Great!
+CHALK_CHAIR_PRAISE_03,¡Perfecto!,Perfect!
+CHALK_CHAIR_PRAISE_04,¡Eso es!,That's it!
+CHALK_CHAIR_PRAISE_LAST,¡Listo!,Done!
+T_SCHOOL_STREET_GATE_CLOSED_01,(Cerrado. El conserje ya ha echado el candado.),(Locked. The caretaker has already put the padlock on.)
+T_SCHOOL_STREET_GATE_CLOSED_02,(Ya es tarde. Y tampoco es que tenga ganas de volver a entrar.),(It's too late anyway. Not that I want to go back in.)
+AFT_HOME_01,"Daniel::Oye, ¿te acompaño a casa? Así me aseguro de que llegas entero.","Daniel::Hey, want me to walk you home? Just to make sure you get there in one piece."
+AFT_HOME_02,"Evan::(Mierda, el pan. Mamá me lo dijo esta mañana.)","Evan::(Crap, the bread. Mum told me this morning.)"
+AFT_HOME_03,Evan::Antes tengo que pasar por la tienda. Mi madre quiere pan.,Evan::I have to stop by the shop first. Mum wants bread.
+AFT_HOME_04,"Daniel::Pues te acompaño hasta ahí. Soy un amigo ejemplar, apúntalo.","Daniel::Then I'll come with you that far. I'm a model friend, write that down."
+AFT_HOME_05,"Evan::Como quieras. Pero el bus está a punto de pasar, deberíamos cogerlo.","Evan::Suit yourself. But the bus is about to come, we should catch it."
+AFT_HOME_06,"Daniel::Pues venga, a la parada. Y que conste que sigo malito.","Daniel::Come on then, to the stop. And for the record, I'm still poorly."
+AFT_BUS_TALK_01,"Daniel::Venga, vamos ya a la parada, que como perdamos el bus nos toca ir andando.","Daniel::Come on, let's get to the stop, if we miss the bus we're walking."
+AFT_STOP_TASK_01,Evan::(A ver si no tarda mucho.),Evan::(Hope it doesn't take long.)
+AFT_STOP_TASK_02,"Daniel::Si tarda, me tumbo en el banco. Que conste.","Daniel::If it's late, I'm lying down on the bench. Just so you know."
+AFT_STOP_ARRIVE_01,"Evan::(Ahí viene. Puntual, para variar.)","Evan::(Here it comes. On time, for once.)"
+AFT_STOP_DOORS_01,"Conductor::¡Buenas tardes, chavales! Subid, que hoy lo tenéis para vosotros solos.","Driver::Afternoon, lads! Hop on, you've got it all to yourselves today."
+AFT_STOP_DOORS_02,Daniel::¡Bus privado! Por fin me tratan como me merezco.,Daniel::A private bus! Finally treated the way I deserve.
+AFT_STOP_NAG_01,"Conductor::¿Subís o qué, chavales?","Driver::Are you getting on or what, lads?"
+AFT_STOP_NAG_02,"Daniel::Evan, que se va sin nosotros...","Daniel::Evan, it's leaving without us..."
+AFT_BUSRIDE_INTRO_01,Evan::(Vacío. Solo el conductor y nosotros. Parece otro bus.),Evan::(Empty. Just the driver and us. Feels like a different bus.)
+AFT_BUSRIDE_INTRO_02,Daniel::Primera vez en mi vida que hay sitio para sentarse. Tú mandas.,Daniel::First time in my life there's somewhere to sit. Your call.
+AFT_BUSRIDE_TALK_01,Daniel::Oye... ¿al final le has contado a tu madre lo del móvil?,Daniel::Hey... did you end up telling your mum about the phone?
+AFT_BUSRIDE_TALK_02,Evan::...No. Prefiero esperar.,Evan::...No. I'd rather wait.
+AFT_BUSRIDE_TALK_03,Daniel::¿Esperar a qué? ¿A que le crezca una pantalla nueva solo?,Daniel::Wait for what? For it to grow a new screen on its own?
+AFT_BUSRIDE_TALK_04,Evan::A que sea buen momento. Con lo de mi padre ya va bastante cargada.,Evan::For a good moment. She's got enough on her plate with my dad.
+AFT_BUSRIDE_TALK_05,"Daniel::Tío, se te cayó desde un tercero. Eso no se arregla esperando.","Daniel::Man, it fell from the third floor. Waiting won't fix that."
+AFT_BUSRIDE_TALK_06,"Evan::(Ya lo sé. Pero cada vez que lo pienso, me imagino su cara.)","Evan::(I know. But every time I think about it, I picture her face.)"
+AFT_BUSRIDE_TALK_07,Daniel::¿Y si te escribe y no le contestas?,Daniel::And what if she texts you and you don't answer?
+AFT_BUSRIDE_TALK_08,Evan::Le diré que me he quedado sin batería. Durante... un mes.,Evan::I'll say my battery died. For... a month.
+AFT_BUSRIDE_TALK_09,Daniel::Un plan infalible. Te veo con mucho futuro en el crimen.,Daniel::Foolproof plan. I see a bright future for you in crime.
+AFT_BUSRIDE_TALK_10,Evan::Cállate.,Evan::Shut up.
+AFT_BUSRIDE_TALK_11,"Daniel::Mira, si quieres se lo decimos juntos. Yo pongo cara de pena, que se me da genial.","Daniel::Look, if you want we'll tell her together. I'll do the sad face, I'm great at it."
+AFT_BUSRIDE_TALK_12,"Evan::Ya lo he visto hoy. Lo de «malito», digo.","Evan::I saw that today. The «poorly» thing, I mean."
+AFT_BUSRIDE_TALK_13,Daniel::Pues eso. Talento natural.,Daniel::Exactly. Natural talent.
+AFT_BUSRIDE_TALK_14,"Evan::...Gracias, Daniel. En serio.","Evan::...Thanks, Daniel. Seriously."
+AFT_BUSRIDE_TALK_15,"Daniel::Bah, no te pongas tierno, que me mareo en el bus.","Daniel::Pff, don't go soft on me, I get bus-sick."
+AFT_BUSRIDE_ARRIVE_01,"Conductor::¿Aquí, verdad, chavales?","Driver::This one, right, lads?"
+AFT_BUSRIDE_ARRIVE_02,"Evan::Sí, aquí. ¡Gracias!","Evan::Yeah, this one. Thanks!"
+AFT_BUSRIDE_ARRIVE_03,Conductor::¡Buen finde!,Driver::Have a good weekend!
+AFT_BUSRIDE_DANIEL_01,Daniel::Ya casi estamos. Creo. Todas las calles me parecen iguales.,Daniel::Nearly there. I think. All the streets look the same to me.
+AFT_HOMESTREET_01,"Daniel::Bueno, ¿y esa tienda tuya dónde está?","Daniel::So, where's this shop of yours?"
+AFT_HOMESTREET_02,"Evan::Ahí al lado, a la izquierda. La panadería de la esquina.","Evan::Right there, on the left. The corner bakery."
+AFT_HOMESTREET_03,"Daniel::Vale. Pues yo me piro ya, que si no llego a casa tardísimo.","Daniel::Okay. I'm heading off then, or I'll get home super late."
+AFT_HOMESTREET_04,"Daniel::Y díselo a tu madre lo del móvil, ¿eh? ¡Nos vemos el lunes, Evan!","Daniel::And tell your mum about the phone, yeah? See you Monday, Evan!"
+PROMPT_ENTER,Entrar,Enter
+PROMPT_TAKE,Coger,Take
+PROMPT_TALK,Hablar,Talk
+T_STREET_BAKERYDOOR_LK_01,"(Huele que alimenta, pero no hay tiempo. El bus no espera.)","(Smells amazing, but there's no time. The bus won't wait.)"
+T_STREET_HOMEDOOR_NOBREAD_01,(Sin pan no entro. Mamá me lo ha dejado clarísimo esta mañana.),(Not going in without the bread. Mum made that very clear this morning.)
+T_STREET_BENCH_BREAD_01,(El banco. Ni rastro del señor de las palomas; hoy se ha ido pronto.),(The bench. No sign of the pigeon man; he left early today.)
+T_STREET_BENCH_BREAD_02,"(Me sentaría un rato, pero el pan se enfría y mamá está esperando.)","(I'd sit for a bit, but the bread's getting cold and Mum's waiting.)"
+T_STREET_CAT_BREAD_01,(El gato naranja sigue en el portal. Ahora no me mira a mí: mira el pan.),(The orange cat's still in the doorway. He's not looking at me now: he's looking at the bread.)
+T_STREET_CAT_BREAD_02,"(Ni lo sueñes, Michi segundo. Es para la cena.)","(Don't even think about it, Michi the Second. It's for dinner.)"
+T_STREET_HOME_BREAD_01,(Casa. Con la barra entera... casi entera.),(Home. With the whole loaf... almost whole.)
+T_STREET_HOME_BREAD_02,"(Venga, para dentro. Mamá estará poniendo la mesa.)","(Come on, inside. Mum'll be setting the table.)"
+T_STREET_CARGREEN_BREAD_01,"(El coche verde, en su sitio de siempre.)","(The green car, in its usual spot.)"
+T_STREET_CARGREEN_BREAD_02,(Hay cosas que no cambian nunca. Hoy eso casi me tranquiliza.),(Some things never change. Today that almost calms me down.)
+BAKERY_GREET_01,Evan::¡Buenas tardes!,Evan::Good afternoon!
+BAKERY_GREET_02,"Panadera::¡Anda, Evan! Cuánto tiempo sin verte por aquí. ¿Qué te pongo?","Baker::Oh, Evan! Haven't seen you round here in ages. What can I get you?"
+BAKERY_GREET_03,"Evan::Una barra, que me la ha pedido mi madre. Ya la cojo yo, no te preocupes.","Evan::A baguette, Mum asked me to get one. I'll grab it myself, don't worry."
+BAKERY_GREET_04,"Panadera::Coge la que quieras del cesto, que acaban de salir del horno.","Baker::Take whichever you like from the basket, they've just come out of the oven."
+BAKERY_GREET_05,"Evan::(Huele que alimenta. Si entro con hambre, salgo con media tienda.)","Evan::(It smells incredible. If I'd come in hungry, I'd leave with half the shop.)"
+BAKERY_WAIT_01,"Panadera::Tú tranquilo, mira bien. Las del cesto todavía están calentitas.",Baker::Take your time. The ones in the basket are still warm.
+ITEM_BREAD_NAME,Barra de pan,Baguette
+ITEM_BREAD_DESC,"Recién hecha en la panadería del barrio. Es para la cena; como llegue sin el pico, mamá sabrá que he sido yo.","Fresh from the neighbourhood bakery. It's for dinner; if I get home without the end, Mum will know it was me."
+ITEM_BREAD_PICK_01,(Una barra recién hecha. Cruje solo de mirarla.),(A freshly baked baguette. It crunches just from looking at it.)
+ITEM_BREAD_PICK_02,"(Venga, a pagar y a casa.)","(Right, pay and go home.)"
+ITEM_BREAD_VIEW_01,"(Sigue calentita. Aguanta, Evan. Ni un pellizco.)","(Still warm. Hold strong, Evan. Not a single nibble.)"
+BAKERY_PAY_01,Evan::Me llevo esta.,Evan::I'll take this one.
+BAKERY_PAY_02,Panadera::Buena elección. Son ochenta céntimos.,Baker::Good choice. That's eighty cents.
+BAKERY_PAY_03,"Evan::Sí, un segundo, que...","Evan::Yeah, one sec, I just..."
+BAKERY_NOMONEY_01,Evan::(...La cartera. Se ha quedado en casa. Genial. Fenomenal.),Evan::(...My wallet. It's at home. Great. Fantastic.)
+BAKERY_NOMONEY_02,Evan::Esto... qué vergüenza. Me he dejado el dinero en casa.,Evan::Um... this is so embarrassing. I left my money at home.
+BAKERY_LAUGH_01,"Panadera::¡Ja, ja, ja! ¡Pero qué cara se te ha quedado!","Baker::Ha, ha, ha! Oh, the look on your face!"
+BAKERY_LAUGH_02,"Panadera::Anda, llévatela. Mi madre os fía desde antes de que nacieras; no voy a ser yo quien rompa la tradición.","Baker::Go on, take it. My mum's been letting your family pay later since before you were born. I'm not breaking tradition now."
+BAKERY_LAUGH_03,"Evan::¿Seguro? Mañana mismo te lo traigo, de verdad.","Evan::Are you sure? I'll bring it tomorrow, I promise."
+BAKERY_LAUGH_04,"Panadera::Que sí, hombre, no te preocupes. Que ya sé dónde vivís, ¿eh?","Baker::Yes, yes, don't worry about it. I know where you live, after all."
+BAKERY_LAUGH_05,"Panadera::Eso sí, la próxima vez tráete al rubio ese, tu amigo. Siempre me pide el bollo más grande.","Baker::Mind you, next time bring that blond friend of yours. He always asks for the biggest bun."
+BAKERY_LAUGH_06,Evan::Daniel. Sí... ese no perdona un bollo ni aunque se lo pidan por favor.,Evan::Daniel. Yeah... he wouldn't pass up a bun if you begged him.
+BAKERY_LAUGH_07,Panadera::¿Y tu padre? ¿Sigue trabajando fuera?,Baker::And your dad? Still working abroad?
+BAKERY_LAUGH_08,Evan::Sí. Viene poco por casa.,Evan::Yeah. He's hardly ever home.
+BAKERY_LAUGH_09,"Panadera::Pues cuando vuelva, que se pase. Le guardo su pan de pueblo, como siempre.","Baker::Well, when he's back, tell him to drop by. I'll save him his country loaf, like always."
+BAKERY_LAUGH_10,"Evan::Se lo diré. ¡Muchas gracias, de verdad!","Evan::I'll tell him. Thank you so much, really!"
+BAKERY_LAUGH_11,Panadera::¡Y dale recuerdos a tu madre!,Baker::And say hi to your mum for me!
+BAKERY_AFTER_01,Panadera::¿Otra vez por aquí? ¿No tenías que marcharte?,Baker::Back again? Weren't you supposed to be heading off?
+BAKERY_AFTER_02,"Evan::Ya, ya... Solo estaba mirando los dulces.","Evan::Yeah, yeah... I was just looking at the pastries."
+BAKERY_AFTER_03,"Panadera::Mirar es gratis. Lo demás, cuando traigas la cartera. ¡Tira, que se te enfría el pan!","Baker::Looking's free. The rest, when you bring your wallet. Go on, your bread's getting cold!"
+BAKERY_DOOR_UNPAID_01,"(Si salgo con la barra sin pagar, mañana soy la comidilla del barrio.)","(If I walk out with the bread without paying, I'll be the talk of the neighbourhood tomorrow.)"
+BAKERY_CASE_01,"(Palmeras, cruasanes, cupcakes... Si le pido algo a mamá, me dice que luego no ceno.)","(Palmiers, croissants, cupcakes... If I ask Mum for one, she'll say I won't eat my dinner.)"
+BAKERY_CASE_02,"(Mejor ni lo miro, que ya me llevo la barra fiada.)",(Better not even look. I'm already taking the bread on credit.)
+BAKERY_WINDOW_01,(Desde aquí se ve toda la calle. Seguro que la panadera se sabe la vida de todo el barrio.),(You can see the whole street from here. I bet the baker knows everyone's life story.)
+EVE_MAMA_GREET_01,"Mamá::¿Evan? ¿Eres tú, cariño?","Mum::Evan? Is that you, love?"
+EVE_MAMA_GREET_02,"Mamá::¡Ven, que te estaba esperando! ¿Me traes el pan?","Mum::Come here, I was waiting for you! Have you got the bread?"
+EVE_MAMA_GIVE_01,Evan::Aquí lo tienes. Una barra entera... casi entera.,Evan::Here you go. One whole loaf... almost whole.
+EVE_MAMA_GIVE_02,"Mamá::Ya veo el pico que le falta. Te conozco desde antes de que nacieras, Evan.","Mum::I can see the missing end. I've known you since before you were born, Evan."
+EVE_MAMA_UNPAID_01,Evan::Y... una cosa. No lo he pagado. Me he dejado la cartera.,Evan::And... one thing. I didn't pay for it. I forgot my wallet.
+EVE_MAMA_UNPAID_02,Mamá::¿Cómo que no lo has pagado?,Mum::What do you mean you didn't pay for it?
+EVE_MAMA_UNPAID_03,Evan::Me lo ha fiado la panadera. Dice que ya se lo pagarás tú.,Evan::The baker let me have it on tab. She says you'll pay her.
+EVE_MAMA_UNPAID_04,Mamá::Esa chica es un sol. Mañana me paso y se lo llevo.,Mum::That girl is a treasure. I'll pop in tomorrow and pay her.
+EVE_MAMA_EXAM_01,"Mamá::Bueno, cuéntame. ¿Qué tal el examen de mates?","Mum::Right, tell me. How did the maths exam go?"
+EVE_MAMA_EXAM_02,Evan::Pues... he sacado un {grade}.,Evan::Well... I got {grade} out of ten.
+EVE_MAMA_T0_01,Mamá::¡¿Un {grade}?! ¡Ese es mi niño!,Mum::{grade}?! That's my boy!
+EVE_MAMA_T0_02,Mamá::Esto va directo a la nevera. Al lado de tu dibujo.,Mum::This is going straight on the fridge. Next to your drawing.
+EVE_MAMA_T0_03,"Evan::Mamá, que no es para tanto...","Evan::Mum, it's not that big a deal..."
+EVE_MAMA_T1_01,"Mamá::¡Un {grade}! Muy bien, cariño. ¿Ves como cuando quieres, puedes?","Mum::{grade}! Well done, love. See? When you want to, you can."
+EVE_MAMA_T1_02,Evan::Cuando quiero y cuando el examen se deja.,"Evan::When I want to, and when the exam lets me."
+EVE_MAMA_T2_01,Mamá::Un {grade}. Bueno... aprobado es aprobado.,Mum::{grade}. Well... a pass is a pass.
+EVE_MAMA_T2_02,"Mamá::La próxima, un poquito más, ¿eh? Que tú puedes de sobra.","Mum::Next time, a little bit more, yeah? You're more than capable."
+EVE_MAMA_T2_03,"Evan::Que sí, mamá.","Evan::Yes, Mum."
+EVE_MAMA_T3_01,Mamá::Un {grade}...,Mum::{grade}...
+EVE_MAMA_T3_02,"Mamá::No pasa nada, cariño. Un examen no dice lo que vales.","Mum::It's alright, love. One exam doesn't decide what you're worth."
+EVE_MAMA_T3_03,Mamá::Eso sí: este finde la consola se toma vacaciones. Y lo repasamos juntos.,Mum::That said: this weekend the console takes a holiday. And we go over it together.
+EVE_MAMA_T3_04,Evan::...Vale.,Evan::...Fine.
+EVE_MAMA_DINNER_01,"Mamá::Venga, que con este pan hago unos bocatas y cenamos.","Mum::Come on, I'll make some sandwiches with this bread and we'll have dinner."
+EVE_MAMA_DINNER_02,"Evan::No tengo hambre, mamá. No me apetece cenar.","Evan::I'm not hungry, Mum. I don't feel like dinner."
+EVE_MAMA_DINNER_03,"Mamá::¿Tú, sin hambre? ¿Estás malo?","Mum::You, not hungry? Are you ill?"
+EVE_MAMA_DINNER_04,"Evan::Que no, que estoy bien. Solo cansado. Me subo a mi cuarto.","Evan::No, I'm fine. Just tired. I'm going up to my room."
+EVE_MAMA_DINNER_05,"Mamá::Vale... Te dejo un bocata en la nevera, por si luego te entra hambre.","Mum::Alright... I'll leave a sandwich in the fridge, in case you get hungry later."
+EVE_MAMA_DINNER_06,"Mamá::Buenas noches, cariño.","Mum::Goodnight, love."
+EVE_MAMA_DINNER_07,"Evan::Buenas noches, mamá.","Evan::Goodnight, Mum."
+T_MAMA_TALK_EVE_01,"Mamá::¿Sigues por aquí? Anda, vete a descansar, que se te ve en la cara.","Mum::Still here? Go on, get some rest, it's written all over your face."
+T_LIVINGROOM_STREETDOOR_EVE_01,(Por hoy ya he tenido bastante calle.),(I've had enough of outside for one day.)
+T_LIVINGROOM_HALLPASSAGE_EVE_01,(Primero el pan. Mamá lo está esperando.),(Bread first. Mum's waiting for it.)
+T_LIVINGROOM_TV_EVE_01,(Las noticias de la noche. Mamá las pone de fondo para que la casa no esté tan callada.),(The evening news. Mum keeps it on in the background so the house isn't so quiet.)
+T_LIVINGROOM_SINK_EVE_01,"(El fregadero, recogido. Mamá lo tiene todo listo para la cena.)",(The sink's all tidy. Mum's got everything ready for dinner.)
+T_BATHROOM_SINK_EVE_01,"(Cara de cansado. Cansado de nada, que es el peor cansancio.)","(Tired face. Tired of nothing, which is the worst kind of tired.)"
+T_BEDROOM_EVENING_01,(Mi cuarto. Qué silencio.),(My room. So quiet.)
+T_BEDROOM_EVENING_02,"(Tampoco es que tenga sueño. Pero no me apetece hacer nada: ni la consola, ni el móvil, ni nada.)","(It's not like I'm sleepy. But I don't feel like doing anything: not the console, not my phone, nothing.)"
+T_BEDROOM_EVENING_03,(A la cama. Mañana será otro día.),"(Bed, then. Tomorrow's another day.)"
+DAY1_END_TITLE,Continuará...,To be continued...
+PC_DATE_NIGHT,jue 14 nov,Thu 14 Nov
+PC_DATE_MORNING,vie 15 nov,Fri 15 Nov
+CHAPTER_1_END_TITLE,FIN DEL CAPÍTULO 1,END OF CHAPTER 1
+CHAPTER_1_END_SUB,Continuará...,To be continued...
+BATTLE_UI_FORESIGHT,(Evan ya lo ha vivido: {creature} va a usar {move}.),(Evan has lived this before: {creature} is going to use {move}.)
+BATTLE_UI_FORESIGHT_DODGE,¡{creature} se lo veía venir y lo esquiva!,{creature} saw it coming and dodges!
+BATTLE_UI_DODGE_TAG,¡ESQUIVA!,DODGE!
+S_STREET_BUSARRIVAL_DOORS_LINES_01,"Conductor::¡Buenos días, chaval! ¡Sube, que vamos justos!","Driver::Morning, kid! Hop on, we're running late!"
+S_STREET_BUSARRIVAL_DOORS_LINES_02,"(Venga, arriba. Por la puerta del medio.)","(Come on, up. Through the middle door.)"
+S_STREET_BUSARRIVAL_NAG_LINES_01,Conductor::¡Eh! ¿Subes o qué? ¡Que me como el semáforo!,Driver::Hey! You getting on or what? I'll miss the lights!
+S_STREET_BUSARRIVAL_NAG_LINES_02,"(Si no me subo ya, mamá me mata. Dos veces.)","(If I don't get on now, Mum will kill me. Twice.)"
+S_SCHOOL_STREET_BENCH_JOKE_01,Daniel::¡Evan! ¿Qué haces ahí sentado con cara de funeral? ¿Esperando a que te adopten?,Daniel::Evan! What are you doing sitting there with a funeral face? Waiting to be adopted?
+S_SCHOOL_STREET_BENCH_JOKE_02,Evan::Muy gracioso. Llevo aquí un siglo.,Evan::Very funny. I've been here for ages.
+S_SCHOOL_STREET_BENCH_JOKE_03,"Daniel::Cinco minutos, como mucho. Aunque con esa cara parece que te haya atropellado el bus. Otra vez.","Daniel::Five minutes, tops. Though with that face it looks like the bus ran you over. Again."
+S_SCHOOL_STREET_BENCH_JOKE_04,"Evan::...Gracias, Daniel. De verdad.","Evan::...Thanks, Daniel. Really."
+S_SCHOOL_STREET_BENCH_JOKE_05,"Daniel::Anda, que no es para tanto. Mira, acaban de abrir la puerta. Vamos, antes de que se nos adelante todo el instituto.","Daniel::Come on, it's not that bad. Look, they've just opened the gate. Let's go before the whole school beats us to it."
+S_BEDROOM_PC_DAY_CLOSE_01,(Nada nuevo: los correos de anoche y el spam de siempre.),(Nothing new: last night's emails and the usual spam.)
+S_BEDROOM_PC_DAY_CLOSE_02,"(Las siete y media pasadas. Venga, que no llego.)","(Gone half seven. Come on, I'll be late.)"
+S_BEDROOM_WAKEUPSEQUENCE_MORNING_LINES_LP2_01,(Mmm... ¿ya es de día?),(Mmm... is it morning already?)
+S_BEDROOM_WAKEUPSEQUENCE_MORNING_LINES_LP2_02,"(Sábado. Por fin. Ni examen, ni Brock, ni autobús.)","(Saturday. Finally. No exam, no Brock, no bus.)"
+S_BEDROOM_WAKEUPSEQUENCE_MORNING_LINES_LP2_03,"(Menudo viernes, el de ayer. El examen, el bocadillo de Brock, el pan sin pagar...)","(What a Friday yesterday was. The exam, Brock's sandwich, the bread I didn't pay for...)"
+S_BEDROOM_WAKEUPSEQUENCE_MORNING_LINES_LP2_04,"(Hoy no me muevo de la cama hasta... bueno, hasta que me ruja la tripa.)","(I'm not leaving this bed until... well, until my stomach starts growling.)"
+S_BEDROOM_WAKEUPSEQUENCE_MORNING_LINES_LP3_01,(...),(...)
+S_BEDROOM_WAKEUPSEQUENCE_MORNING_LINES_LP3_02,(La misma luz. El mismo techo.),(The same light. The same ceiling.)
+S_BEDROOM_WAKEUPSEQUENCE_MORNING_LINES_LP3_03,(No. Ayer fue viernes... y anteayer también. Hoy tiene que ser sábado.),(No. Yesterday was Friday... and so was the day before. Today has to be Saturday.)
+S_BEDROOM_WAKEUPSEQUENCE_MORNING_LINES_LP3_04,(Tiene que serlo.),(It has to be.)
+T_BEDROOM_SHOUTWAKE_L_LP2_01,Mamá::¡EVAN! ¡Que son las siete y media!,Mum::EVAN! It's half past seven!
+T_BEDROOM_SHOUTWAKE_L_LP2_02,"Mamá::¡Como pierdas el autobús te vas andando, eh!","Mum::If you miss the bus you're walking, you hear me!"
+T_BEDROOM_SHOUTWAKE_L_LP2_03,Evan::(¿El autobús? ¿Hoy?),Evan::(The bus? Today?)
+T_BEDROOM_SHOUTWAKE_L_LP2_04,Evan::(Se habrá liado ella. O me he liado yo. Luego bajo y lo aclaramos.),Evan::(She must be mixed up. Or I am. I'll go down and sort it out.)
+T_BEDROOM_SHOUTWAKE_L_LP3_01,Mamá::¡EVAN! ¡Que son las siete y media!,Mum::EVAN! It's half past seven!
+T_BEDROOM_SHOUTWAKE_L_LP3_02,"Mamá::¡Como pierdas el autobús te vas andando, eh!","Mum::If you miss the bus you're walking, you hear me!"
+T_BEDROOM_SHOUTWAKE_L_LP3_03,Evan::(...Las mismas palabras. No. Seguro que es casualidad.),Evan::(...The same words. No. It's just a coincidence.)
+T_BEDROOM_SHOUTWAKE_L_LP3_04,Evan::(Hoy es sábado. Hoy es sábado.),Evan::(Today's Saturday. Today's Saturday.)
+T_BEDROOM_HOMEWORKTASK_L_LP2_01,"(Los deberes, tirados por el suelo... Juraría que ayer los recogí.)","(My homework, all over the floor... I could swear I picked it up yesterday.)"
+T_BEDROOM_HOMEWORKTASK_L_LP2_02,"(Bah. Los meto en la carpeta, por si mamá sube a echarme la bronca.)","(Meh. I'll put it in the folder, in case Mum comes up to tell me off.)"
+T_BEDROOM_HOMEWORKTASK_L_LP3_01,(Los deberes. En el suelo. Otra vez.),(The homework. On the floor. Again.)
+T_BEDROOM_HOMEWORKTASK_L_LP3_02,(Los recojo. Por hacer algo con las manos.),(I pick it up. Just to do something with my hands.)
+T_BEDROOM_BACKPACKTASK_L_LP2_01,"(La mochila. Para nada, que es sábado... pero mamá parecía muy segura.)","(The backpack. Pointless, it's Saturday... but Mum sounded very sure.)"
+T_BEDROOM_BACKPACKTASK_L_LP2_02,(Me la cuelgo. Por si acaso.),(I'll take it. Just in case.)
+T_BEDROOM_BACKPACKTASK_L_LP3_01,(La mochila. Igual que ayer. Igual que anteayer.),(The backpack. Same as yesterday. Same as the day before.)
+T_BEDROOM_BACKPACKTASK_L_LP3_02,(...Bajo. A ver qué dice mamá.),(...I'll go down. Let's see what Mum says.)
+S_BEDROOM_PC_DAY_CLOSE_LP2_01,(Un momento. Abajo pone «vie 15 nov».),(Hang on. The corner says «Fri 15 Nov».)
+S_BEDROOM_PC_DAY_CLOSE_LP2_02,(¿Viernes? Si ayer fue viernes. Ayer fue el examen.),(Friday? Yesterday was Friday. Yesterday was the exam.)
+S_BEDROOM_PC_DAY_CLOSE_LP2_03,(Este trasto está fatal. Se le habrá desconfigurado la fecha o algo.),(This thing is a wreck. The date must have reset or something.)
+S_BEDROOM_PC_DAY_CLOSE_LP3_01,(Viernes 15. Otra vez.),(Friday the 15th. Again.)
+S_BEDROOM_PC_DAY_CLOSE_LP3_02,(No. El ordenador sigue mal. Tiene que ser eso.),(No. The computer's still broken. It has to be that.)
+T_MAMA_TALK_S3_LP2_01,"Mamá::¿Qué haces aquí plantado? ¡El autobús, Evan! ¡Fuera!","Mum::What are you doing standing there? The bus, Evan! Out!"
+T_MAMA_TALK_S3_LP2_02,Evan::(Mismas palabras que ayer. Hasta el mismo tono.),Evan::(Same words as yesterday. Even the same tone.)
+T_LIVINGROOM_BREAKFASTTASK_L_LP2_01,"Mamá::¡Buenos días, dormilón! Te he dejado el desayuno en la mesa.","Mum::Morning, sleepyhead! Your breakfast's on the table."
+T_LIVINGROOM_BREAKFASTTASK_L_LP2_02,"(Zumo, cereales y tostadas. Lo mismo que ayer. Exactamente lo mismo.)","(Juice, cereal and toast. Same as yesterday. Exactly the same.)"
+T_LIVINGROOM_BREAKFASTTASK_L_LP2_03,"Mamá::Come rápido, que como pierdas el autobús no te llevo, ¿eh?","Mum::Eat quickly, if you miss the bus I'm not driving you, okay?"
+T_LIVINGROOM_BREAKFASTTASK_L_LP2_04,Evan::Mamá... ¿qué autobús? Hoy es sábado.,Evan::Mum... what bus? It's Saturday.
+T_LIVINGROOM_BREAKFASTTASK_L_LP2_05,"Mamá::¿Sábado? Ojalá, hijo. Es viernes. Hoy tienes el examen final de mates.","Mum::Saturday? I wish, love. It's Friday. You've got your final maths exam today."
+T_LIVINGROOM_BREAKFASTTASK_L_LP2_06,"Evan::No, no. El examen fue ayer. Estuve allí. Me acuerdo de todo.","Evan::No, no. The exam was yesterday. I was there. I remember everything."
+T_LIVINGROOM_BREAKFASTTASK_L_LP2_07,"Mamá::Habrás soñado con él, de los nervios. A mí me pasaba con los de la autoescuela.","Mum::You must have dreamt about it, from nerves. Happened to me with my driving tests."
+T_LIVINGROOM_BREAKFASTTASK_L_LP2_08,Evan::(¿Un sueño? ¿Un sueño que dura un día entero?),Evan::(A dream? A dream that lasts a whole day?)
+T_LIVINGROOM_BREAKFASTTASK_L_LP2_09,"Evan::(El bus, Daniel, el bocadillo de Brock, la panadería... Era todo demasiado real.)","Evan::(The bus, Daniel, Brock's sandwich, the bakery... It was all too real.)"
+T_LIVINGROOM_BREAKFASTTASK_L_LP2_10,"Mamá::¡Ah! Y a la vuelta pásate por la tienda y trae pan, que no queda ni para un bocadillo.","Mum::Oh! And on the way back, pop into the shop for bread, there's not even enough for a sandwich."
+T_LIVINGROOM_BREAKFASTTASK_L_LP2_11,Evan::(Pan. Lo mismo que ayer. Palabra por palabra.),Evan::(Bread. Same as yesterday. Word for word.)
+T_LIVINGROOM_BREAKFASTTASK_L_LP2_12,"Mamá::Que no se te olvide, ¿eh? Que te conozco.","Mum::Don't forget, okay? I know you."
+T_LIVINGROOM_BREAKFASTTASK_L_LP2_13,"Evan::...No se me olvida, mamá. Créeme.","Evan::...I won't forget, Mum. Believe me."
+T_LIVINGROOM_BREAKFASTTASK_L_LP3_01,"Mamá::¡Buenos días, dormilón! Te he dejado el desayuno en la mesa.","Mum::Morning, sleepyhead! Your breakfast's on the table."
+T_LIVINGROOM_BREAKFASTTASK_L_LP3_02,"(Zumo, cereales y tostadas. Como ayer. Como anteayer.)","(Juice, cereal and toast. Like yesterday. Like the day before.)"
+T_LIVINGROOM_BREAKFASTTASK_L_LP3_03,"Mamá::Come rápido, que hoy tienes el examen de matemáticas, ¿eh?","Mum::Eat quickly, you've got your maths exam today, remember?"
+T_LIVINGROOM_BREAKFASTTASK_L_LP3_04,Evan::...¿Qué?,Evan::...What?
+T_LIVINGROOM_BREAKFASTTASK_L_LP3_05,"Mamá::El examen de mates, Evan. El final. ¿No te acordabas?","Mum::Your maths exam, Evan. The final. Had you forgotten?"
+LOOP3_WORRY_01,"Evan::(No. No, no, no.)","Evan::(No. No, no, no.)"
+LOOP3_WORRY_02,Evan::(Viernes. Otra vez viernes. Otra vez el examen.),Evan::(Friday. Friday again. The exam again.)
+LOOP3_WORRY_03,"Mamá::¿Evan? Cariño, te has quedado blanco...","Mum::Evan? Love, you've gone white..."
+LOOP3_WORRY_04,Evan::(Si se ha repetido dos veces... ¿cuántas veces más se va a repetir?),Evan::(If it's happened twice... how many more times is it going to happen?)
+LOOP3_PASS_01,(Otra vez.),(Again.)
+LOOP3_PASS_02,(Y otra.),(And again.)
+LOOP3_PASS_03,"(Para. Por favor, para.)","(Stop. Please, stop.)"
+T_LIVINGROOM_STREETDOOR_EN_LP2_01,"(Respira, Evan. Es solo un viernes. ...Otra vez.)","(Breathe, Evan. It's just a Friday. ...Again.)"
+T_STREET_ARRIVETRIGGER_L_LP2_01,(Qué frío. Igual que ayer: ni siquiera ha amanecido del todo.),(So cold. Just like yesterday: the sun's not even fully up.)
+T_STREET_ARRIVETRIGGER_L_LP2_02,(El bus pasa a las ocho menos diez. Lo sé. Lo sé de sobra.),(The bus comes at ten to eight. I know. I know all too well.)
+T_STREET_BUSTASK_L_LP2_01,(La parada. Ocho menos diez.),(The stop. Ten to eight.)
+T_STREET_BUSTASK_L_LP2_02,"(Ahora vendrá el bus con los faros encendidos, lleno de gente del insti.)","(Now the bus will come with its headlights on, full of people from school.)"
+S_STREET_BUSARRIVAL_ARRIVE_LINES_LP2_01,"(Ahí está. Con los faros encendidos, como ayer.)","(There it is. Headlights on, like yesterday.)"
+S_STREET_BUSARRIVAL_ARRIVE_LINES_LP2_02,(Hasta el mismo frenazo.),(Even the same screech of the brakes.)
+S_STREET_BUSARRIVAL_DOORS_LINES_LP2_01,"Conductor::¡Buenos días, chaval! ¡Sube, que vamos justos!","Driver::Morning, kid! Hop on, we're running late!"
+S_STREET_BUSARRIVAL_DOORS_LINES_LP2_02,(Vamos justos. Siempre vamos justos.),(Running late. We're always running late.)
+S_BUS_BUSRIDE_INTRO_LINES_LP2_01,(El bus. La misma gente en los mismos sitios.),(The bus. The same people in the same seats.)
+S_BUS_BUSRIDE_INTRO_LINES_LP2_02,(Podría hacer este recorrido con los ojos cerrados. Literalmente.),(I could do this ride with my eyes closed. Literally.)
+S_BUS_SEAT_SIT_LINES_LP2_01,(El mismo sitio libre.),(The same free seat.)
+S_BUS_SEAT_SIT_LINES_LP2_02,"(Las farolas se apagan una a una, en el mismo orden que ayer.)","(The streetlights go out one by one, in the same order as yesterday.)"
+S_BUS_SEAT_SIT_LINES_LP2_03,(Si de verdad lo soñé... soñé hasta las farolas.),(If I really dreamt it... I dreamt even the streetlights.)
+S_BUS_BUSRIDE_ARRIVE_LINES_LP2_01,"Conductor::¡Instituto Harmony! ¡Venga, chavales, abajo!","Driver::Harmony High! Come on, kids, off you get!"
+S_BUS_BUSRIDE_ARRIVE_LINES_LP2_02,(Mi parada. Otra vez.),(My stop. Again.)
+T_SCHOOL_STREET_ARRIVETRIGGER_L_LP2_01,"(Instituto Harmony. La verja cerrada, el banco, el conserje que tarda una eternidad...)","(Harmony High. The locked gate, the bench, the caretaker taking forever...)"
+T_SCHOOL_STREET_ARRIVETRIGGER_L_LP2_02,"(Si ayer fue un sueño, me lo he aprendido de memoria.)","(If yesterday was a dream, I've learned it by heart.)"
+T_SCHOOL_STREET_ARRIVETRIGGER_L_LP2_03,(Me siento en el banco. Daniel está a punto de llegar.),(I'll sit on the bench. Daniel's about to show up.)
+S_SCHOOL_STREET_BENCH_JOKE_LP2_01,Daniel::¡Evan! ¿Qué haces ahí sentado con cara de funeral? ¿Esperando a que te adopten?,Daniel::Evan! What are you doing sitting there with a funeral face? Waiting to get adopted?
+S_SCHOOL_STREET_BENCH_JOKE_LP2_02,Evan::Daniel... ¿tú qué hiciste ayer?,Evan::Daniel... what did you do yesterday?
+S_SCHOOL_STREET_BENCH_JOKE_LP2_03,"Daniel::¿Ayer? Jueves. Consola y sofá. Tú, ni idea: no contestaste a un solo mensaje. ¿Por?","Daniel::Yesterday? Thursday. Console and sofa. You, no idea: you didn't answer a single message. Why?"
+S_SCHOOL_STREET_BENCH_JOKE_LP2_04,"Evan::(Jueves. Para él, ayer fue jueves. Ni examen, ni Brock, ni nada.)","Evan::(Thursday. For him, yesterday was Thursday. No exam, no Brock, nothing.)"
+S_SCHOOL_STREET_BENCH_JOKE_LP2_05,"Daniel::Venga, que han abierto la puerta. Vamos, antes de que se nos adelante todo el instituto.","Daniel::Come on, they've opened the door. Let's go before the whole school gets in ahead of us."
+T_SCHOOL_MATHDOOR_EN_LP2_01,(3ºB. Matemáticas. El mismo examen con mi nombre.),(Year 3B. Maths. The same exam with my name on it.)
+T_SCHOOL_MATHDOOR_EN_LP2_02,(Esta vez me sé las respuestas. Creo.),(This time I know the answers. I think.)
+EX_GRADE_T0_L2_01,Mr. Harris::Evan... un {nota}. He repasado el examen tres veces buscando la trampa.,Mr. Harris::Evan... a {nota}. I went over the exam three times looking for the trick.
+EX_GRADE_T0_L2_02,Daniel::¡¿UN {nota}?! ¿Quién eres y qué has hecho con mi amigo?,Daniel::A {nota}?! Who are you and what have you done with my friend?
+EX_GRADE_T0_L2_03,Evan::(Normal. Me sabía hasta el orden de las flechas.),Evan::(Of course. I knew the order of the arrows by heart.)
+EX_GRADE_T0_L2_04,"Daniel::Vale, a partir de hoy toso yo y contestas tú.","Daniel::Right, from now on I cough and you answer."
+EX_GRADE_T1_L2_01,Mr. Harris::Un {nota}. Muy digno. No lo estropee celebrándolo.,Mr. Harris::A {nota}. Very respectable. Don't ruin it by celebrating.
+EX_GRADE_T1_L2_02,"Daniel::¡Un {nota}! Mírate, casi pareces una persona responsable.","Daniel::A {nota}! Look at you, you almost look responsible."
+EX_GRADE_T1_L2_03,Evan::(Me sabía las respuestas y aun así se me ha escapado alguna flecha. Muy mío.),Evan::(I knew the answers and I still missed a few arrows. Typical me.)
+EX_GRADE_T2_L2_01,Mr. Harris::Un {nota}. Aprobado. La estadística le debe un favor.,Mr. Harris::A {nota}. A pass. Statistics owes you one.
+EX_GRADE_T2_L2_02,Daniel::Un {nota}. El número de los supervivientes.,Daniel::A {nota}. The survivors' number.
+EX_GRADE_T2_L2_03,Evan::(Un {nota}. Sabiéndome las respuestas de antemano.),Evan::(A {nota}. Knowing the answers in advance.)
+EX_GRADE_T2_L2_04,"Evan::(Si esto es un superpoder, lo estoy desperdiciando de maravilla.)","Evan::(If this is a superpower, I'm wasting it brilliantly.)"
+EX_GRADE_T3_L2_01,"Mr. Harris::Un {nota}, Evan. Venga a verme. Y traiga a alguien que sepa sumar.","Mr. Harris::A {nota}, Evan. Come and see me. And bring someone who can add."
+EX_GRADE_T3_L2_02,Daniel::...Un {nota}.,Daniel::...A {nota}.
+EX_GRADE_T3_L2_03,Evan::(Sabía lo que iba a caer. Lo sabía. Y aun así he suspendido.),Evan::(I knew what was coming. I knew it. And I still failed.)
+EX_GRADE_T3_L2_04,"Daniel::Eh, tranquilo. Hay recuperación en junio.","Daniel::Hey, relax. There are resits in June."
+EX_GRADE_T3_L2_05,Evan::(Junio. Si es que alguna vez llega junio.),Evan::(June. If June ever comes.)
+PX_DANIEL_T1_L2_05,"Daniel::Yo puse «B» y un poco de fe, y me he quedado «en revisión».","Daniel::I put «B» and a little faith, and I'm «under review»."
+PX_DANIEL_T2_L2_01,"Daniel::Oye, ¿qué pusiste en la tres? Yo puse «B» y un poco de fe.","Daniel::Hey, what did you put for number three? I put «B» and a little faith."
+PX_DANIEL_T2_L2_02,Evan::«La x vale cinco». Y esta vez sé que está bien. Lo sé seguro.,Evan::«x is five». And this time I know it's right. I know for sure.
+PX_DANIEL_T2_L2_03,Daniel::¿Seguro? ¿Desde cuándo estás tú seguro de algo en mates?,Daniel::Sure? Since when are you sure about anything in maths?
+PX_DANIEL_T2_L2_04,Evan::Desde ayer. Bueno... desde un ayer que tú no recuerdas.,Evan::Since yesterday. Well... a yesterday you don't remember.
+PX_DANIEL_T2_L2_05,"Daniel::Bueno, aprobado es aprobado. Y yo, «en revisión», como siempre.","Daniel::Well, a pass is a pass. And me, «under review», as usual."
+PX_DANIEL_T3_L2_01,Daniel::Eh. ¿Estás bien? Desde que nos han dado la nota no has abierto la boca.,Daniel::Hey. You okay? You haven't said a word since we got our marks.
+PX_DANIEL_T3_L2_02,"Evan::Me sabía las respuestas, Daniel. Todas. Y aun así...","Evan::I knew the answers, Daniel. All of them. And still..."
+PX_DANIEL_T3_L2_03,Daniel::¿Cómo que te las sabías? ¿Tenías chuleta y no me la has pasado?,Daniel::What do you mean you knew them? You had a cheat sheet and didn't share?
+PX_DANIEL_T3_L2_04,Evan::...Olvídalo.,Evan::...Forget it.
+PX_DANIEL_T3_L2_05,"Daniel::Oye, si suspendemos, suspendemos juntos. Para eso están los amigos.","Daniel::Hey, if we fail, we fail together. That's what friends are for."
+PX_HARRIS_ARRIVES_WIN_L2_01,Mr. Harris::¡¿Se puede saber qué es este alboroto?!,Mr. Harris::What on earth is all this racket?!
+PX_HARRIS_ARRIVES_WIN_L2_02,Brock::¡Profe! ¡Que este... que el de la calculadora...!,Brock::Sir! This guy... the one with the calculator...!
+PX_HARRIS_ARRIVES_WIN_L2_03,"Toby::¡Le ha ganado, profe! ¡Al bocadillo!","Toby::He beat it, sir! The sandwich!"
+PX_HARRIS_ARRIVES_WIN_L2_04,"Evan::(Tres, dos, uno...)","Evan::(Three, two, one...)"
+PX_HARRIS_ARRIVES_WIN_L2_05,"Brock::¡Corre, Toby! ¡Sálvese quien pueda!","Brock::Run, Toby! Every man for himself!"
+PX_HARRIS_ARRIVES_LOSE_L2_01,Mr. Harris::¡¿Se puede saber qué es este alboroto?!,Mr. Harris::What on earth is all this racket?!
+PX_HARRIS_ARRIVES_LOSE_L2_02,Evan::(Sabía cada ataque que iba a hacer. Y aun así me ha ganado un bocadillo.),Evan::(I knew every move it would make. And a sandwich still beat me.)
+PX_HARRIS_ARRIVES_LOSE_L2_03,"Brock::¡Corre, Toby! ¡Sálvese quien pueda!","Brock::Run, Toby! Every man for himself!"
+PX_HARRIS_AFTER_WIN_L2_01,Mr. Harris::Ya hablaré con esos dos. Y el bocadillo irá a objetos perdidos.,Mr. Harris::I'll deal with those two. And the sandwich goes to lost property.
+PX_HARRIS_AFTER_WIN_L2_02,Evan::Y ahora nos mandará recoger los pupitres y borrar la pizarra.,Evan::And now you'll tell us to tidy the desks and wipe the board.
+PX_HARRIS_AFTER_WIN_L2_03,Mr. Harris::...Exacto. Pupitres recogidos y pizarra limpia. Ahora.,Mr. Harris::...Exactly. Desks tidied and board clean. Now.
+PX_HARRIS_AFTER_WIN_L2_04,Daniel::¡Pero si hemos ganado! ¡Somos los héroes del pasillo!,Daniel::But we won! We're the heroes of the corridor!
+PX_HARRIS_AFTER_WIN_L2_05,Mr. Harris::Los héroes también tienen manos.,Mr. Harris::Heroes have hands too.
+PX_HARRIS_AFTER_WIN_L2_06,Evan::(Esta vez hemos ganado... y el final es el mismo. Esto no es normal.),Evan::(This time we won... and it ends the same way. This isn't normal.)
+PX_HARRIS_AFTER_LOSE_L2_01,Mr. Harris::Ya hablaré con esos dos. Y el bocadillo irá a objetos perdidos.,Mr. Harris::I'll deal with those two. And the sandwich goes to lost property.
+PX_HARRIS_AFTER_LOSE_L2_02,Mr. Harris::En cuanto a ustedes: pupitres recogidos y pizarra limpia. Ahora.,Mr. Harris::As for you two: desks tidied and board clean. Now.
+PX_HARRIS_AFTER_LOSE_L2_03,Daniel::¿Nosotros? ¡Pero si somos las víctimas!,Daniel::Us? But we're the victims!
+PX_HARRIS_AFTER_LOSE_L2_04,Mr. Harris::Las víctimas también tienen manos.,Mr. Harris::Victims have hands too.
+PX_HARRIS_AFTER_LOSE_L2_05,Evan::(Me sabía cada movimiento y aun así he perdido. ¿De qué me sirve saberlo todo?),Evan::(I knew every move and I still lost. What's the point of knowing everything?)
+CHALK_INTRO_LP2_01,"Daniel::Mira, hay que borrar la pizarra y colocar cinco sillas que están por medio.","Daniel::Look, we've got to wipe the board and put away five chairs that are in the way."
+CHALK_INTRO_LP2_02,"Daniel::Yo... no me encuentro muy bien, ¿sabes? *cof, cof* Hazlo tú, anda.","Daniel::I... don't feel too well, you know? *cough, cough* You do it, go on."
+CHALK_INTRO_LP2_03,"Evan::(La misma tos, en el mismo sitio. Ayer me la tragué; hoy me la sé de memoria.)","Evan::(Same cough, same spot. Yesterday I bought it; today I know it by heart.)"
+CHALK_INTRO_LP2_04,Evan::(Bueno. Por lo menos ya sé dónde va cada silla.),Evan::(Well. At least I know where every chair goes.)
+CHALK_DONE_LP2_01,Evan::(Pizarra limpia y las cinco sillas en su sitio. Por segunda vez.),Evan::(Board clean and the five chairs in place. For the second time.)
+CHALK_DONE_LP2_02,"Daniel::¡Genial, tío! Mira, qué cosas, ya se me ha pasado todo.","Daniel::Great, mate! Look at that, I feel better already."
+CHALK_DONE_LP2_03,Evan::Qué milagro. Igual que ayer.,Evan::What a miracle. Just like yesterday.
+CHALK_DONE_LP2_04,"Daniel::¿Ayer? Venga, vámonos fuera antes de que vuelva alguien.","Daniel::Yesterday? Come on, let's get out before someone comes back."
+AFT_INTRO_LP2_01,"Daniel::Buah... vamos a sentarnos un rato en el banco, que estoy cansadísimo.","Daniel::Ugh... let's sit on the bench for a bit, I'm shattered."
+AFT_INTRO_LP2_02,Evan::Vale. Yo también necesito sentarme. Y pensar.,Evan::Okay. I need to sit down too. And think.
+AFT_INTRO_LP2_03,"Daniel::¿Pensar, tú? Hoy sí que es un día raro.",Daniel::Think? You? Today really is a weird day.
+AFT_INTRO_LP2_04,Evan::(No sabes cuánto.),Evan::(You have no idea.)
+AFT_BENCH_LP2_01,"Daniel::Ahhh... esto es vida. Mira qué luz, parece un anuncio de colonia.","Daniel::Ahhh... this is the life. Look at that light, it's like a perfume advert."
+AFT_BENCH_LP2_02,Evan::Daniel. Tengo que contarte una cosa. Y no te rías.,Evan::Daniel. I need to tell you something. And don't laugh.
+AFT_BENCH_LP2_03,Daniel::Uy. Eso nunca empieza bien. Dispara.,Daniel::Uh-oh. That never starts well. Go on.
+AFT_BENCH_LP2_04,"Evan::Este día ya lo he vivido. Entero. El examen, Brock, el bocadillo, la pizarra... todo.","Evan::I've already lived this day. All of it. The exam, Brock, the sandwich, the board... everything."
+AFT_BENCH_LP2_05,"Evan::Ayer también fue viernes. O lo soñé. Pero si lo soñé, ¿cómo sé lo que vas a decir?","Evan::Yesterday was Friday too. Or I dreamt it. But if I dreamt it, how do I know what you're going to say?"
+AFT_BENCH_LP2_06,"Daniel::A ver, listillo... ¿qué voy a decir ahora?","Daniel::Go on then, smart guy... what am I going to say now?"
+AFT_BENCH_LP2_07,Evan::Nada. Te vas a reír.,Evan::Nothing. You're going to laugh.
+AFT_BENCH_LP2_08,"Daniel::¡Ja, ja, ja! ¡Pues claro que me río! ¡Tío, te estás volviendo loco!","Daniel::Ha, ha, ha! Of course I'm laughing! Mate, you're losing it!"
+AFT_BENCH_LP2_09,Daniel::Te ha dado un golpe la calculadora. O has visto demasiadas pelis.,Daniel::That calculator must have hit you on the head. Or you've watched too many films.
+AFT_BENCH_LP2_10,"Evan::Te lo digo en serio, Daniel.","Evan::I'm serious, Daniel."
+AFT_BENCH_LP2_11,"Daniel::Ya, ya. Y yo te digo en serio que lo que tienes es sueño. Duermes fatal desde lo de tu padre, ¿o no?","Daniel::Yeah, yeah. And I'm seriously telling you you're just tired. You've slept badly since the thing with your dad, right?"
+AFT_BENCH_LP2_12,Evan::...Eso es verdad.,Evan::...That's true.
+AFT_BENCH_LP2_13,"Daniel::Pues eso. Esta noche duermes diez horas, mañana es sábado y te ríes de todo esto conmigo.","Daniel::There you go. Tonight you sleep ten hours, tomorrow's Saturday and you laugh about all this with me."
+AFT_BENCH_LP2_14,Evan::(Mañana es sábado. Ojalá.),Evan::(Tomorrow's Saturday. I hope so.)
+AFT_BENCH_LP2_15,"Daniel::Y si mañana vuelve a ser viernes, me avisas. Te creeré... un poco.","Daniel::And if tomorrow's Friday again, let me know. I'll believe you... a bit."
+AFT_BENCH_LP2_16,Evan::(Se queda mirando el cielo naranja. Igual que ayer. Exactamente igual.),Evan::(He stares at the orange sky. Just like yesterday. Exactly the same.)
+AFT_HOME_LP2_01,"Daniel::Oye, ¿te acompaño a casa? Así me aseguro de que llegas entero. Que estás fatal de la cabeza.","Daniel::Hey, shall I walk you home? Make sure you get there in one piece. You're not right in the head."
+AFT_HOME_LP2_02,Evan::(El pan. Esta vez no se me ha olvidado.),Evan::(The bread. This time I didn't forget.)
+AFT_HOME_LP2_03,Evan::Antes tengo que pasar por la tienda. Mi madre quiere pan.,Evan::I need to stop at the shop first. My mum wants bread.
+AFT_HOME_LP2_04,Daniel::Pues te acompaño hasta ahí. Por si te da otro déjà vu y te pierdes.,Daniel::Then I'll walk you there. In case you get another déjà vu and get lost.
+AFT_HOME_LP2_05,"Evan::Muy gracioso. Venga, que el bus está a punto de pasar.","Evan::Very funny. Come on, the bus is about to come."
+AFT_HOME_LP2_06,"Daniel::Pues venga, a la parada. Y que conste que sigo malito.","Daniel::Right, to the stop then. And for the record, I'm still sick."
+AFT_STOP_TASK_LP2_01,Evan::(Llegará puntual. Para variar.),Evan::(It'll be on time. For a change.)
+AFT_STOP_TASK_LP2_02,"Daniel::Si tarda, me tumbo en el banco. Que conste.","Daniel::If it's late, I'm lying down on the bench. Just so you know."
+AFT_STOP_ARRIVE_LP2_01,"Evan::(Ahí viene. Puntual, como ayer.)","Evan::(Here it comes. On time, like yesterday.)"
+AFT_BUSRIDE_INTRO_LP2_01,Evan::(Junto a la ventana. Como ayer. Todo como ayer.),Evan::(By the window. Like yesterday. Everything like yesterday.)
+AFT_BUSRIDE_INTRO_LP2_02,"Daniel::Ventanilla para ti, que hoy te veo muy de mirar por la ventana.",Daniel::Window seat's yours. You look like a staring-out-the-window kind of guy today.
+AFT_BUSRIDE_TALK_LP2_01,Daniel::Oye... ¿al final le has contado a tu madre lo del móvil?,Daniel::Hey... did you end up telling your mum about the phone?
+AFT_BUSRIDE_TALK_LP2_02,Evan::No. Y esta vez tampoco se lo voy a contar.,Evan::No. And this time I'm not telling her either.
+AFT_BUSRIDE_TALK_LP2_03,Daniel::¿«Esta vez»? ¿Sigues con lo del día repetido?,Daniel::«This time»? Still on about the repeating day?
+AFT_BUSRIDE_TALK_LP2_04,Evan::Ayer me dijiste que se te da genial poner cara de pena. Que se lo decíamos juntos.,Evan::Yesterday you told me you're great at puppy-dog eyes. That we'd tell her together.
+AFT_BUSRIDE_TALK_LP2_05,"Daniel::...Eso es muy de decirlo yo, la verdad. ¿Me lees la mente o qué?",Daniel::...That does sound like something I'd say. Are you reading my mind or what?
+AFT_BUSRIDE_TALK_LP2_06,"Evan::Te lo digo en serio, Daniel.","Evan::I'm serious, Daniel."
+AFT_BUSRIDE_TALK_LP2_07,"Daniel::Vale, vale. Pues si es verdad, dime qué número sale en la lotería y nos forramos.","Daniel::Fine, fine. If it's true, tell me the lottery numbers and we'll be rich."
+AFT_BUSRIDE_TALK_LP2_08,Evan::No me fijé.,Evan::I didn't check.
+AFT_BUSRIDE_TALK_LP2_09,Daniel::Pues vaya viajero en el tiempo de pacotilla.,Daniel::What a rubbish time traveller.
+AFT_BUSRIDE_TALK_LP2_10,Evan::(Si esto vuelve a pasar... a lo mejor debería fijarme en más cosas.),Evan::(If this happens again... maybe I should pay more attention.)
+AFT_BUSRIDE_TALK_LP2_11,"Daniel::Bah, no te rayes. Mañana es sábado. Ya verás como mañana es sábado.","Daniel::Bah, don't stress. Tomorrow's Saturday. You'll see, tomorrow's Saturday."
+AFT_BUSRIDE_ARRIVE_LP2_01,"Conductor::¿Aquí, verdad, chavales?","Driver::Here, right, kids?"
+AFT_BUSRIDE_ARRIVE_LP2_02,"Evan::Sí, aquí. ¡Gracias!","Evan::Yes, here. Thanks!"
+AFT_BUSRIDE_ARRIVE_LP2_03,Conductor::¡Buen finde!,Driver::Have a good weekend!
+AFT_BUSRIDE_ARRIVE_LP2_04,Evan::(Buen finde. Ojalá.),Evan::(Good weekend. I wish.)
+AFT_HOMESTREET_LP2_01,"Daniel::Bueno, ¿y esa tienda tuya dónde está?","Daniel::So, where's this shop of yours?"
+AFT_HOMESTREET_LP2_02,Evan::Ahí al lado. La panadería de la esquina. Como ayer.,Evan::Just there. The bakery on the corner. Like yesterday.
+AFT_HOMESTREET_LP2_03,"Daniel::Como siempre, querrás decir. Bueno, yo me piro, que si no llego tardísimo.","Daniel::Like always, you mean. Right, I'm off, or I'll be home really late."
+AFT_HOMESTREET_LP2_04,"Daniel::Y duerme, ¿eh? Que mañana es sábado. ¡Nos vemos el lunes, Evan!","Daniel::And get some sleep, yeah? Tomorrow's Saturday. See you Monday, Evan!"
+AFT_HOMESTREET_LP2_05,Evan::(El lunes. A ver si llega.),Evan::(Monday. Let's see if it comes.)
+BAKERY_GREET_LP2_01,Evan::¡Buenas tardes!,Evan::Good afternoon!
+BAKERY_GREET_LP2_02,"Panadera::¡Anda, Evan! Cuánto tiempo sin verte por aquí. ¿Qué te pongo?","Baker::Oh, Evan! Haven't seen you here in ages. What can I get you?"
+BAKERY_GREET_LP2_03,Evan::(¿Cuánto tiempo? Si estuve aquí ayer.),Evan::(Ages? I was here yesterday.)
+BAKERY_GREET_LP2_04,"Evan::Una barra, que me la ha pedido mi madre. Ya la cojo yo.","Evan::A loaf, my mum asked for one. I'll grab it myself."
+BAKERY_GREET_LP2_05,"Panadera::Coge la que quieras del cesto, que acaban de salir del horno.","Baker::Take whichever you like from the basket, they've just come out of the oven."
+BAKERY_PAY_LP2_01,Evan::Me llevo esta.,Evan::I'll take this one.
+BAKERY_PAY_LP2_02,Panadera::Buena elección. Son ochenta céntimos.,Baker::Good choice. That's eighty cents.
+BAKERY_PAY_LP2_03,Evan::(Ochenta céntimos. Y la cartera...),Evan::(Eighty cents. And my wallet...)
+BAKERY_NOMONEY_LP2_01,Evan::(...en casa. Ni sabiéndolo de antemano me acuerdo de la cartera. Increíble.),Evan::(...at home. Even knowing in advance I forgot my wallet. Unbelievable.)
+BAKERY_NOMONEY_LP2_02,Evan::Esto... qué vergüenza. Me he dejado el dinero en casa.,Evan::Erm... how embarrassing. I've left my money at home.
+BAKERY_LAUGH_LP2_01,"Panadera::¡Ja, ja, ja! ¡Pero qué cara se te ha quedado!","Baker::Ha, ha, ha! The look on your face!"
+BAKERY_LAUGH_LP2_02,"Panadera::Anda, llévatela. Mi madre os fía desde antes de que nacieras; no voy a ser yo quien rompa la tradición.","Baker::Go on, take it. My mum's been giving your family credit since before you were born; I won't be the one to break tradition."
+BAKERY_LAUGH_LP2_03,Evan::(La misma frase. Hasta la misma risa.),Evan::(The same line. Even the same laugh.)
+BAKERY_LAUGH_LP2_04,"Evan::Mañana mismo te lo traigo, de verdad.","Evan::I'll bring it tomorrow, honestly."
+BAKERY_LAUGH_LP2_05,"Panadera::Que sí, hombre, no te preocupes. ¡Y dale recuerdos a tu madre!","Baker::Yes, yes, don't worry. And say hi to your mum!"
+BAKERY_LAUGH_LP2_06,Evan::(Mañana. Si es que llega.),Evan::(Tomorrow. If it ever comes.)
+EVE_MAMA_GREET_LP2_01,"Mamá::¿Evan? ¿Eres tú, cariño?","Mum::Evan? Is that you, love?"
+EVE_MAMA_GREET_LP2_02,"Mamá::¡Ven, que te estaba esperando! ¿Me traes el pan?","Mum::Come here, I was waiting for you! Have you got the bread?"
+EVE_MAMA_GREET_LP2_03,Evan::(Lo mismo que ayer. Cada palabra.),Evan::(Same as yesterday. Every word.)
+EVE_MAMA_UNPAID_LP2_01,Evan::Y no lo he pagado. Te lo digo yo antes de que preguntes.,Evan::And I didn't pay for it. Telling you before you ask.
+EVE_MAMA_UNPAID_LP2_02,Mamá::¿Cómo que no lo has pagado?,Mum::What do you mean you didn't pay for it?
+EVE_MAMA_UNPAID_LP2_03,"Evan::Me lo ha fiado la panadera. Ya se lo pagarás tú. Y sí, ya sé que es un sol.","Evan::The baker let me have it on tab. You'll pay her. And yes, I know she's a treasure."
+EVE_MAMA_UNPAID_LP2_04,"Mamá::...Pues sí, es un sol. Mañana me paso y se lo llevo.","Mum::...Well, she is a treasure. I'll pop in tomorrow and pay her."
+EVE_MAMA_EXAM_LP2_01,"Mamá::Bueno, cuéntame. ¿Qué tal el examen de mates?","Mum::Right, tell me. How did the maths exam go?"
+EVE_MAMA_EXAM_LP2_02,Evan::Un {grade}. (Las mismas preguntas que ayer. Literalmente.),Evan::{grade} out of ten. (The exact same questions as yesterday. Literally.)
+EVE_MAMA_T3_LP2_01,Mamá::Un {grade}...,Mum::{grade}...
+EVE_MAMA_T3_LP2_02,"Mamá::No pasa nada, cariño. Un examen no dice lo que vales.","Mum::It's alright, love. One exam doesn't decide what you're worth."
+EVE_MAMA_T3_LP2_03,"Evan::(Me sabía las respuestas. Y aun así. Genial, Evan.)","Evan::(I knew the answers. And still. Great job, Evan.)"
+EVE_MAMA_T3_LP2_04,Mamá::Eso sí: este finde la consola se toma vacaciones. Y lo repasamos juntos.,Mum::That said: this weekend the console takes a holiday. And we go over it together.
+EVE_MAMA_T3_LP2_05,Evan::...Vale. Si es que llega el finde.,Evan::...Fine. If the weekend ever comes.
+EVE_MAMA_DINNER_LP2_01,"Mamá::Venga, que con este pan hago unos bocatas y cenamos.","Mum::Come on, I'll make some sandwiches with this bread and we'll have dinner."
+EVE_MAMA_DINNER_LP2_02,"Evan::No tengo hambre, mamá. Hoy tampoco.","Evan::I'm not hungry, Mum. Not today either."
+EVE_MAMA_DINNER_LP2_03,Mamá::¿Hoy tampoco? Si anoche te comiste una pizza entera tú solo.,Mum::Not today either? Last night you ate a whole pizza by yourself.
+EVE_MAMA_DINNER_LP2_04,"Evan::(Para ella, anoche fue la pizza. Para mí, anoche fue esto mismo.)","Evan::(For her, last night was the pizza. For me, last night was this exact moment.)"
+EVE_MAMA_DINNER_LP2_05,Evan::Estoy bien. Solo cansado. Me subo a mi cuarto.,Evan::I'm fine. Just tired. I'm going up to my room.
+EVE_MAMA_DINNER_LP2_06,"Mamá::Vale... Te dejo un bocata en la nevera, por si luego te entra hambre.","Mum::Alright... I'll leave a sandwich in the fridge, in case you get hungry later."
+EVE_MAMA_DINNER_LP2_07,"Mamá::Buenas noches, cariño.","Mum::Goodnight, love."
+EVE_MAMA_DINNER_LP2_08,"Evan::Buenas noches, mamá.","Evan::Goodnight, Mum."
+T_BEDROOM_EVENING_LP2_01,(Mi cuarto. El mismo silencio que ayer.),(My room. The same silence as yesterday.)
+T_BEDROOM_EVENING_LP2_02,(¿Y si mañana vuelve a ser viernes? ¿Y si no se acaba nunca?),(What if tomorrow is Friday again? What if it never ends?)
+T_BEDROOM_EVENING_LP2_03,"(No. Duermo, y mañana me río de todo esto con Daniel.)","(No. I sleep, and tomorrow I laugh about all this with Daniel.)"
+S_BEDROOM_TRAPPED_01,Evan::(...),Evan::(...)
+S_BEDROOM_TRAPPED_02,Evan::(La misma luz. El mismo techo. Las mismas siete y media.),Evan::(The same light. The same ceiling. The same half past seven.)
+S_BEDROOM_TRAPPED_03,Mamá::¡EVAN! ¡Que son las siete y media!,Mum::EVAN! It's half past seven!
+S_BEDROOM_TRAPPED_04,Evan::(Las mismas palabras. Otra vez.),Evan::(The same words. Again.)
+S_BEDROOM_TRAPPED_05,"Evan::(No ha sido un sueño. Ni ayer, ni anteayer.)","Evan::(It wasn't a dream. Not yesterday, not the day before.)"
+S_BEDROOM_TRAPPED_06,Evan::(Hoy vuelve a ser viernes. Y mañana... también.),Evan::(Today is Friday again. And tomorrow... will be too.)
+S_BEDROOM_TRAPPED_07,Evan::(Estoy atrapado.),Evan::(I'm trapped.)
+AFT_STOP_DOORS_LP2_01,"Conductor::¡Buenas tardes, chavales! Subid, que hoy lo tenéis para vosotros solos.","Driver::Afternoon, lads! Hop on, you've got it all to yourselves today."
+AFT_STOP_DOORS_LP2_02,"Daniel::Anda, vacío. Qué suerte, ¿no?","Daniel::Hey, it's empty. Lucky us, right?"
+AFT_STOP_DOORS_LP2_03,"Evan::(Suerte. Ayer también estaba vacío. El mismo conductor, la misma frase, la misma sonrisa.)","Evan::(Luck. It was empty yesterday too. Same driver, same line, same smile.)"
+AFT_STOP_DOORS_LP2_04,Evan::(¿Qué me está pasando? ¿Será esto otro sueño? ...¿Y si mañana se repite todo también?),Evan::(What's happening to me? Is this another dream? ...And what if it all happens again tomorrow?)
+PROMPT_EXAMINE,Examinar,Examine
+PROMPT_SIT,Sentarse,Sit down
+PROMPT_BRUSH_TEETH,Lavarse los dientes,Brush teeth
+PROMPT_OPEN_CURTAINS,Abrir cortinas,Open curtains
+PROMPT_CLOSE_CURTAINS,Cerrar cortinas,Close curtains
+PROMPT_SLEEP,Dormir,Sleep
+PROMPT_READ,Leer,Read
+PROMPT_PICK_HOMEWORK,Recoger deberes,Pick up homework
+PROMPT_USE_COMPUTER,Usar ordenador,Use computer
+PROMPT_GO_LIVINGROOM,Ir al salón,Go to the living room
+PROMPT_HEAT_PIZZA,Calentar pizza,Heat up pizza
+PROMPT_BREAKFAST,Desayunar,Have breakfast
+PROMPT_GO_HALLWAY,Salir al pasillo,Go to the hallway
+PROMPT_WAIT_BUS,Esperar el autobús,Wait for the bus
+PROMPT_USE,Usar,Use
+T_INSPECT_DEFAULT,(No hay nada fuera de lo normal.),(Nothing out of the ordinary.)
+UI_WAKE_PROMPT,[E]   Levantarse,[E]   Get up
+SPK_MOM,Mamá,Mum
+SPK_BAKER,Panadera,Baker
+DOOR_LOCKED_DEFAULT,(Ahora no tengo nada que hacer ahí fuera.),(There's nothing for me out there right now.)
+UI_MENU_SETTINGS,Ajustes,Settings
+UI_MENU_CONTINUE,Continuar,Continue
+UI_MENU_PLAY,Jugar,Play
+UI_MENU_NEW_GAME,Nueva partida,New game
+UI_MENU_LOAD,Cargar partida,Load game
+UI_MENU_QUIT,Salir,Quit
+UI_MENU_VERSION,demo v0.1,demo v0.1
+UI_PAUSE_RESUME,Continuar,Resume
+UI_PAUSE_SAVE,Guardar partida,Save game
+UI_PAUSE_TITLE,Pausa,Paused
+UI_PAUSE_MAIN_MENU,Volver al menú principal,Back to main menu
+UI_PAUSE_SAVED,Partida guardada.,Game saved.
+UI_PAUSE_LOAD_FAILED,No se pudo cargar: %s,Couldn't load: %s
+UI_PAUSE_CANT_SAVE,Ahora mismo no se puede guardar.,You can't save right now.
+UI_SETTINGS_SUB_PREVIEW,Así se verán los subtítulos.,This is how subtitles will look.
+UI_SETTINGS_SFX,Efectos,Effects
+UI_SETTINGS_MUSIC,Música,Music
+UI_SETTINGS_FULLSCREEN,Pantalla completa,Fullscreen
+UI_SETTINGS_RESET,Restablecer,Reset
+UI_SETTINGS_SUB_SIZE,Tamaño de subtítulos,Subtitle size
+UI_SETTINGS_MASTER,Volumen general,Master volume
+UI_BACK,Volver,Back
+UI_SLOTS_HINT_SAVE,"Elige una ranura. Si ya tiene partida, pulsa dos veces para sobrescribir.","Pick a slot. If it already has a save, press twice to overwrite."
+UI_SLOTS_HINT_LOAD,Elige la partida que quieres continuar.,Pick the game you want to continue.
+UI_SLOTS_NONE,No hay partidas guardadas.,No saved games.
+UI_SLOTS_DELETE,Borrar,Delete
+UI_SLOTS_EMPTY,%s  ·  Vacía,%s  ·  Empty
+UI_SLOTS_OVERWRITE,¿Sobrescribir %s? Pulsa otra vez,Overwrite %s? Press again
+UI_SLOTS_SAVED,Partida guardada en %s.,Game saved to %s.
+UI_SLOTS_SAVE_FAILED,No se pudo guardar.,Couldn't save.
+UI_SLOTS_SURE,¿Seguro?,Sure?
+UI_SLOTS_DELETED,%s borrada.,%s deleted.
+UI_SLOTS_DELETE_FAILED,No se pudo borrar.,Couldn't delete.
+SCENE_BEDROOM,Habitación,Bedroom
+SCENE_BATHROOM,Baño,Bathroom
+SCENE_HALLWAY,Pasillo,Hallway
+SCENE_LIVINGROOM,Salón,Living room
+SCENE_STREET,Calle,Street
+SCENE_BUS,Autobús,Bus
+SCENE_SCHOOL_STREET,Calle del instituto,School street
+SCENE_SCHOOL,Instituto,School
+SCENE_CLASSROOM,Clase de mates,Maths class
+SCENE_BAKERY,Panadería,Bakery
+SCENE_CHAPTER1_END,Fin del capítulo 1,End of chapter 1
+SAVE_SLOT_AUTO,Autoguardado,Autosave
+SAVE_SLOT_N,Ranura %d,Slot %d
+SAVE_ERR_SLOT,Ranura no válida.,Invalid slot.
+SAVE_ERR_BUSY,Ya se está guardando o cargando.,A save or load is already in progress.
+SAVE_ERR_NO_SCENE,No hay ninguna escena que guardar.,There's no scene to save.
+SAVE_ERR_NO_PLAYER,No se encontró el jugador (grupo '%s').,Player not found (group '%s').
+SAVE_ERR_OPEN,No se pudo abrir el archivo (%s).,Couldn't open the file (%s).
+SAVE_ERR_WRITE,Error al escribir en disco.,Error writing to disk.
+SAVE_ERR_FINISH,No se pudo terminar de guardar (%s).,Couldn't finish saving (%s).
+SAVE_ERR_SCENE_CHANGE,No se pudo cambiar de escena (%s).,Couldn't change scene (%s).
+SAVE_ERR_EMPTY,La ranura está vacía.,The slot is empty.
+SAVE_ERR_UNREADABLE,Archivo vacío o ilegible (%s).,Empty or unreadable file (%s).
+SAVE_ERR_JSON,Guardado dañado (línea %d: %s).,Corrupted save (line %d: %s).
+SAVE_ERR_FORMAT,Formato de guardado no válido.,Invalid save format.
+SAVE_ERR_FIELD,Falta el campo '%s'.,Missing field '%s'.
+SAVE_ERR_VERSION,Versión no válida.,Invalid version.
+SAVE_ERR_NEWER,Guardado de una versión más reciente del juego.,Save from a newer version of the game.
+SAVE_ERR_SCENE_MISSING,La escena guardada no existe.,The saved scene doesn't exist.
+SAVE_ERR_POSITION,Posición del jugador no válida.,Invalid player position.
+SAVE_ERR_STORY,Estado de historia no válido.,Invalid story state.
+SAVE_ERR_DATE,Fecha no válida.,Invalid date.
+PC_OS_NAME,Ventanales,Panes
+PC_TRASH_TEXT,"La papelera está vacía.
+
+(Como mis ganas de hacer el trabajo.)","The recycle bin is empty.
+
+(Like my motivation to do the assignment.)"
+PC_WIN_MAIL,Correo — Bandeja de entrada,Mail — Inbox
+PC_WIN_TTT,Tres en raya,Tic-tac-toe
+PC_WIN_TRASH,Papelera,Recycle bin
+PC_DOC_FOOTER,Página 1 de 1   ·   %d palabras   ·   Último guardado: %s,Page 1 of 1   ·   %d words   ·   Last saved: %s
+PC_DOC_NEVER,nunca,never
+PC_DOC_HOURS_AGO,hace 9 horas,9 hours ago
+PC_HINT_CLOSE,[Esc]  Cerrar ventana / Levantarse,[Esc]  Close window / Get up
+PC_SHUTDOWN,Apagar,Shut down
+MAIL_SELECT_HINT,Selecciona un correo para leerlo.,Select an email to read it.
+MAIL_META,"De: %s  <%s>     Hoy, %s","From: %s  <%s>     Today, %s"
+MAIL_INBOX_COUNT,Bandeja de entrada (%d),Inbox (%d)
+MAIL_INBOX,Bandeja de entrada,Inbox
+TTT_THINKING,Byte está pensando,Byte is thinking
+TTT_LEVEL,Nivel 1  ·  contra BYTE el bot,Level 1  ·  vs BYTE the bot
+TTT_LEGEND_YOU,Tú: X,You: X
+TTT_LEGEND_BYTE,Byte: O,Byte: O
+TTT_FIRST_TURN,Tu turno. Empiezas tú.,Your turn. You go first.
+TTT_TURN,Tu turno.,Your turn.
+TTT_WIN,¡Has ganado! Toma ya.,You win! Get in.
+TTT_LOSE,Gana Byte. Bip bup.,Byte wins. Beep boop.
+TTT_DRAW,Empate. Nadie cede.,Draw. Nobody's backing down.
+TTT_SCORE,Tú  %d   ·   Empates  %d   ·   Byte  %d,You  %d   ·   Draws  %d   ·   Byte  %d
+UI_HINT_SPACE,[Espacio],[Space]
+PIZZA_BITE_1,¡Ñam!,Nom!
+PIZZA_BITE_2,Mmm...,Mmm...
+PIZZA_BITE_3,"¡Ñam, ñam!",Nom nom!
+PIZZA_BITE_4,¡Quema!,It's hot!
+PIZZA_BITE_5,¡Mmmh!,Mmmh!
+PIZZA_CLEAN_PLATE,¡Plato limpio!,Clean plate!
+PIZZA_TITLE,Pizza de microondas,Microwave pizza
+PIZZA_BITE_ACTION,Dar un bocado,Take a bite
+PUSHBAR_PERFECT,"¡Ufff, tremendo PERFECT!","Phew, absolutely PERFECT!"
+PUSHBAR_FAIL,Vaya... parece infinito,Ugh... this feels endless
+TUT_MOVE_TITLE,Muévete,Move
+TUT_MOVE_SUB,o usa las flechas,or use the arrow keys
+TUT_INTERACT,Interactúa con lo que tengas cerca,Interact with whatever is nearby
+TUT_GOOD,¡Bien!,Nice!
+ITEM_NUMBER,Nº %02d,No. %02d
+ITEM_NEW_COLLECTIBLE,¡NUEVO COLECCIONABLE!   %s   ·   %d / %d,NEW COLLECTIBLE!   %s   ·   %d / %d
+INV_TOAST_COLLECTIBLE,Coleccionables %d/%d  ·  [I] Inventario,Collectibles %d/%d  ·  [I] Inventory
+INV_TOAST_ITEM,Guardado en la mochila  ·  [I] Inventario,Stored in your backpack  ·  [I] Inventory
+INV_TITLE,Mochila,Backpack
+INV_TAB_ITEMS,Objetos,Items
+INV_TAB_COLLECTIBLES,Coleccionables,Collectibles
+INV_VIEW,Ver de cerca,Look closer
+INV_DROP,Tirar,Drop
+INV_KEEP,No se tira,Keepsake
+INV_FOOTER,[Esc] Cerrar    ·    [Q] / [R] Cambiar pestaña    ·    Flechas: elegir,[Esc] Close    ·    [Q] / [R] Switch tab    ·    Arrows: select
+INV_TAB_COLLECTIBLES_N,Coleccionables %d/%d,Collectibles %d/%d
+INV_ALBUM,Álbum  %d / %d,Album  %d / %d
+INV_CARRYING,Llevas %d %s,Carrying %d %s
+INV_ITEM_ONE,objeto,item
+INV_ITEM_MANY,objetos,items
+INV_COLLECTIBLE_N,Coleccionable Nº %02d,Collectible No. %02d
+INV_NOT_FOUND,Todavía no lo has encontrado. Sigue explorando...,You haven't found it yet. Keep exploring...
+INV_EMPTY,Mochila vacía,Empty backpack
+INV_EMPTY_DESC,Aún no llevas nada encima. Lo que recojas aparecerá aquí.,You're not carrying anything yet. Whatever you pick up will show here.
+INV_ITEM_TAG,Objeto,Item
+INV_CANT_DROP,No se puede tirar,Can't drop
+INV_CANT_DROP_MSG,Esto no se puede tirar.,You can't drop this.
+INV_DROP_CONFIRM,¿Seguro? Pulsa otra vez,Sure? Press again
+INV_DROPPED,Has tirado: %s.,Dropped: %s.
+EXAM_T_IDLE_1,Silencio.,Silence.
+EXAM_T_IDLE_2,La vista en SU hoja.,Eyes on YOUR paper.
+EXAM_T_IDLE_3,Mmm.,Hmm.
+EXAM_T_IDLE_4,El reloj corre.,The clock is ticking.
+EXAM_T_GOOD_1,¿Está copiando?,Are you copying?
+EXAM_T_GOOD_2,Interesante...,Interesting...
+EXAM_T_GOOD_3,No me lo creo.,I don't believe it.
+EXAM_T_GOOD_4,Siga. Siga.,Go on. Go on.
+EXAM_T_BAD_1,Eso no es una x.,That's not an x.
+EXAM_T_BAD_2,Qué lástima.,What a shame.
+EXAM_T_BAD_3,Lo estoy viendo.,I can see that.
+EXAM_T_BAD_4,"Respire, Evan.","Breathe, Evan."
+EXAM_D_IDLE_1,"(tose, tose)","(cough, cough)"
+EXAM_D_IDLE_2,Yo puse C.,I put C.
+EXAM_D_IDLE_3,¿Qué era π?,What was π again?
+EXAM_D_GOOD_1,¡DALE!,GO ON!
+EXAM_D_GOOD_2,¡Máquina!,Legend!
+EXAM_D_GOOD_3,Pásame esa.,Pass me that one.
+EXAM_D_GOOD_4,¡Estás on fire!,You're on fire!
+EXAM_D_BAD_1,Uy...,Oof...
+EXAM_D_BAD_2,Tranqui.,Easy.
+EXAM_D_BAD_3,No mires atrás.,Don't look back.
+EXAM_D_BAD_4,Yo voy peor.,I'm doing worse.
+EXAM_T_START,Pueden empezar.,You may begin.
+EXAM_D_START,"Suerte, tío.","Good luck, mate."
+EXAM_JUDGE_PERFECT,¡PERFECTO!,PERFECT!
+EXAM_JUDGE_GOOD,BIEN,GOOD
+EXAM_JUDGE_MISS,BORRÓN,SMUDGE
+EXAM_JUDGE_CROSS,TACHÓN,CROSSED OUT
+EXAM_JUDGE_HOLD,¡SUBRAYADO!,UNDERLINED!
+EXAM_JUDGE_HALF,A MEDIAS,HALF DONE
+EXAM_T_END_PASS,Entreguen.,Hand them in.
+EXAM_T_END_FAIL,Hablaremos.,We'll talk.
+EXAM_D_END,¿Qué has sacado?,What did you get?
+EXAM_COMBO,RACHA,STREAK
+EXAM_INTRO_TITLE,¡A EXAMEN!,EXAM TIME!
+EXAM_INTRO_1,Pulsa la flecha cuando la ficha,Press the arrow when the tile
+EXAM_INTRO_2,llegue a la línea.,reaches the line.
+EXAM_INTRO_3,"Si tiene cola, ¡mantén pulsado!","If it has a tail, hold it down!"
+EXAM_GO,¡YA!,GO!
+EXAM_REPORT_TITLE,BOLETÍN DE EXAMEN,EXAM REPORT
+EXAM_REPORT_HEADER,Alumno: Evan     Asignatura: Matemáticas     Curso: 3ºB,Student: Evan     Subject: Maths     Class: Year 10B
+EXAM_ROW_PERFECT,Perfectas,Perfect
+EXAM_ROW_GOOD,Bien,Good
+EXAM_ROW_MISS,Borrones,Smudges
+EXAM_GRADE,NOTA,GRADE
+EXAM_HAND_IN,[Espacio]  Entregar el examen,[Space]  Hand in the exam
+EXAM_VERDICT_A,SOBRESALIENTE,OUTSTANDING
+EXAM_VERDICT_B,NOTABLE,VERY GOOD
+EXAM_VERDICT_C,APROBADO,PASS
+EXAM_VERDICT_F,SUSPENSO,FAIL
+EXAM_COMMENT_A,Revisaré las cámaras.,I'll be checking the cameras.
+EXAM_COMMENT_B,Bien. No se emocione.,Good. Don't get carried away.
+EXAM_COMMENT_C,Por los pelos.,By the skin of your teeth.
+EXAM_COMMENT_F,Venga a verme.,Come and see me.
+EXAM_STREAK_BANNER,¡RACHA DE %d!  x%d,STREAK OF %d!  x%d
+EXAM_QUESTION_N,Pregunta %d,Question %d
+EXAM_MULTIPLIER,multiplicador x%d,multiplier x%d
+EXAM_BEST_STREAK,Mejor racha: %d,Best streak: %d
+EXAM_POINTS,Puntos: %d,Points: %d
+EXAM_HARRIS_SAYS,Mr. Harris: «%s»,Mr. Harris: “%s”
+EXAM_Q1,PREGUNTA 1 · ÁLGEBRA,QUESTION 1 · ALGEBRA
+EXAM_Q2,PREGUNTA 2 · GEOMETRÍA,QUESTION 2 · GEOMETRY
+EXAM_Q3,PREGUNTA 3 · ENCUENTRA LA X,QUESTION 3 · FIND X
+EXAM_HEADER,EXAMEN FINAL · MATEMÁTICAS 3ºB,FINAL EXAM · MATHS YEAR 10B
+EXAM_LIVE_GRADE,NOTA PREVISTA,PREDICTED GRADE
+TTT_TITLE,TRES EN RAYA,TIC-TAC-TOE
+EXAM_POINTS_LABEL,PUNTOS,POINTS
+PC_ICON_MAIL,Correo,Mail
+PC_ICON_DOC,Documento,Document

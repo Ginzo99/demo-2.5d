@@ -1,0 +1,490 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_c.png" id="1_i5drv"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/plant_b.png" id="2_013rt"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/sign_school.png" id="3_ubhv7"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/ivy.png" id="4_qlbag"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/notebook_0.png" id="5_t3obt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/notebook_1.png" id="6_jnwa5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/notebook_2.png" id="7_c3woh"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/notebook_3.png" id="8_wnm5f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/notebook_4.png" id="9_sladl"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/notebook_5.png" id="10_ybqp1"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/sign_stationery.png" id="11_otyti"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gjdj6"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("3_ubhv7")
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_hy6km"]
+material = SubResource("StandardMaterial3D_gjdj6")
+size = Vector2(3.9, 0.44)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_peyop"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("4_qlbag")
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_fc02w"]
+material = SubResource("StandardMaterial3D_peyop")
+size = Vector2(0.7, 0.52)
+
+[sub_resource type="QuadMesh" id="QuadMesh_mtbbg"]
+material = SubResource("StandardMaterial3D_peyop")
+size = Vector2(0.66499996, 0.494)
+
+[sub_resource type="QuadMesh" id="QuadMesh_xwm42"]
+material = SubResource("StandardMaterial3D_peyop")
+size = Vector2(0.63, 0.46799996)
+
+[sub_resource type="QuadMesh" id="QuadMesh_gbb3p"]
+material = SubResource("StandardMaterial3D_peyop")
+size = Vector2(0.595, 0.442)
+
+[sub_resource type="QuadMesh" id="QuadMesh_h750g"]
+material = SubResource("StandardMaterial3D_peyop")
+size = Vector2(0.56, 0.41599998)
+
+[sub_resource type="QuadMesh" id="QuadMesh_quwds"]
+material = SubResource("StandardMaterial3D_peyop")
+size = Vector2(0.525, 0.39)
+
+[sub_resource type="QuadMesh" id="QuadMesh_o2e4u"]
+material = SubResource("StandardMaterial3D_peyop")
+size = Vector2(0.48999998, 0.364)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ylw4c"]
+material = SubResource("StandardMaterial3D_peyop")
+size = Vector2(0.45499998, 0.33799997)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dnhg1"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("11_otyti")
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_venjg"]
+material = SubResource("StandardMaterial3D_dnhg1")
+size = Vector2(2.7, 0.49)
+
+[node name="SchoolStreetFacadeDecor" type="Node3D" unique_id=1209230396]
+
+[node name="plant_c_1" type="Sprite3D" parent="." unique_id=1258616494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.45, 3.2, -2.76)
+offset = Vector2(0, 40)
+pixel_size = 0.007
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_i5drv")
+
+[node name="plant_b_1" type="Sprite3D" parent="." unique_id=364060561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.58, 3.2, -2.78)
+offset = Vector2(0, 64)
+pixel_size = 0.0062
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_013rt")
+
+[node name="plant_c_2" type="Sprite3D" parent="." unique_id=317176975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.45, 3.2, -2.76)
+offset = Vector2(0, 40)
+pixel_size = 0.007
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_i5drv")
+
+[node name="plant_b_2" type="Sprite3D" parent="." unique_id=1808524235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.58, 3.2, -2.78)
+offset = Vector2(0, 64)
+pixel_size = 0.0062
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_013rt")
+
+[node name="lantern_light_1" type="OmniLight3D" parent="." unique_id=1999512555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.05, 2.05, -2.62)
+light_color = Color(1, 0.74, 0.44, 1)
+light_energy = 1.1
+omni_range = 2.3
+omni_attenuation = 1.3
+
+[node name="sign_school_1" type="MeshInstance3D" parent="." unique_id=1107902614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, -2.842)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_hy6km")
+
+[node name="lantern_light_2" type="OmniLight3D" parent="." unique_id=1101662942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 2.1, -2.62)
+light_color = Color(1, 0.74, 0.44, 1)
+light_energy = 1.1
+omni_range = 2.3
+omni_attenuation = 1.3
+
+[node name="lantern_light_3" type="OmniLight3D" parent="." unique_id=913176976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 2.1, -2.62)
+light_color = Color(1, 0.74, 0.44, 1)
+light_energy = 1.1
+omni_range = 2.3
+omni_attenuation = 1.3
+
+[node name="ivy_1" type="MeshInstance3D" parent="." unique_id=1814081806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.9, -2.93)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_fc02w")
+
+[node name="ivy_2" type="MeshInstance3D" parent="." unique_id=966946255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.991202, 1.14, -2.922)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_mtbbg")
+
+[node name="ivy_3" type="MeshInstance3D" parent="." unique_id=1811089689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.478233, 1.38, -2.914)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_xwm42")
+
+[node name="ivy_4" type="MeshInstance3D" parent="." unique_id=794805238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.038036, 1.62, -2.93)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_gbb3p")
+
+[node name="ivy_5" type="MeshInstance3D" parent="." unique_id=161741936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.13759, 1.8599999, -2.922)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_h750g")
+
+[node name="ivy_6" type="MeshInstance3D" parent="." unique_id=372992480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.445127, 2.1, -2.914)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_quwds")
+
+[node name="ivy_7" type="MeshInstance3D" parent="." unique_id=409216052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.935765, 2.3400002, -2.93)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_o2e4u")
+
+[node name="ivy_8" type="MeshInstance3D" parent="." unique_id=1040868172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.30698, 2.58, -2.922)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_ylw4c")
+
+[node name="notebook_0_1" type="Sprite3D" parent="." unique_id=1447946609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.570001, 0.675, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_t3obt")
+
+[node name="notebook_1_1" type="Sprite3D" parent="." unique_id=124446258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.88, 0.675, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_jnwa5")
+
+[node name="notebook_2_1" type="Sprite3D" parent="." unique_id=1320116851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.190001, 0.675, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_c3woh")
+
+[node name="notebook_3_1" type="Sprite3D" parent="." unique_id=2143841679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0.675, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_wnm5f")
+
+[node name="notebook_4_1" type="Sprite3D" parent="." unique_id=1928202336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.81, 0.675, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_sladl")
+
+[node name="notebook_5_1" type="Sprite3D" parent="." unique_id=1714381788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.120001, 0.675, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_ybqp1")
+
+[node name="notebook_0_2" type="Sprite3D" parent="." unique_id=1655122605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.43, 0.675, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_t3obt")
+
+[node name="notebook_1_2" type="Sprite3D" parent="." unique_id=1768445619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.740001, 0.675, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_jnwa5")
+
+[node name="notebook_2_2" type="Sprite3D" parent="." unique_id=1601010030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.05, 0.675, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_c3woh")
+
+[node name="notebook_3_2" type="Sprite3D" parent="." unique_id=2082778980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.360001, 0.675, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_wnm5f")
+
+[node name="notebook_4_2" type="Sprite3D" parent="." unique_id=2006406927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.67, 0.675, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_sladl")
+
+[node name="notebook_2_3" type="Sprite3D" parent="." unique_id=1019809617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.570001, 1.195, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_c3woh")
+
+[node name="notebook_3_3" type="Sprite3D" parent="." unique_id=473119836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.88, 1.195, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_wnm5f")
+
+[node name="notebook_4_3" type="Sprite3D" parent="." unique_id=996839660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.190001, 1.195, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_sladl")
+
+[node name="notebook_5_2" type="Sprite3D" parent="." unique_id=1588907674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 1.195, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_ybqp1")
+
+[node name="notebook_0_3" type="Sprite3D" parent="." unique_id=756187309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.81, 1.195, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_t3obt")
+
+[node name="notebook_1_3" type="Sprite3D" parent="." unique_id=453147298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.120001, 1.195, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_jnwa5")
+
+[node name="notebook_2_4" type="Sprite3D" parent="." unique_id=1156416876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.43, 1.195, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_c3woh")
+
+[node name="notebook_3_4" type="Sprite3D" parent="." unique_id=2065213284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.740001, 1.195, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_wnm5f")
+
+[node name="notebook_4_4" type="Sprite3D" parent="." unique_id=957132717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.05, 1.195, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_sladl")
+
+[node name="notebook_5_3" type="Sprite3D" parent="." unique_id=1323356702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.360001, 1.195, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_ybqp1")
+
+[node name="notebook_0_4" type="Sprite3D" parent="." unique_id=511585275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.67, 1.195, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_t3obt")
+
+[node name="notebook_4_5" type="Sprite3D" parent="." unique_id=945671753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.570001, 1.715, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_sladl")
+
+[node name="notebook_5_4" type="Sprite3D" parent="." unique_id=1703364859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.88, 1.715, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_ybqp1")
+
+[node name="notebook_0_5" type="Sprite3D" parent="." unique_id=1085953676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.190001, 1.715, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_t3obt")
+
+[node name="notebook_1_4" type="Sprite3D" parent="." unique_id=1253455214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 1.715, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_jnwa5")
+
+[node name="notebook_2_5" type="Sprite3D" parent="." unique_id=409492756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.81, 1.715, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_c3woh")
+
+[node name="notebook_3_5" type="Sprite3D" parent="." unique_id=225754297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.120001, 1.715, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("8_wnm5f")
+
+[node name="notebook_4_6" type="Sprite3D" parent="." unique_id=1028827803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.43, 1.715, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_sladl")
+
+[node name="notebook_5_5" type="Sprite3D" parent="." unique_id=1631087156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.740001, 1.715, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_ybqp1")
+
+[node name="notebook_0_6" type="Sprite3D" parent="." unique_id=276357375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.05, 1.715, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_t3obt")
+
+[node name="notebook_1_5" type="Sprite3D" parent="." unique_id=520993706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.360001, 1.715, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_jnwa5")
+
+[node name="notebook_2_6" type="Sprite3D" parent="." unique_id=670859376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.67, 1.715, -3.15)
+offset = Vector2(0, 20)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("7_c3woh")
+
+[node name="sign_stationery_1" type="MeshInstance3D" parent="." unique_id=1320744542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 3.06, -2.89)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_venjg")
+
+[node name="lantern_light_4" type="OmniLight3D" parent="." unique_id=651354102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.85, 2.05, -2.62)
+light_color = Color(1, 0.74, 0.44, 1)
+light_energy = 1.1
+omni_range = 2.3
+omni_attenuation = 1.3

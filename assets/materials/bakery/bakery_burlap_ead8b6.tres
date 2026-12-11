@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/bakery/bakery_burlap.png" id="1_roraj"]
+[ext_resource type="Texture2D" path="res://assets/textures/bakery/bakery_burlap_n.png" id="2_0fsqh"]
+
+[resource]
+resource_name = "bakery_burlap_ead8b6"
+albedo_color = Color(0.91764706, 0.84705883, 0.7137255, 1)
+albedo_texture = ExtResource("1_roraj")
+metallic_specular = 0.3
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_0fsqh")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

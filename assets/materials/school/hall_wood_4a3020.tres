@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/school/hall_wood.png" id="1_7h2pb"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/hall_wood_n.png" id="2_nnv8f"]
+
+[resource]
+resource_name = "hall_wood_4a3020"
+albedo_color = Color(0.2901961, 0.1882353, 0.1254902, 1)
+albedo_texture = ExtResource("1_7h2pb")
+metallic_specular = 0.25
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_nnv8f")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

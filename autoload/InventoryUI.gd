@@ -161,6 +161,7 @@ func _input(event: InputEvent) -> void:
 		step = 1
 	if step != 0:
 		get_viewport().set_input_as_handled()
+		UISfx.play(&"tab")
 		_set_tab(wrapi(_tab + step, 0, Tab.size()) as Tab)
 		return
 	if UIFocus.ensure_focus(event, get_viewport(), _first_slot()):
@@ -180,10 +181,10 @@ func notify_item(item: ItemData) -> void:
 	if item == null:
 		return
 	if item.is_collectible():
-		_queue_toast(item.icon, "¡%s!" % tr(item.display_name), "Coleccionables %d/%d  ·  [I] Inventario" % [
+		_queue_toast(item.icon, "¡%s!" % tr(item.display_name), tr("INV_TOAST_COLLECTIBLE") % [
 			Inventory.get_collectible_count(), Inventory.get_total_collectibles()])
 	else:
-		_queue_toast(item.icon, "+ %s" % tr(item.display_name), "Guardado en la mochila  ·  [I] Inventario")
+		_queue_toast(item.icon, "+ %s" % tr(item.display_name), tr("INV_TOAST_ITEM"))
 
 
 func _queue_toast(icon: Texture2D, title: String, sub: String) -> void:
@@ -280,18 +281,20 @@ func _build() -> void:
 	header.add_theme_constant_override(&"separation", 12)
 	vbox.add_child(header)
 	_title = Label.new()
-	_title.text = "Mochila"
+	_title.text = tr("INV_TITLE")
 	_title.theme_type_variation = &"HeaderLabel"
 	header.add_child(_title)
 	var spacer: Control = Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)
 	var group: ButtonGroup = ButtonGroup.new()
-	_tab_items = _make_tab("Objetos", group)
+	_tab_items = _make_tab(tr("INV_TAB_ITEMS"), group)
 	_tab_items.pressed.connect(_set_tab.bind(Tab.ITEMS))
+	_tab_items.set_meta(&"ui_sfx", &"tab") # UISfx: pase de página en vez de «confirmar».
 	header.add_child(_tab_items)
-	_tab_collect = _make_tab("Coleccionables", group)
+	_tab_collect = _make_tab(tr("INV_TAB_COLLECTIBLES"), group)
 	_tab_collect.pressed.connect(_set_tab.bind(Tab.COLLECTIBLES))
+	_tab_collect.set_meta(&"ui_sfx", &"tab")
 	header.add_child(_tab_collect)
 
 	var body: HBoxContainer = HBoxContainer.new()
@@ -387,16 +390,16 @@ func _build() -> void:
 	actions.custom_minimum_size = Vector2(DETAIL_WIDTH, ACTIONS_HEIGHT) # Reservado aunque no haya botones.
 	right.add_child(actions)
 	_view_button = Button.new()
-	_view_button.text = "Ver de cerca"
+	_view_button.text = tr("INV_VIEW")
 	_view_button.pressed.connect(_on_view_pressed)
 	actions.add_child(_view_button)
 	_drop_button = Button.new()
-	_drop_button.text = "Tirar"
+	_drop_button.text = tr("INV_DROP")
 	_drop_button.pressed.connect(_on_drop_pressed)
 	actions.add_child(_drop_button)
 	_lock_label = Label.new()
 	_lock_label.theme_type_variation = &"HintLabel"
-	_lock_label.text = "No se tira"
+	_lock_label.text = tr("INV_KEEP")
 	actions.add_child(_lock_label)
 	_feedback = Label.new()
 	_feedback.theme_type_variation = &"HintLabel"
@@ -405,7 +408,7 @@ func _build() -> void:
 
 	var footer: Label = Label.new()
 	footer.theme_type_variation = &"HintLabel"
-	footer.text = "[Esc] Cerrar    ·    [Q] / [R] Cambiar pestaña    ·    Flechas: elegir"
+	footer.text = tr("INV_FOOTER")
 	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(footer)
 
@@ -469,7 +472,7 @@ func _set_tab(tab: Tab) -> void:
 	_tab = tab
 	_tab_items.set_pressed_no_signal(tab == Tab.ITEMS)
 	_tab_collect.set_pressed_no_signal(tab == Tab.COLLECTIBLES)
-	_tab_collect.text = "Coleccionables %d/%d" % [Inventory.get_collectible_count(), Inventory.get_total_collectibles()]
+	_tab_collect.text = tr("INV_TAB_COLLECTIBLES_N") % [Inventory.get_collectible_count(), Inventory.get_total_collectibles()]
 	_feedback.text = ""
 	_refresh()
 	_recenter_after_layout.call_deferred()
@@ -482,11 +485,11 @@ func _refresh() -> void:
 		c.queue_free()
 	var total: int = Inventory.get_total_collectibles()
 	var count: int = Inventory.get_collectible_count()
-	_tab_collect.text = "Coleccionables %d/%d" % [count, total]
+	_tab_collect.text = tr("INV_TAB_COLLECTIBLES_N") % [count, total]
 	var first: Button = null
 	var keep: Button = null
 	if _tab == Tab.COLLECTIBLES:
-		_counter.text = "Álbum  %d / %d" % [count, total]
+		_counter.text = tr("INV_ALBUM") % [count, total]
 		_progress.max_value = total
 		_progress.value = count
 		_progress.show()
@@ -500,7 +503,7 @@ func _refresh() -> void:
 				keep = slot
 	else:
 		var items: Array[ItemData] = Inventory.get_items()
-		_counter.text = "Llevas %d %s" % [items.size(), "objeto" if items.size() == 1 else "objetos"]
+		_counter.text = tr("INV_CARRYING") % [items.size(), tr("INV_ITEM_ONE") if items.size() == 1 else tr("INV_ITEM_MANY")]
 		_progress.hide()
 		for i: int in ITEM_SLOTS:
 			var data: ItemData = items[i] if i < items.size() else null
@@ -586,24 +589,24 @@ func _show_detail(slot: Button) -> void:
 		_lock_label.hide()
 		if slot != null and slot.has_meta(&"number"):
 			_detail_name.text = "???"
-			_detail_tag.text = "Coleccionable Nº %02d" % int(slot.get_meta(&"number"))
-			_detail_desc.text = "Todavía no lo has encontrado. Sigue explorando..."
+			_detail_tag.text = tr("INV_COLLECTIBLE_N") % int(slot.get_meta(&"number"))
+			_detail_desc.text = tr("INV_NOT_FOUND")
 		elif _tab == Tab.ITEMS:
-			_detail_name.text = "Mochila vacía"
+			_detail_name.text = tr("INV_EMPTY")
 			_detail_tag.text = ""
-			_detail_desc.text = "Aún no llevas nada encima. Lo que recojas aparecerá aquí."
+			_detail_desc.text = tr("INV_EMPTY_DESC")
 		_fit_name()
 		return
 	_detail_icon.texture = data.icon
 	_detail_unknown.hide()
 	_detail_name.text = tr(data.display_name)
 	_fit_name()
-	_detail_tag.text = ("Coleccionable Nº %02d" % data.number) if data.is_collectible() else "Objeto"
+	_detail_tag.text = (tr("INV_COLLECTIBLE_N") % data.number) if data.is_collectible() else tr("INV_ITEM_TAG")
 	_detail_desc.text = tr(data.description)
 	_view_button.visible = data.pov_image != null or not data.get_view_lines().is_empty()
 	_drop_button.visible = data.is_droppable()
 	_lock_label.visible = not data.is_droppable()
-	_lock_label.text = "No se tira" if data.is_collectible() else "No se puede tirar"
+	_lock_label.text = tr("INV_KEEP") if data.is_collectible() else tr("INV_CANT_DROP")
 	# Pequeño «salto» del icono al cambiar de objeto.
 	_detail_icon.pivot_offset = _detail_icon.size * 0.5
 	_detail_icon.scale = Vector2(0.85, 0.85)
@@ -661,22 +664,22 @@ func _on_view_pressed() -> void:
 func _on_drop_pressed() -> void:
 	var data: ItemData = _selected
 	if data == null or not Inventory.can_remove(data.id):
-		_feedback.text = "Esto no se puede tirar."
+		_feedback.text = tr("INV_CANT_DROP_MSG")
 		return
 	if _drop_confirm_until == 0:
 		_drop_confirm_until = Time.get_ticks_msec() + CONFIRM_TIME_MS
-		_drop_button.text = "¿Seguro? Pulsa otra vez"
+		_drop_button.text = tr("INV_DROP_CONFIRM")
 		for c: StringName in [&"font_color", &"font_hover_color", &"font_focus_color"]:
 			_drop_button.add_theme_color_override(c, RED_INK)
 		return
 	_drop_confirm_until = 0
 	_reset_drop_button()
 	if Inventory.remove_item(data.id):
-		_feedback.text = "Has tirado: %s." % tr(data.display_name)
+		_feedback.text = tr("INV_DROPPED") % tr(data.display_name)
 
 
 func _reset_drop_button() -> void:
-	_drop_button.text = "Tirar"
+	_drop_button.text = tr("INV_DROP")
 	for c: StringName in [&"font_color", &"font_hover_color", &"font_focus_color"]:
 		_drop_button.remove_theme_color_override(c)
 

@@ -25,6 +25,8 @@ SaveManager="*uid://cposwwh5g260o"
 FadeOverlay="*res://autoload/FadeOverlay.gd"
 Inventory="*res://autoload/Inventory.gd"
 InventoryUI="*res://autoload/InventoryUI.gd"
+GlitchFX="*res://autoload/GlitchFX.gd"
+UISfx="*res://autoload/UISfx.gd"
 
 [display]
 
@@ -50,6 +52,5 @@ locale/fallback="es"
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
-renderer/rendering_method="compatibility"
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
 lights_and_shadows/positional_shadow/soft_shadow_filter_quality=0

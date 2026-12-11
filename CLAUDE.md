@@ -27,3 +27,12 @@
   - **Equilibrio adolescente / madurez:** Usa un rollo adolescente creíble, con coñas o vaciles puntuales y alguna palabra malsonante suelta cuando encaje con la situación o la confianza entre personajes, **pero sin abusar** (que no parezca una parodia ni todo el rato igual).
   - **Dirección seria:** Combina ese desparpajo con un tono maduro, introspectivo o serio cuando la escena, el conflicto o el rumbo narrativo lo pidan. Que el juego tenga peso y dirección, no solo chistes.
 - **Estado del mundo:** Cualquier diálogo o texto de objeto interactuable debe consultar el estado actual en `SaveManager` (o variables de progreso) para que las reacciones cambien según lo que ya ha ocurrido.
+
+## CHECKLIST PARA ESCENAS, PERSONAJES Y SPRITES NUEVOS
+Todo lo nuevo debe integrarse con los sistemas ya hechos (no reinventarlos):
+- **Raíz del nivel:** `LevelRoot` con `footstep_surface` (`wood` casa/aula, `tile` baño/insti/tiendas, `asphalt` calle/bus) y `contact_shadows = true` (sombra pixelada bajo sprites, `ContactShadows.gd`; excluir un sprite con meta `no_contact_shadow`).
+- **Cámara:** `Camera25D` (con `target` y `dialogue_box`, límites `limit_x/limit_z`). Salas laterales → `CameraLimitZone`; acercar el plano en puntos de interés → `CameraZone` (zoom ~0.85, Tween). Golpes/puertas pesadas → `Camera25D.shake_current(get_tree(), 0.05–0.12, 0.15–0.35)`.
+- **Ambiente visual:** nodo `EnvironmentTuning` (SSAO ligero; `distance_fog` en exteriores; `warm_amount` en sitios acogedores). No sobrescribir el `WorldEnvironment`. Partículas decorativas con `AmbientParticles` (DUST en luz de ventanas, STEAM en comida/hornos, LEAVES en exteriores con `follow_camera`).
+- **Personajes/NPC:** `AnimatedSprite3D`/`Sprite3D` con `shaded = true`, `alpha_cut = 1`, filtro Nearest, pies en el origen del nodo raíz y sprite dentro de un `Visual`. El Player ya lleva `PlayerGameFeel` (squash, inclinación, polvo) y `Footsteps`.
+- **Audio:** todo SFX/ambiente de uso libre (CC0: Kenney, Freesound CC0 comprobado) en `res://assets/audio/sfx|ambience/`, normalizado (mono, pico −1/−3 dBFS, OGG q5) y anotado en `assets/audio/sfx/CREDITS_SFX.txt`. Exports de sonido con `preload` por defecto. Bucles de ambiente → `AmbientLoop` (import `loop=true`). Puertas → `SceneDoor.open_sfx/close_sfx`; interactuables suenan solos (`Interactable`); UI suena sola (`UISfx`; meta `ui_sfx` para cambiar/silenciar).
+- **Verificar** cada escena nueva: lanzarla (0 errores en consola), captura antes/después y FPS estables.

@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dvmm0bgcwhm7n"]
+
+[ext_resource type="Texture2D" uid="uid://buo41udn818t8" path="res://assets/textures/props/wood_dark.png" id="1_e1wb1"]
+[ext_resource type="Texture2D" uid="uid://25jn0lu5jtlk" path="res://assets/textures/props/wood_dark_n.png" id="2_cjlx1"]
+
+[resource]
+resource_name = "tx_wood_dark_a07a5a"
+albedo_color = Color(0.627451, 0.47843137, 0.3529412, 1)
+albedo_texture = ExtResource("1_e1wb1")
+metallic_specular = 0.3
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2_cjlx1")
+uv1_triplanar = true
+texture_filter = 2

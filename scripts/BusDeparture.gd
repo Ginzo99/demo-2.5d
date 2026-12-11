@@ -11,6 +11,10 @@ signal departed
 @export var drive_time: float = 5.0
 ## Flag que se pone al irse (si ya es true, el bus no aparece).
 @export var done_flag: String = "school_bus_left"
+## Solo aparece si esta flag es true (vacío = siempre).
+@export var required_flag: String = ""
+## Si alguna está a true el bus ya no aparece (p. ej. por la tarde, aunque la salida de la mañana se cortara).
+@export var skip_flags: PackedStringArray = PackedStringArray()
 @export var engine_sfx: AudioStream
 @export_group("Cámara")
 ## Plano general (la cámara se aleja) mientras el bus se va. Desactivado: la cámara no se mueve.
@@ -25,7 +29,11 @@ var _normal_offset: Vector3 = Vector3.ZERO
 func _ready() -> void:
 	if bus == null:
 		return
-	if SaveManager.get_flag(done_flag, false) == true:
+	var skip: bool = false
+	for key: String in skip_flags:
+		skip = skip or SaveManager.get_flag(key, false) == true
+	if skip or SaveManager.get_flag(done_flag, false) == true \
+			or (not required_flag.is_empty() and SaveManager.get_flag(required_flag, false) != true):
 		bus.visible = false
 		bus.set_collision_enabled(false)
 		return

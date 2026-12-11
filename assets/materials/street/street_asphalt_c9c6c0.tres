@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/street/street_asphalt.png" id="1_enjol"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/street_asphalt_n.png" id="2_qnidj"]
+
+[resource]
+resource_name = "street_asphalt_c9c6c0"
+albedo_color = Color(0.7882353, 0.7764706, 0.7529412, 1)
+albedo_texture = ExtResource("1_enjol")
+metallic_specular = 0.25
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_qnidj")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

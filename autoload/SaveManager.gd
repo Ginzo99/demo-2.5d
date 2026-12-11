@@ -16,17 +16,22 @@ const AUTOSAVE_SLOT: String = "autosave"
 const MANUAL_SLOTS: PackedStringArray = ["slot_1", "slot_2", "slot_3", "slot_4", "slot_5"]
 ## Nombre legible de cada escena guardada (para los menús de guardar/cargar).
 const SCENE_NAMES: Dictionary = {
-	"bedroom": "Habitación",
-	"bathroom": "Baño",
-	"hallway": "Pasillo",
-	"livingroom": "Salón",
-	"street": "Calle",
-	"bus": "Autobús",
-	"school_street": "Calle del instituto",
-	"school": "Instituto",
-	"classroom": "Clase de mates",
+	"bedroom": "SCENE_BEDROOM",
+	"bathroom": "SCENE_BATHROOM",
+	"hallway": "SCENE_HALLWAY",
+	"livingroom": "SCENE_LIVINGROOM",
+	"street": "SCENE_STREET",
+	"bus": "SCENE_BUS",
+	"school_street": "SCENE_SCHOOL_STREET",
+	"school": "SCENE_SCHOOL",
+	"classroom": "SCENE_CLASSROOM",
+	"bakery": "SCENE_BAKERY",
+	"chapter1_end": "SCENE_CHAPTER1_END",
 }
 const PLAYER_GROUP: StringName = &"player"
+## Partida guardada tras el final del capítulo (se muestra como «Fin del capítulo 1»).
+const CHAPTER_END_FLAG: String = "chapter1_complete"
+const CHAPTER_END_SCENE_ID: String = "chapter1_end"
 ## Flag con el número de vuelta del bucle (por defecto 1).
 const LOOP_FLAG: String = "loop_count"
 
@@ -95,17 +100,17 @@ func autosave() -> bool:
 
 func save_game(slot: String) -> bool:
 	if not is_valid_slot(slot):
-		return _fail_save(slot, "Slot inválido.")
+		return _fail_save(slot, tr("SAVE_ERR_SLOT"))
 	if _is_busy:
-		return _fail_save(slot, "Operación de guardado/carga en curso.")
+		return _fail_save(slot, tr("SAVE_ERR_BUSY"))
 
 	var scene: Node = get_tree().current_scene
 	if scene == null or scene.scene_file_path.is_empty():
-		return _fail_save(slot, "No hay escena actual guardable.")
+		return _fail_save(slot, tr("SAVE_ERR_NO_SCENE"))
 
 	var player: Node3D = get_tree().get_first_node_in_group(PLAYER_GROUP) as Node3D
 	if player == null:
-		return _fail_save(slot, "No se encontró el jugador (grupo '%s')." % PLAYER_GROUP)
+		return _fail_save(slot, tr("SAVE_ERR_NO_PLAYER") % PLAYER_GROUP)
 
 	var pos: Vector3 = player.global_position
 	var data: Dictionary = {
@@ -124,18 +129,18 @@ func save_game(slot: String) -> bool:
 	var tmp_path: String = final_path + ".tmp"
 	var file: FileAccess = FileAccess.open(tmp_path, FileAccess.WRITE)
 	if file == null:
-		return _fail_save(slot, "No se pudo abrir el archivo (%s)." % error_string(FileAccess.get_open_error()))
+		return _fail_save(slot, tr("SAVE_ERR_OPEN") % error_string(FileAccess.get_open_error()))
 	var written: bool = file.store_string(JSON.stringify(data, "\t"))
 	file.close()
 	if not written:
 		DirAccess.remove_absolute(tmp_path)
-		return _fail_save(slot, "Error al escribir en disco.")
+		return _fail_save(slot, tr("SAVE_ERR_WRITE"))
 
 	# Escritura atómica: si falla a mitad no se corrompe el guardado anterior.
 	var err: Error = DirAccess.rename_absolute(tmp_path, final_path)
 	if err != OK:
 		DirAccess.remove_absolute(tmp_path)
-		return _fail_save(slot, "No se pudo finalizar el guardado (%s)." % error_string(err))
+		return _fail_save(slot, tr("SAVE_ERR_FINISH") % error_string(err))
 
 	game_saved.emit(slot)
 	return true
@@ -145,7 +150,7 @@ func save_game(slot: String) -> bool:
 
 func load_game(slot: String) -> bool:
 	if _is_busy:
-		return _fail_load(slot, "Operación de guardado/carga en curso.")
+		return _fail_load(slot, tr("SAVE_ERR_BUSY"))
 	var data: Dictionary = read_save_data(slot)
 	if data.is_empty():
 		return false # read_save_data ya emitió load_failed.
@@ -162,7 +167,7 @@ func load_game(slot: String) -> bool:
 	if err != OK:
 		_is_busy = false
 		FadeOverlay.fade_in()
-		return _fail_load(slot, "No se pudo cambiar de escena (%s)." % error_string(err))
+		return _fail_load(slot, tr("SAVE_ERR_SCENE_CHANGE") % error_string(err))
 
 	await get_tree().scene_changed
 
@@ -183,25 +188,25 @@ func load_game(slot: String) -> bool:
 ## Lee y valida un guardado. Devuelve {} si falla.
 func read_save_data(slot: String) -> Dictionary:
 	if not is_valid_slot(slot):
-		_fail_load(slot, "Slot inválido.")
+		_fail_load(slot, tr("SAVE_ERR_SLOT"))
 		return {}
 	var path: String = _slot_path(slot)
 	if not FileAccess.file_exists(path):
-		_fail_load(slot, "El slot está vacío.")
+		_fail_load(slot, tr("SAVE_ERR_EMPTY"))
 		return {}
 
 	var text: String = FileAccess.get_file_as_string(path)
 	if text.is_empty():
-		_fail_load(slot, "Archivo vacío o ilegible (%s)." % error_string(FileAccess.get_open_error()))
+		_fail_load(slot, tr("SAVE_ERR_UNREADABLE") % error_string(FileAccess.get_open_error()))
 		return {}
 
 	var json: JSON = JSON.new()
 	var err: Error = json.parse(text)
 	if err != OK:
-		_fail_load(slot, "JSON corrupto (línea %d: %s)." % [json.get_error_line(), json.get_error_message()])
+		_fail_load(slot, tr("SAVE_ERR_JSON") % [json.get_error_line(), json.get_error_message()])
 		return {}
 	if not json.data is Dictionary:
-		_fail_load(slot, "Formato de guardado inválido.")
+		_fail_load(slot, tr("SAVE_ERR_FORMAT"))
 		return {}
 
 	var data: Dictionary = json.data
@@ -227,6 +232,10 @@ func get_slot_info(slot: String) -> Dictionary:
 	info["exists"] = true
 	info["date"] = data["date"]
 	info["scene"] = (data["scene"] as String).get_file().get_basename()
+	# Partida guardada tras el final del capítulo: se muestra como tal en los menús.
+	var flags: Variant = data.get("story_flags", {})
+	if flags is Dictionary and (flags as Dictionary).get(CHAPTER_END_FLAG, false) == true:
+		info["scene"] = CHAPTER_END_SCENE_ID
 	var ts: Variant = data.get("timestamp", 0.0)
 	info["timestamp"] = float(ts) if (ts is float or ts is int) else 0.0
 	return info
@@ -268,13 +277,13 @@ func get_saved_slots() -> PackedStringArray:
 ## «Ranura 3» / «Autoguardado».
 func get_slot_title(slot: String) -> String:
 	if slot == AUTOSAVE_SLOT:
-		return "Autoguardado"
-	return "Ranura %d" % (MANUAL_SLOTS.find(slot) + 1)
+		return tr("SAVE_SLOT_AUTO")
+	return tr("SAVE_SLOT_N") % (MANUAL_SLOTS.find(slot) + 1)
 
 
 ## Nombre legible de la escena de un guardado («Habitación»...).
 func get_scene_display_name(scene_id: String) -> String:
-	return SCENE_NAMES.get(scene_id, scene_id.capitalize()) as String
+	return tr(SCENE_NAMES.get(scene_id, scene_id.capitalize()) as String)
 
 
 func has_any_save() -> bool:
@@ -316,23 +325,23 @@ func _read_quiet(slot: String) -> Dictionary:
 func _validate(data: Dictionary) -> String:
 	for key: String in ["version", "scene", "player_position", "story_flags", "dialogue_state", "date"]:
 		if not data.has(key):
-			return "Falta el campo '%s'." % key
+			return tr("SAVE_ERR_FIELD") % key
 	if not (data["version"] is float or data["version"] is int):
-		return "Versión inválida."
+		return tr("SAVE_ERR_VERSION")
 	if int(data["version"]) > SAVE_VERSION:
-		return "Guardado de una versión más reciente del juego."
+		return tr("SAVE_ERR_NEWER")
 	if not data["scene"] is String or not ResourceLoader.exists(data["scene"] as String):
-		return "La escena guardada no existe."
+		return tr("SAVE_ERR_SCENE_MISSING")
 	var p: Variant = data["player_position"]
 	if not p is Array or (p as Array).size() != 3:
-		return "Posición del jugador inválida."
+		return tr("SAVE_ERR_POSITION")
 	for c: Variant in p as Array:
 		if not (c is float or c is int):
-			return "Posición del jugador inválida."
+			return tr("SAVE_ERR_POSITION")
 	if not data["story_flags"] is Dictionary or not data["dialogue_state"] is Dictionary:
-		return "Estado de historia inválido."
+		return tr("SAVE_ERR_STORY")
 	if not data["date"] is String:
-		return "Fecha inválida."
+		return tr("SAVE_ERR_DATE")
 	return ""
 
 

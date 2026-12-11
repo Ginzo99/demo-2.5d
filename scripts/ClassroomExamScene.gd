@@ -44,6 +44,8 @@ signal exam_scene_finished(grade: int)
 ## Pasillo entre filas (Z) por el que Daniel sale detrás de Evan.
 @export var aisle_z: float = -0.45
 @export var aisle_follow_distance: float = 1.9
+## Al volver al aula, Daniel entra por la puerta cuando Evan se ha alejado esto de ella (m).
+@export var daniel_enter_distance: float = 1.6
 
 @export_group("Cámara")
 @export var camera: Camera25D
@@ -58,10 +60,9 @@ signal exam_scene_finished(grade: int)
 @export var grade_flag: String = "math_exam_grade"
 
 @export_group("Audio")
-@export var chair_sfx: AudioStream
+@export var chair_sfx: AudioStream = preload("res://assets/audio/sfx/chair_scrape.ogg")
 @export var door_sfx: AudioStream
-@export var bell_sfx: AudioStream
-
+@export var bell_sfx: AudioStream = preload("res://assets/audio/sfx/school_bell.ogg")
 @export_group("Textos")
 
 var _running: bool = false
@@ -140,6 +141,8 @@ func _run() -> void:
 	AudioManager.play_sfx(bell_sfx)
 	_shot(shot_seats)
 	await _wait(0.4)
+	# A partir de la 2ª vuelta Evan ya se sabe las respuestas: examen mucho más fácil.
+	minigame.set_foreknowledge(SaveManager.get_loop_count() >= 2)
 	minigame.start()
 	var grade: int = await minigame.finished
 	player.set_can_move(false)
@@ -169,19 +172,41 @@ func _setup_after_exam() -> void:
 		return
 	if teacher != null and teacher_desk != null:
 		teacher.global_position = Vector3(teacher_desk.global_position.x, teacher.global_position.y, teacher_desk.global_position.z)
-	if daniel != null and daniel_stand != null:
-		daniel.global_position = daniel_stand.global_position
-		daniel.face(NPCWalker.FACING_DOWN)
-	_release(player, int(SaveManager.get_flag(grade_flag, 5)))
+	# Al volver por la puerta entra primero Evan; Daniel aparece en la puerta cuando Evan ya ha avanzado un poco.
+	var daniel_layer: int = 0
+	if daniel != null:
+		daniel_layer = daniel.collision_layer
+		daniel.hide()
+		daniel.collision_layer = 0
+		if daniel_talk != null:
+			daniel_talk.enabled = false
+	_release(player, int(SaveManager.get_flag(grade_flag, 5)), false)
+	if daniel == null:
+		return
+	await _wait(0.2)
+	var entry: Vector3 = player.global_position
+	daniel.global_position = Vector3(entry.x, daniel.global_position.y, entry.z)
+	while is_instance_valid(player) and Vector2(player.global_position.x - entry.x, player.global_position.z - entry.z).length() < daniel_enter_distance:
+		await get_tree().process_frame
+	if not is_instance_valid(player):
+		return
+	AudioManager.play_sfx(door_sfx)
+	daniel.collision_layer = daniel_layer
+	daniel.face_towards(player.global_position)
+	daniel.show()
+	if daniel_talk != null:
+		daniel_talk.enabled = true
+	_start_following(false)
 
 
-func _release(player: PlayerController, grade: int) -> void:
+func _release(player: PlayerController, grade: int, follow: bool = true) -> void:
 	_running = false
 	player.set_physics_process(true)
 	player.set_can_move(true)
 	if camera != null:
 		camera.target = player
-	_start_following()
+	if follow:
+		_start_following()
 	var tier: int = grade_tier(grade)
 	if daniel_talk != null:
 		var daniel_line: String = tr("EX_DANIEL_AFTER_T%d" % tier).replace("{nota}", str(grade))
@@ -196,7 +221,7 @@ func _release(player: PlayerController, grade: int) -> void:
 		teacher_talk.enabled = true
 
 
-func _start_following() -> void:
+func _start_following(from_seat: bool = true) -> void:
 	if daniel == null:
 		return
 	var follower: FollowerNPC = FollowerNPC.new()
@@ -208,7 +233,7 @@ func _start_following() -> void:
 	# En clase deja más hueco: los pasillos entre pupitres son estrechos.
 	follower.follow_distance = aisle_follow_distance
 	follower.personal_space = 0.9
-	if daniel_stand != null and evan_stand != null:
+	if from_seat and daniel_stand != null and evan_stand != null:
 		# De su sitio al de Evan rodeando el pupitre que hay en medio.
 		follower.seed_trail([
 			Vector3(daniel_stand.global_position.x, 0.0, aisle_z),
@@ -219,7 +244,7 @@ func _start_following() -> void:
 
 func _lines_for(grade: int) -> PackedStringArray:
 	var result: PackedStringArray = PackedStringArray()
-	for key: String in _collect("EX_GRADE_T%d" % grade_tier(grade), false):
+	for key: String in _collect("EX_GRADE_T%d" % grade_tier(grade)):
 		result.append(tr(key).replace("{nota}", str(grade)))
 	return result
 

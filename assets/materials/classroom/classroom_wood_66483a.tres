@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/classroom/classroom_wood.png" id="1_wna8c"]
+[ext_resource type="Texture2D" path="res://assets/textures/classroom/classroom_wood_n.png" id="2_rex0p"]
+
+[resource]
+resource_name = "classroom_wood_66483a"
+albedo_color = Color(0.4, 0.28235295, 0.22745098, 1)
+albedo_texture = ExtResource("1_wna8c")
+metallic_specular = 0.3
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_rex0p")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

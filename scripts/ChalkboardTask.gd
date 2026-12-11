@@ -6,6 +6,8 @@ extends Node
 
 signal board_cleaned
 
+const PRAISE_KEYS: Array[String] = ["CHALK_CHAIR_PRAISE_01", "CHALK_CHAIR_PRAISE_02", "CHALK_CHAIR_PRAISE_03", "CHALK_CHAIR_PRAISE_04"]
+
 @export var blackboard: InspectableItem
 @export var room: ClassroomBuilder
 @export var dialogue_box: DialogueBox
@@ -33,7 +35,7 @@ signal board_cleaned
 @export_group("Sillas")
 @export var chair_indices: PackedInt32Array = PackedInt32Array([1, 2, 5, 6, 9])
 @export var chair_hold_time: float = 3.0
-@export var chair_place_sfx: AudioStream
+@export var chair_place_sfx: AudioStream = preload("res://assets/audio/sfx/chair_place.ogg")
 ## Cómo está desplazada y girada cada silla (en el orden de `chair_indices`).
 const CHAIR_OFFSETS: Array[Vector3] = [Vector3(-0.45, 0.0, 0.35), Vector3(0.42, 0.0, 0.5), Vector3(-0.3, 0.0, 0.52), Vector3(0.5, 0.0, 0.22), Vector3(0.36, 0.0, 0.55)]
 const CHAIR_YAWS: Array[float] = [0.9, -1.1, 2.2, -0.6, 1.4]
@@ -97,6 +99,10 @@ func _create_wipe_interactable() -> void:
 func _intro() -> void:
 	if SaveManager.get_flag(briefed_flag, false) == true:
 		return
+	# Daniel habla cuando ya ha entrado por la puerta.
+	var daniel: Node3D = get_parent().get_node_or_null("Daniel") as Node3D
+	while daniel != null and not daniel.visible and is_inside_tree():
+		await get_tree().process_frame
 	await get_tree().create_timer(intro_delay).timeout
 	if _running or not is_inside_tree():
 		return
@@ -210,6 +216,7 @@ func _on_chair_placed(player: PlayerController, seat: int) -> void:
 	if chair_place_sfx != null:
 		AudioManager.play_sfx(chair_place_sfx)
 	var placed: Array = _placed().duplicate()
+	_praise(chair, placed.size() + 1 >= chair_indices.size())
 	placed.append(seat)
 	SaveManager.set_flag(chairs_flag, placed)
 	_spots.erase(seat)
@@ -219,6 +226,38 @@ func _on_chair_placed(player: PlayerController, seat: int) -> void:
 		player.set_can_move(false)
 		await _after_step(player, PackedStringArray())
 		_running = false
+
+
+## Texto que sube y se desvanece sobre la silla recién colocada («¡Bien!», «¡Genial!»...), con el estilo de los avisos.
+func _praise(chair: Node3D, last: bool) -> void:
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var key: String = "CHALK_CHAIR_PRAISE_LAST" if last else PRAISE_KEYS[randi() % PRAISE_KEYS.size()]
+	var layer: CanvasLayer = CanvasLayer.new()
+	layer.layer = 5
+	add_child(layer)
+	var label: Label = Label.new()
+	label.text = tr(key)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ui_scale: float = get_viewport().get_visible_rect().size.y / 720.0
+	label.add_theme_font_size_override(&"font_size", roundi(30.0 * ui_scale))
+	label.add_theme_constant_override(&"outline_size", roundi(9.0 * ui_scale))
+	label.add_theme_color_override(&"font_color", Color.WHITE)
+	label.add_theme_color_override(&"font_outline_color", Color(0.06, 0.04, 0.1))
+	layer.add_child(label)
+	label.reset_size()
+	label.pivot_offset = label.size * 0.5
+	var start: Vector2 = (camera.unproject_position(chair.global_position + Vector3(0.0, 1.1, 0.0)) - label.size * 0.5).round()
+	label.position = start
+	label.scale = Vector2(0.4, 0.4)
+	var rise: float = 34.0 * ui_scale
+	var tw: Tween = label.create_tween()
+	tw.tween_property(label, "scale", Vector2(1.15, 1.15), 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(label, "scale", Vector2.ONE, 0.08)
+	tw.parallel().tween_property(label, "position:y", start.y - rise, 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(label, "modulate:a", 0.0, 0.3)
+	tw.tween_callback(layer.queue_free)
 
 
 func _refresh_chair_prompts() -> void:

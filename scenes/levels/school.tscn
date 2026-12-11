@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b1a32t8mclgla"]
 
 [ext_resource type="Texture2D" uid="uid://d1lptheo1pbkb" path="res://assets/sprites/kids/stand_chloe.png" id="50_j7hre"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/door_open.ogg" id="sfx_door_open"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/door_close.ogg" id="sfx_door_close"]
 [ext_resource type="Texture2D" uid="uid://o2jar221y8je" path="res://assets/sprites/kids/stand_hoodie.png" id="98_0o6k4"]
 [ext_resource type="Texture2D" uid="uid://dyo4iss12fd7s" path="res://assets/sprites/kids/stand_chris.png" id="99_5h775"]
 [ext_resource type="Texture2D" uid="uid://3stpfv0ld25g" path="res://assets/sprites/classroom/teacher_idle_down.png" id="100_2hc1j"]
@@ -22,7 +24,19 @@
 [ext_resource type="Script" uid="uid://ckkvs40rxg675" path="res://scripts/PickupItem.gd" id="s_pickupitem"]
 [ext_resource type="Script" uid="uid://cvdei4jgv0b1f" path="res://scripts/PixelArtRenderer.gd" id="s_pixelartrenderer"]
 [ext_resource type="Script" uid="uid://byrfjlmyh8adl" path="res://scripts/SceneDoor.gd" id="s_scenedoor"]
-[ext_resource type="Script" uid="uid://u6f788co3ct" path="res://scripts/SchoolHallBuilder.gd" id="s_schoolhallbuilder"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_suelo.res" id="m_sc_suelo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_paredes.res" id="m_sc_paredes"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_techo.res" id="m_sc_techo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_puertas.res" id="m_sc_puertas"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_ventanas.res" id="m_sc_ventanas"]
+[ext_resource type="PackedScene" path="res://scenes/props/SchoolHallFX.tscn" id="p_sc_fx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_taquillas_a.res" id="m_school_taquillas_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_taquillas_b.res" id="m_school_taquillas_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_taquillas_c.res" id="m_school_taquillas_c"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_fuente.res" id="m_school_fuente"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_vitrina.res" id="m_school_vitrina"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_escalera.res" id="m_school_escalera"]
+[ext_resource type="ArrayMesh" path="res://assets/models/school_tablones.res" id="m_school_tablones"]
 [ext_resource type="Script" uid="uid://8b5i0d28bflm" path="res://scripts/SchoolProp3D.gd" id="s_schoolprop3d"]
 [ext_resource type="Script" uid="uid://bfu1vm5mmvin7" path="res://scripts/SpriteIdle.gd" id="s_spriteidle"]
 [ext_resource type="Script" uid="uid://c67ta4sk12216" path="res://scripts/SpriteWalker.gd" id="s_spritewalker"]
@@ -65,7 +79,6 @@
 [ext_resource type="Texture2D" uid="uid://cjxbn8ty7ess7" path="res://assets/textures/school/poster_run.png" id="t_poster_run"]
 [ext_resource type="Texture2D" uid="uid://d2a76vga54thj" path="res://assets/textures/school/sign_math_hint.png" id="t_sign_math_hint"]
 [ext_resource type="Texture2D" uid="uid://pnaeipunjhxv" path="res://assets/textures/school/sign_quiet.png" id="t_sign_quiet"]
-[ext_resource type="Texture2D" uid="uid://i4yviwjyovci" path="res://assets/textures/school/trophy.png" id="t_trophy"]
 [ext_resource type="Texture2D" uid="uid://cm2obsokqv3en" path="res://assets/textures/school/wet_floor.png" id="t_wet_floor"]
 [ext_resource type="Texture2D" uid="uid://voyqqcivduki" path="res://assets/textures/school/window.png" id="t_window"]
 [ext_resource type="Texture2D" uid="uid://kl5xlc2a2107" path="res://assets/textures/school/window_lit.png" id="t_window_lit"]
@@ -97,6 +110,9 @@
 [ext_resource type="Texture2D" uid="uid://y562gxrq54pm" path="res://assets/sprites/walkers/chico3_1_down.png" id="w_chico3_1"]
 [ext_resource type="Texture2D" uid="uid://c0sgxwq3g2jd8" path="res://assets/sprites/walkers/chico3_2_down.png" id="w_chico3_2"]
 [ext_resource type="Texture2D" uid="uid://c8fc0d7boopev" path="res://assets/sprites/walkers/chico3_3_down.png" id="w_chico3_3"]
+[ext_resource type="Script" path="res://scripts/AmbientLoop.gd" id="s_ambient_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/amb_school_hallway.ogg" id="amb_hallway"]
+[ext_resource type="Script" path="res://scripts/EnvironmentTuning.gd" id="s_env_tuning"]
 
 [sub_resource type="Environment" id="Environment_school"]
 background_mode = 1
@@ -162,20 +178,197 @@ size = Vector3(0.6, 1.8, 0.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_dn64r"]
 size = Vector3(0.6, 1.8, 0.5)
 
+[sub_resource type="BoxShape3D" id="Shape_hall_0"]
+size = Vector3(6, 0.2, 38.6)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_1"]
+size = Vector3(0.3, 1.05, 38.6)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_2"]
+size = Vector3(0.3, 2.35, 38.6)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_3"]
+size = Vector3(0.3, 1.05, 30.8)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_4"]
+size = Vector3(0.3, 2.35, 30.8)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_5"]
+size = Vector3(0.3, 1.05, 2.2)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_6"]
+size = Vector3(0.3, 2.35, 2.2)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_7"]
+size = Vector3(0.3, 0.5, 5.6)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_8"]
+size = Vector3(7.9, 0.2, 5.6)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_9"]
+size = Vector3(0.3, 1.05, 6.2)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_10"]
+size = Vector3(0.3, 3.85, 6.2)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_11"]
+size = Vector3(7.9, 1.05, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_12"]
+size = Vector3(7.9, 3.85, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_13"]
+size = Vector3(7.9, 4.9, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_14"]
+size = Vector3(6, 3.4, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape_hall_15"]
+size = Vector3(5, 4, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_prop_LockersA"]
+size = Vector3(2.16, 1.95, 0.42)
+
+[sub_resource type="BoxShape3D" id="Shape_prop_LockersB"]
+size = Vector3(2.16, 1.95, 0.42)
+
+[sub_resource type="BoxShape3D" id="Shape_prop_LockersC"]
+size = Vector3(2.16, 1.95, 0.42)
+
+[sub_resource type="BoxShape3D" id="Shape_prop_Fountain"]
+size = Vector3(0.6, 1.0, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_prop_Trophy3D"]
+size = Vector3(1.5, 1.633, 0.42)
+
+[sub_resource type="BoxShape3D" id="Shape_prop_Stairs"]
+size = Vector3(6.3, 1.95, 2.6)
+
 [node name="School" type="Node3D" unique_id=38543760]
 script = ExtResource("s_levelroot")
+footstep_surface = "tile"
 level_id = "school"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=922677113]
 environment = SubResource("Environment_school")
 
 [node name="Hall" type="Node3D" parent="." unique_id=9993279]
-script = ExtResource("s_schoolhallbuilder")
-rib_z = PackedFloat32Array(-1.4, -10, -22.6)
-alcove_depth = 7.6
-alcove_ceiling = 4.9
-sun_left = PackedFloat32Array(-6.4, -19, -31)
-sun_right = PackedFloat32Array(-16.6)
+
+[node name="Suelo" type="MeshInstance3D" parent="Hall"]
+mesh = ExtResource("m_sc_suelo")
+
+[node name="Paredes" type="MeshInstance3D" parent="Hall"]
+mesh = ExtResource("m_sc_paredes")
+
+[node name="Techo" type="MeshInstance3D" parent="Hall"]
+mesh = ExtResource("m_sc_techo")
+
+[node name="Puertas" type="MeshInstance3D" parent="Hall"]
+mesh = ExtResource("m_sc_puertas")
+
+[node name="Ventanas" type="MeshInstance3D" parent="Hall"]
+mesh = ExtResource("m_sc_ventanas")
+
+[node name="LightFX" parent="Hall" instance=ExtResource("p_sc_fx")]
+
+[node name="Collisions" type="Node3D" parent="Hall"]
+
+[node name="Floor" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -13.7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/Floor"]
+shape = SubResource("Shape_hall_0")
+
+[node name="WallLeftLow" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.525, -13.7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/WallLeftLow"]
+shape = SubResource("Shape_hall_1")
+
+[node name="WallLeftHigh" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 2.225, -13.7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/WallLeftHigh"]
+shape = SubResource("Shape_hall_2")
+
+[node name="WallRightLow" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0.525, -9.8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/WallRightLow"]
+shape = SubResource("Shape_hall_3")
+
+[node name="WallRightHigh" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 2.225, -9.8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/WallRightHigh"]
+shape = SubResource("Shape_hall_4")
+
+[node name="WallRightNorthLow" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0.525, -31.9)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/WallRightNorthLow"]
+shape = SubResource("Shape_hall_5")
+
+[node name="WallRightNorthHigh" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 2.225, -31.9)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/WallRightNorthHigh"]
+shape = SubResource("Shape_hall_6")
+
+[node name="AlcoveLintel" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 3.15, -28)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/AlcoveLintel"]
+shape = SubResource("Shape_hall_7")
+
+[node name="AlcoveFloor" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.45, -0.1, -28)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/AlcoveFloor"]
+shape = SubResource("Shape_hall_8")
+
+[node name="AlcoveBackLow" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.25, 0.525, -28)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/AlcoveBackLow"]
+shape = SubResource("Shape_hall_9")
+
+[node name="AlcoveBackHigh" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.25, 2.975, -28)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/AlcoveBackHigh"]
+shape = SubResource("Shape_hall_10")
+
+[node name="AlcoveNorthLow" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.45, 0.525, -30.95)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/AlcoveNorthLow"]
+shape = SubResource("Shape_hall_11")
+
+[node name="AlcoveNorthHigh" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.45, 2.975, -30.95)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/AlcoveNorthHigh"]
+shape = SubResource("Shape_hall_12")
+
+[node name="AlcoveSouthInvisible" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.45, 2.45, -25.05)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/AlcoveSouthInvisible"]
+shape = SubResource("Shape_hall_13")
+
+[node name="EndWall" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -33.15)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/EndWall"]
+shape = SubResource("Shape_hall_14")
+
+[node name="SouthInvisible" type="StaticBody3D" parent="Hall/Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/Collisions/SouthInvisible"]
+shape = SubResource("Shape_hall_15")
+
 
 [node name="Lights" type="Node3D" parent="." unique_id=978730974]
 
@@ -613,111 +806,63 @@ frame_width = 0.0
 
 [node name="LockersA" type="Node3D" parent="Props3D" unique_id=1611241337]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.5, 0, -3.4)
-script = ExtResource("s_schoolprop3d")
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "blue", "green")
-sock_index = 2
-seed_value = 11
 
-[node name="WindowL1" type="Node3D" parent="Props3D" unique_id=68003738]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.5, 0, -6.4)
-script = ExtResource("s_schoolprop3d")
-kind = 4
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "green")
-opening = Vector2(1.8, 1.92)
-center_y = 1.95
+[node name="Model" type="MeshInstance3D" parent="Props3D/LockersA"]
+mesh = ExtResource("m_school_taquillas_a")
 
-[node name="Door1A" type="Node3D" parent="Props3D" unique_id=668930578]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.5, 0, -11.4)
-script = ExtResource("s_schoolprop3d")
-kind = 1
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "green")
-accent = Color(0.361, 0.604, 0.478, 1)
+[node name="Body" type="StaticBody3D" parent="Props3D/LockersA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0.21)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props3D/LockersA/Body"]
+shape = SubResource("Shape_prop_LockersA")
 
 [node name="LockersB" type="Node3D" parent="Props3D" unique_id=824552818]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.5, 0, -15.6)
-script = ExtResource("s_schoolprop3d")
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("red", "yellow", "blue")
-open_index = 4
-eyes = true
-seed_value = 12
 
-[node name="WindowL2" type="Node3D" parent="Props3D" unique_id=585641141]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.5, 0, -19)
-script = ExtResource("s_schoolprop3d")
-kind = 4
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "green")
-opening = Vector2(1.8, 1.92)
-center_y = 1.95
+[node name="Model" type="MeshInstance3D" parent="Props3D/LockersB"]
+mesh = ExtResource("m_school_taquillas_b")
 
-[node name="DoorStaff" type="Node3D" parent="Props3D" unique_id=1942896416]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.5, 0, -21.6)
-script = ExtResource("s_schoolprop3d")
-kind = 1
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "green")
-accent = Color(0.478, 0.361, 0.604, 1)
+[node name="Body" type="StaticBody3D" parent="Props3D/LockersB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0.21)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props3D/LockersB/Body"]
+shape = SubResource("Shape_prop_LockersB")
 
 [node name="LockersC" type="Node3D" parent="Props3D" unique_id=1862107346]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.5, 0, -27.3)
-script = ExtResource("s_schoolprop3d")
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("green", "blue", "red")
-seed_value = 13
 
-[node name="WindowL3" type="Node3D" parent="Props3D" unique_id=1100280670]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.5, 0, -31)
-script = ExtResource("s_schoolprop3d")
-kind = 4
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "green")
-opening = Vector2(1.8, 1.92)
-center_y = 1.95
+[node name="Model" type="MeshInstance3D" parent="Props3D/LockersC"]
+mesh = ExtResource("m_school_taquillas_c")
+
+[node name="Body" type="StaticBody3D" parent="Props3D/LockersC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0.21)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props3D/LockersC/Body"]
+shape = SubResource("Shape_prop_LockersC")
 
 [node name="Fountain" type="Node3D" parent="Props3D" unique_id=370246433]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.5, 0, -13.5)
-script = ExtResource("s_schoolprop3d")
-kind = 3
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "green")
+
+[node name="Model" type="MeshInstance3D" parent="Props3D/Fountain"]
+mesh = ExtResource("m_school_fuente")
+
+[node name="Body" type="StaticBody3D" parent="Props3D/Fountain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props3D/Fountain/Body"]
+shape = SubResource("Shape_prop_Fountain")
 
 [node name="Trophy3D" type="Node3D" parent="Props3D" unique_id=583060322]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.5, 0, -3.1)
-script = ExtResource("s_schoolprop3d")
-kind = 7
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "green")
-opening = Vector2(1.5, 1.633)
-front_texture = ExtResource("t_trophy")
 
-[node name="Door2B" type="Node3D" parent="Props3D" unique_id=1839778787]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.5, 0, -7.8)
-script = ExtResource("s_schoolprop3d")
-kind = 1
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "green")
-accent = Color(0.361, 0.478, 0.604, 1)
+[node name="Model" type="MeshInstance3D" parent="Props3D/Trophy3D"]
+mesh = ExtResource("m_school_vitrina")
 
-[node name="DoorLibrary" type="Node3D" parent="Props3D" unique_id=1296486922]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.5, 0, -14)
-script = ExtResource("s_schoolprop3d")
-kind = 1
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "green")
-accent = Color(0.541, 0.353, 0.227, 1)
+[node name="Body" type="StaticBody3D" parent="Props3D/Trophy3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8165, 0.21)
 
-[node name="WindowR1" type="Node3D" parent="Props3D" unique_id=1840984610]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.5, 0, -16.6)
-script = ExtResource("s_schoolprop3d")
-kind = 4
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "green")
-opening = Vector2(1.8, 1.92)
-center_y = 1.95
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props3D/Trophy3D/Body"]
+shape = SubResource("Shape_prop_Trophy3D")
 
 [node name="Extinguisher3D" type="Node3D" parent="Props3D" unique_id=1057088458]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.5, 0, -18.9)
@@ -727,41 +872,20 @@ colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.313
 styles = PackedStringArray("blue", "red", "green")
 tank_uv_offset = 0.1
 
-[node name="Door3A" type="Node3D" parent="Props3D" unique_id=1502717690]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.5, 0, -21.3)
-script = ExtResource("s_schoolprop3d")
-kind = 1
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "green")
-accent = Color(0.604, 0.478, 0.361, 1)
-
 [node name="Stairs" type="Node3D" parent="Props3D" unique_id=1713446776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, -30.8)
-script = ExtResource("s_schoolprop3d")
-kind = 9
-count = 13
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "green")
-opening = Vector2(2.6, 0.15)
 
-[node name="AlcoveWindow" type="Node3D" parent="Props3D" unique_id=1109213118]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -30.8)
-script = ExtResource("s_schoolprop3d")
-kind = 4
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "green")
-opening = Vector2(1.8, 1.92)
-center_y = 1.95
+[node name="Model" type="MeshInstance3D" parent="Props3D/Stairs"]
+mesh = ExtResource("m_school_escalera")
 
-[node name="MathFrame" type="Node3D" parent="Props3D" unique_id=1409612652]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -32.955)
-script = ExtResource("s_schoolprop3d")
-kind = 2
-colors = PackedColorArray(0.22745098, 0.4745098, 0.72156864, 1, 0.7529412, 0.3137255, 0.2901961, 1, 0.2901961, 0.6039216, 0.41568628, 1)
-styles = PackedStringArray("blue", "red", "green")
-accent = Color(0.64, 0.36, 0.23, 1)
-opening = Vector2(2.2, 2.2)
-center_y = 1.1
+[node name="Body" type="StaticBody3D" parent="Props3D/Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0.975, 1.3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props3D/Stairs/Body"]
+shape = SubResource("Shape_prop_Stairs")
+
+[node name="Tablones" type="MeshInstance3D" parent="Props3D"]
+mesh = ExtResource("m_school_tablones")
 
 [node name="Props" type="Node3D" parent="." unique_id=1368272475]
 
@@ -1269,7 +1393,7 @@ script = ExtResource("s_pickupitem")
 item = ExtResource("r_broken_phone")
 hidden_in_world = true
 pre_lines = PackedStringArray("S_SCHOOL_PHONECOLLECTIBLE_PRE_LINES_01", "S_SCHOOL_PHONECOLLECTIBLE_PRE_LINES_02")
-prompt_text = "Examinar"
+prompt_text = "PROMPT_TAKE"
 prompt_offset = Vector3(0, 0.9, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PhoneCollectible" unique_id=1782021356]
@@ -1292,7 +1416,9 @@ blocked_until_flag = "classroom_tidied"
 blocked_lines = PackedStringArray("T_SCHOOL_EXITDOOR_BLOCK_L_01", "T_SCHOOL_EXITDOOR_BLOCK_L_02", "T_SCHOOL_EXITDOOR_BLOCK_L_03")
 enter_lines = PackedStringArray()
 enter_repeat_lines = PackedStringArray()
-prompt_text = "Salir a la calle"
+prompt_text = "PROMPT_ENTER"
+open_sfx = ExtResource("sfx_door_open")
+close_sfx = ExtResource("sfx_door_close")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/ExitDoor" unique_id=1528255393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -1314,7 +1440,9 @@ blocked_lines = PackedStringArray()
 enter_lines = PackedStringArray("T_SCHOOL_MATHDOOR_EN_01", "T_SCHOOL_MATHDOOR_EN_02")
 enter_repeat_lines = PackedStringArray()
 enter_skip_flag = "math_exam_done"
-prompt_text = "Entrar a Matemáticas"
+prompt_text = "PROMPT_ENTER"
+open_sfx = ExtResource("sfx_door_open")
+close_sfx = ExtResource("sfx_door_close")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/MathDoor" unique_id=512062574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -1476,3 +1604,13 @@ script = ExtResource("s_danieltidy")
 talk = NodePath("../Daniel/Talk")
 lines = PackedStringArray("CHALK_DANIEL_HALL_01", "CHALK_DANIEL_HALL_02")
 done_lines = PackedStringArray("CHALK_DANIEL_DONE_HALL_01")
+
+[node name="HallwayChatter" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("amb_hallway")
+volume_db = -80.0
+bus = &"SFX"
+script = ExtResource("s_ambient_loop")
+base_volume_db = -15.0
+
+[node name="EnvironmentTuning" type="Node" parent="."]
+script = ExtResource("s_env_tuning")

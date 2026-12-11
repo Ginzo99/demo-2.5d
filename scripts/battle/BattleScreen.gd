@@ -54,11 +54,10 @@ const COMMAND_COLORS: Dictionary = {
 }
 
 @export_group("Audio")
-@export var hit_sfx: AudioStream
-@export var faint_sfx: AudioStream
-@export var summon_sfx: AudioStream
-@export var menu_sfx: AudioStream
-
+@export var hit_sfx: AudioStream = preload("res://assets/audio/sfx/battle_hit.ogg")
+@export var faint_sfx: AudioStream = preload("res://assets/audio/sfx/battle_faint.ogg")
+@export var summon_sfx: AudioStream = preload("res://assets/audio/sfx/battle_summon.ogg")
+@export var menu_sfx: AudioStream = preload("res://assets/audio/sfx/battle_menu.ogg")
 var player_trainer_texture: Texture2D
 var player_front_texture: Texture2D
 var enemy_trainer_texture: Texture2D
@@ -68,6 +67,10 @@ var player_trainer_name: String = "Evan"
 @export var unwinnable: bool = true
 ## Fracción de PS máximos por debajo de la cual el rival se cura entero.
 const UNWINNABLE_HEAL_BELOW: float = 0.25
+## Bucle temporal: Evan ya sabe qué hará el rival. Lo anuncia cada turno, esquiva a menudo y el
+## truco del bocadillo no funciona (el combate se puede ganar... y aun así perder).
+var foresight: bool = false
+const FORESIGHT_DODGE_CHANCE: float = 0.6
 var enemy_trainer_name: String = "Brock"
 var support_name: String = "Daniel"
 
@@ -106,11 +109,15 @@ func setup(player_creature: BattleCreature, enemy_creature: BattleCreature, conf
 	player_trainer_name = config.get("player_name", player_trainer_name)
 	enemy_trainer_name = config.get("enemy_name", enemy_trainer_name)
 	support_name = config.get("support_name", support_name)
+	foresight = bool(config.get("foresight", false))
+	if foresight:
+		unwinnable = false
 	_player = _Fighter.new(player_creature)
 	_enemy = _Fighter.new(enemy_creature)
 
 
 func _ready() -> void:
+	add_to_group(&"glitch_quiet") # Sin glitches ambientales mientras se ve.
 	layer = 105
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_rng.randomize()
@@ -456,10 +463,13 @@ func _run() -> void:
 
 func _battle_loop() -> bool:
 	while true:
+		var enemy_move: int = _pick_enemy_move()
+		if foresight:
+			# Evan ya ha vivido este combate: sabe lo que viene.
+			await _say(tr("BATTLE_UI_FORESIGHT").format({"creature": _enemy.creature.get_display_name(), "move": _enemy.creature.moves[enemy_move].get_display_name()}), 0.9)
 		var choice: Array = await _ask_action()
 		var kind: StringName = choice[0]
 		var index: int = choice[1]
-		var enemy_move: int = _pick_enemy_move()
 		if kind == MOVE_ACTION:
 			if _player.creature.speed >= _enemy.creature.speed:
 				if await _use_move(_player, _enemy, index):
@@ -494,6 +504,11 @@ func _use_move(attacker: _Fighter, defender: _Fighter, index: int) -> bool:
 	var move: BattleMove = attacker.creature.moves[index]
 	attacker.pp[index] = maxi(attacker.pp[index] - 1, 0)
 	await _say(tr("BATTLE_UI_USES").format({"creature": attacker.creature.get_display_name(), "move": move.get_display_name()}), 0.35)
+	if foresight and attacker == _enemy and _rng.randf() < FORESIGHT_DODGE_CHANCE:
+		await _lunge(attacker)
+		_popup(tr("BATTLE_UI_DODGE_TAG"), _center(defender) + Vector2(0.0, -60.0), Color("9fe3ff"), 52)
+		await _say(tr("BATTLE_UI_FORESIGHT_DODGE").format({"creature": defender.creature.get_display_name()}), 0.8)
+		return false
 	await _lunge(attacker)
 	if _rng.randi_range(1, 100) > move.accuracy:
 		_popup(tr("BATTLE_UI_EFFECT_MISS"), _center(defender) + Vector2(0.0, -60.0), Color("f3e6c4"), 52)

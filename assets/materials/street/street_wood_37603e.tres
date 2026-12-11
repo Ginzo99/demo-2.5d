@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/street/street_wood.png" id="1_r27hx"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/street_wood_n.png" id="2_oa2gp"]
+
+[resource]
+resource_name = "street_wood_37603e"
+albedo_color = Color(0.21568628, 0.3764706, 0.24313726, 1)
+albedo_texture = ExtResource("1_r27hx")
+metallic_specular = 0.25
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_oa2gp")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

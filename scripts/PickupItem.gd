@@ -20,17 +20,23 @@ const FLAG_PREFIX: String = "picked_"
 @export var unshaded: bool = true
 @export var sparkle: bool = true
 @export var sparkle_color: Color = Color(1.0, 0.93, 0.6)
-@export var pickup_sfx: AudioStream
+@export var pickup_sfx: AudioStream = preload("res://assets/audio/sfx/pickup.ogg")
 ## true: el objeto no se ve en el mapa; se encuentra al examinar el mueble/zona (taquilla...).
 @export var hidden_in_world: bool = false
 ## Líneas previas al hallazgo (lo que dice Evan al examinar), antes de coger el objeto.
 @export var pre_lines: PackedStringArray = PackedStringArray()
+## true: si el objeto ya tiene su propio sprite/modelo hijo, se le añade el destello y desaparece
+## con la misma animación al cogerlo (p. ej. una barra en el cesto de la panadería).
+@export var animate_own_visual: bool = false
+## true: al cogerlo, el objeto va en arco hasta las manos de Evan antes de desaparecer.
+@export var fly_to_player: bool = false
 
 var _visual: Node3D
 
 
 func _init() -> void:
-	prompt_text = "Coger"
+	prompt_text = "PROMPT_TAKE"
+	use_default_sfx = false # Suena pickup_sfx (o interact.ogg si no hay) al recogerlo.
 	prompt_offset = Vector3(0.0, 0.9, 0.0)
 
 
@@ -49,7 +55,7 @@ func _ready() -> void:
 	interacted.connect(_on_interacted)
 
 
-func _on_interacted(_player: PlayerController) -> void:
+func _on_interacted(player: PlayerController) -> void:
 	enabled = false
 	if not pre_lines.is_empty():
 		var intro: DialogueBox = get_tree().get_first_node_in_group(DialogueBox.GROUP) as DialogueBox
@@ -57,9 +63,15 @@ func _on_interacted(_player: PlayerController) -> void:
 			await intro.dialogue_finished
 	SaveManager.set_flag(FLAG_PREFIX + item.id, true)
 	Inventory.add_item(item.id)
-	if pickup_sfx != null:
+	if item.pov_image != null:
+		pass # Con primer plano: suena el obturador de la «foto» en ItemViewer.
+	elif pickup_sfx != null:
 		AudioManager.play_sfx(pickup_sfx)
-	if _visual != null:
+	elif ResourceLoader.exists(DEFAULT_SFX_PATH):
+		AudioManager.play_sfx(load(DEFAULT_SFX_PATH) as AudioStream, interact_volume_db, 1.15)
+	if _visual != null and fly_to_player and player != null:
+		await _fly_to(player)
+	elif _visual != null:
 		var tw: Tween = create_tween().set_parallel(true)
 		tw.tween_property(_visual, "position:y", _visual.position.y + 0.25, 0.25)
 		tw.tween_property(_visual, "scale", Vector3.ZERO, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
@@ -76,12 +88,37 @@ func _on_interacted(_player: PlayerController) -> void:
 	queue_free()
 
 
+## Evan mira el objeto y este sube en arco hasta sus manos, donde se encoge (lo guarda).
+func _fly_to(player: PlayerController) -> void:
+	var dx: float = global_position.x - player.global_position.x
+	if absf(dx) > 0.05:
+		player.face(PlayerController.FACING_SIDE, dx < 0.0)
+	for child: Node in _visual.get_children():
+		if child.name == "Sparkle":
+			child.queue_free()
+	var from: Vector3 = _visual.global_position
+	var to: Vector3 = player.global_position + Vector3(0.0, 0.95, 0.12)
+	var peak: Vector3 = (from + to) * 0.5 + Vector3(0.0, 0.35, 0.0)
+	var base_scale: Vector3 = _visual.scale
+	var tw: Tween = create_tween()
+	tw.tween_property(_visual, "scale", base_scale * 1.15, 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_visual, "global_position", peak, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_visual, "global_position", to, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(_visual, "scale", Vector3.ZERO, 0.12)
+	await tw.finished
+
+
 func _build_visual() -> void:
 	if hidden_in_world:
 		return
 	for child: Node in get_children():
 		if child is VisualInstance3D:
-			return # Ya tiene su propio modelo/sprite en la escena.
+			# Ya tiene su propio modelo/sprite en la escena.
+			if animate_own_visual:
+				_visual = child as Node3D
+				if sparkle:
+					_add_sparkle()
+			return
 	_visual = Node3D.new()
 	_visual.name = "Visual"
 	add_child(_visual)

@@ -12,9 +12,18 @@ const INK: Color = Color("2b2d42")
 const CREAM: Color = Color("f3efe6")
 const ACCENT: Color = Color("ffb86b")
 
-@export var os_name: String = "Ventanales"
+@export var os_name: String = "PC_OS_NAME"
+## Hora y fecha de la barra de tareas: de noche (prólogo) y de mañana (desde `morning_flag`).
 @export var clock_text: String = "23:47"
-@export var date_text: String = "jue 14 nov"
+@export var date_text: String = "PC_DATE_NIGHT"
+@export var morning_clock_text: String = "07:36"
+@export var morning_date_text: String = "PC_DATE_MORNING"
+@export var morning_flag: String = "chapter1_started"
+## De noche tras volver a casa (desde `evening_flag`): misma fecha que por la mañana.
+@export var evening_clock_text: String = "22:14"
+@export var evening_flag: String = "evening_mom_done"
+## El reloj avanza un minuto por cada minuto real desde que se carga la escena.
+@export var clock_runs: bool = true
 @export var monitor_size: Vector2 = Vector2(1120.0, 640.0)
 @export var boot_time: float = 1.1
 
@@ -25,18 +34,19 @@ const ACCENT: Color = Color("ffb86b")
 @export var icon_document: Texture2D
 @export var icon_trash: Texture2D
 @export var icon_os: Texture2D
-@export var open_sfx: AudioStream
-@export var click_sfx: AudioStream
-
+@export var open_sfx: AudioStream = preload("res://assets/audio/sfx/pc_boot.ogg")
+@export var click_sfx: AudioStream = preload("res://assets/audio/sfx/pc_click.ogg")
 @export_group("Contenido")
 ## Vacío = correos por defecto de MailApp.
 @export var mails: Array[Dictionary] = []
 @export var document_title: String = "Trabajo_final_FINAL_v3.doc"
 ## Vacío: el trabajo está sin empezar (página en blanco con el cursor parpadeando).
 @export_multiline var document_text: String = ""
-@export_multiline var trash_text: String = "La papelera está vacía.\n\n(Como mis ganas de hacer el trabajo.)"
+@export_multiline var trash_text: String = "PC_TRASH_TEXT"
 
 var _player: PlayerController = null
+## Minuto (tiempo real) en que se cargó la escena: el reloj cuenta desde ahí.
+var _start_minute: float = 0.0
 var _is_open: bool = false
 var _root: Control
 var _monitor: PanelContainer
@@ -52,6 +62,8 @@ var _cursor_on: bool = true
 
 
 func _ready() -> void:
+	add_to_group(&"glitch_quiet") # Sin glitches ambientales mientras se ve.
+	_start_minute = Time.get_ticks_msec() / 60000.0
 	layer = 105 # Encima del diálogo (100) y debajo de la pausa (110).
 	add_to_group(&"computer_os")
 	_build()
@@ -134,7 +146,7 @@ func _process(_delta: float) -> void:
 	var blink: bool = int(Time.get_ticks_msec() / 500.0) % 2 == 0
 	if blink != _cursor_on:
 		_cursor_on = blink
-		_clock.text = clock_text.replace(":", ":" if blink else " ") + "   " + date_text
+		_clock.text = _clock_now().replace(":", ":" if blink else " ") + "   " + tr(_date_now())
 
 
 func _show_desktop() -> void:
@@ -157,13 +169,13 @@ func _open_app(id: StringName) -> void:
 	var win: ComputerWindow = ComputerWindow.new()
 	match id:
 		&"mail":
-			win.setup(id, "Correo — Bandeja de entrada", icon_mail, Vector2(860.0, 430.0))
+			win.setup(id, tr("PC_WIN_MAIL"), icon_mail, Vector2(860.0, 430.0))
 			var mail: MailApp = MailApp.new()
 			mail.setup(mails)
 			mail.unread_changed.connect(_on_unread_changed)
 			win.set_content(mail)
 		&"tictactoe":
-			win.setup(id, "Tres en raya", icon_tictactoe, Vector2(740.0, 372.0))
+			win.setup(id, tr("PC_WIN_TTT"), icon_tictactoe, Vector2(740.0, 372.0))
 			var ttt: TicTacToeApp = TicTacToeApp.new()
 			win.set_content(ttt)
 			ttt.setup()
@@ -171,8 +183,8 @@ func _open_app(id: StringName) -> void:
 			win.setup(id, document_title, icon_document, Vector2(620.0, 400.0))
 			win.set_content(_make_document())
 		&"trash":
-			win.setup(id, "Papelera", icon_trash, Vector2(420.0, 170.0))
-			win.set_content(_make_text_panel(trash_text))
+			win.setup(id, tr("PC_WIN_TRASH"), icon_trash, Vector2(420.0, 170.0))
+			win.set_content(_make_text_panel(tr(trash_text)))
 		_:
 			win.queue_free()
 			return
@@ -254,7 +266,7 @@ func _make_document() -> Control:
 	vb.add_child(spacer)
 	var footer: Label = Label.new()
 	var words: int = _count_body_words()
-	footer.text = "Página 1 de 1   ·   %d palabras   ·   Último guardado: %s" % [words, "nunca" if words == 0 else "hace 9 horas"]
+	footer.text = tr("PC_DOC_FOOTER") % [words, tr("PC_DOC_NEVER") if words == 0 else tr("PC_DOC_HOURS_AGO")]
 	footer.add_theme_font_size_override(&"font_size", 20)
 	footer.add_theme_color_override(&"font_color", Color(INK, 0.55))
 	vb.add_child(footer)
@@ -351,7 +363,7 @@ func _build() -> void:
 	_build_boot()
 
 	var hint: Label = Label.new()
-	hint.text = "[Esc]  Cerrar ventana / Levantarse"
+	hint.text = tr("PC_HINT_CLOSE")
 	hint.add_theme_font_size_override(&"font_size", 24)
 	hint.add_theme_color_override(&"font_color", Color(CREAM, 0.55))
 	hint.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
@@ -365,10 +377,10 @@ func _build_icons() -> void:
 	col.position = Vector2(26.0, 22.0)
 	col.add_theme_constant_override(&"separation", 14)
 	_desktop.add_child(col)
-	col.add_child(_make_icon("Correo", icon_mail, &"mail", true))
-	col.add_child(_make_icon("Tres en raya", icon_tictactoe, &"tictactoe"))
+	col.add_child(_make_icon(tr("PC_ICON_MAIL"), icon_mail, &"mail", true))
+	col.add_child(_make_icon(tr("PC_WIN_TTT"), icon_tictactoe, &"tictactoe"))
 	col.add_child(_make_icon("Trabajo_final\nFINAL_v3.doc", icon_document, &"document"))
-	col.add_child(_make_icon("Papelera", icon_trash, &"")) # Decorativa: no se abre.
+	col.add_child(_make_icon(tr("PC_WIN_TRASH"), icon_trash, &"")) # Decorativa: no se abre.
 
 
 func _make_icon(label: String, tex: Texture2D, app: StringName, with_badge: bool = false) -> Control:
@@ -452,11 +464,11 @@ func _build_taskbar() -> void:
 	var hb: HBoxContainer = HBoxContainer.new()
 	hb.add_theme_constant_override(&"separation", 12)
 	bar.add_child(hb)
-	var start: Button = ComputerWindow.make_button(" " + os_name, Color(ACCENT, 0.0), ACCENT, 28)
+	var start: Button = ComputerWindow.make_button(" " + tr(os_name), Color(ACCENT, 0.0), ACCENT, 28)
 	start.icon = icon_os
 	start.expand_icon = false
 	start.add_theme_constant_override(&"icon_max_width", 26)
-	start.tooltip_text = "Apagar"
+	start.tooltip_text = tr("PC_SHUTDOWN")
 	start.pressed.connect(close)
 	hb.add_child(start)
 	var sep: ColorRect = ColorRect.new()
@@ -474,11 +486,11 @@ func _build_taskbar() -> void:
 	wifi.add_theme_color_override(&"font_color", Color(CREAM, 0.6))
 	hb.add_child(wifi)
 	_clock = Label.new()
-	_clock.text = clock_text + "   " + date_text
+	_clock.text = _clock_now() + "   " + tr(_date_now())
 	_clock.add_theme_font_size_override(&"font_size", 26)
 	_clock.add_theme_color_override(&"font_color", CREAM)
 	hb.add_child(_clock)
-	var off: Button = ComputerWindow.make_button("Apagar", Color("e85d5d"), Color.WHITE, 24)
+	var off: Button = ComputerWindow.make_button(tr("PC_SHUTDOWN"), Color("e85d5d"), Color.WHITE, 24)
 	off.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	off.pressed.connect(close)
 	hb.add_child(off)
@@ -492,7 +504,7 @@ func _rebuild_taskbar() -> void:
 		if not is_instance_valid(w):
 			continue
 		var name_map: Dictionary[StringName, String] = {
-			&"mail": "Correo", &"tictactoe": "Tres en raya", &"document": "Documento", &"trash": "Papelera",
+			&"mail": tr("PC_ICON_MAIL"), &"tictactoe": tr("PC_WIN_TTT"), &"document": tr("PC_ICON_DOC"), &"trash": tr("PC_WIN_TRASH"),
 		}
 		var b: Button = ComputerWindow.make_button(name_map.get(id, String(id)), Color(1, 1, 1, 0.1), CREAM, 22)
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -519,7 +531,7 @@ func _build_boot() -> void:
 	logo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	vb.add_child(logo)
 	var title: Label = Label.new()
-	title.text = os_name
+	title.text = tr(os_name)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override(&"font_size", 56)
 	title.add_theme_color_override(&"font_color", ACCENT)
@@ -538,3 +550,28 @@ func _build_boot() -> void:
 			create_tween().tween_property(bar, "size:x", 200.0, boot_time + 0.2).set_trans(Tween.TRANS_QUAD))
 	vb.reset_size()
 	vb.position = (monitor_size - vb.size) * 0.5
+
+
+func _is_evening() -> bool:
+	return not evening_flag.is_empty() and SaveManager.get_flag(evening_flag, false) == true
+
+
+func _is_morning() -> bool:
+	return not morning_flag.is_empty() and SaveManager.get_flag(morning_flag, false) == true
+
+
+func _clock_now() -> String:
+	var base: String = evening_clock_text if _is_evening() else (morning_clock_text if _is_morning() else clock_text)
+	if not clock_runs:
+		return base
+	var parts: PackedStringArray = base.split(":")
+	if parts.size() != 2:
+		return base
+	var minutes: int = int(parts[0]) * 60 + int(parts[1]) + int(Time.get_ticks_msec() / 60000.0 - _start_minute)
+	minutes = posmod(minutes, 24 * 60)
+	return "%02d:%02d" % [floori(minutes / 60.0), minutes % 60]
+
+
+## Siempre el mismo viernes, vuelta tras vuelta.
+func _date_now() -> String:
+	return morning_date_text if _is_morning() else date_text

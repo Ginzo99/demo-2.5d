@@ -1,0 +1,345 @@
+[gd_scene format=3 uid="uid://blaxgqsr4ww7f"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="p_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="p_insp"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="p_pause"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="p_player"]
+[ext_resource type="Resource" path="res://assets/items/bread.tres" id="r_bread"]
+[ext_resource type="AudioStream" uid="uid://vlbptew0r03f" path="res://assets/audio/sfx/door_close.ogg" id="sfx_door_close"]
+[ext_resource type="AudioStream" uid="uid://c3rlnrtq14cgi" path="res://assets/audio/sfx/door_open.ogg" id="sfx_door_open"]
+[ext_resource type="Script" uid="uid://bhpxx60ex4hyo" path="res://scripts/AmbientParticles.gd" id="s_amb_particles"]
+[ext_resource type="Script" uid="uid://vcyr6jq2s17o" path="res://scripts/GuideArrow.gd" id="s_arrow"]
+[ext_resource type="Script" uid="uid://bsyig1f4bv3qf" path="res://scripts/BakeryRoom.gd" id="s_builder"]
+[ext_resource type="Script" uid="uid://b8ftdyencewr1" path="res://scripts/Camera25D.gd" id="s_camera"]
+[ext_resource type="Script" uid="uid://bkud0uj3iu0ko" path="res://scripts/CameraZone.gd" id="s_camera_zone"]
+[ext_resource type="Script" uid="uid://byrfjlmyh8adl" path="res://scripts/SceneDoor.gd" id="s_door"]
+[ext_resource type="Script" uid="uid://rae2wsixxxjp" path="res://scripts/EnvironmentTuning.gd" id="s_env_tuning"]
+[ext_resource type="Script" uid="uid://bfu1vm5mmvin7" path="res://scripts/SpriteIdle.gd" id="s_idle"]
+[ext_resource type="Script" uid="uid://bbmgotvuasuhm" path="res://scripts/Interactable.gd" id="s_interact"]
+[ext_resource type="Script" uid="uid://4qloqcildrtl" path="res://scripts/LevelRoot.gd" id="s_levelroot"]
+[ext_resource type="Script" uid="uid://ckkvs40rxg675" path="res://scripts/PickupItem.gd" id="s_pickup"]
+[ext_resource type="Script" uid="uid://cvdei4jgv0b1f" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
+[ext_resource type="Script" uid="uid://diivphf1gire0" path="res://scripts/BakeryScene.gd" id="s_scene"]
+[ext_resource type="Texture2D" uid="uid://n6ga3o8lneil" path="res://assets/sprites/bakery/baker_idle.png" id="t_baker"]
+[ext_resource type="Texture2D" uid="uid://bav40ca82xc6v" path="res://assets/sprites/decor/bread_1.png" id="t_loaf"]
+
+[sub_resource type="Environment" id="Env_bakery"]
+background_mode = 1
+background_color = Color(0.06, 0.05, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.85, 0.86, 1)
+ambient_light_energy = 0.52
+tonemap_mode = 3
+tonemap_white = 5.0
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.06
+glow_hdr_threshold = 0.95
+adjustment_enabled = true
+adjustment_contrast = 1.04
+
+[sub_resource type="BoxShape3D" id="Shape_talk"]
+size = Vector3(1.4, 2, 1.1)
+
+[sub_resource type="BoxShape3D" id="Shape_door"]
+size = Vector3(1.4, 2, 1.4)
+
+[sub_resource type="Gradient" id="Gradient_53pyj"]
+offsets = PackedFloat32Array(0, 0.15, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.8, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_y44er"]
+gradient = SubResource("Gradient_53pyj")
+
+[sub_resource type="Curve" id="Curve_id5kn"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_btv1a"]
+curve = SubResource("Curve_id5kn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lts2f"]
+emission_shape = 3
+emission_box_extents = Vector3(0.75, 0.025, 0.175)
+direction = Vector3(0, 1, 0)
+spread = 14.0
+initial_velocity_min = 0.18
+initial_velocity_max = 0.32
+gravity = Vector3(0.01, 0.05, 0.005)
+damping_min = 0.05
+damping_max = 0.12
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_btv1a")
+color_ramp = SubResource("GradientTexture1D_y44er")
+turbulence_enabled = true
+turbulence_noise_strength = 0.4
+turbulence_noise_scale = 1.6
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bi73q"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.97, 0.92, 0.5)
+texture_filter = 0
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_ed18k"]
+material = SubResource("StandardMaterial3D_bi73q")
+size = Vector2(0.06, 0.06)
+
+[node name="Bakery" type="Node3D" unique_id=428281299]
+script = ExtResource("s_levelroot")
+level_id = "bakery"
+footstep_surface = "tile"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=908317450]
+environment = SubResource("Env_bakery")
+
+[node name="Room" type="Node3D" parent="." unique_id=747034586]
+script = ExtResource("s_builder")
+sun_direction = Vector3(0.4219, -0.8841, 0.2009)
+
+[node name="Lights" type="Node3D" parent="." unique_id=1290617827]
+
+[node name="Sun" type="DirectionalLight3D" parent="Lights" unique_id=1010642770]
+transform = Transform3D(-0.42993, 0.7982, -0.42195, 0, 0.46734, 0.88408, 0.90286, 0.38009, -0.20093, 0, 5, 0)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 1.4
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.0
+shadow_blur = 1.6
+directional_shadow_mode = 0
+directional_shadow_max_distance = 20.0
+
+[node name="LampA" type="OmniLight3D" parent="Lights" unique_id=1181653194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 2.25, -1.4)
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 0.4
+omni_range = 3.0
+omni_attenuation = 1.3
+
+[node name="LampB" type="OmniLight3D" parent="Lights" unique_id=1776212859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 2.25, -1.4)
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 0.4
+omni_range = 3.0
+omni_attenuation = 1.3
+
+[node name="OvenGlow" type="OmniLight3D" parent="Lights" unique_id=128832506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 1.6, -2.95)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 0.45
+omni_range = 1.8
+omni_attenuation = 1.4
+
+[node name="CaseLight" type="OmniLight3D" parent="Lights" unique_id=1819878314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1, -1.45)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 0.32
+omni_range = 1.8
+omni_attenuation = 1.5
+
+[node name="WindowBounce" type="OmniLight3D" parent="Lights" unique_id=1389027628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.5, -0.7)
+light_color = Color(1, 0.94, 0.85, 1)
+light_energy = 0.55
+omni_range = 4.0
+omni_attenuation = 1.3
+
+[node name="CoolFill" type="OmniLight3D" parent="Lights" unique_id=520455435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.6, 1.6)
+light_color = Color(0.84, 0.87, 1, 1)
+light_energy = 0.38
+omni_range = 6.0
+omni_attenuation = 1.3
+
+[node name="Player" parent="." unique_id=1691518739 instance=ExtResource("p_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, 0.95)
+
+[node name="Baker" type="Node3D" parent="." unique_id=118908657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -2.45)
+
+[node name="Sprite" type="Sprite3D" parent="Baker" unique_id=1216178769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8908, 0)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("t_baker")
+script = ExtResource("s_idle")
+sway_degrees = 0.7
+
+[node name="BakerTalk" type="Area3D" parent="." unique_id=1456511737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -0.95)
+script = ExtResource("s_interact")
+prompt_offset = Vector3(0.25, 2.3, -1.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BakerTalk" unique_id=2071414328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Shape_talk")
+
+[node name="BreadPickup" type="Area3D" parent="." unique_id=844339908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0, -0.45)
+script = ExtResource("s_pickup")
+item = ExtResource("r_bread")
+world_width = 0.3
+animate_own_visual = true
+fly_to_player = true
+prompt_text = "PROMPT_TAKE"
+prompt_offset = Vector3(0, 1.62, 0)
+
+[node name="Loaf" type="Sprite3D" parent="BreadPickup" unique_id=29144944]
+transform = Transform3D(0.5, -0.866, 0, 0.866, 0.5, 0, 0, 0, 1, 0.08, 0.5, 0.06)
+offset = Vector2(0, 21)
+pixel_size = 0.00884
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("t_loaf")
+
+[node name="BreadArrow" type="Node3D" parent="." unique_id=966361960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.38, 1.02, -0.39)
+script = ExtResource("s_arrow")
+show_when_flag = "bakery_greeted"
+hide_when_flag = "picked_bread"
+pixel_size = 0.015
+bob_height = 0.08
+
+[node name="PaySpot" type="Marker3D" parent="." unique_id=1491693894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, -0.9)
+
+[node name="Inspectables" type="Node3D" parent="." unique_id=1293433142]
+
+[node name="Case" parent="Inspectables" unique_id=1559643800 instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, -0.95)
+item_id = "bakery_case"
+speaker_name = "Evan"
+lines = PackedStringArray("BAKERY_CASE_01")
+repeat_lines = PackedStringArray()
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray("bread_bought")
+stage_lines = Array[PackedStringArray]([PackedStringArray("BAKERY_CASE_02")])
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
+
+[node name="Window" parent="Inspectables" unique_id=284385481 instance=ExtResource("p_insp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.45, 0, 0.95)
+item_id = "bakery_window"
+speaker_name = "Evan"
+lines = PackedStringArray("BAKERY_WINDOW_01")
+repeat_lines = PackedStringArray()
+flag_lines = PackedStringArray()
+stage_flags = PackedStringArray()
+loop_lines = PackedStringArray()
+loop_repeat_lines = PackedStringArray()
+
+[node name="Doors" type="Node3D" parent="." unique_id=1691957441]
+
+[node name="StreetDoor" type="Area3D" parent="Doors" unique_id=927673564 node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 0, 0.95)
+script = ExtResource("s_door")
+door_id = "bakery_street"
+target_scene = "res://scenes/levels/street.tscn"
+target_door_id = "street_bakery"
+spawn_point = NodePath("SpawnPoint")
+arrive_facing = &"side"
+arrive_flip_left = true
+locked_flag_lines = PackedStringArray()
+blocked_after_flag = "picked_bread"
+blocked_until_flag = "bread_bought"
+blocked_speaker = "Evan"
+blocked_lines = PackedStringArray("BAKERY_DOOR_UNPAID_01")
+enter_lines = PackedStringArray()
+enter_repeat_lines = PackedStringArray()
+open_sfx = ExtResource("sfx_door_open")
+close_sfx = ExtResource("sfx_door_close")
+prompt_text = "PROMPT_ENTER"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/StreetDoor" unique_id=1764132424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Shape_door")
+
+[node name="SpawnPoint" type="Marker3D" parent="Doors/StreetDoor" unique_id=321341160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=663978423 node_paths=PackedStringArray("target", "dialogue_box")]
+transform = Transform3D(1, 0, 0, 0, 0.894, 0.447, 0, -0.447, 0.894, 1, 3.1, 6.6)
+current = true
+fov = 44.0
+script = ExtResource("s_camera")
+target = NodePath("../Player")
+offset = Vector3(0, 3.1, 6)
+look_at_on_ready = false
+align_to_offset_on_ready = true
+follow_speed = 3.0
+look_ahead = 0.2
+dialogue_box = NodePath("../DialogueBox")
+dialogue_zoom = 0.85
+dialogue_focus_blend = 0.35
+dialogue_transition_speed = 2.5
+limit_x = Vector2(-1.1, 1.1)
+limit_z = Vector2(-0.7, 0.6)
+
+[node name="DialogueBox" parent="." unique_id=1627557562 instance=ExtResource("p_dlg")]
+
+[node name="PauseMenu" parent="." unique_id=1527599407 instance=ExtResource("p_pause")]
+
+[node name="PixelArtRenderer" type="CanvasLayer" parent="." unique_id=403847176]
+layer = -1
+script = ExtResource("s_pixel")
+target_lines = 270
+color_levels = 24
+dither_strength = 0.4
+
+[node name="BakeryScene" type="Node" parent="." unique_id=2000435122 node_paths=PackedStringArray("baker", "baker_talk", "bread_pickup", "pay_spot")]
+script = ExtResource("s_scene")
+baker = NodePath("../Baker")
+baker_talk = NodePath("../BakerTalk")
+bread_pickup = NodePath("../BreadPickup")
+pay_spot = NodePath("../PaySpot")
+greet_lines = PackedStringArray("BAKERY_GREET_01", "BAKERY_GREET_02", "BAKERY_GREET_03", "BAKERY_GREET_04", "BAKERY_GREET_05")
+wait_lines = PackedStringArray("BAKERY_WAIT_01")
+pay_lines = PackedStringArray("BAKERY_PAY_01", "BAKERY_PAY_02", "BAKERY_PAY_03")
+no_money_lines = PackedStringArray("BAKERY_NOMONEY_01", "BAKERY_NOMONEY_02")
+laugh_lines = PackedStringArray("BAKERY_LAUGH_01", "BAKERY_LAUGH_02", "BAKERY_LAUGH_03", "BAKERY_LAUGH_04", "BAKERY_LAUGH_05", "BAKERY_LAUGH_06", "BAKERY_LAUGH_07", "BAKERY_LAUGH_08", "BAKERY_LAUGH_09", "BAKERY_LAUGH_10", "BAKERY_LAUGH_11")
+after_lines = PackedStringArray("BAKERY_AFTER_01", "BAKERY_AFTER_02", "BAKERY_AFTER_03")
+
+[node name="EnvironmentTuning" type="Node" parent="." unique_id=170505923]
+script = ExtResource("s_env_tuning")
+warm_amount = 0.35
+saturation_scale = 1.05
+
+[node name="BreadSteam" type="GPUParticles3D" parent="." unique_id=1518693859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.08, -1)
+cast_shadow = 0
+gi_mode = 0
+amount = 22
+lifetime = 3.2
+preprocess = 3.0
+interpolate = false
+visibility_aabb = AABB(-2.75, -2.025, -2.175, 5.5, 6.05, 4.35)
+process_material = SubResource("ParticleProcessMaterial_lts2f")
+draw_pass_1 = SubResource("QuadMesh_ed18k")
+script = ExtResource("s_amb_particles")
+preset = 1
+area = Vector3(1.5, 0.05, 0.35)
+count = 22
+particle_size = 0.06
+tint = Color(1, 0.97, 0.92, 0.5)
+glow = 0.3
+wind = Vector3(0.1, 0, 0.05)
+
+[node name="CounterCameraZone" type="Area3D" parent="." unique_id=1325181619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -0.85)
+script = ExtResource("s_camera_zone")
+size = Vector3(2.8, 2, 1.5)
+zoom = 0.84
+focus_offset = Vector3(0.1, 0, -0.45)
+pitch_degrees = 2.5

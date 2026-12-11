@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/school_street/school_street_ashlar.png" id="1_mu7ui"]
+[ext_resource type="Texture2D" path="res://assets/textures/school_street/school_street_ashlar_n.png" id="2_d45ps"]
+
+[resource]
+resource_name = "school_street_ashlar_c9bfae"
+albedo_color = Color(0.7882353, 0.7490196, 0.68235296, 1)
+albedo_texture = ExtResource("1_mu7ui")
+metallic_specular = 0.25
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_d45ps")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

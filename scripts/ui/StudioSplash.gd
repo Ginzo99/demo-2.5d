@@ -8,7 +8,7 @@ signal finished
 const LAYER: int = 150
 
 @export var logo: Texture2D
-@export var jingle: AudioStream
+@export var jingle: AudioStream = preload("res://assets/audio/sfx/studio_jingle.ogg")
 @export var start_delay: float = 0.4
 @export var fade_in: float = 0.8
 ## Tiempo con el logo ya visible.

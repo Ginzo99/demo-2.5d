@@ -20,6 +20,13 @@ signal ride_finished
 @export_group("Movimiento")
 @export var scroll_speed: float = 0.06
 @export var sway_amount: float = 0.012
+## Mover la cámara con el bus (vaivén + traqueteo). Desactívalo si marea.
+@export var camera_motion: bool = true
+## Traqueteo fino de la carretera (m): pequeños botes irregulares, solo en vertical y en marcha.
+@export_range(0.0, 0.02, 0.0005) var rattle_amount: float = 0.0035
+## Golpes ocasionales (baches): probabilidad por segundo y fuerza relativa al traqueteo.
+@export_range(0.0, 2.0) var bump_rate: float = 0.25
+@export_range(0.0, 6.0) var bump_strength: float = 3.0
 @export var brake_time: float = 1.6
 ## Velocidad real equivalente (m/s) a `scroll_speed`, para las ruedas del bus y las luces que pasan.
 @export var cruise_speed: float = 9.0
@@ -39,8 +46,13 @@ signal ride_finished
 @export_file("*.tscn") var target_scene: String = ""
 @export var arrived_flag: String = "arrived_school"
 @export_group("Audio")
-@export var ambience: AudioStream
-@export var brake_sfx: AudioStream
+## Bucle del interior en marcha (rodadura, traqueteo): baja de volumen y tono al frenar.
+@export var ambience: AudioStream = preload("res://assets/audio/ambience/bus_interior_loop.ogg")
+@export var ambience_db: float = -9.0
+@export var brake_sfx: AudioStream = preload("res://assets/audio/sfx/bus_brake.ogg")
+@export var brake_db: float = -4.0
+## Sacudida al detenerse del todo (intensidad m, duración s). 0 = sin sacudida.
+@export var stop_shake: Vector2 = Vector2(0.11, 0.32)
 
 const PLAYER_GROUP: StringName = &"player"
 
@@ -50,6 +62,9 @@ var _speed: float = 0.0
 var _offset: float = 0.0
 var _ending: bool = false
 var _lurch: float = 0.0
+var _bump: float = 0.0
+var _rattle_noise: FastNoiseLite
+var _ambience_player: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -58,7 +73,14 @@ func _ready() -> void:
 	if seat != null:
 		seat.sat_down.connect(_on_sat_down)
 	if ambience != null:
-		AudioManager.play_sfx(ambience)
+		_ambience_player = AudioStreamPlayer.new()
+		_ambience_player.name = "RideAmbience"
+		_ambience_player.stream = ambience
+		_ambience_player.bus = &"SFX"
+		_ambience_player.volume_db = -40.0
+		add_child(_ambience_player)
+		_ambience_player.play(randf() * maxf(ambience.get_length() - 1.0, 0.0))
+		create_tween().tween_property(_ambience_player, "volume_db", ambience_db, 1.5)
 	_intro.call_deferred()
 
 
@@ -87,14 +109,35 @@ func _process(delta: float) -> void:
 		l.position.x += cruise_speed * k * delta
 		if l.position.x > passing_range.y:
 			l.position.x = passing_range.x - randf_range(0.0, 6.0)
-	if camera != null:
-		camera.v_offset = (sin(_clock * 2.3) * 0.6 + sin(_clock * 5.7) * 0.25) * sway_amount * k
+	if _ambience_player != null and (_ending or _clock > 1.6):
+		_ambience_player.volume_db = lerpf(-30.0, ambience_db, sqrt(clampf(k, 0.0, 1.0)))
+		_ambience_player.pitch_scale = lerpf(0.8, 1.0, clampf(k, 0.0, 1.0))
+	if camera != null and camera_motion:
+		camera.v_offset = (sin(_clock * 2.3) * 0.6 + sin(_clock * 5.7) * 0.25) * sway_amount * k + _rattle(delta, k)
 		camera.h_offset = sin(_clock * 1.1) * sway_amount * 0.5 * k + _lurch
+	elif camera != null:
+		camera.v_offset = 0.0
+		camera.h_offset = _lurch
 	if _ending:
 		return
 	_time_left -= delta
 	if _time_left <= 0.0:
 		_try_end()
+
+
+## Traqueteo: ruido de baja amplitud a ~12 Hz + algún bache que decae rápido. Escala con la velocidad.
+func _rattle(delta: float, k: float) -> float:
+	if rattle_amount <= 0.0 or k <= 0.01:
+		return 0.0
+	if _rattle_noise == null:
+		_rattle_noise = FastNoiseLite.new()
+		_rattle_noise.frequency = 12.0
+		_rattle_noise.seed = randi()
+	if randf() < bump_rate * delta * k:
+		_bump = rattle_amount * bump_strength
+	_bump = move_toward(_bump, 0.0, delta * rattle_amount * bump_strength * 5.0)
+	var fine: float = _rattle_noise.get_noise_1d(_clock) * rattle_amount
+	return (fine + _bump * sin(_clock * 38.0)) * k
 
 
 func _on_sat_down() -> void:
@@ -118,13 +161,15 @@ func _end() -> void:
 	if player != null:
 		player.set_can_move(false)
 	if brake_sfx != null:
-		AudioManager.play_sfx(brake_sfx)
+		AudioManager.play_sfx(brake_sfx, brake_db)
 	# Frenazo: el paisaje se detiene y la cámara da un tirón hacia delante.
 	var tw: Tween = create_tween()
 	tw.tween_method(_set_speed, _speed, 0.0, brake_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	if camera != null:
 		tw.parallel().tween_property(self, "_lurch", 0.08, brake_time * 0.7).set_trans(Tween.TRANS_SINE)
 		tw.tween_property(self, "_lurch", 0.0, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if stop_shake.x > 0.0:
+		get_tree().create_timer(brake_time * 0.85).timeout.connect(Camera25D.shake_current.bind(get_tree(), stop_shake.x, stop_shake.y))
 	await tw.finished
 	if bus != null:
 		bus.open_doors(0.8)

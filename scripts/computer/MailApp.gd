@@ -112,7 +112,7 @@ func _build() -> void:
 	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	reader_margin.add_child(stack)
 	_empty = Label.new()
-	_empty.text = "Selecciona un correo para leerlo."
+	_empty.text = tr("MAIL_SELECT_HINT")
 	_empty.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_empty.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -205,7 +205,7 @@ func _select(i: int) -> void:
 	_empty.hide()
 	_reader.show()
 	_subject.text = tr(str(mail["subject"]))
-	_meta.text = "De: %s  <%s>     Hoy, %s" % [tr(str(mail["from"])), mail["address"], mail["time"]]
+	_meta.text = tr("MAIL_META") % [tr(str(mail["from"])), mail["address"], mail["time"]]
 	_body.text = tr(str(mail["body"]))
 	_body.scroll_to_line(0)
 	_reader.modulate.a = 0.0
@@ -227,7 +227,7 @@ func _refresh_rows() -> void:
 			if key == &"hover" and i != _selected:
 				sb.bg_color = Color(ROW_SELECTED, 0.55)
 			_rows[i].add_theme_stylebox_override(key, sb)
-	_header.text = "Bandeja de entrada (%d)" % unread if unread > 0 else "Bandeja de entrada"
+	_header.text = tr("MAIL_INBOX_COUNT") % unread if unread > 0 else tr("MAIL_INBOX")
 	unread_changed.emit(unread)
 
 

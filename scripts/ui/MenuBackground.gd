@@ -27,8 +27,7 @@ const SHADER_PATH: String = "res://assets/shaders/menu_background.gdshader"
 @export var light_color: Color = Color(1.0, 0.8, 0.52)
 ## Retraso antes de encender el flexo.
 @export var lamp_delay: float = 0.35
-@export var lamp_click_sfx: AudioStream
-
+@export var lamp_click_sfx: AudioStream = preload("res://assets/audio/sfx/lamp_click.ogg")
 @export_group("Polvo")
 @export var dust_amount: int = 46
 @export var dust_color: Color = Color(1.0, 0.9, 0.7, 0.55)

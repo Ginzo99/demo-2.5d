@@ -17,6 +17,8 @@ signal bully_battle_ended(player_won: bool)
 signal sequence_finished
 
 const PLAYER_GROUP: StringName = &"player"
+const IDLE_BREATH: float = 0.012
+const IDLE_SWAY_DEGREES: float = 0.9
 const FLAG_EXAM_DONE: String = "math_exam_done"
 const GRADE_FLAG: String = "math_exam_grade"
 const FLAG_FRIEND_MET: String = "school_friend_met"
@@ -78,22 +80,31 @@ const REFERENCE_SPEED: float = 1.4
 @export_group("Ritmo")
 @export var intro_delay: float = 1.2
 ## Pausa tras hablar Daniel, antes de que se abra la puerta.
-@export var door_delay: float = 1.0
+@export var door_delay: float = 0.3
 ## Brock y Toby caminan despacio al salir del aula (m/s).
 @export var walk_speed: float = 1.25
-@export var toby_delay: float = 0.8
+@export var toby_delay: float = 0.4
+## Brock y Toby aparecen ya a esta parte de la escalera (0 = arriba, 1 = al pie) para que lleguen antes.
+@export_range(0.0, 1.0) var stairs_start: float = 0.7
 @export var harris_speed: float = 1.5
-@export var run_speed: float = 3.2
+@export var run_speed: float = 3.8
 
 @export_group("Audio")
-@export var ambush_sfx: AudioStream
-@export var flee_sfx: AudioStream
-@export var harris_sfx: AudioStream
+@export var ambush_sfx: AudioStream = preload("res://assets/audio/sfx/ambush_sting.ogg")
+@export var flee_sfx: AudioStream = preload("res://assets/audio/sfx/flee_run.ogg")
+@export var harris_sfx: AudioStream = preload("res://assets/audio/sfx/teacher_steps.ogg")
+## Susto de Brock al ver llegar a Mr. Harris (mismo efecto que Evan en la panadería).
+@export var surprise_sfx: AudioStream = preload("res://assets/audio/sfx/surprise.ogg")
+@export var surprise_jump: float = 0.2
+@export var surprise_color: Color = Color("ffe08a")
 
 var _busy: bool = false
 var _battle_done: bool = false
 var _player_won: bool = false
 var _anims: Dictionary = {}
+## Altura base de cada sprite (para la respiración en reposo).
+var _anim_base_y: Dictionary = {}
+var _idle_clock: float = 0.0
 
 
 func _enter_tree() -> void:
@@ -183,6 +194,9 @@ func _run_ambush() -> void:
 	_set_present(toby, true)
 	_place(brock, brock_from)
 	_place(toby, toby_from)
+	if stairs_foot != null:
+		brock.global_position = brock.global_position.lerp(stairs_foot.global_position, stairs_start)
+		toby.global_position = toby.global_position.lerp(stairs_foot.global_position, stairs_start)
 	# Los matones bajan por la escalera, uno tras otro, y Evan y Daniel se giran hacia ellos.
 	var player_node: PlayerController = get_tree().get_first_node_in_group(PLAYER_GROUP) as PlayerController
 	if player_node != null:
@@ -199,8 +213,10 @@ func _run_ambush() -> void:
 	# Brock se gira de frente para hablarle a Daniel; Toby se queda mirando a la izquierda.
 	_face_actor(brock, &"down")
 	await _wait(0.4)
-	await _say(_collect("AMBUSH"), brock)
-	await _say(_format(_collect("SUMMON")), brock)
+	# Plano de grupo (Brock, Toby, Daniel y Evan) en vez de quedarse solo en Brock toda la escena.
+	var group_focus: Node3D = _group_focus([brock, toby, daniel, player_node])
+	await _say(_collect("AMBUSH"), group_focus)
+	await _say(_format(_collect("SUMMON")), group_focus)
 
 	await _run_battle()
 	_freeze()
@@ -212,7 +228,9 @@ func _run_ambush() -> void:
 	_frame(harris)
 	# Se para un poco antes de su punto para no pegarse a Daniel.
 	await _walk(harris, [harris_spot.global_position + Vector3(0.0, 0.0, HARRIS_STOP_SHORT)], harris_speed)
-	await _say(_collect("HARRIS_ARRIVES"), harris)
+	# Brock le ve y se lleva un susto: saltito con «!» sobre la cabeza.
+	await SurpriseEffect.play(brock, _head_of(brock), surprise_color, surprise_jump, surprise_sfx)
+	await _say(_collect_result("HARRIS_ARRIVES"), harris)
 	AudioManager.play_sfx(flee_sfx)
 	# Salen corriendo hacia abajo (hacia la cámara), uno a cada lado del profesor.
 	var run_y: float = brock.global_position.y
@@ -229,7 +247,7 @@ func _run_ambush() -> void:
 	# Con los matones fuera, Evan se gira a la derecha, se pega a Daniel y luego mira de frente al profesor.
 	await _evan_closes_in_on_daniel()
 	_frame(harris)
-	await _say(_collect("HARRIS_AFTER"), harris)
+	await _say(_collect_result("HARRIS_AFTER"), harris)
 	await _walk(harris, [_below(harris_spot)], harris_speed)
 	_set_present(harris, false)
 
@@ -262,6 +280,8 @@ func _run_battle() -> void:
 			"player_name": "Evan",
 			"enemy_name": "Brock",
 			"support_name": support_name,
+			# A partir de la 2ª vuelta Evan conoce los movimientos de Brock.
+			"foresight": SaveManager.get_loop_count() >= 2,
 		})
 		screen.battle_finished.connect(bully_battle_ended.emit)
 		get_tree().current_scene.add_child(screen)
@@ -304,6 +324,23 @@ func _prepare_actor(actor: Node3D, key: String) -> void:
 	actor.add_child(anim)
 	anim.play(&"idle_down")
 	_anims[actor] = anim
+	_anim_base_y[anim] = anim.position.y
+
+
+## Brock, Toby y Harris respiran y se balancean un poco cuando están quietos (cada uno a su ritmo).
+func _process(delta: float) -> void:
+	_idle_clock += delta
+	var phase: float = 0.0
+	for actor: Node3D in _anims:
+		var anim: AnimatedSprite3D = _anims[actor] as AnimatedSprite3D
+		phase += 1.9
+		if anim == null or not anim.visible:
+			continue
+		var still: bool = String(anim.animation).begins_with("idle")
+		var breath: float = sin(_idle_clock * 1.7 + phase) * IDLE_BREATH if still else 0.0
+		anim.scale = Vector3(1.0 - breath * 0.35, 1.0 + breath, 1.0)
+		anim.position.y = float(_anim_base_y.get(anim, anim.position.y)) * (1.0 + breath)
+		anim.rotation.z = deg_to_rad(sin(_idle_clock * 0.7 + phase) * IDLE_SWAY_DEGREES) if still else 0.0
 
 
 func _numbered(pattern: String, count: int) -> Array[String]:
@@ -405,6 +442,23 @@ func _face_actor(actor: Node3D, direction: StringName, flip: bool = false) -> vo
 	_play(anim, &"idle_" + direction, 1.0, flip)
 
 
+## Altura del «!» sobre lo alto visible de la cabeza (igual que el de Evan en la panadería).
+const HEAD_MARK_GAP: float = 0.24
+
+
+## Punto global justo encima de la cabeza del actor (según su sprite animado).
+func _head_of(actor: Node3D) -> Vector3:
+	var anim: AnimatedSprite3D = _anims.get(actor) as AnimatedSprite3D
+	if anim == null:
+		return actor.global_position + Vector3(0.0, 1.95, 0.05)
+	# Borde de arriba visible del fotograma (sin el margen transparente) + el mismo hueco que usa Evan.
+	var tex: Texture2D = anim.sprite_frames.get_frame_texture(anim.animation, anim.frame)
+	var top_px: float = 0.0
+	if tex != null:
+		top_px = tex.get_height() * 0.5 - float(tex.get_image().get_used_rect().position.y)
+	return anim.to_global(Vector3(0.0, top_px * anim.pixel_size + HEAD_MARK_GAP, 0.05))
+
+
 func _place(actor: Node3D, marker: Marker3D) -> void:
 	if actor != null and marker != null:
 		actor.global_position = Vector3(marker.global_position.x, marker.global_position.y, marker.global_position.z)
@@ -488,6 +542,24 @@ func _set_present(actor: Node3D, present: bool) -> void:
 
 ## Mantiene el encuadre «de conversación» durante toda la secuencia (así no se aleja y se
 ## acerca entre diálogos).
+## Punto medio de varios personajes (para encuadrar conversaciones de grupo).
+func _group_focus(actors: Array) -> Node3D:
+	var marker: Node3D = get_node_or_null("GroupFocus") as Node3D
+	if marker == null:
+		marker = Node3D.new()
+		marker.name = "GroupFocus"
+		add_child(marker)
+	var sum: Vector3 = Vector3.ZERO
+	var count: int = 0
+	for actor: Variant in actors:
+		if actor is Node3D and is_instance_valid(actor):
+			sum += (actor as Node3D).global_position
+			count += 1
+	if count > 0:
+		marker.global_position = sum / float(count)
+	return marker
+
+
 func _frame(subject: Node3D) -> void:
 	var camera: Camera25D = get_viewport().get_camera_3d() as Camera25D
 	if camera != null:
@@ -510,15 +582,21 @@ func _text_loop() -> int:
 ## aprobado justo o suspenso se queda la de siempre («¿estamos suspendidos?»).
 func _collect_daniel() -> PackedStringArray:
 	var tier: int = ClassroomExamScene.grade_tier(int(SaveManager.get_flag(GRADE_FLAG, 5)))
-	if tier <= 1:
-		var lines: PackedStringArray = _collect("DANIEL_T%d" % tier)
+	var lines: PackedStringArray = _collect("DANIEL_T%d" % tier, true)
+	return lines if not lines.is_empty() else _collect("DANIEL")
+
+
+## A partir de la 2ª vuelta el combate se puede ganar: PREFIJO_WIN / PREFIJO_LOSE si existen.
+func _collect_result(prefix: String) -> PackedStringArray:
+	if _text_loop() >= 2:
+		var lines: PackedStringArray = _collect("%s_%s" % [prefix, "WIN" if _player_won else "LOSE"], true)
 		if not lines.is_empty():
 			return lines
-	return _collect("DANIEL")
+	return _collect(prefix)
 
 
 ## Líneas PX_<prefijo>_L<vuelta>_01, _02... hasta que falta una (formato «Hablante::Texto»).
-func _collect(prefix: String) -> PackedStringArray:
+func _collect(prefix: String, optional: bool = false) -> PackedStringArray:
 	var lines: PackedStringArray = PackedStringArray()
 	var loop: int = _text_loop()
 	var index: int = 1
@@ -529,7 +607,7 @@ func _collect(prefix: String) -> PackedStringArray:
 			break
 		lines.append(text)
 		index += 1
-	if lines.is_empty():
+	if lines.is_empty() and not optional:
 		push_warning("PostExamSequence: faltan textos «%s» (docs/textos.csv)." % prefix)
 	return lines
 

@@ -31,6 +31,8 @@ signal arrived
 @export var start_collision: bool = true
 ## Ocultar las ruedas (y la sombra) cuando se viaja dentro: vistas desde dentro quedan cutres.
 @export var start_wheels_hidden: bool = false
+## Sin pasajeros (solo el conductor): oculta Body/Passengers y el choque de Rubén.
+@export var start_empty: bool = false
 
 @export_group("Conducción")
 @export var wheel_radius: float = 0.44
@@ -60,7 +62,22 @@ const TUBE_LIGHTS_MAT: String = "res://assets/materials/bus/lights.tres"
 @export var tube_light_energy: float = 0.7
 
 @export_group("Audio")
-@export var door_sfx: AudioStream
+@export var door_sfx: AudioStream = preload("res://assets/audio/sfx/bus_door.ogg")
+## Bucle del motor (diésel al ralentí). Suena en 3D desde la parte trasera mientras el bus es visible;
+## el tono y el volumen suben con la velocidad (real o simulada).
+@export var engine_loop: AudioStream = preload("res://assets/audio/ambience/bus_engine_loop.ogg")
+@export var engine_position: Vector3 = Vector3(4.6, 0.6, 0.0)
+@export var engine_idle_db: float = -10.0
+@export var engine_drive_db: float = -2.0
+@export var engine_pitch_range: Vector2 = Vector2(0.82, 1.22)
+## Velocidad (m/s) a la que el motor suena «a tope».
+@export var engine_full_speed: float = 10.0
+@export var engine_unit_size: float = 9.0
+## Ajuste cuando se viaja dentro (ruedas ocultas): el motor queda más apagado bajo el suelo.
+@export var interior_engine_offset_db: float = -7.0
+@export_group("Sacudida de cámara")
+## Golpe de las puertas al cerrarse: intensidad (m) y duración (s). Intensidad 0 = sin sacudida.
+@export var door_close_shake: Vector2 = Vector2(0.07, 0.18)
 
 var _closed_positions: Array[Vector3] = []
 var _doors_open: bool = false
@@ -82,6 +99,8 @@ var _tube_lamps: Array[OmniLight3D] = []
 var _tube_levels: Array[float] = []
 var _cabin_base: Array[float] = []
 var _lights_on: bool = true
+var _engine: AudioStreamPlayer3D
+var _engine_load: float = 0.0
 
 
 func _ready() -> void:
@@ -90,6 +109,7 @@ func _ready() -> void:
 	_last_x = global_position.x
 	_build_shadow()
 	_build_tubes()
+	_build_engine()
 	for l: Light3D in lights:
 		_cabin_base.append(l.light_energy * cabin_light_scale)
 	set_wheels_visible(not start_wheels_hidden)
@@ -97,10 +117,24 @@ func _ready() -> void:
 	set_collision_enabled(start_collision)
 	if start_doors_open:
 		open_doors(0.0)
+	if start_empty:
+		set_empty(true)
 
 
-func _process(_delta: float) -> void:
+## Bus vacío (vuelta a casa por la tarde): sin pasajeros ni sus choques.
+func set_empty(value: bool) -> void:
+	var passengers: Node3D = body.get_node_or_null("Passengers") as Node3D if body != null else null
+	if passengers != null:
+		passengers.visible = not value
+	if collision != null:
+		var ruben: CollisionShape3D = collision.get_node_or_null("Ruben") as CollisionShape3D
+		if ruben != null:
+			ruben.set_deferred("disabled", value)
+
+
+func _process(delta: float) -> void:
 	_update_tubes()
+	_update_engine(delta)
 
 
 func _physics_process(delta: float) -> void:
@@ -179,6 +213,8 @@ func _move_doors(open: bool, time: float) -> void:
 			tw.tween_property(leaf, "position", closed, time * 0.3).set_trans(Tween.TRANS_SINE)
 	_door_tween = create_tween()
 	_door_tween.tween_interval(time)
+	if not open and door_close_shake.x > 0.0:
+		_door_tween.tween_callback(Camera25D.shake_current.bind(get_tree(), door_close_shake.x, door_close_shake.y))
 	_door_tween.tween_callback((doors_opened if open else doors_closed).emit)
 
 
@@ -327,6 +363,44 @@ func set_wheels_visible(shown: bool) -> void:
 		w.visible = shown
 	if _shadow != null:
 		_shadow.visible = shown
+
+
+func _build_engine() -> void:
+	if engine_loop == null:
+		return
+	_engine = AudioStreamPlayer3D.new()
+	_engine.name = "EngineAudio"
+	_engine.stream = engine_loop
+	_engine.bus = &"SFX"
+	_engine.unit_size = engine_unit_size
+	_engine.max_db = 3.0
+	_engine.volume_db = -80.0
+	_engine.position = engine_position
+	_engine.attenuation_filter_cutoff_hz = 9000.0
+	add_child(_engine)
+
+
+## Motor: arranca al hacerse visible, ruge al acelerar (carga = cambio de velocidad) y se apaga al ocultarse.
+func _update_engine(delta: float) -> void:
+	if _engine == null:
+		return
+	var shown: bool = is_visible_in_tree()
+	if shown and not _engine.playing:
+		_engine.play(randf() * maxf(engine_loop.get_length() - 1.0, 0.0))
+	elif not shown:
+		if _engine.playing:
+			_engine.stop()
+		_engine.volume_db = -80.0
+		return
+	var ratio: float = clampf(absf(_speed) / maxf(engine_full_speed, 0.01), 0.0, 1.0)
+	_engine_load = lerpf(_engine_load, absf(_pitch) / maxf(max_pitch, 0.01), 1.0 - exp(-4.0 * delta))
+	var target_db: float = lerpf(engine_idle_db, engine_drive_db, maxf(ratio, _engine_load * 0.6))
+	if not _wheels_shown:
+		target_db += interior_engine_offset_db
+	var target_pitch: float = lerpf(engine_pitch_range.x, engine_pitch_range.y, ratio) + _engine_load * 0.06
+	var k: float = 1.0 - exp(-5.0 * delta)
+	_engine.volume_db = target_db if _engine.volume_db < -60.0 else lerpf(_engine.volume_db, target_db, k)
+	_engine.pitch_scale = lerpf(_engine.pitch_scale, target_pitch, k)
 
 
 func _build_shadow() -> void:

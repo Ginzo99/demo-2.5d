@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://c5jebc668a4mu"]
 
 [ext_resource type="PackedScene" path="res://scenes/characters/Daniel.tscn" id="p_daniel"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/door_open.ogg" id="sfx_door_open"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/door_close.ogg" id="sfx_door_close"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="p_dlg"]
 [ext_resource type="PackedScene" path="res://scenes/props/InspectableItem.tscn" id="p_insp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="p_pause"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="p_player"]
 [ext_resource type="Script" uid="uid://b8ftdyencewr1" path="res://scripts/Camera25D.gd" id="s_camera25d"]
 [ext_resource type="Script" uid="uid://b38jy0h1kyh4j" path="res://scripts/ChalkboardTask.gd" id="s_chalktask"]
-[ext_resource type="Script" uid="uid://nblijytgcneu" path="res://scripts/ClassroomBuilder.gd" id="s_classroombuilder"]
+[ext_resource type="Script" path="res://scripts/ClassroomRoom.gd" id="s_classroomroom"]
 [ext_resource type="Script" uid="uid://dt15dpltrp308" path="res://scripts/ClassroomExamScene.gd" id="s_classroomexamscene"]
 [ext_resource type="Script" uid="uid://barh1jynt8ul0" path="res://scripts/ClassroomTeacher.gd" id="s_classroomteacher"]
 [ext_resource type="Script" uid="uid://d1wpte0axl4c0" path="res://scripts/DanielTidyReminder.gd" id="s_danieltidy"]
@@ -33,6 +35,9 @@
 [ext_resource type="Texture2D" uid="uid://dvbsv132g2n3u" path="res://assets/sprites/classroom/teacher_walk_side_1.png" id="t_teacher_walk_side_1"]
 [ext_resource type="Texture2D" uid="uid://bk0wpmnm1wyp8" path="res://assets/sprites/classroom/teacher_walk_side_2.png" id="t_teacher_walk_side_2"]
 [ext_resource type="Texture2D" uid="uid://ddbpi6acgnueo" path="res://assets/sprites/classroom/teacher_walk_side_3.png" id="t_teacher_walk_side_3"]
+[ext_resource type="Script" path="res://scripts/EnvironmentTuning.gd" id="s_env_tuning"]
+[ext_resource type="Script" path="res://scripts/AmbientParticles.gd" id="s_amb_particles"]
+[ext_resource type="Script" path="res://scripts/CameraZone.gd" id="s_camera_zone"]
 
 [sub_resource type="Environment" id="Env_class"]
 background_mode = 1
@@ -55,13 +60,14 @@ size = Vector3(1.4, 2, 1.4)
 
 [node name="Classroom" type="Node3D" unique_id=2070628345]
 script = ExtResource("s_levelroot")
+footstep_surface = "wood"
 level_id = "classroom"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1804709451]
 environment = SubResource("Env_class")
 
 [node name="Room" type="Node3D" parent="." unique_id=124324171]
-script = ExtResource("s_classroombuilder")
+script = ExtResource("s_classroomroom")
 column_x = PackedFloat32Array(-2.9, -1, 1, 2.9)
 row_z = PackedFloat32Array(-1.6, 0.2, 2)
 empty_seats = PackedInt32Array(1, 2, 5, 6, 9, 10)
@@ -262,6 +268,7 @@ script = ExtResource("s_rhythmexamminigame")
 
 [node name="Exam" type="Node" parent="." unique_id=565563796 node_paths=PackedStringArray("daniel", "daniel_talk", "teacher", "teacher_talk", "evan_seated", "daniel_seated", "evan_path", "daniel_path", "evan_stand", "daniel_stand", "teacher_door", "teacher_spot", "teacher_desk", "camera", "camera_focus", "shot_entrance", "shot_seats", "shot_teacher", "minigame")]
 script = ExtResource("s_classroomexamscene")
+door_sfx = ExtResource("sfx_door_open")
 daniel = NodePath("../Daniel")
 daniel_talk = NodePath("../Daniel/Talk")
 teacher = NodePath("../Teacher")
@@ -333,7 +340,9 @@ locked_lines = PackedStringArray("T_CLASSROOM_EXITDOOR_LK_01")
 locked_flag_lines = PackedStringArray()
 enter_lines = PackedStringArray()
 enter_repeat_lines = PackedStringArray()
-prompt_text = "Salir al pasillo"
+prompt_text = "PROMPT_ENTER"
+open_sfx = ExtResource("sfx_door_open")
+close_sfx = ExtResource("sfx_door_close")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/ExitDoor" unique_id=1310594595]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -384,3 +393,21 @@ script = ExtResource("s_danieltidy")
 talk = NodePath("../Daniel/Talk")
 lines = PackedStringArray("CHALK_DANIEL_SICK_01", "CHALK_DANIEL_SICK_02")
 done_lines = PackedStringArray("CHALK_DANIEL_DONE_ROOM_01")
+
+[node name="EnvironmentTuning" type="Node" parent="."]
+script = ExtResource("s_env_tuning")
+
+[node name="WindowDust" type="GPUParticles3D" parent="."]
+script = ExtResource("s_amb_particles")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 1.5, -0.6)
+preset = 0
+area = Vector3(1.6, 1.8, 5.0)
+count = 40
+
+[node name="BoardCameraZone" type="Area3D" parent="."]
+script = ExtResource("s_camera_zone")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.15)
+size = Vector3(4.6, 2, 2.6)
+zoom = 0.86
+focus_offset = Vector3(0, 0.2, -0.55)
+pitch_degrees = -1.5

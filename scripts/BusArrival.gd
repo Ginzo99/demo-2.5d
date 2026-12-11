@@ -31,6 +31,8 @@ signal boarded
 ## Se repiten (de una en una) si el Player tarda en subir.
 @export var nag_lines: PackedStringArray = PackedStringArray()
 @export var nag_interval: float = 12.0
+## El conductor saluda (gira la cabeza) al abrir las puertas.
+@export var driver_greets: bool = false
 @export_group("Cámara")
 @export var camera: Camera25D
 @export var shot_offset: Vector3 = Vector3(0.0, 5.0, 13.0)
@@ -41,8 +43,7 @@ signal boarded
 @export_file("*.tscn") var target_scene: String = ""
 @export_group("Audio")
 @export var engine_sfx: AudioStream
-@export var brake_sfx: AudioStream
-
+@export var brake_sfx: AudioStream = preload("res://assets/audio/sfx/bus_arrive_brake.ogg")
 const PLAYER_GROUP: StringName = &"player"
 
 var _running: bool = false
@@ -115,6 +116,10 @@ func _try_start() -> void:
 		curb_gate.set_deferred("disabled", true)
 	_camera_to(board_offset)
 	await get_tree().create_timer(0.6).timeout
+	if driver_greets and bus.body != null:
+		var driver: BusDriver = bus.body.get_node_or_null("Driver") as BusDriver
+		if driver != null:
+			driver.greet()
 	await _say(doors_lines, bus)
 	_lock_player(false)
 	if door_arrow != null:

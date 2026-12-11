@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/street/street_plaster.png" id="1_75mn1"]
+[ext_resource type="Texture2D" path="res://assets/textures/street/street_plaster_n.png" id="2_iybg0"]
+
+[resource]
+resource_name = "street_plaster_9ed5fa"
+albedo_color = Color(0.61960787, 0.8352941, 0.98039216, 1)
+albedo_texture = ExtResource("1_75mn1")
+metallic_specular = 0.25
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_iybg0")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/bakery/bakery_wicker.png" id="1_ycttr"]
+[ext_resource type="Texture2D" path="res://assets/textures/bakery/bakery_wicker_n.png" id="2_qw2iu"]
+
+[resource]
+resource_name = "bakery_wicker_c08a52"
+albedo_color = Color(0.7529412, 0.5411765, 0.32156864, 1)
+albedo_texture = ExtResource("1_ycttr")
+metallic_specular = 0.3
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_qw2iu")
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/glass_sky.png" id="1_albedo"]
+
+[resource]
+resource_name = "street_glass_sky"
+albedo_texture = ExtResource("1_albedo")
+roughness = 0.6
+emission_enabled = true
+emission_energy_multiplier = 0.15
+emission_texture = ExtResource("1_albedo")
+texture_filter = 0

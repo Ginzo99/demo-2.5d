@@ -5,6 +5,9 @@ extends Area3D
 ## Si varios están en rango, solo el más cercano muestra el prompt y responde.
 
 signal interacted(player: PlayerController)
+
+const DEFAULT_SFX_PATH: String = "res://assets/audio/sfx/interact.ogg"
+static var _default_sfx: AudioStream = null
 signal player_entered(player: PlayerController)
 signal player_exited(player: PlayerController)
 
@@ -16,10 +19,17 @@ const PLAYER_GROUP: StringName = &"player"
 ## Interactuables con el Player dentro de su área (compartido).
 static var _in_range: Array[Interactable] = []
 
-@export var prompt_text: String = "Hablar"
+@export var prompt_text: String = "PROMPT_TALK"
 @export var enabled: bool = true
 ## Se desactiva tras la primera interacción.
 @export var one_shot: bool = false
+
+@export_group("Audio")
+## Sonido al interactuar; vacío = `interact.ogg` por defecto (si `use_default_sfx`).
+@export var interact_sfx: AudioStream
+## Desactívalo en lo que ya tiene su propio sonido (puertas, objetos que se recogen...).
+@export var use_default_sfx: bool = true
+@export var interact_volume_db: float = -6.0
 ## Capas físicas en las que está el Player (por defecto, capa 1).
 @export_flags_3d_physics var player_layers: int = 1
 
@@ -80,16 +90,27 @@ func is_available() -> bool:
 func interact() -> bool:
 	if not can_interact():
 		return false
+	_play_interact_sfx()
 	interacted.emit(_player)
 	if one_shot:
 		enabled = false
 	return true
 
 
+func _play_interact_sfx() -> void:
+	var sfx: AudioStream = interact_sfx
+	if sfx == null and use_default_sfx:
+		if _default_sfx == null and ResourceLoader.exists(DEFAULT_SFX_PATH):
+			_default_sfx = load(DEFAULT_SFX_PATH) as AudioStream
+		sfx = _default_sfx
+	if sfx != null:
+		AudioManager.play_sfx(sfx, interact_volume_db, 1.0, 0.06)
+
+
 func set_prompt_text(value: String) -> void:
 	prompt_text = value
 	if _prompt_label != null:
-		_prompt_label.text = "[E]  " + prompt_text
+		_prompt_label.text = "[E]  " + tr(prompt_text)
 
 
 ## Interactuable disponible más cercano al Player, o null.
@@ -139,7 +160,7 @@ func _create_prompt() -> void:
 	add_child(layer)
 	_prompt_label = Label.new()
 	_prompt_label.name = "Prompt"
-	_prompt_label.text = "[E]  " + prompt_text
+	_prompt_label.text = "[E]  " + tr(prompt_text)
 	_prompt_label.visible = false
 	_prompt_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_prompt_label.add_theme_color_override(&"font_color", Color.WHITE)

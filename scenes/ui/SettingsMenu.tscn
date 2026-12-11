@@ -42,7 +42,7 @@ theme_override_constants/separation = 18
 [node name="Title" type="Label" parent="Center/Panel/VBox"]
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
-text = "Ajustes"
+text = "UI_MENU_SETTINGS"
 
 [node name="Grid" type="GridContainer" parent="Center/Panel/VBox"]
 layout_mode = 2
@@ -52,7 +52,7 @@ columns = 3
 
 [node name="MasterLabel" type="Label" parent="Center/Panel/VBox/Grid"]
 layout_mode = 2
-text = "Volumen general"
+text = "UI_SETTINGS_MASTER"
 
 [node name="MasterSlider" type="HSlider" parent="Center/Panel/VBox/Grid"]
 unique_name_in_owner = true
@@ -73,7 +73,7 @@ horizontal_alignment = 2
 
 [node name="MusicLabel" type="Label" parent="Center/Panel/VBox/Grid"]
 layout_mode = 2
-text = "Música"
+text = "UI_SETTINGS_MUSIC"
 
 [node name="MusicSlider" type="HSlider" parent="Center/Panel/VBox/Grid"]
 unique_name_in_owner = true
@@ -94,7 +94,7 @@ horizontal_alignment = 2
 
 [node name="SfxLabel" type="Label" parent="Center/Panel/VBox/Grid"]
 layout_mode = 2
-text = "Efectos"
+text = "UI_SETTINGS_SFX"
 
 [node name="SfxSlider" type="HSlider" parent="Center/Panel/VBox/Grid"]
 unique_name_in_owner = true
@@ -115,7 +115,7 @@ horizontal_alignment = 2
 
 [node name="FullscreenLabel" type="Label" parent="Center/Panel/VBox/Grid"]
 layout_mode = 2
-text = "Pantalla completa"
+text = "UI_SETTINGS_FULLSCREEN"
 
 [node name="FullscreenCheck" type="CheckButton" parent="Center/Panel/VBox/Grid"]
 unique_name_in_owner = true
@@ -127,7 +127,7 @@ layout_mode = 2
 
 [node name="SubtitleSizeLabel" type="Label" parent="Center/Panel/VBox/Grid"]
 layout_mode = 2
-text = "Tamaño de subtítulos"
+text = "UI_SETTINGS_SUB_SIZE"
 
 [node name="SubtitleSizeSlider" type="HSlider" parent="Center/Panel/VBox/Grid"]
 unique_name_in_owner = true
@@ -151,7 +151,7 @@ horizontal_alignment = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.75)
-text = "Así se verán los subtítulos."
+text = "UI_SETTINGS_SUB_PREVIEW"
 horizontal_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="Center/Panel/VBox"]
@@ -165,9 +165,9 @@ alignment = 2
 [node name="ResetButton" type="Button" parent="Center/Panel/VBox/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Restablecer"
+text = "UI_SETTINGS_RESET"
 
 [node name="BackButton" type="Button" parent="Center/Panel/VBox/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Volver"
+text = "UI_BACK"

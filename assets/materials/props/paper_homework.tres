@@ -6,4 +6,4 @@
 resource_name = "paper_homework"
 albedo_texture = ExtResource("1_tex")
 roughness = 0.9
-texture_filter = 3
+texture_filter = 0

@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/classroom/classroom_fabric.png" id="1_vxwdq"]
+[ext_resource type="Texture2D" path="res://assets/textures/classroom/classroom_fabric_n.png" id="2_tw6fh"]
+
+[resource]
+resource_name = "classroom_prop_fabric_203358"
+albedo_color = Color(0.1254902, 0.2, 0.34509805, 1)
+albedo_texture = ExtResource("1_vxwdq")
+metallic_specular = 0.3
+roughness = 0.9
+normal_enabled = true
+normal_texture = ExtResource("2_tw6fh")
+uv1_triplanar = true
+texture_filter = 2

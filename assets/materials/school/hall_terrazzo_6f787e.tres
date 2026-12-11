@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/school/hall_terrazzo.png" id="1_jvdty"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/hall_terrazzo_n.png" id="2_lsdbb"]
+
+[resource]
+resource_name = "hall_terrazzo_6f787e"
+albedo_color = Color(0.43529412, 0.47058824, 0.49411765, 1)
+albedo_texture = ExtResource("1_jvdty")
+metallic_specular = 0.35
+roughness = 0.8
+normal_enabled = true
+normal_texture = ExtResource("2_lsdbb")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

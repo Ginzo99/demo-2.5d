@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/school/hall_metal.png" id="1_u2xsa"]
+[ext_resource type="Texture2D" path="res://assets/textures/school/hall_metal_n.png" id="2_2twfa"]
+
+[resource]
+resource_name = "hall_metal_58a275"
+albedo_color = Color(0.34509805, 0.63529414, 0.45882353, 1)
+albedo_texture = ExtResource("1_u2xsa")
+metallic_specular = 0.25
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_2twfa")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

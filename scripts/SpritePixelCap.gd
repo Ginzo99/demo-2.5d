@@ -48,6 +48,12 @@ func _register(sprite: SpriteBase3D) -> void:
 	var material: ShaderMaterial = ShaderMaterial.new()
 	material.shader = SHADER
 	_sprites[sprite] = material
+	# Se da de baja al salir del árbol (si se libera, el diccionario tipado ya no puede borrarlo).
+	sprite.tree_exiting.connect(_unregister.bind(sprite), CONNECT_ONE_SHOT)
+
+
+func _unregister(sprite: SpriteBase3D) -> void:
+	_sprites.erase(sprite)
 
 
 func _process(_delta: float) -> void:
@@ -61,7 +67,6 @@ func _process(_delta: float) -> void:
 	var player_pixel: float = maxf(player_depth, 0.1) / focal
 	for sprite: Variant in _sprites.keys():
 		if not is_instance_valid(sprite):
-			_sprites.erase(sprite)
 			continue
 		_update(sprite as SpriteBase3D, forward, player_depth, player_pixel)
 

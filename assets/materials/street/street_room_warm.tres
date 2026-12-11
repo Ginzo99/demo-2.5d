@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/street/v2/room_warm.png" id="1_albedo"]
+
+[resource]
+resource_name = "street_room_warm"
+shading_mode = 0
+albedo_texture = ExtResource("1_albedo")
+texture_filter = 0

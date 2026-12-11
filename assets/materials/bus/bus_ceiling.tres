@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/bus/bus_ceiling.png" id="1_albedo"]
+[ext_resource type="Texture2D" path="res://assets/textures/bus/bus_ceiling_n.png" id="2_normal"]
+
+[resource]
+resource_name = "bus_ceiling"
+albedo_texture = ExtResource("1_albedo")
+roughness = 0.9
+metallic_specular = 0.25
+normal_enabled = true
+normal_scale = 0.9
+normal_texture = ExtResource("2_normal")
+uv1_scale = Vector3(1.0, 1.0, 1.0)
+uv1_triplanar = true
+texture_filter = 2

@@ -35,9 +35,8 @@ signal crumple_started
 @export var hover_lift: float = 6.0
 
 @export_group("Audio")
-@export var hover_sfx: AudioStream
-@export var crumple_sfx: AudioStream
-
+@export var hover_sfx: AudioStream = preload("res://assets/audio/sfx/paper_move.tres")
+@export var crumple_sfx: AudioStream = preload("res://assets/audio/sfx/paper_crumple.ogg")
 var _visual: Control
 var _shadow: TextureRect
 var _paper: TextureRect
@@ -56,6 +55,8 @@ var _wiggle: Tween
 func _ready() -> void:
 	flat = true
 	focus_mode = Control.FOCUS_ALL
+	# Suena a papel por sí mismo (hover_sfx / crumple_sfx): UISfx no le pone sus clics.
+	set_meta(&"ui_sfx", &"none")
 	_phase = randf() * TAU
 	var empty: StyleBoxEmpty = StyleBoxEmpty.new()
 	for s: StringName in [&"normal", &"hover", &"pressed", &"focus", &"disabled", &"hover_pressed"]:

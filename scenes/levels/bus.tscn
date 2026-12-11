@@ -12,9 +12,13 @@
 [ext_resource type="Script" uid="uid://cvdei4jgv0b1f" path="res://scripts/PixelArtRenderer.gd" id="s_pixel"]
 [ext_resource type="Script" uid="uid://cyfa2mwcww4uv" path="res://scripts/BusRide.gd" id="s_ride"]
 [ext_resource type="Script" uid="uid://yjmj3tiq6fh4" path="res://scripts/BusSeat.gd" id="s_seat"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Daniel.tscn" id="p_daniel"]
+[ext_resource type="Script" path="res://scripts/AfternoonBusRide.gd" id="s_aft_ride"]
+[ext_resource type="Script" path="res://scripts/AfternoonLight.gd" id="s_aft_light"]
 [ext_resource type="Texture2D" uid="uid://cfdbjhso0r0co" path="res://assets/textures/street/asphalt.png" id="tex_asphalt"]
 [ext_resource type="Texture2D" uid="uid://c6ljj3kxmpqtq" path="res://assets/textures/bus/outside_strip.png" id="tex_strip"]
 [ext_resource type="Texture2D" uid="uid://cxgcavklwr5lx" path="res://assets/textures/bus/outside_strip_lit.png" id="tex_strip_lit"]
+[ext_resource type="Script" path="res://scripts/EnvironmentTuning.gd" id="s_env_tuning"]
 
 [sub_resource type="Environment" id="Environment_bus"]
 background_mode = 1
@@ -72,6 +76,7 @@ size = Vector3(0.6, 1.8, 0.9)
 
 [node name="Bus" type="Node3D" unique_id=546375697]
 script = ExtResource("s_level")
+footstep_surface = "asphalt"
 level_id = "bus"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=681843352]
@@ -186,7 +191,7 @@ script = ExtResource("s_seat")
 seat_point = NodePath("SeatPoint")
 sit_lines = PackedStringArray("S_BUS_SEAT_SIT_LINES_01", "S_BUS_SEAT_SIT_LINES_02", "S_BUS_SEAT_SIT_LINES_03")
 set_flag_on_sit = "bus_seated"
-prompt_text = "Sentarse"
+prompt_text = "PROMPT_SIT"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Seat" unique_id=1989810479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -200,6 +205,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.55, -0.8)
 script = ExtResource("s_arrow")
 show_when_flag = "on_bus"
 hide_when_flag = "bus_seated"
+
+[node name="Daniel" parent="." instance=ExtResource("p_daniel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, -0.45)
+
+[node name="DanielStand" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, -0.45)
+
+[node name="DanielSeat" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, -0.66)
 
 [node name="Player" parent="." unique_id=947349218 instance=ExtResource("p_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0, -0.6)
@@ -247,3 +261,33 @@ passing_lights = [NodePath("../Lights/StreetLampA"), NodePath("../Lights/StreetL
 intro_lines = PackedStringArray("S_BUS_BUSRIDE_INTRO_LINES_01", "S_BUS_BUSRIDE_INTRO_LINES_02")
 arrive_lines = PackedStringArray("S_BUS_BUSRIDE_ARRIVE_LINES_01", "S_BUS_BUSRIDE_ARRIVE_LINES_02")
 target_scene = "res://scenes/levels/school_street.tscn"
+
+[node name="AfternoonLight" type="Node" parent="." node_paths=PackedStringArray("world_environment", "sun", "night_lights")]
+script = ExtResource("s_aft_light")
+world_environment = NodePath("../WorldEnvironment")
+sun = NodePath("../Lights/Sun")
+night_lights = [NodePath("../Lights/StreetLampA"), NodePath("../Lights/StreetLampB")]
+sun_energy = 0.95
+change_sun_rotation = false
+background_color = Color(0.6, 0.4, 0.34, 1)
+ambient_color = Color(0.98, 0.74, 0.6, 1)
+ambient_energy = 0.55
+window_materials = Array[ShaderMaterial]([SubResource("Mat_window")])
+
+[node name="AfternoonRide" type="Node" parent="." node_paths=PackedStringArray("ride", "bus", "seat", "seat_arrow", "daniel", "passenger_talk", "daniel_stand", "daniel_seat")]
+script = ExtResource("s_aft_ride")
+ride = NodePath("../BusRide")
+bus = NodePath("../BusModel")
+seat = NodePath("../Seat")
+seat_arrow = NodePath("../SeatArrow")
+daniel = NodePath("../Daniel")
+passenger_talk = NodePath("../Talk")
+daniel_stand = NodePath("../DanielStand")
+daniel_seat = NodePath("../DanielSeat")
+intro_lines = PackedStringArray("AFT_BUSRIDE_INTRO_01", "AFT_BUSRIDE_INTRO_02")
+talk_lines = PackedStringArray("AFT_BUSRIDE_TALK_01", "AFT_BUSRIDE_TALK_02", "AFT_BUSRIDE_TALK_03", "AFT_BUSRIDE_TALK_04", "AFT_BUSRIDE_TALK_05", "AFT_BUSRIDE_TALK_06", "AFT_BUSRIDE_TALK_07", "AFT_BUSRIDE_TALK_08", "AFT_BUSRIDE_TALK_09", "AFT_BUSRIDE_TALK_10", "AFT_BUSRIDE_TALK_11", "AFT_BUSRIDE_TALK_12", "AFT_BUSRIDE_TALK_13", "AFT_BUSRIDE_TALK_14", "AFT_BUSRIDE_TALK_15")
+arrive_lines = PackedStringArray("AFT_BUSRIDE_ARRIVE_01", "AFT_BUSRIDE_ARRIVE_02", "AFT_BUSRIDE_ARRIVE_03")
+daniel_idle_lines = PackedStringArray("AFT_BUSRIDE_DANIEL_01")
+
+[node name="EnvironmentTuning" type="Node" parent="."]
+script = ExtResource("s_env_tuning")
